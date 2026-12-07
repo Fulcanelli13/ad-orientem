@@ -384,23 +384,25 @@ function updateMonthStatusDom(monthId){
 }
 function hydrateMonthCell(id){
   if(calendarView!=="picker"||!pickerMonthId)return;
-  const cell=root()?.querySelector?.(`[data-cal-pick-date="${id}"]`);if(!cell)return;
-  const data=monthCellData(id);
-  cell.style.setProperty("--month-accent",data.accent);
-  cell.dataset.ready=data.ready?"1":"0";
-  cell.dataset.preview=data.preview?"1":"0";
-  cell.dataset.rankTier=String(data.tier);
-  cell.dataset.cycle=data.cycle;
-  cell.classList.toggle("sunday",data.sunday);
-  cell.classList.toggle("major",data.tier>0&&data.tier<=2);
-  cell.classList.toggle("projected",data.projected);
-  cell.setAttribute("aria-label",data.aria+(cell.classList.contains("hasPractice")?" · "+L("Traditional practice","Pratique traditionnelle"):""));
-  const name=cell.querySelector?.(".aoCalMonthName");if(name)name.textContent=data.name;
-  let mark=cell.querySelector?.(".aoCalMonthCommemorations");
-  if(data.commemorationCount){
-    if(!mark){mark=globalThis.document?.createElement?.("span");if(mark){mark.className="aoCalMonthCommemorations";mark.setAttribute("aria-hidden","true");cell.append(mark)}}
-    if(mark)mark.textContent="+"+data.commemorationCount;
-  }else mark?.remove?.();
+  const cell=root()?.querySelector?.(`[data-cal-pick-date="${id}"]`);
+  if(cell){
+    const data=monthCellData(id);
+    cell.style.setProperty("--month-accent",data.accent);
+    cell.dataset.ready=data.ready?"1":"0";
+    cell.dataset.preview=data.preview?"1":"0";
+    cell.dataset.rankTier=String(data.tier);
+    cell.dataset.cycle=data.cycle;
+    cell.classList.toggle("sunday",data.sunday);
+    cell.classList.toggle("major",data.tier>0&&data.tier<=2);
+    cell.classList.toggle("projected",data.projected);
+    cell.setAttribute("aria-label",data.aria+(cell.classList.contains("hasPractice")?" · "+L("Traditional practice","Pratique traditionnelle"):""));
+    const name=cell.querySelector?.(".aoCalMonthName");if(name)name.textContent=data.name;
+    let mark=cell.querySelector?.(".aoCalMonthCommemorations");
+    if(data.commemorationCount){
+      if(!mark){mark=globalThis.document?.createElement?.("span");if(mark){mark.className="aoCalMonthCommemorations";mark.setAttribute("aria-hidden","true");cell.append(mark)}}
+      if(mark)mark.textContent="+"+data.commemorationCount;
+    }else mark?.remove?.();
+  }
   const oldOrdo=root()?.querySelector?.('[data-cal-ordo-date="'+id+'"]');
   if(oldOrdo){
     const wasOpen=oldOrdo.open,wasFocused=oldOrdo.querySelector("summary")===globalThis.document?.activeElement;
@@ -435,7 +437,7 @@ async function resolveOne(id){
   if(weekCache.has(id))return weekCache.get(id);
   if(dayLoads.has(id))return dayLoads.get(id);
   const p=(async()=>{
-    const resolver=runtime()?.resolver;if(!resolver?.resolveDay){const r=failedResolution(id,"Resolver unavailable");weekCache.set(id,r);return r}
+    const resolver=runtime()?.resolver;if(!resolver?.resolveDay)return failedResolution(id,"Resolver unavailable");
     try{const r=await resolver.resolveDay(id),safe=r?.date===id?r:failedResolution(id,"Resolver returned mismatched date");weekCache.set(id,safe);return safe}
     catch(error){const r=failedResolution(id,String(error?.message||error));weekCache.set(id,r);return r}
   })().finally(()=>dayLoads.delete(id));
@@ -453,9 +455,12 @@ async function prepareWeek(id,{foreground=false,concurrency=3,skipSeed=false}={}
 async function prepareMonth(monthId,{concurrency=3,token=monthEpoch}={}){
   const key=String(monthId||""),ids=monthGridIds(key);if(ids.length!==42)return [];
   if(monthReady(key)){monthStatus.set(key,{done:42,total:42,errors:ids.filter(x=>weekCache.get(x)?.status==="failed").length});updateMonthStatusDom(key);return ids.map(x=>weekCache.get(x))}
+  if(!runtime()?.resolver?.resolveDay)return [];
   const existing=monthLoads.get(key);if(existing){if(monthStatus.get(key)?.token===token)return existing;await existing;if(token!==monthEpoch)return ids.map(x=>weekCache.get(x))}
   const status={done:ids.filter(x=>weekCache.has(x)).length,total:42,errors:ids.filter(x=>weekCache.get(x)?.status==="failed").length,token};monthStatus.set(key,status);updateMonthStatusDom(key);
-  const missing=ids.filter(x=>!weekCache.has(x));let cursor=0;
+  const rawMissing=ids.filter(x=>!weekCache.has(x));
+  const missing=[...rawMissing.filter(x=>x.startsWith(key+"-")),...rawMissing.filter(x=>!x.startsWith(key+"-"))];
+  let cursor=0;
   const worker=async()=>{while(cursor<missing.length&&token===monthEpoch){const day=missing[cursor++],r=await resolveOne(day);status.done++;if(r?.status==="failed"||!r?.day)status.errors++;monthStatus.set(key,{...status});hydrateMonthCell(day);updateMonthStatusDom(key)}};
   const p=Promise.all(Array.from({length:Math.min(Math.max(1,concurrency),Math.max(1,missing.length))},worker))
     .then(()=>ids.map(x=>weekCache.get(x)))
@@ -473,12 +478,12 @@ async function retryFailedMonth(){
  const failed=ids.filter(id=>weekCache.has(id)&&(!weekCache.get(id)?.day||weekCache.get(id)?.status==="failed"));
  if(!failed.length)return false;
  for(const id of failed){weekCache.delete(id);weekStatus.delete(weekStart(id))}
- const token=++monthEpoch;await prepareMonth(key,{concurrency:3,token});return monthVerified(key);
+ const token=++monthEpoch;await prepareMonth(key,{concurrency:6,token});return monthVerified(key);
 }
 function requestPickerMonth(){
   if(calendarView!=="picker"||!pickerMonthId)return false;
   if(monthLoads.has(pickerMonthId)&&monthStatus.get(pickerMonthId)?.token===monthEpoch)return true;
-  const token=++monthEpoch;void prepareMonth(pickerMonthId,{concurrency:3,token});return true;
+  const token=++monthEpoch;void prepareMonth(pickerMonthId,{concurrency:6,token});return true;
 }
 function applyCached(id){
   const r=weekCache.get(id),rt=runtime(),store=rt?.store;if(!r||!store)return false;
