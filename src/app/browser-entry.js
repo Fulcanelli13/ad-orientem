@@ -382,7 +382,7 @@ function installVisibleRibbonOwner(win, controller, state, presentationFx = null
 export function installAppShellBridge({
   win = globalThis,
   pollMs = 80,
-  maxPolls = 150,
+  maxPolls = 625,
 } = {}) {
   if (win?.AO_APP_SHELL_V1) return win.AO_APP_SHELL_V1;
 
@@ -405,6 +405,7 @@ export function installAppShellBridge({
   }
 
   function tryInstall() {
+    if (state.controller) return;
     state.polls += 1;
     if (!ready(win)) {
       if (state.polls < maxPolls && typeof win?.setTimeout === "function") {
@@ -533,6 +534,11 @@ export function installAppShellBridge({
   win.AO_APP_SHELL_V1 = api;
   setDataset("installing");
   tryInstall();
+  if (!state.controller && !state.blocked && win?.document?.readyState !== "complete" && typeof win?.addEventListener === "function") {
+    win.addEventListener("load", () => {
+      if (!state.controller && !state.blocked) tryInstall();
+    }, { once: true });
+  }
   return api;
 }
 

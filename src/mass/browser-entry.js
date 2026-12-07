@@ -1019,7 +1019,7 @@ function showFailure(error, button = null) {
   }
 }
 
-export function installBrowserMassBridge({ pollMs = 80, maxPolls = 150 } = {}) {
+export function installBrowserMassBridge({ pollMs = 80, maxPolls = 625 } = {}) {
   const shellFocusGuard=installShellFocusVisibilityGuard({doc:document,win:window});
   if (globalThis.AO_R17_BROWSER_ENTRY?.installed) return globalThis.AO_R17_BROWSER_ENTRY;
   const state = { installed: false, polls: 0, controller: null, rogationPreflight: null, fullMassPreflight: null, fullMassCatalogue: null, observedSource: null, localOrations: null, allSoulsMassChoice:null };
@@ -1079,6 +1079,7 @@ export function installBrowserMassBridge({ pollMs = 80, maxPolls = 150 } = {}) {
 
 
   function tryInstall() {
+    if (state.installed) return;
     state.polls += 1;
     if (!celebrationApi()?.getResolvedMass || !runtime()?.store) {
       if (state.polls < maxPolls) setTimeout(tryInstall, pollMs);
@@ -1329,6 +1330,11 @@ export function installBrowserMassBridge({ pollMs = 80, maxPolls = 150 } = {}) {
   });
 
   tryInstall();
+  if (!state.installed && typeof window?.addEventListener === "function" && typeof document !== "undefined" && document.readyState !== "complete") {
+    window.addEventListener("load", () => {
+      if (!state.installed && state.polls < maxPolls) tryInstall();
+    }, { once: true });
+  }
   return globalThis.AO_R17_BROWSER_ENTRY;
 }
 
