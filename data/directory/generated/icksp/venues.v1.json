@@ -80,10 +80,17 @@
         "formatted": "Immaculate Heart of Mary Oratory, 1101 S. Winchester Boulevard, Building C, San José, CA 95128"
       },
       "geo": {
-        "lat": null,
-        "lng": null,
-        "precision": "unknown",
-        "geocoding_source": null
+        "lat": 37.3068651,
+        "lng": -121.9515421,
+        "precision": "building",
+        "geocoding_source": "OSM_NOMINATIM",
+        "source_url": "https://nominatim.openstreetmap.org/",
+        "source_ref": "osm:way:949989604",
+        "matched_country_code": "US",
+        "geocoded_at": "2026-12-07T13:39:40.394Z",
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+        "match_score": 0.731,
+        "query_fingerprint": "9d1cd8a5c6f0301c128683b9436aece2d49ba22ec932088b3a7724bd0c75ecd6"
       },
       "diocese": {
         "diocese_id": null,
@@ -321,10 +328,17 @@
         "formatted": "Institute of Christ the King, 6415 South Woodlawn Avenue, Chicago, Illinois 60637-3817"
       },
       "geo": {
-        "lat": null,
-        "lng": null,
-        "precision": "unknown",
-        "geocoding_source": null
+        "lat": 41.7781622,
+        "lng": -87.5958579,
+        "precision": "building",
+        "geocoding_source": "OSM_NOMINATIM",
+        "source_url": "https://nominatim.openstreetmap.org/",
+        "source_ref": "osm:way:211213098",
+        "matched_country_code": "US",
+        "geocoded_at": "2026-12-07T13:39:41.156Z",
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+        "match_score": 1,
+        "query_fingerprint": "a006cec23efae6cdc19676f6e21d75020dd02a55f312a2a81b3aaf0f92f94b99"
       },
       "diocese": {
         "diocese_id": null,
@@ -438,10 +452,17 @@
         "formatted": "St. Joseph Oratory at Our Lady of Częstochowa Shrine, 5755 Pennsylvania Street, Merrillville, IN 46410"
       },
       "geo": {
-        "lat": null,
-        "lng": null,
-        "precision": "unknown",
-        "geocoding_source": null
+        "lat": 41.5140257,
+        "lng": -87.3308463,
+        "precision": "building",
+        "geocoding_source": "OSM_NOMINATIM",
+        "source_url": "https://nominatim.openstreetmap.org/",
+        "source_ref": "osm:way:1413049431",
+        "matched_country_code": "US",
+        "geocoded_at": "2026-12-07T13:39:44.328Z",
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+        "match_score": 0.784,
+        "query_fingerprint": "fbffcd6b6fb1748d7fcdb739c44bbed00e2015d4ade6bebc5f58e36ea1f92a78"
       },
       "diocese": {
         "diocese_id": null,
@@ -1627,5 +1648,5 @@
       "upstream_updated_at": null
     }
   ],
-  "geocoded_at": "2026-10-07T11:45:46.806Z"
+  "geocoded_at": "2026-12-07T13:45:27.423Z"
 }
