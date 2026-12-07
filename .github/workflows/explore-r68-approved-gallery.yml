@@ -1,15 +1,8 @@
 name: Explore R68 read-only photograph provenance verification
 
+# Consolidated into manual-only dispatch (completed one-off Python audit)
 on:
-  push:
-    branches:
-      - feature/explore-r68-pontmain-reviewed-gallery-20261011
-    paths:
-      - .github/workflows/explore-r68-approved-gallery.yml
-      - tools/acquire-approved-place-gallery-r68.py
-      - data/geography/research/explore-r68-reviewed-photo-sources.v1.json
   workflow_dispatch:
-
 permissions:
   contents: read
 

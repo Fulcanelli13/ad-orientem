@@ -1,24 +1,7 @@
 name: Sacred Atlas photo source/production crosswalk
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'data/geography/research/sacred-atlas-photo-production-crosswalk-20261103.v1.json'
-      - 'tests/explore-sacred-photo-crosswalk.mjs'
-      - 'data/geography/seed-registry.v1.json'
-      - 'data/geography/approved-place-media.v1.json'
-      - 'data/geography/approved-place-gallery.v1.json'
-      - 'data/explore/sacred-phenomena-seed.v1.json'
-      - '.github/workflows/explore-sacred-photo-crosswalk.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'data/geography/research/sacred-atlas-photo-production-crosswalk-20261103.v1.json'
-      - 'tests/explore-sacred-photo-crosswalk.mjs'
-      - 'data/geography/seed-registry.v1.json'
-      - 'data/geography/approved-place-media.v1.json'
-      - 'data/geography/approved-place-gallery.v1.json'
-      - 'data/explore/sacred-phenomena-seed.v1.json'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

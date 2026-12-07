@@ -1,10 +1,7 @@
 name: P91 Directory real image visual and exact site evidence contracts
+# Consolidated into manual-only dispatch (completed one-off Python audit)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'docs/research/directory/p91-independent-photo-screen-20261029/**'
-      - 'tests/directory-p91-exact-visual-site-gates-test.py'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

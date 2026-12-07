@@ -1,27 +1,8 @@
 name: TLM illustrative locality map precision gate
 
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'data/directory/research/illustrative-locality-20261104/**'
-      - 'src/find/cl2-illustrative-locality-pins.js'
-      - 'src/find/cl2-physical-directory.js'
-      - 'src/find/cl2-illustrative-locality-pins-r26.js'
-      - 'src/find/cl2-illustrative-locality-pins-r27.js'
-      - 'src/find/cl2-illustrative-locality-pins-r28.js'
-      - 'src/find/tlm-church-profile.js'
-      - 'src/find/tlm-approximate-map-disclosure.js'
-      - 'src/find/directory-card.js'
-      - 'src/find/tlm-map-result-rail.js'
-      - 'tests/tlm-locality-disclosure-all.mjs'
-      - 'tests/tlm-illustrative-locality-pins.mjs'
-      - 'tests/tlm-illustrative-locality-r26.mjs'
-      - 'tests/tlm-illustrative-locality-r27.mjs'
-      - 'tests/tlm-illustrative-locality-r28.mjs'
-      - 'tests/cl2-worldwide-directory-acceptance.mjs'
-      - '.github/workflows/directory-tlm-illustrative-localities.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
 

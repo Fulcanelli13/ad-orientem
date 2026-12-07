@@ -1,14 +1,8 @@
 name: B94 research-only Directory publication gate
 
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - "src/find/data-service.js"
-      - "tests/directory-b94-research-publication-gate.mjs"
-      - "tests/directory-site-only-admissions-20261029.mjs"
-      - ".github/workflows/directory-b94-publication-gate.yml"
   workflow_dispatch:
-
 jobs:
   directory-publication-holds:
     runs-on: ubuntu-latest

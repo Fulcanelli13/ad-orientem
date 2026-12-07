@@ -1,21 +1,7 @@
 name: TLM 21 exact-source diocesan church photos release contract
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - data/directory/approved-venue-media.v1.json
-      - data/directory/research/tlm-21-source-verified-photo-release-20261112.v1.json
-      - assets/approved/directory-media/**
-      - tests/directory-tlm21-source-verified-photos.mjs
-      - .github/workflows/tlm21-exact-venue-photo-release.yml
-  push:
-    branches: [main]
-    paths:
-      - data/directory/approved-venue-media.v1.json
-      - data/directory/research/tlm-21-source-verified-photo-release-20261112.v1.json
-      - assets/approved/directory-media/**
-      - tests/directory-tlm21-source-verified-photos.mjs
-      - .github/workflows/tlm21-exact-venue-photo-release.yml
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

@@ -1,18 +1,8 @@
 name: 1962 female Martyrs Commons French source parity
 
+# Consolidated into manual-only dispatch (100% covered by required-main-gate / npm test)
 on:
-  push:
-    branches:
-      - fix/1962-c6b-c7b-french-plural-source-parity-20261028
-  pull_request:
-    paths:
-      - 'src/mass/1962-plural-martyr-french-source.js'
-      - 'src/mass/proper-reader-slots.js'
-      - 'src/calendar/print-proper.js'
-      - 'tests/proper-reader-slots.mjs'
-      - 'tests/calendar-print-proper.mjs'
-      - '.github/workflows/1962-female-martyrs-commons-source.yml'
-
+  workflow_dispatch:
 permissions:
   contents: read
 

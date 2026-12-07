@@ -1,19 +1,6 @@
 name: Biblical Atlas historical-geography Phase 2 and source collation
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  push:
-    paths:
-      - "data/explore/biblical-atlas-geography-phase2.research.v1.json"
-      - "data/explore/biblical-atlas-source-collation.research.v1.json"
-      - "tests/atlas-geography-phase2.mjs"
-      - "tests/atlas-source-collation.mjs"
-      - ".github/workflows/atlas-geography-phase2.yml"
-  pull_request:
-    paths:
-      - "data/explore/biblical-atlas-geography-phase2.research.v1.json"
-      - "data/explore/biblical-atlas-source-collation.research.v1.json"
-      - "tests/atlas-geography-phase2.mjs"
-      - "tests/atlas-source-collation.mjs"
-      - ".github/workflows/atlas-geography-phase2.yml"
   workflow_dispatch:
 permissions:
   contents: read

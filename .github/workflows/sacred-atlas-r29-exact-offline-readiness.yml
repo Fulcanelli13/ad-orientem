@@ -12,6 +12,9 @@ on:
       - '.github/workflows/sacred-atlas-r29-exact-offline-readiness.yml'
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   frozen-source-and-no-auto-publication:
     runs-on: ubuntu-latest

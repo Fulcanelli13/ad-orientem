@@ -11,6 +11,9 @@ on:
       - "tests/explore-shrine-illustrated-folios-phone.mjs"
       - ".github/workflows/explore-shrine-illustration-coverage.yml"
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   canonical-inventory-and-approved-photos:
     runs-on: ubuntu-latest

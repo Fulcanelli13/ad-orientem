@@ -1,15 +1,8 @@
 name: 1961 Kyrie VIII final cantor turns source review
 
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'src/mass/reader-kyrie-viii-cantor-turns-review.js'
-      - 'src/mass/reader-kyrie-viii-review-queue.js'
-      - 'data/presentation/reader-text-sung.v1.json'
-      - 'tests/schola-kyrie-viii-final-cantor-turns.mjs'
-      - '.github/workflows/schola-kyrie-viii-final-cantor-turns.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
 

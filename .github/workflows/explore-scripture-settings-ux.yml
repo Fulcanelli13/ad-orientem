@@ -12,6 +12,9 @@ on:
       - ".github/workflows/explore-scripture-settings-ux.yml"
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   phone-ui-ux:
     runs-on: ubuntu-latest

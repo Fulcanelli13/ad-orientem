@@ -12,6 +12,9 @@ on:
       - "tests/prayer-met-two-*"
       - ".github/workflows/prayer-met-two-frameless-release-gate.yml"
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   exact-source-contract:
     runs-on: ubuntu-latest

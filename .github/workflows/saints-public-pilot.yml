@@ -15,6 +15,9 @@ on:
       - 'tests/saints-public-pilot.mjs'
       - 'tests/saints-public-phone-desktop.mjs'
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   release-safety:
     runs-on: ubuntu-latest

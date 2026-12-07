@@ -1,11 +1,7 @@
 name: Sacred Atlas Round 18 — one-time 30-Place Commons nearby-photo research
+# Consolidated into manual-only dispatch (completed one-off Python audit)
 on:
-  pull_request:
-    types: [opened]
-    branches: [main]
-    paths:
-      - 'tools/atlas/recover-sacred-atlas-30-nearby-commons.py'
-      - '.github/workflows/sacred-atlas-round18-geosearch.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

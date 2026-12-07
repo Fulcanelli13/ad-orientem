@@ -1,13 +1,6 @@
 name: Prayer Holy Face 1895 French Days I-VII photo source section gate
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "data/pray/research/pray-holy-face-1895-fr-days01-07-image-assisted-photo-section-recheck.v1.json"
-      - "data/pray/research/pray-holy-face-1895-fr-all-9day-first-pass-index.v1.json"
-      - "tests/pray-holy-face-1895-fr-days01-07-photo-section-recheck-gate.mjs"
-      - ".github/workflows/pray-holy-face-1895-days01-07-photo-recheck.yml"
-      - "src/pray/holy-face-janvier-1887-b25.js"
   workflow_dispatch:
 permissions:
   contents: read

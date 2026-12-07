@@ -1,13 +1,8 @@
 name: LIVE handoff final sanctuary geometry contract
 
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'src/mass/reader-live-handoff-geometry.js'
-      - 'tests/reader-live-handoff-final-geometry.mjs'
-      - '.github/workflows/live-handoff-final-geometry.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
 

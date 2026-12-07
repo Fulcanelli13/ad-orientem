@@ -1,13 +1,7 @@
 name: Schola M49 Kyrie XVIII original 1961 printed evidence (research only)
+# Consolidated into manual-only dispatch (completed one-off Python audit)
 on:
-  pull_request:
-    paths:
-      - "tools/schola/m49-kyrie-xviii-original-facsimile.py"
-      - "tools/schola/m51-kyrie-xviii-review-overlays.py"
-      - "data/research/mass-music-m50-kyrie-xviii-print-visual-position-map.v1.json"
-      - ".github/workflows/schola-m49-kyrie-xviii-print-crops.yml"
-  workflow_dispatch: {}
-
+  workflow_dispatch:
 permissions:
   contents: read
 

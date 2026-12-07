@@ -1,22 +1,7 @@
 name: Sacred Atlas R35 — manually recover frozen original JPEGs (no publication)
+# Consolidated into manual-only dispatch (completed one-off Python audit)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'tools/atlas/verify-sacred-atlas-r28-approved19-source-originals.py'
-      - 'tests/sacred-atlas-r35-manual-original-retention-test.py'
-      - '.github/workflows/sacred-atlas-r35-manual-original-recovery.yml'
   workflow_dispatch:
-    inputs:
-      batch:
-        description: 'One compliant, no-retry Wikimedia pass; probe first; remainder only after successful probe'
-        required: true
-        default: probe
-        type: choice
-        options:
-          - probe
-          - remainder
-          - all
 permissions:
   contents: read
 

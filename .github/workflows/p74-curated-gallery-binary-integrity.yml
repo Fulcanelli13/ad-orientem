@@ -13,6 +13,9 @@ on:
       - '.github/workflows/p74-curated-gallery-binary-integrity.yml'
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   exact-hashes-and-place-joins:
     runs-on: ubuntu-latest

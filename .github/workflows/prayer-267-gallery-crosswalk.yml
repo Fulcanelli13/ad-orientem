@@ -13,6 +13,9 @@ on:
       - "scripts/art/prayer-3205-source-link-audit.mjs"
       - ".github/workflows/prayer-267-gallery-crosswalk.yml"
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   read-only-audit:
     runs-on: ubuntu-latest

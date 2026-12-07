@@ -1,16 +1,7 @@
 name: Pray B25 historical Holy Face transcription capture
+# Consolidated into manual-only dispatch (completed one-off Python audit)
 on:
-  push:
-    branches:
-      - research/pray-b25-holy-face-1887-full-text-acquisition-20261029
-    paths:
-      - tools/pray/collate-holy-face-novena-1887.py
-      - .github/workflows/pray-b25-holyface-source-acquisition.yml
-  pull_request:
-    branches: [main]
-    paths:
-      - tools/pray/collate-holy-face-novena-1887.py
-      - .github/workflows/pray-b25-holyface-source-acquisition.yml
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

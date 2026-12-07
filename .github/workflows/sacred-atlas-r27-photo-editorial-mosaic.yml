@@ -1,12 +1,7 @@
 name: Sacred Atlas R27 offline 61-original photo review
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'data/geography/research/sacred-atlas-r27-one-bulk-61-cover-editorial-mosaic-20261104.html'
-      - 'tests/sacred-atlas-r27-64-photo-editorial-mosaic-contract.mjs'
-      - '.github/workflows/sacred-atlas-r27-photo-editorial-mosaic.yml'
-
+  workflow_dispatch:
 permissions:
   contents: read
 

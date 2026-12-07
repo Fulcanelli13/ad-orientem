@@ -1,15 +1,7 @@
 name: 'Sacred Atlas R26 — all 66 undecided Places: 21 cover-review and 43 lead-only (read only)'
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'data/geography/research/sacred-atlas-round26-existing21-cover-triage-20261104.v1.json'
-      - 'data/geography/research/sacred-atlas-r26-21place-photo-editorial-action-board-20261104.md'
-      - 'tests/sacred-atlas-r26-existing21-original-cover-triage-contract.mjs'
-      - 'data/geography/research/sacred-atlas-r26-43remaining-source-lead-triage-20261104.v1.json'
-      - 'tests/sacred-atlas-r26-remaining43-lead-triage-contract.mjs'
-      - '.github/workflows/sacred-atlas-r26-existing21-original-review.yml'
-
+  workflow_dispatch:
 permissions:
   contents: read
 

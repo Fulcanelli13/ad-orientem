@@ -11,6 +11,9 @@ on:
       - 'data/mass/printed-1962-july-image-collation-b04.v1.json'
       - 'tools/calendar/printed-1962-july-image-b04.mjs'
       - '.github/workflows/mass-1962-printed-july-image-b04.yml'
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   independent-image-source:
     runs-on: ubuntu-latest

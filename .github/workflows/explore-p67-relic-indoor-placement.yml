@@ -1,28 +1,7 @@
 name: Explore P67 source-described relic indoor placements
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'data/explore/relic-indoor-placement.v1.json'
-      - 'src/find/relic-indoor-location.js'
-      - 'src/find/explore-data-service.js'
-      - 'src/find/place-profiles.js'
-      - 'src/find/place-editorial-presentation.js'
-      - 'src/find/heritage-style.js'
-      - 'tools/audit-relic-indoor-placement-p67.mjs'
-      - 'tests/explore-p67-relic-indoor-placement.mjs'
-      - '.github/workflows/explore-p67-relic-indoor-placement.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'data/explore/relic-indoor-placement.v1.json'
-      - 'src/find/relic-indoor-location.js'
-      - 'src/find/explore-data-service.js'
-      - 'src/find/place-profiles.js'
-      - 'src/find/place-editorial-presentation.js'
-      - 'src/find/heritage-style.js'
-      - 'tools/audit-relic-indoor-placement-p67.mjs'
-      - 'tests/explore-p67-relic-indoor-placement.mjs'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

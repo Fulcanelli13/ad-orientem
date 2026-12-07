@@ -1,14 +1,8 @@
 name: Sacred Art 2026 definitive closeout integrity
 
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'data/artwork/sacred-art-2026-definitive-closeout-20261111.v1.json'
-      - 'data/artwork/README-sacred-art-release-closeout-20261111.md'
-      - 'tests/sacred-art-2026-definitive-closeout.test.mjs'
-      - '.github/workflows/sacred-art-2026-definitive-closeout.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
 

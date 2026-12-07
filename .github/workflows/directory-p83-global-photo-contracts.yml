@@ -1,11 +1,6 @@
 name: P83 worldwide photo candidate screening contracts
+# Consolidated into manual-only dispatch (completed one-off Python audit)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'tools/directory/screen-worldwide-p83-photo-candidates.py'
-      - 'tests/directory-p83-global-photo-screen-test.py'
-      - '.github/workflows/directory-p83-global-photo-contracts.yml'
   workflow_dispatch:
 permissions:
   contents: read

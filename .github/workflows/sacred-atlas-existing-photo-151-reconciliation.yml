@@ -1,14 +1,9 @@
 name: Sacred Atlas existing-first 151 photo reconciliation (research only)
 
 # Audit original editorial decisions and unpublished source leads. No photo acquisition or release.
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'data/geography/research/sacred-atlas-existing-first-151-photo-reconciliation-20261104.v1.json'
-      - 'tests/sacred-atlas-existing-first-photo-151-contract.mjs'
-      - '.github/workflows/sacred-atlas-existing-photo-151-reconciliation.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
 

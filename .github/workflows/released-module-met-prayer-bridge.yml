@@ -20,6 +20,9 @@ on:
       - "tests/prayer-artwork-267-integration.mjs"
       - "data/prayer/artwork-editorial-20261101/curatorial-master-267-20261101.v1.json"
       - "tests/home-c3-gallery.mjs"
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   release-contract:
     runs-on: ubuntu-latest

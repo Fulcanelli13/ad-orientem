@@ -1,11 +1,6 @@
 name: Catechism original-source presentation
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'src/learn/catechism-guided-reader.js'
-      - 'src/learn/source-reference-panel.js'
-      - 'tests/catechism-guided-source-presentation.mjs'
-      - '.github/workflows/catechism-source-presentation.yml'
   workflow_dispatch:
 permissions:
   contents: read

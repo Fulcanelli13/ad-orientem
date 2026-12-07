@@ -1,15 +1,7 @@
 name: Explore Time and Mass source contracts
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "src/find/mapcn-time-mass-*"
-      - "src/find/heritage-presentation.js"
-      - "src/find/explore-presentation.js"
-      - "src/find/browser-entry.js"
-      - "src/find/explore-atlas-layout-style.js"
-      - "tests/mapcn-time-mass-contract.mjs"
-      - ".github/workflows/mapcn-time-mass-contract.yml"
+  workflow_dispatch:
 jobs:
   contracts:
     runs-on: ubuntu-latest

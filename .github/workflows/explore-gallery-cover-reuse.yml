@@ -1,15 +1,8 @@
 name: Explore — approved gallery image reuse as Place covers
 
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "data/geography/approved-place-media.v1.json"
-      - "src/find/place-profiles.js"
-      - "tests/explore-approved-gallery-cover-reuse-20261031.mjs"
-      - ".github/workflows/explore-gallery-cover-reuse.yml"
   workflow_dispatch:
-
 permissions:
   contents: read
 

@@ -1,10 +1,6 @@
 name: Sacred Places P49 150 geometry handoff
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'data/geography/research/sacred-places-p49-ranked150-geometry-handoff.v1.json'
-      - 'tests/sacred-places-p49-150-geometry-handoff.mjs'
-      - '.github/workflows/sacred-places-p49-150-geometry.yml'
   workflow_dispatch:
 permissions:
   contents: read

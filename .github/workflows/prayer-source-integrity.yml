@@ -1,39 +1,8 @@
 name: Prayer source integrity
 
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'src/pray/**'
-      - 'assets/prayer/user-approved/**'
-      - 'assets/stations/san-polo/**'
-      - 'data/prayer/stations/san-polo-tiepolo-oils-1747/**'
-      - 'tests/prayer-approved-sacred-art-asset-integrity-20261031.mjs'
-      - 'tests/prayer-san-polo-license-ready-assets.mjs'
-      - 'tests/prayer-stations-verified-artwork-release.mjs'
-      - 'data/pray/**'
-      - 'tests/pray-72-original-print-witness-cohorts.mjs'
-      - 'tests/pray-original-print-ten-exception-resolution.mjs'
-      - 'tests/pray-62-bulk-original-pages.mjs'
-      - 'tests/pray-72-original-print-visual-proof.mjs'
-      - 'tests/pray-whole-novena-component-audit.mjs'
-      - 'tools/pray/audit-whole-novena-components.mjs'
-      - 'tests/pray-original-pdf-text-layer-screen.mjs'
-      - 'tests/pray-source-integrity-crosslane-gate.mjs'
-      - 'tests/pray-litany-novena-bulk-witness-20261029.mjs'
-      - 'tests/pray-compendium-witness-collation-b01.mjs'
-      - 'tests/pray-compendium-witness-collation-b02.mjs'
-      - 'tests/pray-72-original-print-witness-cohorts.mjs'
-      - '.github/workflows/prayer-source-integrity.yml'
-      - 'package.json'
-  push:
-    branches: [main]
-    paths:
-      - 'src/pray/**'
-      - 'data/pray/**'
-      - 'tests/pray-source-integrity-crosslane-gate.mjs'
-      - '.github/workflows/prayer-source-integrity.yml'
-      - 'package.json'
-
+  workflow_dispatch:
 permissions:
   contents: read
 

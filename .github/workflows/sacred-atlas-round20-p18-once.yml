@@ -1,11 +1,7 @@
 name: Sacred Atlas Round 20 — Wikidata P18 28-site discovery once
+# Consolidated into manual-only dispatch (completed one-off)
 on:
-  pull_request:
-    types: [opened]
-    branches: [main]
-    paths:
-      - 'tools/atlas/recover-sacred-atlas-28-wikidata-p18.py'
-      - '.github/workflows/sacred-atlas-round20-p18-once.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

@@ -1,15 +1,7 @@
 name: Sacred geography R88 coverage matrix
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - data/geography/research/sacred-geography-r88-country-category-coverage.v1.json
-      - tests/sacred-geography-r88-worldwide-coverage.mjs
-      - .github/workflows/sacred-geography-r88-country-coverage.yml
-  push:
-    branches: [main]
-    paths:
-      - data/geography/research/sacred-geography-r88-country-category-coverage.v1.json
-      - tests/sacred-geography-r88-worldwide-coverage.mjs
+  workflow_dispatch:
 jobs:
   snapshot-integrity:
     runs-on: ubuntu-latest

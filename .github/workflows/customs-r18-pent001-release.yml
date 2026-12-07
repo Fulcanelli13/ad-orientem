@@ -1,17 +1,6 @@
 name: Customs R18 PENT-001 single-record release candidate
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'data/customs/customs-atlas-seed.v1.json'
-      - 'data/customs/source-registry.v1.json'
-      - 'data/customs/customs-temporal-projection.v1.json'
-      - 'data/customs/customs-fr-canonical-copy.v1.json'
-      - 'data/customs/editorial-final-acceptance.v1.json'
-      - 'data/customs/releases/customs-r18-pent-001-single-canonical-release-review.v1.json'
-      - 'src/calendar/customs-extra-articles.js'
-      - 'src/customs/year-led-library.js'
-      - 'tests/customs-r18-pent001-canonical-release.mjs'
-      - '.github/workflows/customs-r18-pent001-release.yml'
   workflow_dispatch:
 permissions:
   contents: read

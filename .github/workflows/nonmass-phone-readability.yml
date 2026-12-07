@@ -11,6 +11,9 @@ on:
       - ".github/workflows/nonmass-phone-readability.yml"
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   formation-and-prayer:
     runs-on: ubuntu-latest
