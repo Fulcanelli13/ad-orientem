@@ -18,7 +18,7 @@ test("build provenance includes fourteen San Polo photographs, attribution and a
  assert.equal(p.workflow_run_id,"1234567");
  assert.equal(MASS_SCHOLA_CRITICAL_PATHS.length,18);
  assert.equal(SAN_POLO_CYCLE_CRITICAL_PATHS.length,17);
- assert.equal(Object.keys(p.critical_sha256).length,54+SAN_POLO_CYCLE_CRITICAL_PATHS.length);
+ assert.equal(Object.keys(p.critical_sha256).length,56+SAN_POLO_CYCLE_CRITICAL_PATHS.length);
  for(const path of SAN_POLO_CYCLE_CRITICAL_PATHS)
   assert.ok(Object.hasOwn(p.critical_sha256,path),"Missing optional San Polo exact release proof: "+path);
  for(const file of MASS_SCHOLA_CRITICAL_PATHS){
