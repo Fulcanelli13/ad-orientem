@@ -66,7 +66,7 @@ const attached=attachApprovedDirectoryMedia([{kind:"TLM_VENUE",source_id:x.venue
  directoryPlaceLinks:geo.directoryPlaceLinks,approved:approved.items,gallery:[]
 });
 assert.equal(attached[0].place_id,place.place_id);
-assert.equal(attached[0].cover_media,undefined,"Unapproved source photograph cannot be published through location link alone");
+assert.equal(attached[0].cover_media?.place_id,place.place_id,"Hannover venue resolves only its own verified Place photo");
 for(const hold of p105.research_holds){
  assert.ok(!geo.places.some(p=>p.place_id===photoP104.candidates.find(z=>z.photo_contact_id===hold.photo_id)?.proposed_place?.place_id));
  assert.equal(hold.no_new_link,true);

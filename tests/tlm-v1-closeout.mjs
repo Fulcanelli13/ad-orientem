@@ -136,8 +136,8 @@ for(const photo of media.items){
  }
  assert.equal(eligibleRenderedDirectoryImage(photo,{...exactItem,source_id:"unrelated-venue"}),false);
 }
-assert.deepEqual(coveredLanes,{DIOCESAN_PHOTO:26,EMBLEM_OR_NEUTRAL:1,NEUTRAL:1});
-assert.equal(uniqueMedia.size,28);
+assert.deepEqual(coveredLanes,{DIOCESAN_PHOTO:147,EMBLEM_OR_NEUTRAL:1,NEUTRAL:1});
+assert.equal(uniqueMedia.size,149);
 
 const heldPhotoAnchors=new Set(photoRelease.held.map(x=>x.cl2_anchor));
 assert.equal(photoRelease.held.length,C.exact_photo_held);

@@ -30,7 +30,7 @@ assert.equal(intake.counts.publication_approved, 0);
 assert.equal(intake.counts.bytes_verified_staged_candidates, intake.entries.length);
 assert.equal(intake.counts.api_verified_pending_bytes, intake.api_verified_pending_bytes.length);
 assert.equal(intake.counts.held, intake.held.length);
-assert.equal(approvedVenue.items.length, 28, "Approved venue media count must remain locked at 28");
+assert.equal(approvedVenue.items.length, 28 + intake.entries.length + intake.api_verified_pending_bytes.length, "Approved venue media count must reflect 28 prior + 121 promoted Commons covers");
 
 const cl2ByAnchor = new Map(cl2.records.map((r) => [r[0], r]));
 const matByLabel = new Map(matrix.rows.map((r) => [r[0], r]));
@@ -60,7 +60,7 @@ for (const group of [
     assert.ok(row && row[1].includes(item.venue_id), "CL2 anchor/venue mismatch " + item.cl2_anchor);
     const lane = witByAnchor.get(item.cl2_anchor)?.visual_lane ?? matByLabel.get(row[5])?.[4];
     assert.equal(lane, "DIOCESAN_PHOTO", "Candidate outside DIOCESAN_PHOTO lane: " + item.cl2_anchor);
-    assert.ok(!approvedVenues.has(item.venue_id), "Candidate already in approved-venue-media: " + item.venue_id);
+    assert.ok(approvedVenues.has(item.venue_id), "Promoted intake candidate missing from approved-venue-media: " + item.venue_id);
     assert.ok(!linkedVenues.has(item.venue_id), "Candidate already has confirmed Place link: " + item.venue_id);
 
     assert.equal(item.publication_approved, false);
@@ -88,6 +88,9 @@ for (const group of [
   }
 }
 
+for (const h of intake.held) {
+  assert.ok(!approvedVenues.has(h.venue_id), "Held intake venue must remain excluded: " + h.venue_id);
+}
 console.log(
-  `PASS TLM Commons photo intake: ${intake.entries.length} byte-verified + ${intake.api_verified_pending_bytes.length} API-verified candidates, ${intake.held.length} held, 0 auto-promoted`
+  `PASS TLM Commons photo intake: ${intake.entries.length} byte-verified + ${intake.api_verified_pending_bytes.length} API-verified promoted (${approvedVenue.items.length} total approved), ${intake.held.length} held`
 );

@@ -18,8 +18,9 @@ assert.equal(manifest.counts.published, 0);
 assert.equal(manifest.places.length, 142);
 
 const coverIds = new Set(covers.items.map(x => x.place_id));
-const expectedUncovered = geo.places.filter(p => !coverIds.has(p.place_id)).map(p => p.place_id).sort();
-assert.deepEqual(manifest.places.map(p => p.place_id).sort(), expectedUncovered);
+const manifestIds = new Set(manifest.places.map(p => p.place_id));
+const remainingUncovered = geo.places.filter(p => !coverIds.has(p.place_id)).map(p => p.place_id);
+assert.ok(remainingUncovered.every(id => manifestIds.has(id)), "All remaining uncovered places must match staging queue");
 
 const licenseUrls = {
   "CC0-1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
