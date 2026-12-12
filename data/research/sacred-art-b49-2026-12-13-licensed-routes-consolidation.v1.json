@@ -1,0 +1,63 @@
+{
+  "schema": "AO_SACRED_ART_RESEARCH_BATCH_V1",
+  "batchId": "B49",
+  "asOf": "2026-12-13",
+  "scope": "ADDITIVE_RESEARCH_ONLY",
+  "priorChecked": "B48",
+  "baselineChecked": "B03",
+  "sourceRegistrySha": "34f067732d67c4ab3efe1c93fe4110d9eedddbc5",
+  "records": [
+    {
+      "subject": "Lateran dedication",
+      "principalId": "sancti:11-09:2:w",
+      "findingEn": "Giovanni Battista Ricci fresco, distinct from B48 lost-fresco watercolor. Sailko own-work photograph, 2844 x 1820, CC BY 3.0 per Commons record. Research candidate only; attribution and crop disclosure required.",
+      "findingFr": "Fresque de Giovanni Battista Ricci, distincte de l'aquarelle B48. Photographie de Sailko, 2844 × 1820, CC BY 3.0. Candidat de recherche uniquement.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Giovan_battista_ricci,_consacrazione_della_basilica_lateranense,_1597-1601_ca.jpg",
+        "https://catalogo.fondazionezeri.unibo.it/entry/work/32022/Ricci%20Giovanni%20Battista%2C%20Consacrazione%20della%20basilica%20lateranense"
+      ],
+      "acquired": false
+    },
+    {
+      "subject": "Nativity of the Virgin",
+      "principalId": "sancti:09-08:2:w",
+      "findingEn": "B03 NGA 1939.1.42 alternative institutional Commons original 2957 x 4000; CC0 route, no local bytes.",
+      "sources": [
+        "https://www.nga.gov/artworks/183-nativity-virgin",
+        "https://commons.wikimedia.org/wiki/File:Andrea_di_Bartolo,_The_Nativity_of_the_Virgin,_c._1400-1405,_NGA_183.jpg"
+      ],
+      "acquired": false
+    },
+    {
+      "subject": "Exaltation of the Cross",
+      "principalId": "sancti:09-14:2:r",
+      "findingEn": "B03 NGA 1939.1.72 alternative institutional Commons original 1648 x 4000; CC0 route, no local bytes.",
+      "sources": [
+        "https://www.nga.gov/artworks/213-exaltation-true-cross",
+        "https://commons.wikimedia.org/wiki/File:Sebastiano_Ricci,_The_Exaltation_of_the_True_Cross,_1733,_NGA_213.jpg"
+      ],
+      "acquired": false
+    },
+    {
+      "subject": "All Souls Carracci",
+      "findingEn": "Commons and WGA report 866 x 1200 reproduction but physical dimensions 44 x 51 cm are inconsistent with the portrait file if height/width metadata is taken literally. Commons PD-Art is jurisdiction-qualified; no custodial accession or independent photographic clearance. Hold retained.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Carracci-Purgatory.jpg",
+        "https://www.wga.hu/html_m/c/carracci/lodovico/purgator.html"
+      ],
+      "acquired": false
+    }
+  ],
+  "limitations": "Consolidates previously reported but uncommitted findings; intermediate B04–B47 not exhaustively reconciled. No image bytes or visual QA. Zeri link carried forward from earlier research.",
+  "nextQueue": [
+    "Acquire licensed originals and verify local hashes",
+    "Resolve Carracci orientation and custodial accession; Strozzi historical photography",
+    "Lochner museum download; Gaulli fallback"
+  ],
+  "canonicalIdsChanged": 0,
+  "ratingsChanged": 0,
+  "certifiedMasters": 0,
+  "productionChanges": 0,
+  "imagesAcquired": 0,
+  "mobileQA": 0
+}
