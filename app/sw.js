@@ -1,0 +1,62 @@
+/* Ad Orientem · v1.2 offline worker.
+   Core screens are cached when the app is installed; the other packs (Mass propers, Formation, Atlas, Sacred art)
+   are added or removed from Settings, which writes them to the same Cache Storage. Nothing about the user is cached
+   or sent: only the app's own files, same origin, GET. The pack list is offline-packs.json (tools/build_offline_packs.py). */
+"use strict";
+const CORE = "ao-core-";
+const PACK = "ao-pack-";
+const MANIFEST = "offline-packs.json";
+const VERSION="v1.2-integrated-1"; // rewritten by tools/build_offline_packs.py so every release re-installs the worker
+
+async function manifest() {
+  const r = await fetch(MANIFEST, { cache: "no-store" });
+  if (!r.ok) throw new Error("offline-packs.json " + r.status);
+  return r.json();
+}
+
+self.addEventListener("install", e => {
+  e.waitUntil((async () => {
+    const m = await manifest();
+    const core = m.packs.find(p => p.id === "core");
+    const c = await caches.open(CORE + m.version);
+    // add in small batches so one slow file does not fail the whole install
+    for (let i = 0; i < core.files.length; i += 12) await c.addAll(core.files.slice(i, i + 12));
+    await c.put(MANIFEST, new Response(JSON.stringify(m), { headers: { "content-type": "application/json" } }));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", e => {
+  e.waitUntil((async () => {
+    const m = await manifest().catch(() => null);
+    if (m) for (const k of await caches.keys()) if (k.startsWith(CORE) && k !== CORE + m.version) await caches.delete(k);
+    await self.clients.claim();
+  })());
+});
+
+const isPage = req => req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
+
+self.addEventListener("fetch", e => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith("/" + MANIFEST)) return; // always from the network, so Settings sees updates
+  if (isPage(req)) {
+    // pages: network first (fresh texts), the cached copy when offline
+    e.respondWith((async () => {
+      try {
+        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);
+        const r = await fetch(req, { signal: ctl.signal }); clearTimeout(t);
+        return r;
+      } catch (err) {
+        return (await caches.match(req, { ignoreSearch: true })) || (await caches.match("./")) || Response.error();
+      }
+    })());
+    return;
+  }
+  // everything else: cache first, then the network
+  e.respondWith((async () => (await caches.match(req, { ignoreSearch: true })) || fetch(req))());
+});
+
+self.addEventListener("message", e => {
+  if (e.data && e.data.type === "ao-sw-status") e.source && e.source.postMessage({ type: "ao-sw-status", active: true });
+});

@@ -1,0 +1,5616 @@
+{
+ "schema": "AO_PRAYER_FORMAT_AUDIT_V2",
+ "formatNumbers": {
+  "1": "Walkable church + Ivory Prayer Book",
+  "2": "A1 Angelus",
+  "3": "Rosary (15 mysteries) + chaplets",
+  "4": "A3 litanies · Office of the Dead · Penitential Psalms",
+  "5": "Novenas + multi-stage devotions",
+  "6": "R4 stage",
+  "7": "Certified 1960 Compline"
+ },
+ "generated": "2026-12-11",
+ "formats": {
+  "A1": "Caption storyboard (Angelus, Regina Cæli; hour-aware)",
+  "ROSARY_CAM": "Moving through the painting (15 traditional mysteries)",
+  "A3": "Full-viewport painting: Cinematic / Veil / Focus with choir ℟ bar",
+  "R4_STAGE": "3D ceremonial stage",
+  "NOVENA_BOOK": "Ivory book with Day 1–9 rose window",
+  "JOURNEY": "Ivory book with a stage strip (multi-stage devotions)",
+  "CHAPLET": "Chaplet player: painting by repo slot, counted strand",
+  "COMPLINE_1960": "Breviarium 1960 Completorium, certified dates",
+  "IVORY_BOOK": "Illustrated ivory Prayer Book page",
+  "NOT_YET_AVAILABLE": "Shown as not yet available"
+ },
+ "summary": {
+  "byFormat": {
+   "IVORY_BOOK": 104,
+   "JOURNEY": 8,
+   "A1": 2,
+   "A3": 11,
+   "R4_STAGE": 29,
+   "ROSARY_CAM": 1,
+   "COMPLINE_1960": 2,
+   "CHAPLET": 7,
+   "NOVENA_BOOK": 19,
+   "NOT_YET_AVAILABLE": 7
+  },
+  "byStatus": {
+   "AVAILABLE": 170,
+   "GUIDED_READER_IN_PREPARATION": 10,
+   "RESEARCH_STAGED": 1,
+   "IN_PREPARATION": 1,
+   "CERTIFIED_DATES": 1,
+   "NOT_YET_AVAILABLE": 7
+  }
+ },
+ "rosary": {
+  "sets": {
+   "joyful": [
+    "joy1",
+    "joy2",
+    "joy3",
+    "joy4",
+    "joy5"
+   ],
+   "sorrowful": [
+    "sor1",
+    "sor2",
+    "sor3",
+    "sor4",
+    "sor5"
+   ],
+   "glorious": [
+    "glo1",
+    "glo2",
+    "glo3",
+    "glo4",
+    "glo5"
+   ]
+  },
+  "rule": "Mon/Thu Joyful · Tue/Fri Sorrowful · Wed/Sat Glorious · Sunday: Advent→Septuagesima Joyful, Septuagesima→Holy Saturday Sorrowful, Easter→Advent Glorious (rule from the v1.0 brief; no repo registry). Manual override on the start screen."
+ },
+ "items": [
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-foundations_sign_of_cross"
+   ],
+   "id": "foundations_sign_of_cross",
+   "chapter": "essential",
+   "chapterTitle": "Essential Prayers",
+   "section": "The foundation",
+   "kind": "canonical",
+   "title": {
+    "en": "The Sign of the Cross",
+    "fr": "Le signe de la Croix"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:foundations_sign_of_cross",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-foundations_sign_of_cross",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Laurent Girardin — The Trinity",
+    "shownInPrototype": "girardin-the-trinity",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-foundations_our_father"
+   ],
+   "id": "foundations_our_father",
+   "chapter": "essential",
+   "chapterTitle": "Essential Prayers",
+   "section": "The foundation",
+   "kind": "canonical",
+   "title": {
+    "en": "Our Father",
+    "fr": "Notre Père"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:foundations_our_father",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-foundations_our_father",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Giovanni Lanfranco — Miracle of Loaves and Fishes",
+    "shownInPrototype": "lanfranco-miracle-of-loaves-and-fishes",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-foundations_hail_mary"
+   ],
+   "id": "foundations_hail_mary",
+   "chapter": "essential",
+   "chapterTitle": "Essential Prayers",
+   "section": "The foundation",
+   "kind": "canonical",
+   "title": {
+    "en": "Hail Mary",
+    "fr": "Je vous salue Marie"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:foundations_hail_mary",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-foundations_hail_mary",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Philippe de Champaigne — The Annunciation",
+    "shownInPrototype": "champaigne-the-annunciation",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-foundations_glory_be"
+   ],
+   "id": "foundations_glory_be",
+   "chapter": "essential",
+   "chapterTitle": "Essential Prayers",
+   "section": "The foundation",
+   "kind": "canonical",
+   "title": {
+    "en": "Glory Be",
+    "fr": "Gloire au Père"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:foundations_glory_be",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-foundations_glory_be",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Laurent Girardin — The Trinity",
+    "shownInPrototype": "girardin-the-trinity",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-foundations_apostles_creed"
+   ],
+   "id": "foundations_apostles_creed",
+   "chapter": "essential",
+   "chapterTitle": "Essential Prayers",
+   "section": "The foundation",
+   "kind": "canonical",
+   "title": {
+    "en": "The Apostles’ Creed",
+    "fr": "Le Symbole des Apôtres"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:foundations_apostles_creed",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-foundations_apostles_creed",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Jan Janssens — The Resurrection",
+    "shownInPrototype": "girardin-the-trinity",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-foundations_act_of_faith"
+   ],
+   "id": "foundations_act_of_faith",
+   "chapter": "essential",
+   "chapterTitle": "Essential Prayers",
+   "section": "Faith, hope and charity",
+   "kind": "canonical",
+   "title": {
+    "en": "Act of Faith",
+    "fr": "Acte de foi"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:foundations_act_of_faith",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-foundations_act_of_faith",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Caravaggio — The Incredulity of Saint Thomas",
+    "shownInPrototype": "caravaggio-the-incredulity-of-saint-thomas",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-foundations_act_of_hope"
+   ],
+   "id": "foundations_act_of_hope",
+   "chapter": "essential",
+   "chapterTitle": "Essential Prayers",
+   "section": "Faith, hope and charity",
+   "kind": "canonical",
+   "title": {
+    "en": "Act of Hope",
+    "fr": "Acte d’espérance"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:foundations_act_of_hope",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-foundations_act_of_hope",
+    "repoSlotState": "PROVISIONAL_NOT_PUBLISHED",
+    "repoApprovedWork": "Simon de Vos — Christ on the Sea of Galilee",
+    "shownInPrototype": "caravaggio-the-incredulity-of-saint-thomas",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "PROVISIONAL_NOT_PUBLISHED"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-foundations_act_of_love"
+   ],
+   "id": "foundations_act_of_love",
+   "chapter": "essential",
+   "chapterTitle": "Essential Prayers",
+   "section": "Faith, hope and charity",
+   "kind": "canonical",
+   "title": {
+    "en": "Act of Love",
+    "fr": "Acte de charité"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:foundations_act_of_love",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-foundations_act_of_love",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Jesus",
+    "shownInPrototype": "ruiz-the-heart-of-jesus",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-sacrament_act_of_contrition"
+   ],
+   "id": "sacrament_act_of_contrition",
+   "chapter": "essential",
+   "chapterTitle": "Essential Prayers",
+   "section": "Contrition",
+   "kind": "canonical",
+   "title": {
+    "en": "Act of Contrition",
+    "fr": "Acte de contrition"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:sacrament_act_of_contrition",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-sacrament_act_of_contrition",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Georges de La Tour — The Penitent Magdalen",
+    "shownInPrototype": "tour-the-penitent-magdalen",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-mass_confiteor"
+   ],
+   "id": "mass_confiteor",
+   "chapter": "essential",
+   "chapterTitle": "Essential Prayers",
+   "section": "Contrition",
+   "kind": "canonical",
+   "title": {
+    "en": "The Confiteor",
+    "fr": "Le Confiteor"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:mass_confiteor",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-mass_confiteor",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Erasmus Quellinus II / Jan Erasmus Quellinus — The return of the prodigal son",
+    "shownInPrototype": "tour-the-penitent-magdalen",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "RESEARCH_STAGED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": null,
+     "fr": null,
+     "la": null
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-foundations_morning_offering"
+   ],
+   "id": "foundations_morning_offering",
+   "chapter": "day",
+   "chapterTitle": "The Christian Day",
+   "section": "Morning",
+   "kind": "canonical",
+   "title": {
+    "en": "Morning Offering",
+    "fr": "Offrande du matin"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:foundations_morning_offering",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-foundations_morning_offering",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Jesus",
+    "shownInPrototype": "ruiz-the-heart-of-jesus",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_SECONDARY"
+    }
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [],
+   "id": "pray.morning_evening",
+   "chapter": "day",
+   "chapterTitle": "The Christian Day",
+   "section": "Morning",
+   "kind": "journey",
+   "title": {
+    "en": "Morning and Evening Prayer",
+    "fr": "Prière du matin et du soir"
+   },
+   "format": "JOURNEY",
+   "route": "pray › item:pray.morning_evening",
+   "status": "AVAILABLE",
+   "note": "Stages from src/pray/traditional-pray-data.js",
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "lorrain-rest-on-the-flight-into-egypt",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 2,
+   "slotIds": [
+    "COV-pray.angelus",
+    "STG-pray.angelus-01",
+    "STG-pray.angelus-02",
+    "STG-pray.angelus-03",
+    "STG-pray.angelus-04",
+    "STG-pray.angelus-05",
+    "STG-pray.angelus-06",
+    "STG-pray.angelus-07",
+    "STG-pray.angelus-08",
+    "STG-pray.angelus-09"
+   ],
+   "id": "angelus",
+   "chapter": "day",
+   "chapterTitle": "The Christian Day",
+   "section": "The Angelus and Regina Cæli",
+   "kind": "devotion",
+   "title": {
+    "en": "The Angelus",
+    "fr": "L’Angélus"
+   },
+   "format": "A1",
+   "route": "angelus",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "champaigne-the-annunciation",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 2,
+   "slotIds": [],
+   "id": "regina_caeli",
+   "chapter": "day",
+   "chapterTitle": "The Christian Day",
+   "section": "The Angelus and Regina Cæli",
+   "kind": "devotion",
+   "title": {
+    "en": "Regina Cæli",
+    "fr": "Regina Cæli"
+   },
+   "format": "A1",
+   "route": "angelus",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "champaigne-the-annunciation",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-foundations_grace_before_meals"
+   ],
+   "id": "foundations_grace_before_meals",
+   "chapter": "day",
+   "chapterTitle": "The Christian Day",
+   "section": "At table and at home",
+   "kind": "canonical",
+   "title": {
+    "en": "Grace Before Meals",
+    "fr": "Bénédicité"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:foundations_grace_before_meals",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-foundations_grace_before_meals",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Giovanni Lanfranco — Miracle of Loaves and Fishes",
+    "shownInPrototype": "lanfranco-miracle-of-loaves-and-fishes",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-foundations_grace_after_meals"
+   ],
+   "id": "foundations_grace_after_meals",
+   "chapter": "day",
+   "chapterTitle": "The Christian Day",
+   "section": "At table and at home",
+   "kind": "canonical",
+   "title": {
+    "en": "Grace After Meals",
+    "fr": "Grâces après le repas"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:foundations_grace_after_meals",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-foundations_grace_after_meals",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Giovanni Lanfranco — Miracle of Loaves and Fishes",
+    "shownInPrototype": "lanfranco-miracle-of-loaves-and-fishes",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "pray.meal_prayers",
+   "chapter": "day",
+   "chapterTitle": "The Christian Day",
+   "section": "At table and at home",
+   "kind": "journey",
+   "title": {
+    "en": "Prayers at Table",
+    "fr": "Prières à table"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:pray.meal_prayers",
+   "status": "GUIDED_READER_IN_PREPARATION",
+   "note": "No repo sequence wired yet; the section's own prayers are in the book.",
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "lanfranco-miracle-of-loaves-and-fishes",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "occasional_holy_family_lasance_1910_en",
+   "chapter": "day",
+   "chapterTitle": "The Christian Day",
+   "section": "At table and at home",
+   "kind": "prayer",
+   "title": {
+    "en": "Prayer to the Holy Family",
+    "fr": "Prière à la Sainte Famille"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:occasional_holy_family_lasance_1910_en",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "lanfranco-miracle-of-loaves-and-fishes",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "lasance_prayer_before_meditation_1908_en",
+   "chapter": "day",
+   "chapterTitle": "The Christian Day",
+   "section": "Meditation and study",
+   "kind": "prayer",
+   "title": {
+    "en": "Before Meditation or Spiritual Reading",
+    "fr": "Avant la méditation ou la lecture spirituelle"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:lasance_prayer_before_meditation_1908_en",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "crivelli-saint-thomas-aquinas",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "lasance_prayer_after_meditation_1908_en",
+   "chapter": "day",
+   "chapterTitle": "The Christian Day",
+   "section": "Meditation and study",
+   "kind": "prayer",
+   "title": {
+    "en": "After Meditation",
+    "fr": "Après la méditation"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:lasance_prayer_after_meditation_1908_en",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "crivelli-saint-thomas-aquinas",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "ignatius_suscipe_lasance_1908_en",
+   "chapter": "day",
+   "chapterTitle": "The Christian Day",
+   "section": "Meditation and study",
+   "kind": "prayer",
+   "title": {
+    "en": "Suscipe · Take, O Lord, and Receive",
+    "fr": "Suscipe · Prenez, Seigneur, et recevez"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:ignatius_suscipe_lasance_1908_en",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "crivelli-saint-thomas-aquinas",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "thomas_aquinas_concede_mihi_lasance_1908_en",
+   "chapter": "day",
+   "chapterTitle": "The Christian Day",
+   "section": "Meditation and study",
+   "kind": "prayer",
+   "title": {
+    "en": "St Thomas Aquinas · Before Study",
+    "fr": "Saint Thomas d’Aquin · Avant l’étude"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:thomas_aquinas_concede_mihi_lasance_1908_en",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "crivelli-saint-thomas-aquinas",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-daily.nightly_examen"
+   ],
+   "id": "pray.nightly_examen",
+   "chapter": "day",
+   "chapterTitle": "The Christian Day",
+   "section": "At night",
+   "kind": "journey",
+   "title": {
+    "en": "Examination of Conscience at Night",
+    "fr": "Examen de conscience du soir"
+   },
+   "format": "JOURNEY",
+   "route": "pray › item:pray.nightly_examen",
+   "status": "AVAILABLE",
+   "note": "Stages from src/pray/guided-daily-cards.js",
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "reni-saint-mary-magdalene",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-benediction_divine_praises"
+   ],
+   "id": "benediction_divine_praises",
+   "chapter": "lord",
+   "chapterTitle": "Our Lord and the Holy Trinity",
+   "section": "The Most Holy Trinity",
+   "kind": "canonical",
+   "title": {
+    "en": "Divine Praises",
+    "fr": "Louanges divines"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:benediction_divine_praises",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-benediction_divine_praises",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Hendrik van Balen (Flemish, 1575–1632) — The Trinity",
+    "shownInPrototype": "painter-the-trinity-adored-by-all-saints",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_SECONDARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-sacrament_come_holy_spirit"
+   ],
+   "id": "sacrament_come_holy_spirit",
+   "chapter": "lord",
+   "chapterTitle": "Our Lord and the Holy Trinity",
+   "section": "The Holy Ghost",
+   "kind": "canonical",
+   "title": {
+    "en": "Come, Holy Spirit",
+    "fr": "Venez, Esprit-Saint"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:sacrament_come_holy_spirit",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-sacrament_come_holy_spirit",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Mateo Cerezo — Pentecost",
+    "shownInPrototype": "restout-pentecost",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-traditional_veni_sancte_sequence"
+   ],
+   "id": "traditional_veni_sancte_sequence",
+   "chapter": "lord",
+   "chapterTitle": "Our Lord and the Holy Trinity",
+   "section": "The Holy Ghost",
+   "kind": "canonical",
+   "title": {
+    "en": "Veni Sancte Spiritus · the Pentecost sequence",
+    "fr": "Veni Sancte Spiritus · séquence de la Pentecôte"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:traditional_veni_sancte_sequence",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-traditional_veni_sancte_sequence",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Jean Restout — Pentecost",
+    "shownInPrototype": "restout-pentecost",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "RESEARCH_STAGED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": null,
+     "fr": null,
+     "la": null
+    }
+   }
+  },
+  {
+   "formatNo": 4,
+   "slotIds": [],
+   "id": "holy_spirit_litany",
+   "chapter": "lord",
+   "chapterTitle": "Our Lord and the Holy Trinity",
+   "section": "The Holy Ghost",
+   "kind": "litany",
+   "title": {
+    "en": "Litany of the Holy Ghost",
+    "fr": "Litanies du Saint-Esprit"
+   },
+   "format": "A3",
+   "route": "litany?i=5",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "restout-pentecost",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-devotion_consecration_christ_king"
+   ],
+   "id": "devotion_consecration_christ_king",
+   "chapter": "lord",
+   "chapterTitle": "Our Lord and the Holy Trinity",
+   "section": "Christ the King and the Sacred Heart",
+   "kind": "canonical",
+   "title": {
+    "en": "Consecration to Christ the King",
+    "fr": "Consécration au Christ-Roi"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:devotion_consecration_christ_king",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-devotion_consecration_christ_king",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Joos van Cleve — Christ as Salvator Mundi \" \"",
+    "shownInPrototype": "ruiz-the-heart-of-jesus",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_SECONDARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_SECONDARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "consecration_human_race_sacred_heart",
+   "chapter": "lord",
+   "chapterTitle": "Our Lord and the Holy Trinity",
+   "section": "Christ the King and the Sacred Heart",
+   "kind": "prayer",
+   "title": {
+    "en": "Consecration of the Human Race to the Sacred Heart",
+    "fr": "Consécration du genre humain au Sacré-Cœur"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:consecration_human_race_sacred_heart",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "ruiz-the-heart-of-jesus",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 4,
+   "slotIds": [],
+   "id": "litany_sacred_heart",
+   "chapter": "lord",
+   "chapterTitle": "Our Lord and the Holy Trinity",
+   "section": "Christ the King and the Sacred Heart",
+   "kind": "litany",
+   "title": {
+    "en": "Litany of the Sacred Heart",
+    "fr": "Litanies du Sacré-Cœur"
+   },
+   "format": "A3",
+   "route": "litany?i=1",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "ruiz-the-heart-of-jesus",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-sacred_heart_short_prayer"
+   ],
+   "id": "sacred_heart_short_prayer",
+   "chapter": "lord",
+   "chapterTitle": "Our Lord and the Holy Trinity",
+   "section": "Christ the King and the Sacred Heart",
+   "kind": "canonical",
+   "title": {
+    "en": "Act of Reparation to the Sacred Heart",
+    "fr": "Acte de réparation au Sacré-Cœur"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:sacred_heart_short_prayer",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-sacred_heart_short_prayer",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Jesus",
+    "shownInPrototype": "ruiz-the-heart-of-jesus",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_SECONDARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-sacred_heart_aspiration_trust"
+   ],
+   "id": "sacred_heart_aspiration_trust",
+   "chapter": "lord",
+   "chapterTitle": "Our Lord and the Holy Trinity",
+   "section": "Christ the King and the Sacred Heart",
+   "kind": "canonical",
+   "title": {
+    "en": "Sacred Heart of Jesus, I trust in Thee",
+    "fr": "Cœur Sacré de Jésus, j’ai confiance en vous"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:sacred_heart_aspiration_trust",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-sacred_heart_aspiration_trust",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Jesus",
+    "shownInPrototype": "ruiz-the-heart-of-jesus",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_SECONDARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_SECONDARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-novena.sacred_heart",
+    "COV-prayer.sacred_heart"
+   ],
+   "id": "pray.sacred_heart",
+   "chapter": "lord",
+   "chapterTitle": "Our Lord and the Holy Trinity",
+   "section": "Christ the King and the Sacred Heart",
+   "kind": "journey",
+   "title": {
+    "en": "Devotions to the Sacred Heart",
+    "fr": "Dévotions au Sacré-Cœur"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:pray.sacred_heart",
+   "status": "GUIDED_READER_IN_PREPARATION",
+   "note": "No repo sequence wired yet; the section's own prayers are in the book.",
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "ruiz-the-heart-of-jesus",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 4,
+   "slotIds": [],
+   "id": "holy_name_litany",
+   "chapter": "lord",
+   "chapterTitle": "Our Lord and the Holy Trinity",
+   "section": "The Holy Name and the Holy Face",
+   "kind": "litany",
+   "title": {
+    "en": "Litany of the Holy Name of Jesus",
+    "fr": "Litanies du Saint Nom de Jésus"
+   },
+   "format": "A3",
+   "route": "litany?i=4",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "ruiz-the-heart-of-jesus",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "holy_face_golden_arrow",
+   "chapter": "lord",
+   "chapterTitle": "Our Lord and the Holy Trinity",
+   "section": "The Holy Name and the Holy Face",
+   "kind": "prayer",
+   "title": {
+    "en": "The Golden Arrow · reparation to the Holy Face",
+    "fr": "La Flèche d’or · réparation à la Sainte Face"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:holy_face_golden_arrow",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "ruiz-the-heart-of-jesus",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": false,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 6,
+   "slotIds": [
+    "COV-pray.stations",
+    "STG-pray.stations-01",
+    "STG-pray.stations-02",
+    "STG-pray.stations-03",
+    "STG-pray.stations-04",
+    "STG-pray.stations-05",
+    "STG-pray.stations-06",
+    "STG-pray.stations-07",
+    "STG-pray.stations-08",
+    "STG-pray.stations-09",
+    "STG-pray.stations-10",
+    "STG-pray.stations-11",
+    "STG-pray.stations-12",
+    "STG-pray.stations-13",
+    "STG-pray.stations-14"
+   ],
+   "id": "pray.stations",
+   "chapter": "lord",
+   "chapterTitle": "Our Lord and the Holy Trinity",
+   "section": "The Passion",
+   "kind": "journey",
+   "title": {
+    "en": "The Way of the Cross",
+    "fr": "Le Chemin de Croix"
+   },
+   "format": "R4_STAGE",
+   "route": "stations",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-pray.stations",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Sodoma (Italian, 1477–1549) — The Crucifixion",
+    "shownInPrototype": "dyck-the-lance-thrust",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-pray.seven_words",
+    "STG-pray.seven_words-01",
+    "STG-pray.seven_words-02",
+    "STG-pray.seven_words-03",
+    "STG-pray.seven_words-04",
+    "STG-pray.seven_words-05",
+    "STG-pray.seven_words-06",
+    "STG-pray.seven_words-07",
+    "STG-pray.seven_words-08"
+   ],
+   "id": "pray.seven_words",
+   "chapter": "lord",
+   "chapterTitle": "Our Lord and the Holy Trinity",
+   "section": "The Passion",
+   "kind": "journey",
+   "title": {
+    "en": "The Seven Last Words",
+    "fr": "Les Sept Paroles du Christ"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:pray.seven_words",
+   "status": "GUIDED_READER_IN_PREPARATION",
+   "note": "No repo sequence wired yet; the section's own prayers are in the book.",
+   "art": {
+    "repoSlot": "COV-pray.seven_words",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Sodoma (Italian, 1477–1549) — The Crucifixion",
+    "shownInPrototype": "dyck-the-lance-thrust",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-marian_hail_holy_queen"
+   ],
+   "id": "marian_hail_holy_queen",
+   "chapter": "lady",
+   "chapterTitle": "Our Blessed Lady",
+   "section": "Prayers and antiphons",
+   "kind": "canonical",
+   "title": {
+    "en": "Salve Regina · Hail, Holy Queen",
+    "fr": "Salve Regina"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:marian_hail_holy_queen",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-marian_hail_holy_queen",
+    "repoSlotState": "EDITORIAL_HOLD",
+    "repoApprovedWork": null,
+    "shownInPrototype": "rubens-assumption-of-the-virgin",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "EDITORIAL_HOLD"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-marian_memorare"
+   ],
+   "id": "marian_memorare",
+   "chapter": "lady",
+   "chapterTitle": "Our Blessed Lady",
+   "section": "Prayers and antiphons",
+   "kind": "canonical",
+   "title": {
+    "en": "The Memorare",
+    "fr": "Souvenez-vous"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:marian_memorare",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-marian_memorare",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "William-Adolphe Bouguereau — The Virgin of Consolation",
+    "shownInPrototype": "rubens-assumption-of-the-virgin",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-sub_tuum"
+   ],
+   "id": "sub_tuum",
+   "chapter": "lady",
+   "chapterTitle": "Our Blessed Lady",
+   "section": "Prayers and antiphons",
+   "kind": "canonical",
+   "title": {
+    "en": "Sub tuum præsidium",
+    "fr": "Sous l’abri de votre miséricorde"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:sub_tuum",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-sub_tuum",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "William-Adolphe Bouguereau — The Virgin of Consolation",
+    "shownInPrototype": "rubens-assumption-of-the-virgin",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 3,
+   "slotIds": [
+    "COV-pray.rosary",
+    "STG-pray.rosary-01",
+    "STG-pray.rosary-02",
+    "STG-pray.rosary-03",
+    "STG-pray.rosary-04",
+    "STG-pray.rosary-05",
+    "STG-pray.rosary-06",
+    "STG-pray.rosary-07",
+    "STG-pray.rosary-08",
+    "STG-pray.rosary-09",
+    "STG-pray.rosary-10",
+    "STG-pray.rosary-11",
+    "STG-pray.rosary-12",
+    "STG-pray.rosary-13",
+    "STG-pray.rosary-14",
+    "STG-pray.rosary-15",
+    "STG-pray.rosary-16",
+    "STG-pray.rosary-17"
+   ],
+   "id": "pray.rosary",
+   "chapter": "lady",
+   "chapterTitle": "Our Blessed Lady",
+   "section": "The Holy Rosary",
+   "kind": "devotion",
+   "title": {
+    "en": "The Holy Rosary",
+    "fr": "Le Saint Rosaire"
+   },
+   "format": "ROSARY_CAM",
+   "route": "rosary",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-pray.rosary",
+    "repoSlotState": "PROTECTED_EXISTING_COVER",
+    "repoApprovedWork": "Lorenzo Lotto — Madonna del Rosario",
+    "shownInPrototype": "wolffort-ascension-antwerp-rosary-cycle",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "PROTECTED_EXISTING_COVER"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 4,
+   "slotIds": [
+    "COV-litany_loreto_1962",
+    "STG-litany_loreto_1962-01",
+    "STG-litany_loreto_1962-02",
+    "STG-litany_loreto_1962-03",
+    "STG-litany_loreto_1962-04",
+    "STG-litany_loreto_1962-05"
+   ],
+   "id": "litany_loreto_1962",
+   "chapter": "lady",
+   "chapterTitle": "Our Blessed Lady",
+   "section": "The Litany of Loreto",
+   "kind": "canonical",
+   "title": {
+    "en": "Litany of Loreto",
+    "fr": "Litanies de Lorette"
+   },
+   "format": "A3",
+   "route": "litany?i=0",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-litany_loreto_1962",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Bartolomé Esteban Murillo — The Immaculate Conception",
+    "shownInPrototype": "murillo-the-immaculate-conception",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "RESEARCH_STAGED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": null,
+     "fr": null,
+     "la": null
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-marian_consecration_immaculate_heart"
+   ],
+   "id": "marian_consecration_immaculate_heart",
+   "chapter": "lady",
+   "chapterTitle": "Our Blessed Lady",
+   "section": "Consecration to Our Lady",
+   "kind": "canonical",
+   "title": {
+    "en": "Consecration to the Immaculate Heart",
+    "fr": "Consécration au Cœur Immaculé"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:marian_consecration_immaculate_heart",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-marian_consecration_immaculate_heart",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Mary",
+    "shownInPrototype": "ruiz-the-heart-of-mary",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": {
+     "en": "VERIFIED_SECONDARY",
+     "fr": "SOURCE_PENDING",
+     "la": "SOURCE_PENDING"
+    }
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-pray.montfort_consecration",
+    "STG-pray.montfort_consecration-01",
+    "STG-pray.montfort_consecration-02",
+    "STG-pray.montfort_consecration-03",
+    "STG-pray.montfort_consecration-04",
+    "STG-pray.montfort_consecration-05"
+   ],
+   "id": "pray.montfort_consecration",
+   "chapter": "lady",
+   "chapterTitle": "Our Blessed Lady",
+   "section": "Consecration to Our Lady",
+   "kind": "journey",
+   "title": {
+    "en": "Total Consecration · thirty-three days",
+    "fr": "Consécration totale · trente-trois jours"
+   },
+   "format": "JOURNEY",
+   "route": "pray › item:pray.montfort_consecration",
+   "status": "AVAILABLE",
+   "note": "Stages from src/pray/montfort-consecration-b26.js",
+   "art": {
+    "repoSlot": "COV-pray.montfort_consecration",
+    "repoSlotState": "EDITORIAL_HOLD",
+    "repoApprovedWork": null,
+    "shownInPrototype": "ruiz-the-heart-of-mary",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "EDITORIAL_HOLD"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "montfort_augustine_prayer",
+   "chapter": "lady",
+   "chapterTitle": "Our Blessed Lady",
+   "section": "Consecration to Our Lady",
+   "kind": "prayer",
+   "title": {
+    "en": "Prayer of St Augustine, as given by Montfort",
+    "fr": "Prière de saint Augustin, transmise par Montfort"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:montfort_augustine_prayer",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "ruiz-the-heart-of-mary",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": false,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "montfort_consecration_act_1863",
+   "chapter": "lady",
+   "chapterTitle": "Our Blessed Lady",
+   "section": "Consecration to Our Lady",
+   "kind": "prayer",
+   "title": {
+    "en": "Act of Consecration · Montfort",
+    "fr": "Acte de consécration · Montfort"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:montfort_consecration_act_1863",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "ruiz-the-heart-of-mary",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": false,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "massFourEndsDeclaration1904",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Before and after Mass",
+   "kind": "prayer",
+   "title": {
+    "en": "Intention before Mass · the four ends",
+    "fr": "Intention avant la Messe · les quatre fins"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:massFourEndsDeclaration1904",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "painter-the-mass-of-saint-gregory",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "mass.prepare",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Before and after Mass",
+   "kind": "journey",
+   "title": {
+    "en": "Preparation for Mass",
+    "fr": "Préparation à la Messe"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:mass.prepare",
+   "status": "GUIDED_READER_IN_PREPARATION",
+   "note": "No repo sequence wired yet; the section's own prayers are in the book.",
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "painter-the-mass-of-saint-gregory",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-mass_devotion_leonine"
+   ],
+   "id": "mass_devotion_leonine",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Before and after Mass",
+   "kind": "canonical",
+   "title": {
+    "en": "The Leonine Prayers after Low Mass",
+    "fr": "Les prières léonines après la Messe basse"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:mass_devotion_leonine",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-mass_devotion_leonine",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Guido Reni — Archangel Michael Defeating Satan",
+    "shownInPrototype": "reni-archangel-michael-defeating-satan",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_SECONDARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_SECONDARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "communion:beforeThomas",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Before Holy Communion",
+   "kind": "prayer",
+   "title": {
+    "en": "St Thomas Aquinas · before Communion",
+    "fr": "Saint Thomas d’Aquin · avant la Communion"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:communion:beforeThomas",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "siena-the-last-supper",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "communion:beforeAmbrose",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Before Holy Communion",
+   "kind": "prayer",
+   "title": {
+    "en": "St Ambrose · before Communion",
+    "fr": "Saint Ambroise · avant la Communion"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:communion:beforeAmbrose",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "siena-the-last-supper",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-adoration_lord_i_am_not_worthy"
+   ],
+   "id": "adoration_lord_i_am_not_worthy",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Before Holy Communion",
+   "kind": "canonical",
+   "title": {
+    "en": "Lord, I Am Not Worthy",
+    "fr": "Domine, non sum dignus"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:adoration_lord_i_am_not_worthy",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-adoration_lord_i_am_not_worthy",
+    "repoSlotState": "EDITORIAL_HOLD",
+    "repoApprovedWork": null,
+    "shownInPrototype": "siena-the-last-supper",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "EDITORIAL_HOLD"
+   },
+   "text": {
+    "tag": "RESEARCH_STAGED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": null,
+     "fr": null,
+     "la": null
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-adoration_spiritual_communion"
+   ],
+   "id": "adoration_spiritual_communion",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Before Holy Communion",
+   "kind": "canonical",
+   "title": {
+    "en": "Spiritual Communion",
+    "fr": "Communion spirituelle"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:adoration_spiritual_communion",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-adoration_spiritual_communion",
+    "repoSlotState": "SOURCE_IDENTITY_UNVERIFIED",
+    "repoApprovedWork": "Jean-Auguste-Dominique Ingres — The Virgin Adoring the Host",
+    "shownInPrototype": "siena-the-last-supper",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "SOURCE_IDENTITY_UNVERIFIED"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_SECONDARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-adoration_anima_christi"
+   ],
+   "id": "adoration_anima_christi",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Thanksgiving after Communion",
+   "kind": "canonical",
+   "title": {
+    "en": "Anima Christi",
+    "fr": "Anima Christi"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:adoration_anima_christi",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-adoration_anima_christi",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Anthony van Dyck — The Lance Thrust",
+    "shownInPrototype": "dyck-the-lance-thrust",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_SECONDARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "communion:afterThomas",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Thanksgiving after Communion",
+   "kind": "prayer",
+   "title": {
+    "en": "St Thomas Aquinas · after Communion",
+    "fr": "Saint Thomas d’Aquin · après la Communion"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:communion:afterThomas",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "communion:afterBonaventure",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Thanksgiving after Communion",
+   "kind": "prayer",
+   "title": {
+    "en": "St Bonaventure · after Communion",
+    "fr": "Saint Bonaventure · après la Communion"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:communion:afterBonaventure",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "communion:thanksgivingMyGoodJesus",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Thanksgiving after Communion",
+   "kind": "prayer",
+   "title": {
+    "en": "My Good Jesus · thanksgiving",
+    "fr": "Mon bon Jésus · action de grâces"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:communion:thanksgivingMyGoodJesus",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "communion:eucharisticHeartAspiration",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Thanksgiving after Communion",
+   "kind": "prayer",
+   "title": {
+    "en": "May the Heart of Jesus in the Most Blessed Sacrament",
+    "fr": "Que le Cœur de Jésus au Très Saint Sacrement"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:communion:eucharisticHeartAspiration",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "communion:holySpiritAugustineTraditional",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Thanksgiving after Communion",
+   "kind": "prayer",
+   "title": {
+    "en": "Prayer to the Holy Ghost",
+    "fr": "Prière au Saint-Esprit"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:communion:holySpiritAugustineTraditional",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "communion:ourLadyAfterCommunionTraditional",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Thanksgiving after Communion",
+   "kind": "prayer",
+   "title": {
+    "en": "To Our Lady after Communion",
+    "fr": "À Notre-Dame après la Communion"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:communion:ourLadyAfterCommunionTraditional",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "communion:sacredHeartIntercession1910",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Thanksgiving after Communion",
+   "kind": "prayer",
+   "title": {
+    "en": "To the Sacred Heart for the Church",
+    "fr": "Au Sacré-Cœur pour l’Église"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:communion:sacredHeartIntercession1910",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "communion:enEgo",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Thanksgiving after Communion",
+   "kind": "prayer",
+   "title": {
+    "en": "Prayer before a Crucifix · En ego",
+    "fr": "Prière devant le Crucifix · En ego"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:communion:enEgo",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [],
+   "id": "pray.night_home_adoration",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Adoration and Benediction",
+   "kind": "journey",
+   "title": {
+    "en": "Night Adoration in the Home",
+    "fr": "Adoration nocturne au foyer"
+   },
+   "format": "JOURNEY",
+   "route": "pray › item:pray.night_home_adoration",
+   "status": "AVAILABLE",
+   "note": "Stages from src/pray/night-home-adoration-b29.js",
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "ingres-the-virgin-adoring-the-host",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 6,
+   "slotIds": [
+    "COV-pray.adoration",
+    "STG-pray.adoration-01",
+    "STG-pray.adoration-02"
+   ],
+   "id": "pray.adoration",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Adoration and Benediction",
+   "kind": "journey",
+   "title": {
+    "en": "A Visit to the Blessed Sacrament",
+    "fr": "Visite au Saint-Sacrement"
+   },
+   "format": "R4_STAGE",
+   "route": "visit",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-pray.adoration",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Jean-Auguste-Dominique Ingres — The Virgin Adoring the Host",
+    "shownInPrototype": "ingres-the-virgin-adoring-the-host",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-foundations_prayer_of_adoration"
+   ],
+   "id": "foundations_prayer_of_adoration",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Adoration and Benediction",
+   "kind": "canonical",
+   "title": {
+    "en": "My Lord and my God · act of adoration",
+    "fr": "Mon Seigneur et mon Dieu · acte d’adoration"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:foundations_prayer_of_adoration",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-foundations_prayer_of_adoration",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Caravaggio — The Incredulity of Saint Thomas",
+    "shownInPrototype": "caravaggio-the-incredulity-of-saint-thomas",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 4,
+   "slotIds": [
+    "COV-adoration_litany_blessed_sacrament"
+   ],
+   "id": "adoration_litany_blessed_sacrament",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Adoration and Benediction",
+   "kind": "canonical",
+   "title": {
+    "en": "Litany of the Most Blessed Sacrament",
+    "fr": "Litanies du Très Saint Sacrement"
+   },
+   "format": "A3",
+   "route": "litany?i=2",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-adoration_litany_blessed_sacrament",
+    "repoSlotState": "SOURCE_IDENTITY_UNVERIFIED",
+    "repoApprovedWork": "Jean-Auguste-Dominique Ingres — The Virgin Adoring the Host",
+    "shownInPrototype": "ingres-the-virgin-adoring-the-host",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "SOURCE_IDENTITY_UNVERIFIED"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_SECONDARY"
+    }
+   }
+  },
+  {
+   "formatNo": 6,
+   "slotIds": [
+    "COV-pray.benediction",
+    "STG-pray.benediction-01",
+    "STG-pray.benediction-02",
+    "STG-pray.benediction-03",
+    "STG-pray.benediction-04"
+   ],
+   "id": "pray.benediction",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Adoration and Benediction",
+   "kind": "journey",
+   "title": {
+    "en": "Benediction of the Blessed Sacrament",
+    "fr": "Salut du Saint-Sacrement"
+   },
+   "format": "R4_STAGE",
+   "route": "benediction",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-pray.benediction",
+    "repoSlotState": "PROTECTED_EXISTING_COVER",
+    "repoApprovedWork": "Jean-Auguste-Dominique Ingres — The Virgin Adoring the Host",
+    "shownInPrototype": "ingres-the-virgin-adoring-the-host",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "PROTECTED_EXISTING_COVER"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-benediction_o_salutaris"
+   ],
+   "id": "benediction_o_salutaris",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Adoration and Benediction",
+   "kind": "canonical",
+   "title": {
+    "en": "O Salutaris Hostia",
+    "fr": "O Salutaris Hostia"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:benediction_o_salutaris",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-benediction_o_salutaris",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Carlo Crivelli — Saint Thomas Aquinas",
+    "shownInPrototype": "crivelli-saint-thomas-aquinas",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_SECONDARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-benediction_tantum_ergo"
+   ],
+   "id": "benediction_tantum_ergo",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Adoration and Benediction",
+   "kind": "canonical",
+   "title": {
+    "en": "Tantum Ergo",
+    "fr": "Tantum Ergo"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:benediction_tantum_ergo",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-benediction_tantum_ergo",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Carlo Crivelli — Saint Thomas Aquinas",
+    "shownInPrototype": "crivelli-saint-thomas-aquinas",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_SECONDARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-benediction_versicles"
+   ],
+   "id": "benediction_versicles",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Adoration and Benediction",
+   "kind": "canonical",
+   "title": {
+    "en": "Versicle and prayer of Benediction",
+    "fr": "Verset et oraison du Salut"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:benediction_versicles",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-benediction_versicles",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Hubert and Jan van Eyck — Adoration of the Mystic Lamb",
+    "shownInPrototype": "ingres-the-virgin-adoring-the-host",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_SECONDARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-benediction_adoremus_ps116"
+   ],
+   "id": "benediction_adoremus_ps116",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Adoration and Benediction",
+   "kind": "canonical",
+   "title": {
+    "en": "Adoremus in æternum · Psalm 116",
+    "fr": "Adoremus in æternum · Psaume 116"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:benediction_adoremus_ps116",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-benediction_adoremus_ps116",
+    "repoSlotState": "SOURCE_IDENTITY_UNVERIFIED",
+    "repoApprovedWork": "Hubert and Jan van Eyck — Adoration of the Mystic Lamb",
+    "shownInPrototype": "ingres-the-virgin-adoring-the-host",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "SOURCE_IDENTITY_UNVERIFIED"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_SECONDARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 6,
+   "slotIds": [
+    "COV-pray.forty_hours"
+   ],
+   "id": "pray.forty_hours",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Adoration and Benediction",
+   "kind": "journey",
+   "title": {
+    "en": "The Forty Hours",
+    "fr": "Les Quarante-Heures"
+   },
+   "format": "R4_STAGE",
+   "route": "forty",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-pray.forty_hours",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Jean-Auguste-Dominique Ingres — The Virgin Adoring the Host",
+    "shownInPrototype": "ingres-the-virgin-adoring-the-host",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 6,
+   "slotIds": [
+    "COV-pray.confession",
+    "STG-pray.confession-01",
+    "STG-pray.confession-02",
+    "STG-pray.confession-03",
+    "STG-pray.confession-04"
+   ],
+   "id": "pray.confession",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Confession",
+   "kind": "journey",
+   "title": {
+    "en": "Going to Confession",
+    "fr": "Se confesser"
+   },
+   "format": "R4_STAGE",
+   "route": "confession",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-pray.confession",
+    "repoSlotState": "PROTECTED_EXISTING_COVER",
+    "repoApprovedWork": "Bartolomé Esteban Murillo — The Return of the Prodigal Son",
+    "shownInPrototype": "murillo-the-return-of-the-prodigal-son",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "PROTECTED_EXISTING_COVER"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "confAfterExaminationTraditional",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Confession",
+   "kind": "prayer",
+   "title": {
+    "en": "After the Examination of Conscience",
+    "fr": "Après l’examen de conscience"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:confAfterExaminationTraditional",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "murillo-the-return-of-the-prodigal-son",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "confJosephPurity1896",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Confession",
+   "kind": "prayer",
+   "title": {
+    "en": "To St Joseph for Purity",
+    "fr": "À saint Joseph pour la pureté"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:confJosephPurity1896",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "murillo-the-return-of-the-prodigal-son",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "confThanksgivingLasance1910",
+   "chapter": "mass",
+   "chapterTitle": "The Mass and the Sacraments",
+   "section": "Confession",
+   "kind": "prayer",
+   "title": {
+    "en": "Thanksgiving after Confession",
+    "fr": "Action de grâces après la confession"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:confThanksgivingLasance1910",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "murillo-the-return-of-the-prodigal-son",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-devotion_memorare_st_joseph"
+   ],
+   "id": "devotion_memorare_st_joseph",
+   "chapter": "saints",
+   "chapterTitle": "The Saints and the Church",
+   "section": "St Joseph",
+   "kind": "canonical",
+   "title": {
+    "en": "Memorare to St Joseph",
+    "fr": "Souvenez-vous à saint Joseph"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:devotion_memorare_st_joseph",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-devotion_memorare_st_joseph",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Philippe de Champaigne — The Dream of Saint Joseph",
+    "shownInPrototype": "champaigne-the-dream-of-saint-joseph",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_SECONDARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_SECONDARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-devotion_ad_te_beate_ioseph"
+   ],
+   "id": "devotion_ad_te_beate_ioseph",
+   "chapter": "saints",
+   "chapterTitle": "The Saints and the Church",
+   "section": "St Joseph",
+   "kind": "canonical",
+   "title": {
+    "en": "Ad te, beate Ioseph · To thee, O blessed Joseph",
+    "fr": "À vous, bienheureux Joseph"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:devotion_ad_te_beate_ioseph",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-devotion_ad_te_beate_ioseph",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Gerard David — The Rest on the Flight into Egypt",
+    "shownInPrototype": "champaigne-the-dream-of-saint-joseph",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "RESEARCH_STAGED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": null,
+     "fr": null,
+     "la": null
+    }
+   }
+  },
+  {
+   "formatNo": 4,
+   "slotIds": [
+    "COV-devotion_litany_st_joseph"
+   ],
+   "id": "devotion_litany_st_joseph",
+   "chapter": "saints",
+   "chapterTitle": "The Saints and the Church",
+   "section": "St Joseph",
+   "kind": "canonical",
+   "title": {
+    "en": "Litany of St Joseph",
+    "fr": "Litanies de saint Joseph"
+   },
+   "format": "A3",
+   "route": "litany?i=3",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-devotion_litany_st_joseph",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Philippe de Champaigne — The Dream of Saint Joseph",
+    "shownInPrototype": "champaigne-the-dream-of-saint-joseph",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": {
+    "tag": "RESEARCH_STAGED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": null,
+     "fr": null,
+     "la": null
+    }
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-pray.st_joseph_seven_sorrows",
+    "STG-pray.st_joseph_seven_sorrows-01",
+    "STG-pray.st_joseph_seven_sorrows-02",
+    "STG-pray.st_joseph_seven_sorrows-03",
+    "STG-pray.st_joseph_seven_sorrows-04",
+    "STG-pray.st_joseph_seven_sorrows-05",
+    "STG-pray.st_joseph_seven_sorrows-06",
+    "STG-pray.st_joseph_seven_sorrows-07",
+    "STG-pray.st_joseph_seven_sorrows-08"
+   ],
+   "id": "pray.st_joseph_seven_sorrows",
+   "chapter": "saints",
+   "chapterTitle": "The Saints and the Church",
+   "section": "St Joseph",
+   "kind": "programme",
+   "title": {
+    "en": "The Seven Sorrows and Joys of St Joseph",
+    "fr": "Les sept douleurs et allégresses de saint Joseph"
+   },
+   "format": "JOURNEY",
+   "route": "pray › item:pray.st_joseph_seven_sorrows",
+   "status": "AVAILABLE",
+   "note": "Stages from src/pray/st-joseph-seven-sorrows-joys-b24.js",
+   "art": {
+    "repoSlot": "COV-pray.st_joseph_seven_sorrows",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Philippe de Champaigne — The Dream of Saint Joseph",
+    "shownInPrototype": "champaigne-the-dream-of-saint-joseph",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "st_joseph_seven_sundays",
+   "chapter": "saints",
+   "chapterTitle": "The Saints and the Church",
+   "section": "St Joseph",
+   "kind": "journey",
+   "title": {
+    "en": "The Seven Sundays of St Joseph",
+    "fr": "Les sept dimanches de saint Joseph"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:st_joseph_seven_sundays",
+   "status": "GUIDED_READER_IN_PREPARATION",
+   "note": "No repo sequence wired yet; the section's own prayers are in the book.",
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "champaigne-the-dream-of-saint-joseph",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-foundations_guardian_angel"
+   ],
+   "id": "foundations_guardian_angel",
+   "chapter": "saints",
+   "chapterTitle": "The Saints and the Church",
+   "section": "The Holy Angels",
+   "kind": "canonical",
+   "title": {
+    "en": "To the Guardian Angel",
+    "fr": "À l’Ange gardien"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:foundations_guardian_angel",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-foundations_guardian_angel",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Marcantonio Franceschini — The Guardian Angel",
+    "shownInPrototype": "reni-archangel-michael-defeating-satan",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-devotion_prayer_st_michael"
+   ],
+   "id": "devotion_prayer_st_michael",
+   "chapter": "saints",
+   "chapterTitle": "The Saints and the Church",
+   "section": "The Holy Angels",
+   "kind": "canonical",
+   "title": {
+    "en": "Prayer to St Michael",
+    "fr": "Prière à saint Michel"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:devotion_prayer_st_michael",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-devotion_prayer_st_michael",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Guido Reni — Archangel Michael Defeating Satan",
+    "shownInPrototype": "reni-archangel-michael-defeating-satan",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-devotion_st_anthony_lost_items"
+   ],
+   "id": "devotion_st_anthony_lost_items",
+   "chapter": "saints",
+   "chapterTitle": "The Saints and the Church",
+   "section": "The saints",
+   "kind": "canonical",
+   "title": {
+    "en": "Si quæris miracula · St Anthony, for lost things",
+    "fr": "Si quæris miracula · saint Antoine, pour les objets perdus"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:devotion_st_anthony_lost_items",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-devotion_st_anthony_lost_items",
+    "repoSlotState": "PROVISIONAL_NOT_PUBLISHED",
+    "repoApprovedWork": "Antonio del Castillo y Saavedra — The Apparition of the Christ Child to Saint Anthony of Padua",
+    "shownInPrototype": "pittoni-the-vision-of-saint-anthony-of-padua",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "PROVISIONAL_NOT_PUBLISHED"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_SECONDARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_SECONDARY"
+    }
+   }
+  },
+  {
+   "formatNo": 4,
+   "slotIds": [
+    "COV-pray.litany_saints",
+    "STG-pray.litany_saints-01",
+    "STG-pray.litany_saints-02",
+    "STG-pray.litany_saints-03",
+    "STG-pray.litany_saints-04",
+    "STG-pray.litany_saints-05",
+    "STG-pray.litany_saints-06"
+   ],
+   "id": "pray.litany_saints",
+   "chapter": "saints",
+   "chapterTitle": "The Saints and the Church",
+   "section": "The saints",
+   "kind": "litany",
+   "title": {
+    "en": "Litany of the Saints",
+    "fr": "Litanies des Saints"
+   },
+   "format": "A3",
+   "route": "litany?i=6",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-pray.litany_saints",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Hubert and Jan van Eyck — Adoration of the Mystic Lamb",
+    "shownInPrototype": "pittoni-the-vision-of-saint-anthony-of-padua",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-church_prayer_for_pope"
+   ],
+   "id": "church_prayer_for_pope",
+   "chapter": "saints",
+   "chapterTitle": "The Saints and the Church",
+   "section": "Holy Church, priests and vocations",
+   "kind": "canonical",
+   "title": {
+    "en": "Prayer for the Pope",
+    "fr": "Prière pour le Pape"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:church_prayer_for_pope",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-church_prayer_for_pope",
+    "repoSlotState": "PROVISIONAL_NOT_PUBLISHED",
+    "repoApprovedWork": "Francisco Goya — Saint Gregory the Great, Pope",
+    "shownInPrototype": "manfredi-saints-peter-and-paul",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "PROVISIONAL_NOT_PUBLISHED"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "priest_intercession_eternal_priest_1914_en",
+   "chapter": "saints",
+   "chapterTitle": "The Saints and the Church",
+   "section": "Holy Church, priests and vocations",
+   "kind": "prayer",
+   "title": {
+    "en": "O Jesus, Eternal Priest",
+    "fr": "Ô Jésus, Prêtre éternel"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:priest_intercession_eternal_priest_1914_en",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "manfredi-saints-peter-and-paul",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "priest_intercession_vocations_raccolta_1910",
+   "chapter": "saints",
+   "chapterTitle": "The Saints and the Church",
+   "section": "Holy Church, priests and vocations",
+   "kind": "prayer",
+   "title": {
+    "en": "For Priestly Vocations",
+    "fr": "Pour les vocations sacerdotales"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:priest_intercession_vocations_raccolta_1910",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "manfredi-saints-peter-and-paul",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": true,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "priest_intercession_perseverance_raccolta_1910",
+   "chapter": "saints",
+   "chapterTitle": "The Saints and the Church",
+   "section": "Holy Church, priests and vocations",
+   "kind": "prayer",
+   "title": {
+    "en": "For the Perseverance of Priests",
+    "fr": "Pour la persévérance des prêtres"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:priest_intercession_perseverance_raccolta_1910",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "manfredi-saints-peter-and-paul",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": true,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-pray.for_priests"
+   ],
+   "id": "pray.for_priests",
+   "chapter": "saints",
+   "chapterTitle": "The Saints and the Church",
+   "section": "Holy Church, priests and vocations",
+   "kind": "journey",
+   "title": {
+    "en": "Praying for Priests",
+    "fr": "Prier pour les prêtres"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:pray.for_priests",
+   "status": "GUIDED_READER_IN_PREPARATION",
+   "note": "No repo sequence wired yet; the section's own prayers are in the book.",
+   "art": {
+    "repoSlot": "COV-pray.for_priests",
+    "repoSlotState": "EDITORIAL_HOLD",
+    "repoApprovedWork": null,
+    "shownInPrototype": "manfredi-saints-peter-and-paul",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "EDITORIAL_HOLD"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-weekday_magnificat"
+   ],
+   "id": "weekday_magnificat",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "Canticles",
+   "kind": "canonical",
+   "title": {
+    "en": "Magnificat · the canticle of Our Lady",
+    "fr": "Magnificat · le cantique de Marie"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:weekday_magnificat",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-weekday_magnificat",
+    "repoSlotState": "SOURCE_IDENTITY_UNVERIFIED",
+    "repoApprovedWork": "Philippe de Champaigne — The Visitation (1643–48)",
+    "shownInPrototype": "champaigne-presentation-of-jesus-at-the-temple",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "SOURCE_IDENTITY_UNVERIFIED"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-weekday_benedictus"
+   ],
+   "id": "weekday_benedictus",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "Canticles",
+   "kind": "canonical",
+   "title": {
+    "en": "Benedictus · the canticle of Zachary",
+    "fr": "Benedictus · le cantique de Zacharie"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:weekday_benedictus",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-weekday_benedictus",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Francesco Albani — French: La Prédication de saint Jean Baptiste | Predication of Saint John the Baptist",
+    "shownInPrototype": "champaigne-presentation-of-jesus-at-the-temple",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "hymn:te_deum",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "Canticles",
+   "kind": "hymn",
+   "title": {
+    "en": "Te Deum",
+    "fr": "Te Deum"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:hymn:te_deum",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "champaigne-presentation-of-jesus-at-the-temple",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 4,
+   "slotIds": [
+    "COV-pray.penitential_psalms",
+    "STG-pray.penitential_psalms-01",
+    "STG-pray.penitential_psalms-02",
+    "STG-pray.penitential_psalms-03",
+    "STG-pray.penitential_psalms-04",
+    "STG-pray.penitential_psalms-05",
+    "STG-pray.penitential_psalms-06",
+    "STG-pray.penitential_psalms-07"
+   ],
+   "id": "pray.penitential_psalms",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "The seven penitential psalms",
+   "kind": "journey",
+   "title": {
+    "en": "The Seven Penitential Psalms",
+    "fr": "Les sept psaumes de la pénitence"
+   },
+   "format": "A3",
+   "route": "psalms",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-pray.penitential_psalms",
+    "repoSlotState": "EDITORIAL_HOLD",
+    "repoApprovedWork": null,
+    "shownInPrototype": "ribera-the-tears-of-saint-peter",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "EDITORIAL_HOLD"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "psalm:6",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "The seven penitential psalms",
+   "kind": "scripture",
+   "title": {
+    "en": "Psalm 6 · Domine, ne in furore",
+    "fr": "Psaume 6 · Domine, ne in furore"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:psalm:6",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "ribera-the-tears-of-saint-peter",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "RESEARCH_STAGED",
+    "la": false,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "psalm:31",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "The seven penitential psalms",
+   "kind": "scripture",
+   "title": {
+    "en": "Psalm 31 · Beati quorum",
+    "fr": "Psaume 31 · Beati quorum"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:psalm:31",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "ribera-the-tears-of-saint-peter",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "RESEARCH_STAGED",
+    "la": false,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "psalm:37",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "The seven penitential psalms",
+   "kind": "scripture",
+   "title": {
+    "en": "Psalm 37 · Domine, ne in furore",
+    "fr": "Psaume 37 · Domine, ne in furore"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:psalm:37",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "ribera-the-tears-of-saint-peter",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "RESEARCH_STAGED",
+    "la": false,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "psalm:50",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "The seven penitential psalms",
+   "kind": "scripture",
+   "title": {
+    "en": "Psalm 50 · Miserere",
+    "fr": "Psaume 50 · Miserere"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:psalm:50",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "ribera-the-tears-of-saint-peter",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "RESEARCH_STAGED",
+    "la": false,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "psalm:101",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "The seven penitential psalms",
+   "kind": "scripture",
+   "title": {
+    "en": "Psalm 101 · Domine, exaudi",
+    "fr": "Psaume 101 · Domine, exaudi"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:psalm:101",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "ribera-the-tears-of-saint-peter",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "RESEARCH_STAGED",
+    "la": false,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-dead_de_profundis"
+   ],
+   "id": "dead_de_profundis",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "The seven penitential psalms",
+   "kind": "canonical",
+   "title": {
+    "en": "Psalm 129 · De profundis",
+    "fr": "Psaume 129 · De profundis"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:dead_de_profundis",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-dead_de_profundis",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Peter Paul Rubens — Saint Teresa of Avila Interceding for Souls in Purgatory",
+    "shownInPrototype": "rubens-saint-teresa-of-avila-interceding-for-sou",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "psalm:142",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "The seven penitential psalms",
+   "kind": "scripture",
+   "title": {
+    "en": "Psalm 142 · Domine, exaudi",
+    "fr": "Psaume 142 · Domine, exaudi"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:psalm:142",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "ribera-the-tears-of-saint-peter",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "RESEARCH_STAGED",
+    "la": false,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "hymn:veni_creator",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "Hymns of the year",
+   "kind": "hymn",
+   "title": {
+    "en": "Veni Creator Spiritus",
+    "fr": "Veni Creator Spiritus"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:hymn:veni_creator",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "hymn:ave_maris_stella",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "Hymns of the year",
+   "kind": "hymn",
+   "title": {
+    "en": "Ave Maris Stella",
+    "fr": "Ave Maris Stella"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:hymn:ave_maris_stella",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "hymn:audi_benigne_conditor",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "Hymns of the year",
+   "kind": "hymn",
+   "title": {
+    "en": "Audi, benigne Conditor · Lent",
+    "fr": "Audi, benigne Conditor · Carême"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:hymn:audi_benigne_conditor",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "hymn:ex_more_docti",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "Hymns of the year",
+   "kind": "hymn",
+   "title": {
+    "en": "Ex more docti mystico · Lent",
+    "fr": "Ex more docti mystico · Carême"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:hymn:ex_more_docti",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "hymn:o_sol_salutis",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "Hymns of the year",
+   "kind": "hymn",
+   "title": {
+    "en": "O sol salutis · Lent",
+    "fr": "O sol salutis · Carême"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:hymn:o_sol_salutis",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "hymn:vexilla_regis",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "Hymns of the year",
+   "kind": "hymn",
+   "title": {
+    "en": "Vexilla Regis · Passiontide",
+    "fr": "Vexilla Regis · Temps de la Passion"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:hymn:vexilla_regis",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "hymn:lustra_sex",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "Hymns of the year",
+   "kind": "hymn",
+   "title": {
+    "en": "Lustra sex · Passiontide",
+    "fr": "Lustra sex · Temps de la Passion"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:hymn:lustra_sex",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "hymn:ad_regias_agni",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "Hymns of the year",
+   "kind": "hymn",
+   "title": {
+    "en": "Ad regias Agni dapes · Easter",
+    "fr": "Ad regias Agni dapes · Pâques"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:hymn:ad_regias_agni",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": true,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "hymn:ad_cenam_agni",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "Hymns of the year",
+   "kind": "hymn",
+   "title": {
+    "en": "Ad cenam Agni providi · Easter",
+    "fr": "Ad cenam Agni providi · Pâques"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:hymn:ad_cenam_agni",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": true,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "hymn:aeterne_rex",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "Hymns of the year",
+   "kind": "hymn",
+   "title": {
+    "en": "Æterne Rex altissime · Ascension",
+    "fr": "Æterne Rex altissime · Ascension"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:hymn:aeterne_rex",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": true,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 6,
+   "slotIds": [
+    "COV-pray.tenebrae",
+    "STG-pray.tenebrae-01",
+    "STG-pray.tenebrae-02",
+    "STG-pray.tenebrae-03"
+   ],
+   "id": "pray.tenebrae",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "The Divine Office",
+   "kind": "journey",
+   "title": {
+    "en": "Tenebrae",
+    "fr": "Ténèbres"
+   },
+   "format": "R4_STAGE",
+   "route": "tenebrae",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-pray.tenebrae",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Nicolas Poussin — The Agony in the Garden",
+    "shownInPrototype": "poussin-the-agony-in-the-garden",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 6,
+   "slotIds": [],
+   "id": "cer.vespers",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "The Divine Office",
+   "kind": "devotion",
+   "title": {
+    "en": "Solemn Vespers · the ceremony",
+    "fr": "Les Vêpres solennelles · la cérémonie"
+   },
+   "format": "R4_STAGE",
+   "route": "vespers",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "rizi-saint-benedict-blessing-the-bread",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 7,
+   "slotIds": [],
+   "id": "office.compline_1960",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "The Divine Office",
+   "kind": "office",
+   "title": {
+    "en": "Compline · Completorium (1960)",
+    "fr": "Complies · Completorium (1960)"
+   },
+   "format": "COMPLINE_1960",
+   "route": "compline1960",
+   "status": "AVAILABLE",
+   "note": "Certified dates only (repo latin-compline-public-release: 2026-11-28 → 2027-01-10); In preparation outside them. Latin only.",
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "rizi-saint-benedict-blessing-the-bread",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 6,
+   "slotIds": [],
+   "id": "cer.compline",
+   "chapter": "office",
+   "chapterTitle": "Psalms, Hymns and the Divine Office",
+   "section": "The Divine Office",
+   "kind": "devotion",
+   "title": {
+    "en": "Compline · the ceremony",
+    "fr": "Les Complies · la cérémonie"
+   },
+   "format": "R4_STAGE",
+   "route": "compline",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "rizi-saint-benedict-blessing-the-bread",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 3,
+   "slotIds": [
+    "COV-pray.divine_mercy",
+    "STG-pray.divine_mercy-01"
+   ],
+   "id": "pray.divine_mercy",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Chaplets",
+   "kind": "journey",
+   "title": {
+    "en": "Chaplet of Divine Mercy",
+    "fr": "Chapelet de la Divine Miséricorde"
+   },
+   "format": "CHAPLET",
+   "route": "chaplet?c=mercy",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-pray.divine_mercy",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Eugeniusz Kazimirowski — Divine Mercy (the original, 1934)",
+    "shownInPrototype": "tiepolo-san-polo-via-crucis-station-12-death-on-",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 3,
+   "slotIds": [
+    "COV-pray.five_wounds",
+    "STG-pray.five_wounds-01",
+    "STG-pray.five_wounds-02",
+    "STG-pray.five_wounds-03",
+    "STG-pray.five_wounds-04",
+    "STG-pray.five_wounds-05"
+   ],
+   "id": "pray.five_wounds",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Chaplets",
+   "kind": "journey",
+   "title": {
+    "en": "Chaplet of the Five Wounds",
+    "fr": "Chapelet des Cinq Plaies"
+   },
+   "format": "CHAPLET",
+   "route": "chaplet?c=wounds",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-pray.five_wounds",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Anthony van Dyck — Saint Francis of Assisi at the foot of the Cross",
+    "shownInPrototype": "tiepolo-san-polo-via-crucis-station-12-death-on-",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-pray.precious_blood",
+    "STG-pray.precious_blood-01",
+    "STG-pray.precious_blood-02",
+    "STG-pray.precious_blood-03",
+    "STG-pray.precious_blood-04",
+    "STG-pray.precious_blood-05",
+    "STG-pray.precious_blood-06",
+    "STG-pray.precious_blood-07"
+   ],
+   "id": "pray.precious_blood",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Chaplets",
+   "kind": "journey",
+   "title": {
+    "en": "Chaplet of the Precious Blood",
+    "fr": "Chapelet du Précieux Sang"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:pray.precious_blood",
+   "status": "GUIDED_READER_IN_PREPARATION",
+   "note": "No repo sequence wired yet; the section's own prayers are in the book.",
+   "art": {
+    "repoSlot": "COV-pray.precious_blood",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Anthony van Dyck — The Lance Thrust",
+    "shownInPrototype": "dyck-the-lance-thrust",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 3,
+   "slotIds": [
+    "COV-pray.little_crown",
+    "STG-pray.little_crown-01"
+   ],
+   "id": "pray.little_crown",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Chaplets",
+   "kind": "journey",
+   "title": {
+    "en": "Little Crown of the Infant Jesus",
+    "fr": "Petite couronne de l’Enfant Jésus"
+   },
+   "format": "CHAPLET",
+   "route": "chaplet?c=little",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-pray.little_crown",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Bernardo Cavallino — Adoration of the Shepherds",
+    "shownInPrototype": "cavallino-adoration-of-the-shepherds",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "programme.first_friday",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "First Fridays and First Saturdays",
+   "kind": "journey",
+   "title": {
+    "en": "The Nine First Fridays",
+    "fr": "Les neuf premiers vendredis"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:programme.first_friday",
+   "status": "GUIDED_READER_IN_PREPARATION",
+   "note": "No repo sequence wired yet; the section's own prayers are in the book.",
+   "art": {
+    "repoSlot": "COV-programme.first_friday",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Jesus",
+    "shownInPrototype": "ruiz-the-heart-of-jesus",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "programme.first_saturday",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "First Fridays and First Saturdays",
+   "kind": "journey",
+   "title": {
+    "en": "The Five First Saturdays",
+    "fr": "Les cinq premiers samedis"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:programme.first_saturday",
+   "status": "GUIDED_READER_IN_PREPARATION",
+   "note": "No repo sequence wired yet; the section's own prayers are in the book.",
+   "art": {
+    "repoSlot": "COV-programme.first_saturday",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Mary",
+    "shownInPrototype": "ruiz-the-heart-of-mary",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.christmas",
+    "STG-novena.christmas-01"
+   ],
+   "id": "novena:christmas",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to Our Lord",
+   "kind": "novena",
+   "title": {
+    "en": "Christmas Novena",
+    "fr": "Neuvaine de Noël"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:christmas",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.christmas",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Bernardo Cavallino — Adoration of the Shepherds",
+    "shownInPrototype": "cavallino-adoration-of-the-shepherds",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": {
+    "tag": "EDITORIAL_TRANSLATION_ALIGNED_TO_ENGLISH_SOURCE",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [],
+   "id": "novena:divine_infant_king",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to Our Lord",
+   "kind": "novena",
+   "title": {
+    "en": "Novena to the Divine Infant King",
+    "fr": "Neuvaine à l’Enfant-Roi"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:divine_infant_king",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "dolci-adoration-of-the-shepherds",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "TRADITIONAL_FRENCH_WITNESS_1885_NOTICE_TRANSCRIPTION",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.sacred_heart",
+    "COV-prayer.sacred_heart"
+   ],
+   "id": "novena:sacred_heart",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to Our Lord",
+   "kind": "novena",
+   "title": {
+    "en": "Novena to the Sacred Heart",
+    "fr": "Neuvaine au Sacré-Cœur"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:sacred_heart",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.sacred_heart",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Jesus",
+    "shownInPrototype": "ruiz-the-heart-of-jesus",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": {
+    "tag": "EDITORIAL_TRANSLATION_ALIGNED_TO_ENGLISH_SOURCE",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.christ_the_king"
+   ],
+   "id": "novena:christ_the_king",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to Our Lord",
+   "kind": "novena",
+   "title": {
+    "en": "Novena to Christ the King",
+    "fr": "Neuvaine au Christ-Roi"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:christ_the_king",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.christ_the_king",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Joos van Cleve — Christ as Salvator Mundi \" \"",
+    "shownInPrototype": "dolci-adoration-of-the-shepherds",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "SOURCE_LOCKED_TRADITIONAL_FRENCH",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.holy_face_1887"
+   ],
+   "id": "novena:holy_face_1887",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to Our Lord",
+   "kind": "novena",
+   "title": {
+    "en": "Novena to the Holy Face",
+    "fr": "Neuvaine à la Sainte Face"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:holy_face_1887",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.holy_face_1887",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Eustache Le Sueur — Eustache Le Sueur Ecce Homo",
+    "shownInPrototype": "dolci-adoration-of-the-shepherds",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "HISTORICAL_ENGLISH_ONLY_FRENCH_1894_VOLUME_LOCATED_TEXT_UNCOLLATED",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.corpus_christi"
+   ],
+   "id": "novena:corpus_christi",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to Our Lord",
+   "kind": "novena",
+   "title": {
+    "en": "Corpus Christi Novena",
+    "fr": "Neuvaine de la Fête-Dieu"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:corpus_christi",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.corpus_christi",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Giovanni Lanfranco — The Last Supper",
+    "shownInPrototype": "dolci-adoration-of-the-shepherds",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "EDITORIAL_TRANSLATION_ALIGNED_TO_ENGLISH_SOURCE",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.holy_ghost",
+    "STG-novena.holy_ghost-01"
+   ],
+   "id": "novena:holy_ghost",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to Our Lord",
+   "kind": "novena",
+   "title": {
+    "en": "Novena to the Holy Ghost",
+    "fr": "Neuvaine au Saint-Esprit"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:holy_ghost",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.holy_ghost",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Mateo Cerezo — Pentecost",
+    "shownInPrototype": "dolci-adoration-of-the-shepherds",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "EDITORIAL_TRANSLATION_ALIGNED_TO_ENGLISH_SOURCE",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.immaculate_conception"
+   ],
+   "id": "novena:immaculate_conception",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to Our Lady",
+   "kind": "novena",
+   "title": {
+    "en": "Novena of the Immaculate Conception",
+    "fr": "Neuvaine de l’Immaculée Conception"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:immaculate_conception",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.immaculate_conception",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Diego Velázquez — Immaculate Conception",
+    "shownInPrototype": "maratti-the-flight-into-egypt",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "EDITORIAL_TRANSLATION_ALIGNED_TO_ENGLISH_SOURCE",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [],
+   "id": "novena:icksp_immaculate_conception",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to Our Lady",
+   "kind": "novena",
+   "title": {
+    "en": "Immaculate Conception · Institute form",
+    "fr": "Immaculée Conception · forme de l’Institut"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:icksp_immaculate_conception",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "maratti-the-flight-into-egypt",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "TRADITIONAL_FRENCH_WITNESS_1903_PERIOD_SPECIFIC",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.annunciation"
+   ],
+   "id": "novena:annunciation",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to Our Lady",
+   "kind": "novena",
+   "title": {
+    "en": "Novena of the Annunciation",
+    "fr": "Neuvaine de l’Annonciation"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:annunciation",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.annunciation",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Philippe de Champaigne — The Annunciation",
+    "shownInPrototype": "champaigne-the-annunciation",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": {
+    "tag": "EDITORIAL_TRANSLATION_ALIGNED_TO_ENGLISH_SOURCE",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.assumption"
+   ],
+   "id": "novena:assumption",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to Our Lady",
+   "kind": "novena",
+   "title": {
+    "en": "Novena of the Assumption",
+    "fr": "Neuvaine de l’Assomption"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:assumption",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.assumption",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Charles de La Fosse — Assumption of Mary \"",
+    "shownInPrototype": "maratti-the-flight-into-egypt",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "EDITORIAL_TRANSLATION_ALIGNED_TO_ENGLISH_SOURCE",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.seven_sorrows"
+   ],
+   "id": "novena:seven_sorrows",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to Our Lady",
+   "kind": "novena",
+   "title": {
+    "en": "Novena of the Seven Sorrows",
+    "fr": "Neuvaine des Sept Douleurs"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:seven_sorrows",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.seven_sorrows",
+    "repoSlotState": "SOURCE_IDENTITY_UNVERIFIED",
+    "repoApprovedWork": "Master of the Female Half-Lengths (attributed) — Virgin of the Seven Sorrows",
+    "shownInPrototype": "maratti-the-flight-into-egypt",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "SOURCE_IDENTITY_UNVERIFIED"
+   },
+   "text": {
+    "tag": "EDITORIAL_TRANSLATION_ALIGNED_TO_ENGLISH_SOURCE",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.perpetual_help"
+   ],
+   "id": "novena:perpetual_help",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to Our Lady",
+   "kind": "novena",
+   "title": {
+    "en": "Novena to Our Lady of Perpetual Help",
+    "fr": "Neuvaine à Notre-Dame du Perpétuel Secours"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:perpetual_help",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.perpetual_help",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Traditional iconography of Our Lady of Perpetual Help; photograph of Redemptorist Baclaran poster — Our Holy Mother of Perpetual Succour — clean full-length devotional reproduction",
+    "shownInPrototype": "maratti-the-flight-into-egypt",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "EDITORIAL_TRANSLATION_ALIGNED_TO_ENGLISH_SOURCE",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.immaculate_heart"
+   ],
+   "id": "novena:immaculate_heart",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to Our Lady",
+   "kind": "novena",
+   "title": {
+    "en": "Novena to the Immaculate Heart",
+    "fr": "Neuvaine au Cœur Immaculé"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:immaculate_heart",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.immaculate_heart",
+    "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+    "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Mary",
+    "shownInPrototype": "ruiz-the-heart-of-mary",
+    "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "status": "REPO_RELEASED_PHOTO"
+   },
+   "text": {
+    "tag": "TRADITIONAL_FRENCH_WITNESS_VARIANT_NOT_PRINT_COLLATED",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.st_joseph"
+   ],
+   "id": "novena:st_joseph",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to the saints and for the souls",
+   "kind": "novena",
+   "title": {
+    "en": "Novena to St Joseph",
+    "fr": "Neuvaine à saint Joseph"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:st_joseph",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.st_joseph",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Guercino — Saint Joseph with the Flowering Rod",
+    "shownInPrototype": "dyck-saint-rosalia-interceding-for-palermo",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "EDITORIAL_TRANSLATION_ALIGNED_TO_ENGLISH_SOURCE",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.st_michael"
+   ],
+   "id": "novena:st_michael",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to the saints and for the souls",
+   "kind": "novena",
+   "title": {
+    "en": "Novena to St Michael",
+    "fr": "Neuvaine à saint Michel"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:st_michael",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.st_michael",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Guido Reni — Archangel Michael Defeating Satan",
+    "shownInPrototype": "reni-archangel-michael-defeating-satan",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "SOURCE_LOCKED_TRADITIONAL_FRENCH",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.st_anthony_nine_tuesdays"
+   ],
+   "id": "novena:st_anthony_nine_tuesdays",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to the saints and for the souls",
+   "kind": "novena",
+   "title": {
+    "en": "The Nine Tuesdays of St Anthony",
+    "fr": "Les neuf mardis de saint Antoine"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:st_anthony_nine_tuesdays",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.st_anthony_nine_tuesdays",
+    "repoSlotState": "PROVISIONAL_NOT_PUBLISHED",
+    "repoApprovedWork": "Antonio del Castillo y Saavedra — The Apparition of the Christ Child to Saint Anthony of Padua",
+    "shownInPrototype": "dyck-saint-rosalia-interceding-for-palermo",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "PROVISIONAL_NOT_PUBLISHED"
+   },
+   "text": {
+    "tag": "EDITORIAL_TRANSLATION_ALIGNED_TO_TRADITIONAL_ENGLISH_SOURCE",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.st_therese",
+    "STG-novena.st_therese-01"
+   ],
+   "id": "novena:st_therese",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to the saints and for the souls",
+   "kind": "novena",
+   "title": {
+    "en": "St Thérèse · the Twenty-Four Glory Bes",
+    "fr": "Sainte Thérèse · les vingt-quatre Gloria"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:st_therese",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.st_therese",
+    "repoSlotState": "PROTECTED_EXISTING_COVER",
+    "repoApprovedWork": "Historical photograph of St Thérèse — Therese_lisieux_portrait.jpg",
+    "shownInPrototype": "dyck-saint-rosalia-interceding-for-palermo",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "PROTECTED_EXISTING_COVER"
+   },
+   "text": {
+    "tag": "EDITORIAL_TRANSLATION_ALIGNED_TO_ENGLISH_SOURCE",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "weekly:st_therese_perpetual",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to the saints and for the souls",
+   "kind": "linked",
+   "title": {
+    "en": "Perpetual Novena to St Thérèse",
+    "fr": "Neuvaine perpétuelle à sainte Thérèse"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:weekly:st_therese_perpetual",
+   "status": "GUIDED_READER_IN_PREPARATION",
+   "note": "No repo sequence wired yet; the section's own prayers are in the book.",
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "dyck-saint-rosalia-interceding-for-palermo",
+    "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-novena.holy_souls",
+    "STG-novena.holy_souls-01"
+   ],
+   "id": "novena:holy_souls",
+   "chapter": "novenas",
+   "chapterTitle": "Novenas and Guided Devotions",
+   "section": "Novenas to the saints and for the souls",
+   "kind": "novena",
+   "title": {
+    "en": "Novena for the Holy Souls",
+    "fr": "Neuvaine pour les âmes du Purgatoire"
+   },
+   "format": "NOVENA_BOOK",
+   "route": "pray › item:novena:holy_souls",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-novena.holy_souls",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Peter Paul Rubens — Saint Teresa of Avila Interceding for Souls in Purgatory",
+    "shownInPrototype": "rubens-saint-teresa-of-avila-interceding-for-sou",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "EDITORIAL_TRANSLATION_ALIGNED_TO_ENGLISH_SOURCE",
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "occasional_for_sick_lasance_1911_en",
+   "chapter": "last",
+   "chapterTitle": "Intercessions and the Last Things",
+   "section": "For particular needs",
+   "kind": "prayer",
+   "title": {
+    "en": "For Someone Who Is Sick",
+    "fr": "Pour un malade"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:occasional_for_sick_lasance_1911_en",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "dietrich-christ-healing-the-sick",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "occasional_peace_raccolta_1910_18",
+   "chapter": "last",
+   "chapterTitle": "Intercessions and the Last Things",
+   "section": "For particular needs",
+   "kind": "prayer",
+   "title": {
+    "en": "For Peace",
+    "fr": "Pour la paix"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:occasional_peace_raccolta_1910_18",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "dietrich-christ-healing-the-sick",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": true,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "occasional_travel_lasance_1911_en",
+   "chapter": "last",
+   "chapterTitle": "Intercessions and the Last Things",
+   "section": "For particular needs",
+   "kind": "prayer",
+   "title": {
+    "en": "Before a Journey",
+    "fr": "Avant un voyage"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:occasional_travel_lasance_1911_en",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "dietrich-christ-healing-the-sick",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "occasional_discernment_lasance_1911_en",
+   "chapter": "last",
+   "chapterTitle": "Intercessions and the Last Things",
+   "section": "For particular needs",
+   "kind": "prayer",
+   "title": {
+    "en": "Before an Important Decision",
+    "fr": "Avant une décision importante"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:occasional_discernment_lasance_1911_en",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "dietrich-christ-healing-the-sick",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-pray.occasional_intercessions"
+   ],
+   "id": "pray.occasional_intercessions",
+   "chapter": "last",
+   "chapterTitle": "Intercessions and the Last Things",
+   "section": "For particular needs",
+   "kind": "journey",
+   "title": {
+    "en": "Intercessions for Every Need",
+    "fr": "Intercessions pour tous les besoins"
+   },
+   "format": "JOURNEY",
+   "route": "pray › item:pray.occasional_intercessions",
+   "status": "AVAILABLE",
+   "note": "Stages from src/pray/occasional-intercessions-b20.js · b21.js",
+   "art": {
+    "repoSlot": "COV-pray.occasional_intercessions",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Christian Wilhelm Ernst Dietrich — Christ Healing the Sick",
+    "shownInPrototype": "dietrich-christ-healing-the-sick",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [
+    "COV-prayer.good_death",
+    "STG-prayer.good_death-01"
+   ],
+   "id": "pray.good_death",
+   "chapter": "last",
+   "chapterTitle": "Intercessions and the Last Things",
+   "section": "A holy death",
+   "kind": "journey",
+   "title": {
+    "en": "Prayers for a Good Death",
+    "fr": "Prières pour une bonne mort"
+   },
+   "format": "JOURNEY",
+   "route": "pray › item:pray.good_death",
+   "status": "AVAILABLE",
+   "note": "Stages from src/pray/traditional-pray-runtime.js · good-death-data.js",
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "poussin-the-agony-in-the-garden",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 5,
+   "slotIds": [],
+   "id": "pray.dying_companion",
+   "chapter": "last",
+   "chapterTitle": "Intercessions and the Last Things",
+   "section": "A holy death",
+   "kind": "journey",
+   "title": {
+    "en": "At the Bedside of the Dying",
+    "fr": "Au chevet d’un mourant"
+   },
+   "format": "JOURNEY",
+   "route": "pray › item:pray.dying_companion",
+   "status": "AVAILABLE",
+   "note": "Stages from src/pray/good-death-data.js · dying-companion-flow.js",
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "poussin-the-agony-in-the-garden",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": null
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "good_death_jesus_mary_joseph",
+   "chapter": "last",
+   "chapterTitle": "Intercessions and the Last Things",
+   "section": "A holy death",
+   "kind": "prayer",
+   "title": {
+    "en": "Jesus, Mary and Joseph · for a holy death",
+    "fr": "Jésus, Marie, Joseph · pour une sainte mort"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:good_death_jesus_mary_joseph",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "poussin-the-agony-in-the-garden",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": false,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "good_death_proficiscere",
+   "chapter": "last",
+   "chapterTitle": "Intercessions and the Last Things",
+   "section": "A holy death",
+   "kind": "prayer",
+   "title": {
+    "en": "Proficiscere · Go forth, Christian soul",
+    "fr": "Proficiscere · Partez, âme chrétienne"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:good_death_proficiscere",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "poussin-the-agony-in-the-garden",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "REPO_SOURCED_TEXT",
+    "la": false,
+    "en": true,
+    "fr": true,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [],
+   "id": "communion:mercifulJesusDying1911",
+   "chapter": "last",
+   "chapterTitle": "Intercessions and the Last Things",
+   "section": "A holy death",
+   "kind": "prayer",
+   "title": {
+    "en": "For Those in Their Agony",
+    "fr": "Pour les agonisants"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:communion:mercifulJesusDying1911",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": null,
+    "repoSlotState": null,
+    "repoApprovedWork": null,
+    "shownInPrototype": "poussin-the-agony-in-the-garden",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+   },
+   "text": {
+    "tag": "EN_FALLBACK_WITH_NOTICE",
+    "la": false,
+    "en": true,
+    "fr": false,
+    "repoStatus": null
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-foundations_eternal_rest"
+   ],
+   "id": "foundations_eternal_rest",
+   "chapter": "last",
+   "chapterTitle": "Intercessions and the Last Things",
+   "section": "The faithful departed",
+   "kind": "canonical",
+   "title": {
+    "en": "Eternal Rest",
+    "fr": "Repos éternel"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:foundations_eternal_rest",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-foundations_eternal_rest",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Peter Paul Rubens — Saint Teresa of Avila Interceding for Souls in Purgatory",
+    "shownInPrototype": "rubens-saint-teresa-of-avila-interceding-for-sou",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_PRIMARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-dead_fidelium_deus"
+   ],
+   "id": "dead_fidelium_deus",
+   "chapter": "last",
+   "chapterTitle": "Intercessions and the Last Things",
+   "section": "The faithful departed",
+   "kind": "canonical",
+   "title": {
+    "en": "Prayer for All the Faithful Departed",
+    "fr": "Prière pour tous les fidèles défunts"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:dead_fidelium_deus",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-dead_fidelium_deus",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Peter Paul Rubens — Saint Teresa of Avila Interceding for Souls in Purgatory",
+    "shownInPrototype": "rubens-saint-teresa-of-avila-interceding-for-sou",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "RESEARCH_STAGED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": null,
+     "fr": null,
+     "la": null
+    }
+   }
+  },
+  {
+   "formatNo": 1,
+   "slotIds": [
+    "COV-dead_de_profundis"
+   ],
+   "id": "dead_de_profundis",
+   "chapter": "last",
+   "chapterTitle": "Intercessions and the Last Things",
+   "section": "The faithful departed",
+   "kind": "canonical",
+   "title": {
+    "en": "Psalm 129 · De profundis",
+    "fr": "Psaume 129 · De profundis"
+   },
+   "format": "IVORY_BOOK",
+   "route": "pray › item:dead_de_profundis",
+   "status": "AVAILABLE",
+   "note": null,
+   "art": {
+    "repoSlot": "COV-dead_de_profundis",
+    "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoApprovedWork": "Peter Paul Rubens — Saint Teresa of Avila Interceding for Souls in Purgatory",
+    "shownInPrototype": "rubens-saint-teresa-of-avila-interceding-for-sou",
+    "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "status": "APPROVED_WORK_PHOTO_PENDING"
+   },
+   "text": {
+    "tag": "CANONICAL_VERIFIED",
+    "la": true,
+    "en": true,
+    "fr": true,
+    "repoStatus": {
+     "en": "VERIFIED_PRIMARY",
+     "fr": "VERIFIED_SECONDARY",
+     "la": "VERIFIED_PRIMARY"
+    }
+   }
+  },
+  {
+   "id": "litany_saints_1962",
+   "format": "A3",
+   "route": "litany",
+   "status": "AVAILABLE",
+   "text": {
+    "la": true,
+    "en": false,
+    "fr": false
+   },
+   "formatNo": 4
+  },
+  {
+   "id": "officium_defunctorum_vespers",
+   "chapter": "office",
+   "title": {
+    "en": "Office of the Dead · Vespers",
+    "fr": "Office des morts · Vêpres"
+   },
+   "format": "A3",
+   "route": "officedead",
+   "status": "RESEARCH_STAGED",
+   "note": "1960 Vespers from data/research/office-dead-1960 (Divinum Officium leaves); Psalm 145 omitted; Requiem æternam in place of the Gloria Patri.",
+   "text": {
+    "la": true,
+    "en": true,
+    "fr": true
+   },
+   "art": {
+    "shownInPrototype": "released-photo:souls",
+    "status": "REPO_RELEASED_PHOTO",
+    "note": "Repo dead_* cover slots select Rubens, St Teresa interceding (photo pending); the Office uses the released Giordano 'souls' photo."
+   },
+   "formatNo": 4
+  },
+  {
+   "id": "penitential_psalms",
+   "format": "A3",
+   "route": "psalms",
+   "status": "AVAILABLE",
+   "note": "Seven psalms · EN Douay–Rheims, FR Crampon 1923 (repo penitential-psalms-local-witnesses.v1.js, UNCOLLATED_SOURCE_WITNESS); no Latin in the repo.",
+   "slotIds": [
+    "COV-pray.penitential_psalms",
+    "STG-pray.penitential_psalms-01",
+    "STG-pray.penitential_psalms-02",
+    "STG-pray.penitential_psalms-03",
+    "STG-pray.penitential_psalms-04",
+    "STG-pray.penitential_psalms-05",
+    "STG-pray.penitential_psalms-06",
+    "STG-pray.penitential_psalms-07"
+   ],
+   "text": {
+    "la": false,
+    "en": true,
+    "fr": true
+   },
+   "formatNo": 4
+  },
+  {
+   "id": "chaplet:mercy",
+   "format": "CHAPLET",
+   "route": "chaplet?c=mercy",
+   "status": "AVAILABLE",
+   "note": "62 steps from src/pray/devotional-methods-v1.js",
+   "slotIds": [
+    "COV-pray.divine_mercy",
+    "STG-pray.divine_mercy-01"
+   ],
+   "text": {
+    "la": false,
+    "en": true,
+    "fr": true
+   },
+   "formatNo": 3
+  },
+  {
+   "id": "chaplet:wounds",
+   "format": "CHAPLET",
+   "route": "chaplet?c=wounds",
+   "status": "AVAILABLE",
+   "note": "30 steps from src/pray/five-wounds-chaplet.v1.js",
+   "slotIds": [
+    "COV-pray.five_wounds",
+    "STG-pray.five_wounds-01",
+    "STG-pray.five_wounds-02",
+    "STG-pray.five_wounds-03",
+    "STG-pray.five_wounds-04",
+    "STG-pray.five_wounds-05"
+   ],
+   "text": {
+    "la": false,
+    "en": true,
+    "fr": true
+   },
+   "formatNo": 3
+  },
+  {
+   "id": "chaplet:little",
+   "format": "CHAPLET",
+   "route": "chaplet?c=little",
+   "status": "AVAILABLE",
+   "note": "15 steps from src/pray/little-crown-b30.js",
+   "slotIds": [
+    "COV-pray.little_crown",
+    "STG-pray.little_crown-01"
+   ],
+   "text": {
+    "la": false,
+    "en": true,
+    "fr": true
+   },
+   "formatNo": 3
+  },
+  {
+   "id": "chaplet:sorrows",
+   "format": "CHAPLET",
+   "route": "chaplet?c=sorrows",
+   "status": "IN_PREPARATION",
+   "note": "Its paintings are chosen; the repo holds no verified text for the chaplet yet.",
+   "slotIds": [
+    "COV-prayer.seven_sorrows_chaplet",
+    "STG-prayer.seven_sorrows_chaplet-01",
+    "STG-prayer.seven_sorrows_chaplet-02",
+    "STG-prayer.seven_sorrows_chaplet-03",
+    "STG-prayer.seven_sorrows_chaplet-04",
+    "STG-prayer.seven_sorrows_chaplet-05",
+    "STG-prayer.seven_sorrows_chaplet-06",
+    "STG-prayer.seven_sorrows_chaplet-07"
+   ],
+   "text": null,
+   "formatNo": 3
+  },
+  {
+   "id": "compline_1960",
+   "format": "COMPLINE_1960",
+   "route": "compline1960",
+   "status": "CERTIFIED_DATES",
+   "note": "44 certified dates × context × minister; Latin only; Divinum Officium (MIT) pinned revision.",
+   "text": {
+    "la": true,
+    "en": false,
+    "fr": false
+   },
+   "formatNo": 7
+  },
+  {
+   "id": "rite:forty",
+   "format": "R4_STAGE",
+   "route": "forty",
+   "rite": "fh",
+   "status": "AVAILABLE",
+   "group": "Devotions",
+   "formatNo": 6
+  },
+  {
+   "id": "rite:visit",
+   "format": "R4_STAGE",
+   "route": "visit",
+   "rite": "vis",
+   "status": "AVAILABLE",
+   "group": "Devotions",
+   "formatNo": 6
+  },
+  {
+   "id": "rite:vespers",
+   "format": "R4_STAGE",
+   "route": "vespers",
+   "rite": "ves",
+   "status": "AVAILABLE",
+   "group": "Devotions",
+   "formatNo": 6
+  },
+  {
+   "id": "rite:compline",
+   "format": "R4_STAGE",
+   "route": "compline",
+   "rite": "cpl",
+   "status": "AVAILABLE",
+   "group": "Devotions",
+   "formatNo": 6
+  },
+  {
+   "id": "rite:tenebrae",
+   "format": "R4_STAGE",
+   "route": "tenebrae",
+   "rite": "ten",
+   "status": "AVAILABLE",
+   "group": "Holy Week & special rites",
+   "formatNo": 6
+  },
+  {
+   "id": "rite:candlemas",
+   "format": "R4_STAGE",
+   "route": "candlemas",
+   "rite": "cand",
+   "status": "AVAILABLE",
+   "group": "Holy Week & special rites",
+   "formatNo": 6
+  },
+  {
+   "id": "rite:ashes",
+   "format": "R4_STAGE",
+   "route": "ashes",
+   "rite": "ash",
+   "status": "AVAILABLE",
+   "group": "Holy Week & special rites",
+   "formatNo": 6
+  },
+  {
+   "id": "rite:palms",
+   "format": "R4_STAGE",
+   "route": "palms",
+   "rite": "palm",
+   "status": "AVAILABLE",
+   "group": "Holy Week & special rites",
+   "formatNo": 6
+  },
+  {
+   "id": "rite:holythursday",
+   "format": "R4_STAGE",
+   "route": "holythursday",
+   "rite": "hth",
+   "status": "AVAILABLE",
+   "group": "Holy Week & special rites",
+   "formatNo": 6
+  },
+  {
+   "id": "rite:goodfriday",
+   "format": "R4_STAGE",
+   "route": "goodfriday",
+   "rite": "gf",
+   "status": "AVAILABLE",
+   "group": "Holy Week & special rites",
+   "formatNo": 6
+  },
+  {
+   "id": "rite:vigil",
+   "format": "R4_STAGE",
+   "route": "vigil",
+   "rite": "ev",
+   "status": "AVAILABLE",
+   "group": "Holy Week & special rites",
+   "formatNo": 6
+  },
+  {
+   "id": "rite:corpus",
+   "format": "R4_STAGE",
+   "route": "corpus",
+   "rite": "cc",
+   "status": "AVAILABLE",
+   "group": "Holy Week & special rites",
+   "formatNo": 6
+  },
+  {
+   "id": "rite:rogations",
+   "format": "R4_STAGE",
+   "route": "rogations",
+   "rite": "rog",
+   "status": "AVAILABLE",
+   "group": "Holy Week & special rites",
+   "formatNo": 6
+  },
+  {
+   "id": "rite:absolution",
+   "format": "R4_STAGE",
+   "route": "absolution",
+   "rite": "req",
+   "status": "AVAILABLE",
+   "group": "Holy Week & special rites",
+   "formatNo": 6
+  },
+  {
+   "id": "sacrament:baptism",
+   "format": "R4_STAGE",
+   "route": "baptism",
+   "status": "AVAILABLE",
+   "group": "Seven Sacraments",
+   "formatNo": 6
+  },
+  {
+   "id": "sacrament:confirmation",
+   "format": "R4_STAGE",
+   "route": "confirmation",
+   "status": "AVAILABLE",
+   "group": "Seven Sacraments",
+   "formatNo": 6
+  },
+  {
+   "id": "sacrament:communion",
+   "format": "R4_STAGE",
+   "route": "communion",
+   "status": "AVAILABLE",
+   "group": "Seven Sacraments",
+   "formatNo": 6
+  },
+  {
+   "id": "sacrament:confession",
+   "format": "R4_STAGE",
+   "route": "confession",
+   "status": "AVAILABLE",
+   "group": "Seven Sacraments",
+   "formatNo": 6
+  },
+  {
+   "id": "sacrament:extreme",
+   "format": "R4_STAGE",
+   "route": "extreme",
+   "status": "AVAILABLE",
+   "group": "Seven Sacraments",
+   "formatNo": 6
+  },
+  {
+   "id": "sacrament:orders",
+   "format": "R4_STAGE",
+   "route": "orders",
+   "status": "AVAILABLE",
+   "group": "Seven Sacraments",
+   "formatNo": 6
+  },
+  {
+   "id": "sacrament:matrimony",
+   "format": "R4_STAGE",
+   "route": "matrimony",
+   "status": "AVAILABLE",
+   "group": "Seven Sacraments",
+   "formatNo": 6
+  },
+  {
+   "id": "office:matins",
+   "format": "NOT_YET_AVAILABLE",
+   "status": "NOT_YET_AVAILABLE",
+   "note": "Daily Divine Office hours are deferred to v2+ (shown as Not yet available in the Prayer Book)."
+  },
+  {
+   "id": "office:lauds",
+   "format": "NOT_YET_AVAILABLE",
+   "status": "NOT_YET_AVAILABLE",
+   "note": "Daily Divine Office hours are deferred to v2+ (shown as Not yet available in the Prayer Book)."
+  },
+  {
+   "id": "office:prime",
+   "format": "NOT_YET_AVAILABLE",
+   "status": "NOT_YET_AVAILABLE",
+   "note": "Daily Divine Office hours are deferred to v2+ (shown as Not yet available in the Prayer Book)."
+  },
+  {
+   "id": "office:terce",
+   "format": "NOT_YET_AVAILABLE",
+   "status": "NOT_YET_AVAILABLE",
+   "note": "Daily Divine Office hours are deferred to v2+ (shown as Not yet available in the Prayer Book)."
+  },
+  {
+   "id": "office:sext",
+   "format": "NOT_YET_AVAILABLE",
+   "status": "NOT_YET_AVAILABLE",
+   "note": "Daily Divine Office hours are deferred to v2+ (shown as Not yet available in the Prayer Book)."
+  },
+  {
+   "id": "office:none",
+   "format": "NOT_YET_AVAILABLE",
+   "status": "NOT_YET_AVAILABLE",
+   "note": "Daily Divine Office hours are deferred to v2+ (shown as Not yet available in the Prayer Book)."
+  },
+  {
+   "id": "office:vespers",
+   "format": "NOT_YET_AVAILABLE",
+   "status": "NOT_YET_AVAILABLE",
+   "note": "Daily Divine Office hours are deferred to v2+ (shown as Not yet available in the Prayer Book)."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ad Orientem · Privacy</title><link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/ao-icon-192.png">
+<link rel="stylesheet" href="assets/ao.css"><link rel="stylesheet" href="src/learn/learn.css">
+<style>.pv h2{font:500 21px var(--ao-corm);margin:22px 0 6px;color:var(--ao-ink)}.pv p,.pv li{font-size:18px;line-height:1.5;color:var(--ao-ink)}.pv ul{padding-left:20px;margin:6px 0}.pv li{margin:4px 0}.pv .sum{border:1px solid rgba(201,173,120,.35);border-radius:12px;padding:12px 14px;background:rgba(201,173,120,.06)}.pv small{font-size:14px;color:var(--ao-mu)}</style>
+<script src="assets/ao-embed.js"></script></head><body>
+<div class="LF" id="lf">
+ <header class="lf-top"><button class="lf-ib" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="lf-ttl" id="ttl"></div><span class="lf-ib" aria-hidden="true"></span></header>
+ <main class="lf-body pv" id="body"></main>
+</div>
+<script>
+/* v1.2 · privacy policy, EN/FR. Describes what this build actually does: checked against the code
+   (no third-party requests, location only for "Near me" and never stored, storage keys ao.* / aoRosary.*). */
+(function(){
+const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
+let lang=Q.lang==="fr"?"fr":"en";try{const p=JSON.parse(localStorage.getItem("ao.prefs")||"{}");if(!Q.lang&&p.lang)lang=p.lang==="fr"?"fr":"en"}catch(e){}
+const C={en:{eyb:"SETTINGS",t:"Privacy policy",upd:"Last updated: 13 December 2026",
+ sum:"Ad Orientem has no account, collects no personal data, and contains no advertising, analytics or tracking.",
+ s:[["What stays on your device",["Your settings: language, sacred art, motion, calendar, fasting discipline and reminder choices.","Mass reader defaults.","Your progress in the Rosary, chaplets, novenas and journeys.","Offline packs you choose to download: these are the app’s own texts and images, not data about you."],"These are kept in your browser’s storage on this device. They are never sent to us or to anyone else. Clearing the app’s site data, or uninstalling it, deletes them."],
+ ["Backup files",null,"If you press “Save backup file” in Settings, the app writes your settings and progress to a file on your device. The file goes only where you put it."],
+ ["Location",null,"The Atlas asks for your location only when you tap “Near me”, to centre the map. It is used on the device for that moment and is not stored or sent. You can type a place instead."],
+ ["Network",null,"The app loads its own files from its own web address. It makes no requests to third parties. Links to sources (missals, Wikimedia Commons, parish websites) open in your browser only when you tap them; those sites have their own policies."],
+ ["Calendar files and reminders",null,"The .ics calendar file is built on your device from the liturgical calendar. It contains no personal data. Reminders are alerts inside that file, handled by your own calendar app."],
+ ["Children",null,"The app collects no data from anyone, including children."],
+ ["Changes",null,"If this policy changes, the new version will be published in the app with a new date."],
+ ["Contact",null,"For any question, use the contact address shown on the app’s store listing."]]},
+ fr:{eyb:"RÉGLAGES",t:"Politique de confidentialité",upd:"Dernière mise à jour : 13 décembre 2026",
+ sum:"Ad Orientem n’a pas de compte, ne collecte aucune donnée personnelle et ne contient ni publicité, ni mesure d’audience, ni pistage.",
+ s:[["Ce qui reste sur votre appareil",["Vos réglages : langue, art sacré, mouvement, calendrier, discipline du jeûne et choix des rappels.","Les réglages du missel.","Votre progression dans le chapelet, les chapelets particuliers, les neuvaines et les parcours.","Les packs hors ligne que vous choisissez de télécharger : ce sont les textes et images de l’application, pas des données sur vous."],"Ils sont conservés dans le stockage de votre navigateur, sur cet appareil. Ils ne nous sont jamais envoyés, ni à personne. Effacer les données du site de l’application, ou la désinstaller, les supprime."],
+ ["Fichiers de sauvegarde",null,"Si vous touchez « Enregistrer une sauvegarde » dans les réglages, l’application écrit vos réglages et votre progression dans un fichier sur votre appareil. Le fichier ne va que là où vous le placez."],
+ ["Localisation",null,"L’atlas ne demande votre position que lorsque vous touchez « Près de moi », pour centrer la carte. Elle est utilisée sur l’appareil, à ce moment-là, et n’est ni conservée ni envoyée. Vous pouvez aussi saisir un lieu."],
+ ["Réseau",null,"L’application charge ses propres fichiers depuis sa propre adresse. Elle n’envoie aucune requête à des tiers. Les liens vers les sources (missels, Wikimedia Commons, sites paroissiaux) s’ouvrent dans votre navigateur seulement si vous les touchez ; ces sites ont leurs propres règles."],
+ ["Fichiers d’agenda et rappels",null,"Le fichier d’agenda .ics est créé sur votre appareil à partir du calendrier liturgique. Il ne contient aucune donnée personnelle. Les rappels sont des alertes à l’intérieur de ce fichier, gérées par votre propre agenda."],
+ ["Enfants",null,"L’application ne collecte de données auprès de personne, enfants compris."],
+ ["Modifications",null,"Si cette politique change, la nouvelle version sera publiée dans l’application avec une nouvelle date."],
+ ["Contact",null,"Pour toute question, utilisez l’adresse de contact indiquée sur la fiche de l’application dans la boutique."]]}};
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){const L=C[lang];document.documentElement.lang=lang;document.getElementById("back").setAttribute("aria-label",lang==="fr"?"Retour":"Back");
+ document.getElementById("ttl").innerHTML=`<span class="eyb">${L.eyb}</span><b>${esc(L.t)}</b>`;
+ document.getElementById("body").innerHTML=`<p class="sum">${esc(L.sum)}</p>`+L.s.map(([h,ul,p])=>`<h2>${esc(h)}</h2>${ul?`<ul>${ul.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<p>${esc(p)}</p>`).join("")+`<p><small>${esc(L.upd)}</small></p>`}
+document.getElementById("back").addEventListener("click",()=>window.AO?AO.back():history.back());
+if(window.AO){AO.on(m=>{if(m.type==="settings"&&m.lang&&m.lang!==lang){lang=m.lang;render()}});AO.chrome&&AO.chrome({tabbar:false});AO.ready&&AO.ready({module:"privacy"})}
+render();})();
+</script></body></html>

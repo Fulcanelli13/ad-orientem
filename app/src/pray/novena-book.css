@@ -1,0 +1,35 @@
+/* Novena reader on the ivory page of the Prayer Book (NOVENA_BOOK). Uses the book's own
+   ink, rubric and ornament classes; adds only the Day 1–9 rose window and day navigation. */
+.nv{margin-top:6px}
+.nv-when{text-align:center;font:400 15px/1.35 var(--ao-serif);color:var(--imu);margin:8px 0 0}
+.nv-rose{position:relative;width:188px;height:188px;margin:18px auto 8px}
+.nv-rose:before{content:"";position:absolute;inset:22px;border-radius:50%;border:1px solid var(--rule)}
+.nv-p{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:grid;place-items:center;
+  font:600 15px var(--ao-corm);color:var(--rub);background:#f6efe0;border:1px solid rgba(163,54,42,.35);cursor:pointer}
+.nv-p.done{background:rgba(163,54,42,.12)}
+.nv-p.on{background:var(--rub);color:#fbf3e3;border-color:var(--rub);box-shadow:0 0 0 4px rgba(163,54,42,.15)}
+.nv-p:focus-visible,.nv-la:focus-visible,.nv-nav button:focus-visible{outline:2px solid var(--rub);outline-offset:2px}
+.nv-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;line-height:1;color:var(--rub)}
+.nv-c small{display:block;font:600 10px var(--ao-cap);letter-spacing:1.6px;color:var(--imu)}
+.nv-c b{display:block;font:500 30px var(--ao-corm);margin:2px 0}
+.nv-day{text-align:center;margin-top:12px;scroll-margin-top:120px}
+.nv-guide{font:italic 400 16px/1.45 var(--ao-serif);color:#4d4030;margin:6px 0 0}
+.nv-b .tx{cursor:default}
+.nv-la{display:block;margin:6px auto 0;min-height:44px;padding:0 16px;font:600 10px var(--ao-cap);letter-spacing:1.8px;color:var(--imu);border-radius:999px;background:none;border:0;cursor:pointer}
+.nv-la[aria-pressed=true]{color:var(--rub)}
+.nv-nav{display:flex;gap:10px;margin:22px 0 6px}
+.nv-nav button{flex:1;min-height:48px;border-radius:14px;border:1px solid rgba(163,54,42,.35);background:#f6efe0;font:500 17px var(--ao-corm);color:var(--rub);cursor:pointer}
+.nv-nav button:disabled{opacity:.35;cursor:default}
+.nv-src{margin-top:14px;font:400 15px/1.4 var(--ao-serif);color:#4d4030}
+.nv-src summary{min-height:44px;display:flex;align-items:center;justify-content:center;font:600 10px var(--ao-cap);letter-spacing:2px;color:var(--rub);cursor:pointer}
+.nv-src a{display:inline-block;padding:12px 0;color:var(--rub)}
+.nv-fine{font:italic 13px/1.35 var(--ao-serif);color:var(--imu2)}
+/* multi-stage devotions (journey-book.js) */
+.jb-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px 0 6px}
+.jb-s{width:44px;height:44px;display:grid;place-items:center;padding:0;text-align:center;line-height:1;border-radius:50%;border:1px solid rgba(163,54,42,.35);background:none;font:500 18px var(--ao-corm);color:var(--rub);cursor:pointer}
+.jb-s.done{background:rgba(163,54,42,.12)}
+.jb-s.on{background:var(--rub);color:#fbf3e3;border-color:var(--rub)}
+.jb-s:focus-visible{outline:2px solid var(--rub);outline-offset:2px}
+.jb-h{font:500 24px/1.15 var(--ao-corm);margin:6px 0 0;color:inherit}
+.jb-g{text-align:left;margin:12px 0}
+.jb .open-mod{margin:10px 0}

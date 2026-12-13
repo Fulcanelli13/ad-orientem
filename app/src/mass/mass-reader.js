@@ -1,0 +1,534 @@
+/* Ad Orientem · the whole-Mass reader (Pillar 4).
+   One engine for Low and Sung Mass, LIVE (card by card) and Missal (continuous), with the
+   Requiem applied from the repo's own conditions. Texts: src/mass/mass-ordinary.data.js
+   (repo reader-text-low / reader-text-sung, French ordinary by cue) and the day's propers
+   in src/mass/propers/<date>.json, produced by the repo's DayResolver and proper composers
+   (injectDayPropers below only places them). Postures and gestures come from the repo's
+   cue-anchored events, with its approved icons. Nothing here writes liturgical text. */
+import {MASS_ORDINARY as O} from "./mass-ordinary.data.js";
+import {LIVE_CARDS} from "./schola.data.js";
+import {CARD_TITLES_FR} from "./schola.titles-fr.js";
+import {KYRIALE as KY} from "./kyriale.data.js";
+import {createOfflineChantEngraver} from "./reader-chant-engraver.js";
+import {MASS_EXTRAS as X} from "./mass-extras.data.js";
+import {CANON_PROPERS as CP} from "./canon-propers.data.js";
+
+const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
+const FORM_OF={low:"LOW",cantata:"SUNG",sung:"SUNG",solemn:"SUNG",LOW:"LOW",SUNG:"SUNG"};
+const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form==="solemn",mode:Q.mode==="missal"?"missal":"live",
+  date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
+  view:"both",dialogue:false,rubrics:true,incense:Q.incense==="1",sing:"responses",face:"stacked",
+  asp:Q.asp!=="0",leo:Q.leo!=="0",abs:Q.abs==="1",body:Q.body==="1",proc:Q.proc==="1",th:Q.th==="full"?"full":"brief",
+  sch:null,pin:false,dock:Q.dock!=="0",dockH:null,size:"m",omit:"mark",serve:false,shown:new Set(),print:Q.print==="1",panel:Q.panel||null,votive:Q.votive||null,pr:{view:Q.view||"both",face:Q.face||"side",paper:["a5","book"].includes(Q.paper)?Q.paper:"a4"},
+  sel:{KYRIE:Q.ky||null,GLORIA:Q.gl||null,SANCTUS_BENEDICTUS:Q.sa||null,AGNUS_DEI:Q.ag||null,CREDO:Q.cr||null}};
+/* Settings → Mass reader defaults (src/settings/settings-ui.js · localStorage ao.mass.defaults); URL params win. */
+try{const d=JSON.parse(localStorage.getItem("ao.mass.defaults")||"{}");
+  if(!Q.mode&&d.mode)S.mode=d.mode==="missal"?"missal":"live";if(!Q.form&&d.form)S.form=d.form==="LOW"?"LOW":"SUNG";
+  if(d.view)S.view=d.view;if(!Q.dock&&typeof d.dock==="boolean")S.dock=d.dock}catch(e){}
+try{Object.assign(S,JSON.parse(sessionStorage.getItem("ao.mass.prefs")||"{}"),{lang:S.lang})}catch(e){}
+const savePrefs=()=>{try{sessionStorage.setItem("ao.mass.prefs",JSON.stringify({view:S.view,dialogue:S.dialogue,rubrics:S.rubrics,sing:S.sing,face:S.face,dock:S.dock,size:S.size,omit:S.omit,serve:S.serve}))}catch(e){}};
+if(S.print){S.mode="missal";if(Q.view)S.view=Q.view;if(Q.face)S.face=Q.face}
+const T=(en,fr)=>S.lang==="fr"?fr:en;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+const br=v=>esc(v).replace(/\n/g,"<br>");
+let INDEX=null,P=null,SEQ=[],CARDS=[];
+
+/* ---------- labels (interface only) ---------- */
+const POSTURE={STAND:["Stand","Debout"],SIT:["Sit","Assis"],KNEEL:["Kneel","À genoux"]};
+const GTYPE={SIGN_OF_CROSS:["Sign of the Cross","Signe de croix"],HEAD_BOW:["Bow the head","Inclinez la tête"],BOW:["Bow","Inclinez-vous"],BREAST_STRIKE:["Strike the breast","Frappez-vous la poitrine"],
+  GOSPEL_CROSSES:["Small crosses: forehead, lips, breast","Petites croix : front, lèvres, poitrine"],GENUFLECT:["Genuflect","Génuflexion"],RISE:["Rise","Levez-vous"],PROFOUND_BOW:["Profound bow","Inclinaison profonde"]};
+const PART={"Mass of the Catechumens":["Mass of the Catechumens","Messe des catéchumènes"],"Mass of the Faithful":["Mass of the Faithful","Messe des fidèles"],
+  "Preparatory Rites":["Preparatory rites","Rites préparatoires"],"Canon":["The Canon","Le Canon"],"Communion Rite":["Communion rite","Rite de la communion"],"Conclusion":["Conclusion","Conclusion"],
+  "Asperges":["Before the principal Sunday Mass","Avant la grand-messe du dimanche"],"After Low Mass":["After Low Mass","Après la messe basse"],"Absolution":["Absolution at the catafalque","Absoute au catafalque"],"After Mass":["After Mass","Après la messe"]};
+const partL=p=>PART[p]?T(...PART[p]):p;
+const SLOT_L={INTROIT:["Introit","Introït"],COLLECT_SET:["Collect","Collecte"],EPISTLE_OR_LESSON:["Epistle","Épître"],GRADUAL:["Gradual","Graduel"],ALLELUIA_TRACT_SEQUENCE:["Alleluia · Tract · Sequence","Alléluia · Trait · Séquence"],
+  GOSPEL:["Gospel","Évangile"],OFFERTORY:["Offertory","Offertoire"],SECRET_SET:["Secret","Secrète"],PREFACE:["Preface","Préface"],COMMUNION:["Communion","Communion"],POSTCOMMUNION_SET:["Postcommunion","Postcommunion"]};
+
+/* ---------- day propers ---------- */
+async function loadDay(){
+  INDEX=INDEX||await fetch("src/mass/propers/index.json").then(r=>r.json());
+  const ds=INDEX.dates;
+  if(Q.req==="1"&&!S.reqDone){S.reqDone=1;const r=ds.filter(d=>d.requiem);const cur=ds.find(d=>d.date===S.date);if(r.length&&!(cur&&cur.requiem))S.date=(r.find(d=>d.date>=(S.date||""))||r[r.length-1]).date}
+  if(!S.date||!ds.find(d=>d.date===S.date)){const want=S.date;S.date=(ds.find(d=>d.date>=(want||""))||ds[ds.length-1]).date;S.outOfRange=!!want&&want!==S.date?want:null}
+  const e=ds.find(d=>d.date===S.date);
+  if(e.status!=="READY"){P=null;return e}
+  const k=S.fi!=null&&e.files[S.fi]?S.fi:e.defaultIndex;S.fi=k;
+  P=await fetch("src/mass/propers/"+e.files[k].file).then(r=>r.json());
+  DAY=P;VOT=null;
+  if(S.votive){const v=await votiveFor(S.votive);if(v&&v.ok){VOT=v;P={...v.data,rank:DAY.rank,commemorations:[],showGloria:v.gloria,showCredo:false,preface:null}}else{VOT=v;}}
+  return e;
+}
+/* ---------- v1.2: votive Masses (IV class, RG 387–389) ----------
+   Catalogue, paths and the seasonal path rule are the repo's (ARCH-RUBRICAL-2.1); texts are built by
+   tools/build_votive_data.mjs through the same reader pipeline as the days. */
+let DAY=null,VOT=null,VIDX=null;
+const loadVIdx=()=>VIDX?Promise.resolve(VIDX):fetch("src/mass/votives/index.json").then(r=>r.json()).then(j=>(VIDX=j));
+function votiveSeason(){const d=S.date,md=d.slice(5),m=+d.slice(5,7),t=Date.parse(d+"T00:00:00Z"),off=Math.round((t-easterOf(+d.slice(0,4)))/864e5),sp=String(DAY?.sourcePath||"");
+  if(/Tempora\/Adv/.test(sp))return "advent";if(off>=0&&off<=55)return "paschal";if(md>="12-25"||m===1||md<="02-02")return "christmas";
+  if(/Tempora\/(Quad|Sept|Sexa|Quinq)/.test(sp)||(m>=2&&m<=4))return "lent";return "ordinary"}
+function votiveCoverage(d){const ok=L=>Object.values(d.slots).every(x=>x.status[L]==="READY"||x.status[L]==="NOT_APPLICABLE");return {en:ok("en"),fr:ok("fr")}}
+function votiveRule(id){const sat=new Date(S.date+"T12:00:00Z").getUTCDay()===6,cls4=DAY?.rank==="IV class";
+  if(!cls4)return {ok:false,why:T(`A votive Mass IV class may be celebrated only on a IV-class day. Today is ${DAY?.rank||"unresolved"} (RG 387–389).`,`Une messe votive de IVe classe ne peut être célébrée qu’un jour de IVe classe. Aujourd’hui : ${(DAY?.rank||"non résolu").replace("class","classe")} (RG 387–389).`)};
+  if(id==="saturday_bvm"&&!sat)return {ok:false,why:T("Saturday Mass of Our Lady requires Saturday.","La Messe de Notre-Dame du samedi requiert un samedi.")};
+  return {ok:true,gloria:id==="angels"||(id==="saturday_bvm"&&sat)}}
+async function votiveFor(id){const I=await loadVIdx();const v=I.votives.find(x=>x.id===id);if(!v)return null;
+  const f=v.files[votiveSeason()]||v.files.ordinary||Object.values(v.files)[0];const data=await fetch("src/mass/votives/"+f).then(r=>r.json());
+  const cov=votiveCoverage(data),rule=votiveRule(id);
+  return {id,v,data,cov,ok:rule.ok&&cov.en,why:rule.ok?(cov.en?null:T("The English text of this Mass is not in the sources yet.","Le texte anglais de cette messe n’est pas encore dans les sources.")):rule.why,gloria:!!rule.gloria}}
+
+/* ---------- the sequence: ordinary + injected propers + requiem + gloria/credo ---------- */
+function injectDayPropers(block){
+  const s=P?.slots?.[block.slot];
+  const lab=T(...SLOT_L[block.slot]);
+  if(!s)return [{rub:T(`${lab}: not available for this day.`,`${lab} : indisponible pour ce jour.`),c:block.id+".NA",missing:true}];
+  if(s.status.en==="NOT_APPLICABLE")return null;
+  const st=s.status[S.lang]==="READY"?S.lang:(s.status.en==="READY"?"en":null);
+  if(!st)return [{rub:T(`${lab}: the source does not give this text for this day yet.`,`${lab} : la source ne donne pas encore ce texte pour ce jour.`),c:block.id+".NA",missing:true}];
+  const rows=(s.paras[S.form]||[]).map(p=>({c:p.id,la:p.la,v:p[st]||null,vLang:st,k:p.kind==="RESPONSE"?(S.form==="LOW"?"MINISTER_RESPONSE":"USER_RESPONSE"):(p.speaker==="PRIEST"?"PUBLIC_TEXT":"PUBLIC_TEXT"),proper:block.slot}));
+  if(st!==S.lang)rows.unshift({note:T("","Pas de traduction française de cette pièce dans la source : l’anglais est donné."),c:block.id+".FB"});
+  if(block.slot==="PREFACE"&&P.preface&&P.preface.status!=="MATCH"){
+    const pr=P.preface;
+    rows.unshift({note:pr.status==="SOURCE_CONFLICT"?T(`Rubric check: the 1960 rubrics (${pr.clause}) call for the Preface ${pr.expected==="TRINITATE"?"of the Holy Trinity":pr.expected}; the source returns ${pr.actual==="COMMUNIS"?"the Common Preface":pr.actual}. Shown as returned; follow your Ordo.`,
+      `Contrôle des rubriques : les rubriques de 1960 (${pr.clause}) prévoient la préface ${pr.expected==="TRINITATE"?"de la Sainte Trinité":pr.expected} ; la source donne ${pr.actual==="COMMUNIS"?"la préface commune":pr.actual}. Affichée telle quelle ; suivez votre Ordo.`)
+      :T("This Preface has not yet been checked against the 1960 rubrics.","Cette préface n’a pas encore été vérifiée au regard des rubriques de 1960."),c:"PREF.NOTE",warn:true});
+  }
+  return rows;
+}
+/* ---------- rites before and after Mass (repo payloads via tools/build_mass_extras.mjs) ---------- */
+const isSunday=()=>new Date(S.date+"T12:00:00Z").getUTCDay()===0;
+const aspEligible=()=>S.form==="SUNG"&&P&&!P.isRequiem&&isSunday();
+const KIND={TEXT:"PUBLIC_TEXT",VERSICLE:"PUBLIC_TEXT",RESPONSE:"USER_RESPONSE"};
+function aspergesSeq(){
+  const ctx=X.asperges.seasonByIndexedSunday[S.date]||{paschaltide:false,omitGloriaPatri:false};
+  const f=ctx.paschaltide?"PASCHAL":ctx.omitGloriaPatri?"PASSIONTIDE":"ORDINARY",B=X.asperges.built[f];
+  return B.cards.map(c=>({b:{id:"X.ASP."+c.id,extra:"asp",part:"Asperges",section:"X.ASP",title:c.title,titleT:T(c.title,c.titleFr||c.title),latinTitle:/^(Asperges|Vidi)/.test(c.title),sung:c.id==="ASP-R02",posture:c.posture==="STAND"?"STAND":null},
+    units:[...(c.guide?[{c:c.id+".G",rub:T(c.guide,c.guideFr||c.guide)}]:[]),...c.paragraphs.map(p=>p.kind==="RUBRIC"?{c:p.id,rub:T(p.english,p.french)}:
+      {c:p.id,la:p.latin+(p.response&&p.kind==="TEXT"?"\n℟. "+p.response:""),v:(S.lang==="fr"?p.french:p.english)+(p.kind==="TEXT"&&p.response?"\n℟. "+(S.lang==="fr"?p.responseFrench:p.responseEnglish):""),vLang:S.lang,k:KIND[p.kind]||"PUBLIC_TEXT"})]}));
+}
+function leonineSeq(){
+  const L=X.leonine;
+  return [{b:{id:"X.LEO",extra:"leo",part:"After Low Mass",section:"X.LEO",title:"Leonine Prayers",titleT:T("Leonine Prayers","Prières léonines"),posture:"KNEEL"},
+    units:[{c:"X.LEO.N",note:T("Said after Low Mass, kneeling, by priest and people. Optional; omitted where another rite follows.","Dites après la messe basse, à genoux, par le prêtre et les fidèles. Facultatives ; omises lorsqu’un autre rite suit.")},
+      ...L.sections.flatMap((sec,i)=>[{c:"X.LEO."+i+".H",head:T(sec.label.en,sec.label.fr)},...sec.la.map((la,k)=>({c:"X.LEO."+i+"."+k,la,v:(S.lang==="fr"?sec.fr:sec.en)[k]??null,vLang:S.lang,k:"PUBLIC_TEXT"}))])]}];
+}
+const ABS_FR={"At the Bier or Catafalque":"Au catafalque","Kyrie · Pater noster · Versicles":"Kyrie · Pater noster · Versets"};
+function absolutionSeq(){
+  const V=X.absolution.variants[(S.body?"1":"0")+(S.proc?"1":"0")];
+  return V.cards.map(c=>({b:{id:"X.ABS."+c.id,extra:"abs",part:"Absolution",section:"X.ABS",title:c.title,titleT:S.lang==="fr"&&ABS_FR[c.title]?ABS_FR[c.title]:c.title,latinTitle:!ABS_FR[c.title],sung:c.id==="ABS-R03"||c.id==="ABS-R05"},
+    units:[{c:c.id+".G",rub:T(c.guide,c.guideFr||c.guide)},
+      ...c.paragraphs.map(p=>p.kind==="RUBRIC"?{c:p.id,rub:T(p.english,p.french)}:
+        {c:p.id,la:p.latin,v:null,laOnly:true,k:p.kind==="RESPONSE"?"USER_RESPONSE":(p.kind==="TEXT"&&p.latin.length>40&&!/^(Pater|In paradisum|Chorus)/.test(p.latin))?"PRIEST_PUBLIC":"PUBLIC_TEXT"})]}));
+}
+function afterSeq(){
+  return [{b:{id:"X.END",extra:"end",part:"After Mass",section:"X.END",title:"After Mass",titleT:T("After Mass","Après la messe")},units:[{c:"X.END.U",end:true}]}];
+}
+/* Proper Communicantes (1962 rubrics): Nativity, Christmas to 1 January; Epiphany, 6 January. The repository's resolver
+   carries no Communicantes text (proper-contracts.js expects a canonPackage the DayResolver does not emit), so the
+   reader says which form is due and shows the common text it has, never a composed substitute. */
+/* v1.2 · proper Communicantes and Hanc igitur (RGMR 501: within the octaves of Christmas, Easter and Pentecost, also in Masses not of the octave).
+   Texts: src/mass/canon-propers.data.js (Divinum Officium, Ordo/Prefationes.txt). */
+function easterOf(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);return Date.UTC(y,Math.floor((h+l-7*m+114)/31)-1,(h+l-7*m+114)%31+1)}
+function canonWindow(){
+  const d=S.date||"";if(!d)return null;const md=d.slice(5),t=Date.parse(d+"T00:00:00Z"),off=Math.round((t-easterOf(+d.slice(0,4)))/864e5);
+  if(md>="12-25"||md==="01-01")return {k:"nat",hanc:false};
+  if(md==="01-06")return {k:"epi",hanc:false};
+  if(off>=-1&&off<=6)return {k:"pasc",hanc:true};
+  if(off===39)return {k:"asc",hanc:false};
+  if(off>=48&&off<=55)return {k:"pent",hanc:true};
+  return null;
+}
+function properCommunicantes(){return null}
+function lastGospelOmitted(){
+  if(P?.sourcePath==="Sancti/12-25m3")return T("No Last Gospel at the third Mass of Christmas (RGMR 510 b).","Pas de dernier Évangile à la troisième messe de Noël (RGMR 510 b).");
+  if(P?.isRequiem&&S.abs)return T("No Last Gospel: the Absolution follows this Mass of the dead (RGMR 510 e).","Pas de dernier Évangile : l’absoute suit cette messe des défunts (RGMR 510 e).");
+  return null;
+}
+function buildSeq(){
+  const req=!!P?.isRequiem,omit=new Set(req?O.requiem.omit:[]);
+  const out=[];
+  for(const b of O.forms[S.form]){
+    const omitted=(b.id==="AO.SM.B016"&&P&&!P.showGloria)||(b.id==="AO.SM.B027"&&P&&!P.showCredo);
+    if(omitted&&!(S.mode==="missal"&&S.omit==="mark"&&!S.print))continue;
+    if(b.id==="AO.SM.B096")continue; // optional sermon: shown as a rubric line in its place below
+    let units;
+    if(b.slot)units=injectDayPropers(b);
+    else units=b.u.filter(u=>!omit.has(u.c)&&(u.la||u.en)).map(u=>{
+      let la=u.la,v=S.lang==="fr"?u.fr:u.en,vLang=S.lang;
+      if(req&&O.requiem.agnus[u.c]){la=O.requiem.agnus[u.c].lat;v=O.requiem.agnus[u.c][S.lang]}
+      if(req&&O.requiem.dismissal[u.c]){la=O.requiem.dismissal[u.c].lat;v=O.requiem.dismissal[u.c][S.lang]}
+      if(!la){return {c:u.c,rub:u.en,rubFb:S.lang==="fr"}}
+      if(!v&&S.lang==="fr"&&u.en){v=u.en;vLang="en"}
+      return {c:u.c,s:u.s,la,v,vLang,k:u.k}});
+    if(!units)continue;
+    const cw=!req&&canonWindow();
+    if(cw&&b.id==="AO.SM.B049"){const pc=CP.communicantes[cw.k];const at=units.findIndex(u=>u.c==="AO.SM.C0157");
+      if(at>=0&&pc){units=units.filter(u=>u.c!=="AO.SM.C0157"&&u.c!=="AO.SM.C0158");units.splice(at,0,{c:"AO.SM.B049.N",rub:T("Proper Communicantes of the day (RGMR 501).","Communicantes propre du jour (RGMR 501).")},{c:"AO.SM.C0157.PROPER",k:"PRIEST_PRIVATE",la:pc.la,v:S.lang==="fr"?pc.fr:pc.en,vLang:S.lang,proper:true})}}
+    if(cw&&cw.hanc&&b.id==="AO.SM.B050"){const H=CP.hancIgitur;units=units.map(u=>u.c!=="AO.SM.C0161"?u:{...u,proper:true,
+      la:u.la.replace("famíliæ tuæ, ","famíliæ tuæ, "+H.la+" "),
+      v:S.lang==="fr"?(u.v||"").replace("de votre famille entière, ","de votre famille entière, "+H.fr+" "):(u.v||"").replace("Thy whole household.","Thy whole household, "+H.en+".")});
+      units.push({c:"AO.SM.B050.N",rub:T("Proper Hanc igitur of the Easter and Pentecost weeks (RGMR 501).","Hanc igitur propre des semaines de Pâques et de la Pentecôte (RGMR 501).")})}
+    if((b.id==="AO.SM.B093"||b.id==="AO.SM.B094"||b.id==="AO.SM.B095")&&lastGospelOmitted()){if(b.id==="AO.SM.B093")out.push({b:{...b,title:T("Last Gospel","Dernier Évangile")},units:[{c:"AO.SM.B093.OMIT",rub:lastGospelOmitted()}]});continue}
+    out.push(omitted?{b,units,omitted:true}:{b,units});
+    if(b.id==="AO.SM.B027"||(b.id==="AO.SM.B026"&&P&&!P.showCredo)){/* sermon place */}
+  }
+  // the optional sermon, in its source position (after the Gospel / Credo)
+  const sermon=O.forms[S.form].find(b=>b.id==="AO.SM.B096");
+  if(sermon){const at=out.findIndex(x=>x.b.id==="AO.SM.B026");if(at>=0)out.splice(at+1,0,{b:sermon,units:[{c:"AO.SM.B096.SYN",rub:T("Sermon (optional).","Sermon (facultatif).")}]})}
+  const pre=aspEligible()&&S.asp?aspergesSeq():[];
+  const post=[...(S.form==="LOW"&&P&&!P.isRequiem&&S.leo?leonineSeq():[]),...(P?.isRequiem&&S.abs?absolutionSeq():[]),...afterSeq()];
+  out.unshift(...pre);out.push(...post);
+  SEQ=out;
+  // cards
+  if(S.form==="SUNG"){
+    const at=new Map(out.map((x,i)=>[x.b.id,i]));
+    CARDS=LIVE_CARDS.map((c,n)=>({n,title:S.lang==="fr"?CARD_TITLES_FR[n]:c.title,part:c.part,items:c.blocks.map(id=>at.get(id)).filter(i=>i!=null)})).filter(c=>c.items.length);
+    const xc=(i0,arr)=>arr.map((x,k)=>({extra:x.b.extra,title:x.b.titleT,part:x.b.part,posture:x.b.posture,items:[i0+k]}));
+    CARDS=[...xc(0,pre),...CARDS,...xc(out.length-post.length,post)];
+    if(!out.find(x=>x.b.id==="AO.SM.B096")||true){const si=at.get("AO.SM.B026");const sermonIdx=out.findIndex(x=>x.b.id==="AO.SM.B096");
+      if(sermonIdx>=0){const k=CARDS.findIndex(c=>c.items.includes(sermonIdx-1));if(k>=0&&!CARDS[k].items.includes(sermonIdx))CARDS[k].items.push(sermonIdx)}}
+    if(P?.isRequiem){const k=at.get("AO.SM.B090");const c=CARDS.find(c=>c.items.includes(k));if(c&&/Ite/.test(c.title))c.title=c.title.replace(/Ite,? missa est/,"Requiescant in pace")}
+  }else{
+    CARDS=[];let cur=null;
+    out.forEach((x,i)=>{if(!cur||cur.section!==x.b.section||x.b.extra){cur={section:x.b.section,part:x.b.part,title:x.b.titleT||x.b.title,extra:x.b.extra,posture:x.b.posture,items:[]};CARDS.push(cur)}cur.items.push(i)});
+  }
+  if(S.i>=CARDS.length)S.i=CARDS.length-1;
+}
+
+/* ---------- postures and gestures (cue-anchored, from the repo) ---------- */
+function postureApplies(p){
+  const c=p.cond||"";
+  if(/^NEVER_/.test(c))return false;
+  if(/INCENSE/.test(c)&&!S.incense)return false;
+  if(/CREDO_APPOINTED/.test(c)&&P&&!P.showCredo)return false;
+  if(/GLORIA_APPOINTED/.test(c)&&P&&!P.showGloria)return false;
+  if(/SERMON_INCLUDED/.test(c))return false;
+  return true;
+}
+const local=p=>/LOCAL_PROFILE|SEDILIA/.test(p.cond||"");
+function postureMap(){
+  const m=new Map();
+  for(const p of O.postures[S.form].filter(postureApplies).sort((a,b)=>a.sort-b.sort)){
+    const key=p.cue||("AO.SM.B"+String(Math.floor(p.sort)).padStart(3,"0"));
+    (m.get(key)||m.set(key,[]).get(key)).push(p);
+  }
+  return m;
+}
+const gestMap=()=>{const m=new Map(),req=!!P?.isRequiem;for(const g of O.gestures[S.form]){if(req&&O.requiem.noBreastStrike.includes(g.cue)&&g.type==="BREAST_STRIKE")continue;(m.get(g.cue)||m.set(g.cue,[]).get(g.cue)).push(g)}return m};
+function postureAtCard(n){
+  // Posture events carry their own source order on the block scale (e.g. 1.1 = within block 1).
+  // The posture in effect as a card begins is the latest applicable event up to its first block.
+  if(CARDS[n].extra)return CARDS[n].posture?{posture:CARDS[n].posture,cond:"",note:""}:null;
+  const first=CARDS[n].items.map(i=>SEQ[i].b.id).find(id=>id!=="AO.SM.B096"&&!id.startsWith("X."));
+  if(!first)return null;
+  const at=parseInt(first.slice(-3),10)+0.3;
+  let cur=null;
+  for(const p of O.postures[S.form].filter(postureApplies).sort((a,b)=>a.sort-b.sort))if(!local(p)&&p.sort<=at)cur=p;
+  return cur;
+}
+const postureChip=(p,{inline=false}={})=>{const l=POSTURE[p.posture];const ic=O.postureIcons[p.posture];
+  return `<span class="mr-pos${local(p)?" loc":""}${inline?" il":""}" title="${esc(p.note||"")}">${ic?`<img src="${esc(ic)}" alt="" width="22" height="22">`:""}<b>${esc(l?T(...l):p.posture)}</b>${local(p)?`<small>${T("local custom","coutume locale")}</small>`:""}</span>`};
+const gestureChip=g=>{const l=g.type&&GTYPE[g.type]?T(...GTYPE[g.type]):g.label;
+  return `<div class="mr-g">${g.icon?`<img src="${esc(g.icon.src)}" alt="" width="24" height="24">`:`<i aria-hidden="true">✠</i>`}<span>${esc(l)}${g.trigger?` <em lang="la">· ${esc(g.trigger)}</em>`:""}</span></div>`};
+
+/* ---------- Schola: the chosen Kyriale setting and its notation status (repo) ---------- */
+const ORD_BLOCK={"AO.SM.B015":"KYRIE","AO.SM.B016":"GLORIA","AO.SM.B027":"CREDO","AO.SM.B046":"SANCTUS_BENEDICTUS","AO.SM.B068":"AGNUS_DEI"};
+const MVL={KYRIE:"Kyrie",GLORIA:"Gloria",CREDO:"Credo",SANCTUS_BENEDICTUS:"Sanctus",AGNUS_DEI:"Agnus Dei"};
+function chantChip(blockId){
+  if(S.form!=="SUNG")return "";
+  if(blockId==="AO.SM.B090"&&!P?.isRequiem&&S.sel.KYRIE==="MASS_08"){const a=KY.approved[0];
+    return `<div class="mr-chant ok"><span><b>Ite, missa est · VIII</b><small>${T("Approved notation","Notation approuvée")}</small></span><button data-a="nota" data-v="approved">${T("Notation","Notation")}</button></div>`}
+  const mv=ORD_BLOCK[blockId];if(!mv)return "";
+  if(P?.isRequiem)return `<div class="mr-chant"><span><b>${MVL[mv]} · Missa pro defunctis</b><small>${T("Text only · no notation in the repo","Texte seul · pas de notation dans le dépôt")}</small></span></div>`;
+  const id=S.sel[mv];
+  if(!id)return `<div class="mr-chant"><span><b>${MVL[mv]}</b><small>${T("Setting not chosen · choose it on the Mass door","Mise en musique non choisie · à choisir sur la porte de la messe")}</small></span></div>`;
+  const m=mv==="CREDO"?KY.credos.find(c=>c.id===id):KY.masses.find(x=>x.id===id);const r=KY.research[mv+":"+id];
+  return `<div class="mr-chant${r?" rs":""}"><span><b>${MVL[mv]} · ${esc(m?(mv==="CREDO"?m.title:("Mass "+m.roman)):id)}</b><small>${r?T("Research transcription · not approved","Transcription de recherche · non approuvée"):T("Text only · notation not encoded","Texte seul · notation non encodée")}</small></span>${r?`<button data-a="nota" data-v="${esc(mv+":"+id)}">${T("Notation","Notation")}</button>`:""}</div>`;
+}
+/* Proper chant: research notation for the day (tools/build_proper_scores.mjs) + registerProperScores() for more. */
+let PS=null;const PS_EXTRA={};
+const loadPS=()=>PS?Promise.resolve(PS):fetch("src/mass/proper-scores.json").then(r=>r.json()).then(j=>(PS=j)).catch(()=>(PS={days:{},label:{en:"",fr:""}}));
+window.AO_MASS=Object.assign(window.AO_MASS||{},{registerProperScores(map){for(const [d,m] of Object.entries(map||{}))for(const [fi,slots] of Object.entries(m))for(const [slot,arr] of Object.entries(slots)){
+  for(const sc of [].concat(arr)){if(!sc||!sc.gabc||!sc.sourceUrl)continue;((PS_EXTRA[d]??={})[fi]??={})[slot]=[...(PS_EXTRA[d][fi][slot]||[]),{...sc,status:"RESEARCH_TRANSCRIPTION_NOT_FACSIMILE_APPROVED",registered:true}]}}
+  render();return true},injectDayPropers:dayPayload=>{if(dayPayload?.slots){P=dayPayload;render();return true}return false}});
+const properScores=slot=>{const fi=String(S.fi??0);return [...(PS?.days?.[S.date]?.[fi]?.[slot]||[]),...(PS_EXTRA[S.date]?.[fi]?.[slot]||[])]};
+const PS_KEY=(slot,i)=>"P:"+slot+":"+i;
+function properChip(slot){
+  if(!slot||S.form!=="SUNG"||!PS)return "";
+  const sc=properScores(slot);if(!sc.length)return "";
+  return sc.map((r,i)=>`<div class="mr-chant rs"><span><b lang="la">${esc(r.incipit)}</b><small>${T("Research transcription · not facsimile-approved","Transcription de recherche · non validée sur fac-similé")}</small></span><button data-a="nota" data-v="${esc(PS_KEY(slot,i))}">${T("Notation","Notation")}</button></div>`).join("");
+}
+const scoreByKey=key=>{if(key==="approved")return KY.approved[0];if(key.startsWith("P:")){const [,slot,i]=key.split(":");const r=properScores(slot)[+i];return r&&{...r,title:r.incipit+" · "+r.role.charAt(0)+r.role.slice(1).toLowerCase(),witness:`${r.witness}${r.page?", p. "+r.page:""} · GregoBase ${r.gregobaseId}${r.transcriber?" · "+r.transcriber:""}`}}return KY.research[key]};
+let eng=null;
+function notaSheet(key){
+  const r=scoreByKey(key);if(!r)return;
+  openSheet(`<h2>${esc(key==="approved"?"Ite, missa est · VIII":r.title)}</h2>
+   <p class="mr-note${key==="approved"?"":" warn"}">${key==="approved"?T("Approved: user and musical source reviewed (repo reader-inline-chant-approved).","Approuvée : relue par l’utilisateur et sur la source musicale (dépôt, reader-inline-chant-approved)."):T("RESEARCH TRANSCRIPTION · NOT FACSIMILE-APPROVED. No Schola dock approval exists in the repository for this score.","TRANSCRIPTION DE RECHERCHE · NON VALIDÉE SUR FAC-SIMILÉ. Aucune approbation de la schola n’existe dans le dépôt pour cette partition.")}</p>
+   <div class="mr-staff" id="staff"><p class="mr-note">${T("Engraving…","Gravure…")}</p></div>
+   <p class="mr-foot">${esc(r.witness||"")} ${r.sourceUrl?`· <a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener">GregoBase</a>`:""}</p>`);
+  eng?.destroy?.();eng=createOfflineChantEngraver({viewport:$("#staff")});
+  eng.engrave(r.gabc).then(ok=>{if(ok)eng.observe?.();else $("#staff").innerHTML=`<p class="mr-note">${T("Notation unavailable offline","Notation indisponible hors ligne")}</p>`}).catch(()=>{$("#staff").innerHTML=`<p class="mr-note">${T("Notation unavailable offline","Notation indisponible hors ligne")}</p>`});
+}
+
+/* ---------- rendering ---------- */
+let fbShown=false;
+function unitHTML(u,pm,gm){
+  let h="";
+  const ps=pm.get(u.c);if(ps&&S.mode==="missal")h+=ps.map(p=>postureChip(p,{inline:true})).join("");
+  const gs=gm.get(u.c);if(gs)h+=gs.map(gestureChip).join("");
+  const act=O.actions[S.form][u.c];
+  if(act&&S.rubrics&&S.mode==="missal")h+=`<p class="mr-act" lang="en">${esc(act)}</p>`;
+  if(u.note)return h+(u.note?`<p class="mr-note${u.warn?" warn":""}">${esc(u.note)}</p>`:"");
+  if(u.head)return h+`<h4 class="mr-sub">${esc(u.head)}</h4>`;
+  if(u.end)return h+endHTML();
+  if(!u.rub&&u.la&&/^\[[^\]]+\]$/.test(u.la.trim())){const t=S.lang==="fr"&&u.v?u.v:u.la;return h+`<p class="mr-act"${S.lang==="fr"&&u.v?"":' lang="en"'}>${esc(t.replace(/^\[|\]$/g,""))}</p>`}
+  if(u.rub){const fb=u.rubFb&&!u.missing;return h+`<p class="mr-rub${u.missing?" miss":""}"${fb?' lang="en"':""}>${esc(u.rub)}</p>`}
+  const serving=S.serve&&S.form==="LOW";
+  const mine=serving&&(u.k==="MINISTER_RESPONSE"||/^M\.\s/.test(u.la||""));
+  const resp=mine||(u.k==="USER_RESPONSE"&&!(S.form==="SUNG"&&S.sing==="listen"))||(u.k==="MINISTER_RESPONSE"&&S.dialogue&&O.responses.LOW.find(r=>r.cue===u.c&&r.dialogue));
+  const srv=u.k==="MINISTER_RESPONSE"&&!resp;
+  const cue=serving&&!mine&&/^S\.\s/.test(u.la||"");
+  const quiet=u.k==="PRIEST_PRIVATE";
+  const cls=["mr-u",resp?"resp":"",srv?"srv":"",quiet?"quiet":"",u.proper?"prop":"",cue?"cue":""].join(" ");
+  const pr=u.k==="PRIEST_PUBLIC";
+  const tag=pr?`<span class="mr-who s">${T("THE PRIEST","LE PRÊTRE")}</span>`:mine?`<span class="mr-who">${T("YOU · SERVER","VOUS · SERVANT")}</span>`:resp?`<span class="mr-who">${S.form==="LOW"&&!u.laOnly?T("YOU","VOUS"):T("ALL","TOUS")}</span>`:srv?`<span class="mr-who s">${T("SERVER","SERVANT")}</span>`:quiet?`<span class="mr-who q">${T("QUIETLY","À VOIX BASSE")}</span>`:"";
+  const la=(S.view!=="vern"||!u.v)&&u.la?`<p class="la" lang="la">${br(u.la)}</p>`:"";
+  const v=S.view!=="la"&&u.v?`<p class="vn" lang="${u.vLang}">${br(u.v)}</p>`:"";
+  const side=S.face==="side"&&la&&v;
+  return h+`<div class="${cls}${side?" side":""}" data-cue="${esc(u.c)}">${tag}${side?`<div class="mr-face">${la}${v}</div>`:la+v}</div>`;
+}
+function blockHTML(x,pm,gm,{head=true}={}){
+  if(x.omitted&&!S.shown.has(x.b.id))return `<section class="mr-blk mr-omit"><h3 class="mr-bh"><s lang="la">${esc(x.b.title)}</s></h3><p class="mr-rub">${T("Not said today","Omis aujourd’hui")} · ${esc(P?.rank||"")}</p><button class="mr-link" data-a="showOmit" data-v="${x.b.id}">${T("Show it anyway","Afficher quand même")} ›</button></section>`;
+  if(x.omitted)return `<section class="mr-omit-open"><p class="mr-note">${T("Not said today · shown on request","Omis aujourd’hui · affiché à la demande")} <button class="mr-link" data-a="hideOmit" data-v="${x.b.id}">${T("Hide","Masquer")}</button></p>${blockHTML({...x,omitted:false},pm,gm,{head})}</section>`;
+  let h="";
+  const bp=pm.get(x.b.id);if(bp&&S.mode==="missal")h+=bp.map(p=>postureChip(p,{inline:true})).join("");
+  const title=P?.isRequiem&&x.b.id==="AO.SM.B090"?O.requiem.dismissal["AO.SM.C0259"].lat.replace(/^℣\.\s*/,"").replace(/\.$/,""):x.b.title;
+  if(head&&!x.b.extra)h+=`<h3 class="mr-bh">${x.b.slot?esc(T(...SLOT_L[x.b.slot]))+" · ":""}<span lang="la">${esc(title)}</span></h3>`;
+  else if(head&&x.b.extra&&S.mode==="missal")h+=`<h3 class="mr-bh">${x.b.latinTitle?`<span lang="la">${esc(x.b.titleT)}</span>`:esc(x.b.titleT)}</h3>`;
+  if(x.b.extra==="abs")h+=`<p class="mr-note">${T("Latin only: the repository gives no approved translation of the Absolution texts.","Latin seul : le dépôt ne donne aucune traduction approuvée des textes de l’absoute.")}</p>`;
+  h+=chantChip(x.b.id)+properChip(x.b.slot);
+  const sing=S.form==="SUNG"&&S.sing==="ordinary"&&ORD_BLOCK[x.b.id];
+  return `<section class="mr-blk${sing?" sing":""}">${sing?`<span class="mr-who">${T("SING WITH THE SCHOLA","CHANTEZ AVEC LA SCHOLA")}</span>`:""}${h}${x.units.map(u=>unitHTML(u,pm,gm)).join("")}</section>`;
+}
+function dayHeader(){
+  if(!P)return `<p class="mr-note warn">${T("No Mass Proper is available for this day from the source.","Aucun propre de la messe n’est disponible pour ce jour dans la source.")}</p>`;
+  const e=INDEX.dates.find(d=>d.date===S.date);
+  const name=S.lang==="fr"&&P.nameFr&&P.nameFr!==P.name?P.nameFr:P.name;
+  const chips=[S.form==="LOW"?T("Low Mass","Messe basse"):S.solemn?T("Solemn Mass","Messe solennelle"):T("Sung Mass","Messe chantée"),P.isRequiem?"Requiem":null,P.showGloria?"Gloria":null,P.showCredo?"Credo":null].filter(Boolean);
+  const vt=VOT&&VOT.ok;const dn=DAY?(S.lang==="fr"&&DAY.nameFr&&DAY.nameFr!==DAY.name?DAY.nameFr:DAY.name):"";
+  return `<div class="mr-day"><small>${esc(fmtDate(S.date))}</small>${vt?`<span class="mr-vk">${T("VOTIVE MASS · IV CLASS","MESSE VOTIVE · IVe CLASSE")}</span>`:""}<b>${esc(name)}</b><span>${vt?esc(T("Instead of: ","Au lieu de : ")+dn)+" · ":esc(P.rank||"")+" · "}${esc(P.color||"")}</span>
+   ${vt?`<p class="mr-note">${T("A just cause (necessity, benefit or devotion) is required; the choice is the celebrant’s (RG 387–389). Follow the Mass your church announces.","Une juste cause (nécessité, utilité ou dévotion) est requise ; le choix revient au célébrant (RG 387–389). Suivez la messe annoncée par votre église.")}${VOT.cov[S.lang]?"":" "+T("","Certaines pièces n’ont pas de traduction française dans la source : l’anglais est donné.")} <button class="mr-link" data-a="votiveOff">${T("Back to the Mass of the day ›","Revenir à la messe du jour ›")}</button></p>`:""}
+   <div class="mr-chips">${chips.map(c=>`<i>${esc(c)}</i>`).join("")}</div>
+   ${e.files.length>1?`<div class="mr-seg mr-fm" role="group" aria-label="${T("Which Mass","Quelle messe")}">${e.files.map((f,k)=>`<button data-a="fi" data-v="${k}" class="${k===S.fi?"on":""}" aria-pressed="${k===S.fi}">${esc(f.label||String(k+1))}</button>`).join("")}</div>`:""}
+   ${S.solemn?`<p class="mr-note">${T("Solemn Mass: the sacred ministers’ parts are not separated in this reader yet; the sung text is shared.","Messe solennelle : les parties des ministres sacrés ne sont pas encore distinguées ici ; le texte chanté est commun.")}</p>`:""}
+   ${S.serve&&S.form==="LOW"?`<div class="mr-serve"><span class="mr-svk">${T("Serving","Vous servez")}</span> · ${T("your responses are marked YOU · SERVER; the priest’s lines stay as cues.","vos réponses portent la mention VOUS · SERVANT ; les paroles du prêtre restent en repère.")}<button class="mr-link" data-a="jump">${T("Lost your place? Go to a part ›","Perdu le fil ? Aller à une partie ›")}</button></div>`:""}
+   <button class="mr-link mr-prep" data-a="folio" data-k="prepare" data-v="brief">${T("Before Mass · preparation prayers","Avant la messe · prières de préparation")} ›</button>
+   ${aspEligible()?`<p class="mr-note">${S.asp?T("Sunday: the Asperges comes first (cards before the Introit). Turn it off in Options if your church omits it.","Dimanche : l’Asperges vient d’abord (avant l’introït). Désactivez-le dans les options si votre église l’omet."):T("Sunday Asperges hidden (Options).","Asperges du dimanche masqué (options).")}</p>`:""}
+   ${S.outOfRange?`<p class="mr-note">${T(`Propers are prepared for ${INDEX.range[0]} to ${INDEX.range[1]}; showing the nearest day.`,`Les propres sont préparés du ${INDEX.range[0]} au ${INDEX.range[1]} ; le jour le plus proche est affiché.`)}</p>`:""}</div>`;
+}
+function endHTML(){
+  const td=X.folio.thanksgiving;
+  return `<div class="mr-end"><p class="mr-note">${T("These are private prayers of thanksgiving, not part of the Mass rite.","Ces prières personnelles d’action de grâces ne font pas partie du rite de la messe.")}</p>
+   <button class="mr-big" data-a="folio" data-k="thanksgiving" data-v="brief"><b>${T("Thanksgiving · brief","Action de grâces · brève")}</b><small>${esc(td.brief.map(x=>T(x.label.en,x.label.fr)).join(" · "))}</small></button>
+   <button class="mr-big" data-a="folio" data-k="thanksgiving" data-v="full"><b>${T("Thanksgiving · full","Action de grâces · complète")}</b><small>${esc(td.full.map(x=>T(x.label.en,x.label.fr)).join(" · "))}</small></button>
+   ${S.form==="LOW"&&P&&!P.isRequiem&&!S.leo?`<button class="mr-link" data-a="opt1" data-k="leo" data-v="true">${T("Show the Leonine Prayers","Afficher les prières léonines")} ›</button>`:""}
+   ${P?.isRequiem&&!S.abs?`<button class="mr-link" data-a="opt1" data-k="abs" data-v="true">${T("Add the Absolution at the catafalque","Ajouter l’absoute au catafalque")} ›</button>`:""}</div>`;
+}
+function fmtDate(iso){return new Date(iso+"T12:00:00Z").toLocaleDateString(S.lang==="fr"?"fr-FR":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).toUpperCase()}
+function render(){
+  document.documentElement.lang=S.lang;
+  $("#back").setAttribute("aria-label",T("Back","Retour"));$("#more").setAttribute("aria-label",T("Reading options","Options de lecture"));
+  $("#ttl").innerHTML=`<span class="eyb">MISSALE ROMANUM · 1962</span><b>${S.mode==="live"?"LIVE":T("Missal","Missel")}</b>`;
+  $("#bar").innerHTML=`<div class="mr-seg" role="group" aria-label="${T("Form","Forme")}"><button data-a="form" data-v="LOW" class="${S.form==="LOW"?"on":""}" aria-pressed="${S.form==="LOW"}">${T("Low","Basse")}</button><button data-a="form" data-v="SUNG" class="${S.form==="SUNG"?"on":""}" aria-pressed="${S.form==="SUNG"}">${T("Sung","Chantée")}</button></div>
+   <div class="mr-seg" role="group" aria-label="${T("Reading","Lecture")}"><button data-a="mode" data-v="live" class="${S.mode==="live"?"on":""}" aria-pressed="${S.mode==="live"}">LIVE</button><button data-a="mode" data-v="missal" class="${S.mode==="missal"?"on":""}" aria-pressed="${S.mode==="missal"}">${T("Missal","Missel")}</button></div>`;
+  root.dataset.size=S.size;
+  if(S.print)return renderPrint();
+  buildSeq();
+  root.dataset.lc=P?.isRequiem?"b":({White:"w",Red:"r",Green:"g",Violet:"v",Purple:"v",Rose:"p",Black:"b",Gold:"w"}[P?.color]||"");
+  const pm=postureMap(),gm=gestMap();
+  const body=$("#body");
+  if(S.mode==="missal"){
+    let h=dayHeader(),lastPart=null;
+    for(const x of SEQ){if(x.b.part!==lastPart){h+=`<h2 class="mr-part">${esc(partL(x.b.part))}</h2>`;lastPart=x.b.part}h+=blockHTML(x,pm,gm)}
+    body.innerHTML=h+footer();$("#nav").innerHTML="";root.classList.add("missal");
+  }else{
+    root.classList.remove("missal");
+    const c=CARDS[S.i],pos=postureAtCard(S.i);
+    body.innerHTML=(S.i===0?dayHeader():"")+`<div class="mr-card"><div class="mr-ch"><span class="eyb">${esc(partL(c.part))}</span><h2>${esc(c.title)}</h2>${pos?postureChip(pos):""}</div>
+      ${c.items.map((i,k)=>blockHTML(SEQ[i],pm,gm,{head:c.items.length>1||!!SEQ[i].b.slot})).join("")}</div>${S.i===CARDS.length-1?footer():""}`;
+    $("#nav").innerHTML=`<button class="ao-icb" data-a="prev" ${S.i===0?"disabled":""} aria-label="${T("Previous","Précédent")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="mr-pg" data-a="jump" aria-label="${T("Go to a part of the Mass","Aller à une partie de la messe")}"><b>${S.i+1}</b> / ${CARDS.length}</button>
+      <button class="ao-icb mr-next" data-a="next" ${S.i===CARDS.length-1?"disabled":""}>${T("NEXT","SUITE")}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>`;
+    body.scrollTop=0;
+  }
+  drawDock();
+  if(window.AO)AO.guard&&AO.guard(S.mode==="live"?{on:true,en:"You are following the Mass live. Leaving closes this view; you can open it again from the Mass door.",fr:"Vous suivez la messe en direct. Quitter ferme cette vue ; vous pourrez la rouvrir depuis la porte de la messe."}:{on:false});
+  try{sessionStorage.setItem("ao.mass.pos",JSON.stringify({date:S.date,form:S.form,i:S.i}))}catch(e){}
+}
+/* ---------- Sung LIVE: the Schola pane (contract #2880: scholaCatchupPinned, REJOIN only when pinned, SOURCE · NOT HEARD) ---------- */
+const dock=$("#dock"),PROPER_SUNG=new Set(["INTROIT","GRADUAL","ALLELUIA_TRACT_SEQUENCE","OFFERTORY","COMMUNION"]);
+let dEng=null,dKey=null;
+function dockModel(ci){
+  const c=CARDS[ci];if(!c)return {units:[],scores:[]};
+  const units=[],scores=[];
+  if(c.n!=null)for(const u of LIVE_CARDS[c.n].p)if(u.k==="SCHOLA_PUBLIC"&&u.la&&!u.ps)units.push(u.la);
+  for(const i of c.items){const x=SEQ[i];
+    if(x.b.slot&&PROPER_SUNG.has(x.b.slot)){x.units.filter(u=>u.la).forEach(u=>units.push(u.la));properScores(x.b.slot).forEach((r,k)=>scores.push(PS_KEY(x.b.slot,k)))}
+    if(x.b.sung)x.units.filter(u=>u.la&&u.k!=="PRIEST_PUBLIC").forEach(u=>units.push(u.la));
+    const mv=ORD_BLOCK[x.b.id];if(mv&&!P?.isRequiem&&S.sel[mv]&&KY.research[mv+":"+S.sel[mv]])scores.push(mv+":"+S.sel[mv]);}
+  return {units:[...new Set(units)],scores:[...new Set(scores)],title:c.title};
+}
+function drawDock(){
+  const on=S.form==="SUNG"&&S.mode==="live"&&S.dock;
+  root.classList.toggle("docked",on);dock.hidden=!on;if(!on){dEng?.destroy?.();dEng=null;dKey=null;return}
+  if(S.sch==null||!S.pin)S.sch=S.i;
+  const m=dockModel(S.sch),sc=m.scores[0]?scoreByKey(m.scores[0]):null;
+  const st=m.units.length||sc?(sc?T("SOURCE · NOT HEARD","SOURCE · NON ENTENDU"):T("EXPECTED","ATTENDU")):T("SILENT","SILENCE");
+  const H=root.clientHeight;if(S.dockCol===undefined)S.dockCol=H<640;if(S.dockH==null)S.dockH=Math.min(390,Math.round(H*(H<700?.3:.34)));S.dockH=Math.max(120,Math.min(Math.round(H*.6),390,S.dockH));
+  const silent=!m.units.length&&!sc&&!S.pin;
+  root.style.setProperty("--dh",(S.dockCol?52:silent?96:S.dockH)+"px");
+  dock.innerHTML=`<div class="dk-split" id="dsplit" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="${T("Resize the Schola pane","Redimensionner le volet de la schola")}" aria-valuenow="${S.dockH}"><i></i></div>
+   <div class="dk-h"><span class="eyb">SCHOLA</span><span class="dk-st" data-role="schola-status" aria-label="${esc(T("Schola music expected; actual singing is not detected","Musique de la schola attendue ; le chant réel n’est pas détecté"))}">${st}</span><span class="dk-at">${esc(m.title||"")}</span>
+    <button class="dk-col" data-a="dcol" aria-expanded="${!S.dockCol}" aria-label="${S.dockCol?T("Show the Schola pane","Afficher le volet de la schola"):T("Collapse the Schola pane","Replier le volet de la schola")}">${S.dockCol?"⌃":"⌄"}</button></div>
+   ${S.pin?`<button class="dk-rejoin" data-a="rejoin" data-schola-rejoin>${T("REJOIN EXPECTED MUSIC","REJOINDRE LA MUSIQUE ATTENDUE")}</button>`:""}
+   <div class="dk-b" ${S.dockCol?"hidden":""}>${sc?`<p class="dk-lab">${esc(sc.title||sc.incipit)} · ${T("RESEARCH TRANSCRIPTION · NOT FACSIMILE-APPROVED","TRANSCRIPTION DE RECHERCHE · NON VALIDÉE SUR FAC-SIMILÉ")}</p>
+     <div class="dk-staff" id="dstaff"><p class="mr-note">${T("Engraving…","Gravure…")}</p></div><p class="dk-src">${esc(sc.witness||"")} · <a href="${esc(sc.sourceUrl)}" target="_blank" rel="noopener">GregoBase</a></p>`
+     :m.units.length?`<p class="dk-lab">${T("NO APPROVED SCORE · TEXT ONLY","AUCUNE PARTITION APPROUVÉE · TEXTE SEUL")}</p>`:`<p class="dk-none">${T("No Schola music is expected at this moment.","Aucun chant de la schola n’est attendu à ce moment.")}</p>`}
+    ${m.units.length?`<div class="dk-lyr">${m.units.map(l=>`<p lang="la">${br(l)}</p>`).join("")}</div>`:""}</div>`;
+  if(sc&&!S.dockCol){const k=m.scores[0];dEng?.destroy?.();dEng=createOfflineChantEngraver({viewport:$("#dstaff")});dKey=k;
+    dEng.engrave(sc.gabc).then(ok=>{if(!ok&&$("#dstaff"))$("#dstaff").innerHTML=`<p class="mr-note">${T("Notation unavailable offline","Notation indisponible hors ligne")}</p>`}).catch(()=>{})}
+  const sp=$("#dsplit");let drag=null;
+  sp.addEventListener("pointerdown",e=>{drag={y:e.clientY,h:S.dockCol?52:S.dockH};sp.setPointerCapture(e.pointerId)});
+  sp.addEventListener("pointermove",e=>{if(!drag)return;const nh=drag.h-(e.clientY-drag.y);if(S.dockCol&&nh>90){S.dockCol=false;S.dockH=nh;drawDock();return}if(!S.dockCol){S.dockH=Math.max(120,Math.min(Math.round(root.clientHeight*.6),390,nh));root.style.setProperty("--dh",S.dockH+"px")}});
+  sp.addEventListener("pointerup",()=>{drag=null});
+  sp.addEventListener("keydown",e=>{if(e.key==="ArrowUp"){S.dockCol=false;S.dockH+=24;drawDock()}else if(e.key==="ArrowDown"){S.dockH-=24;drawDock()}else if(e.key==="Enter"){S.dockCol=!S.dockCol;drawDock()}});
+}
+function footer(){
+  return `<footer class="mr-foot"><p>${T("Ordinary","Ordinaire")}: <code>${esc(S.form==="LOW"?O.sources.low:O.sources.sung)}</code> · ${T("French","Français")}: <code>${esc(O.sources.french)}</code></p>
+   ${P?`<p>${T("Proper","Propre")}: <code>${esc(P.sourcePath)}</code> · ${esc(P.source.resolver)}</p>`:""}
+   <p>${T("Postures and gestures","Postures et gestes")}: ${esc(O.sources.postures)} · ${T("icons","icônes")}: <code>${esc(O.sources.icons)}</code></p>
+   ${P?.isRequiem?`<p>Requiem: ${T("Ritus servandus XIII","Ritus servandus XIII")} · <a href="${esc(O.requiem.source)}" target="_blank" rel="noopener">${T("source","source")}</a></p>`:""}
+   ${S.lang==="fr"?`<p>${"Les rubriques et indications d’action sont données en anglais (source)."}</p>`:""}</footer>`;
+}
+
+/* ---------- sheet: options + jump ---------- */
+const sheet=$("#sheet"),root=$("#mr");
+function openSheet(html,opt={}){window.AO&&AO.inner&&AO.inner(true);sheet.innerHTML=`<div class="mr-sh" role="dialog" aria-modal="true"><div class="grab"></div>${html}${opt.done===false?"":`<button class="mr-done" data-a="close">${T("Done","Terminé")}</button>`}</div>`;sheet.classList.add("on");sheet.setAttribute("aria-hidden","false");eng&&!html.includes('id="staff"')&&(eng.destroy?.(),eng=null);sheet.querySelector("button")?.focus()}
+const closeSheet=()=>{sheet.classList.remove("on");sheet.setAttribute("aria-hidden","true");window.AO&&AO.inner&&AO.inner(false)};
+const RITES=[["candlemas",["Candlemas","Chandeleur"]],["ashes",["Ash Wednesday","Mercredi des Cendres"]],["palms",["Palm Sunday","Rameaux"]],["holythursday",["Holy Thursday","Jeudi saint"]],
+  ["goodfriday",["Good Friday","Vendredi saint"]],["vigil",["Easter Vigil","Vigile pascale"]],["corpus",["Corpus Christi procession","Procession de la Fête-Dieu"]],["rogations",["Rogations","Rogations"]],["absolution",["Absolution for the dead","Absoute"]]];
+function optionsSheet(){
+  const seg=(k,arr)=>`<div class="mr-seg" role="group">${arr.map(([v,l])=>`<button data-a="opt" data-k="${k}" data-v="${v}" class="${String(S[k])===String(v)?"on":""}" aria-pressed="${String(S[k])===String(v)}">${l}</button>`).join("")}</div>`;
+  openSheet(`<h2>${T("Reading options","Options de lecture")}</h2>
+   <div class="mr-row"><span class="eyb">${T("TEXT","TEXTE")}</span>${seg("view",[["both",T("Both","Les deux")],["la","Latin"],["vern",T("English","Français")]])}</div>
+   <div class="mr-row"><span class="eyb">${T("TEXT SIZE","TAILLE DU TEXTE")}</span><div class="mr-seg" role="group">${[["s","A−",T("Smaller text","Texte plus petit")],["m","A",T("Standard text","Texte standard")],["l","A+",T("Larger text","Texte plus grand")]].map(([v,l,al])=>`<button data-a="opt" data-k="size" data-v="${v}" class="${S.size===v?"on":""}" aria-pressed="${S.size===v}" aria-label="${al}">${l}</button>`).join("")}</div></div>
+   ${S.form==="LOW"?`<div class="mr-row"><span class="eyb">${T("RESPONSES","RÉPONSES")}</span><p>${T("At Low Mass the server answers. Turn on the dialogue Mass where your church uses it.","À la messe basse, le servant répond. Activez la messe dialoguée là où votre église la pratique.")}</p>${seg("dialogue",[[false,T("Server","Servant")],[true,T("Dialogue Mass","Messe dialoguée")]])}</div>
+   <div class="mr-row"><span class="eyb">${T("SERVING","SERVIR")}</span><p>${T("Serving this Mass? Your Latin responses are marked and enlarged; the priest’s lines stay as cues.","Vous servez cette messe ? Vos réponses latines sont signalées et agrandies ; les paroles du prêtre restent en repère.")}</p>${seg("serve",[[false,T("Following","Je suis la messe")],[true,T("I am serving","Je sers")]])}</div>`:""}
+   <div class="mr-row"><span class="eyb">${T("LAYOUT","DISPOSITION")}</span>${seg("face",[["stacked",T("Stacked","Superposé")],["side",T("Side by side","Côte à côte")]])}</div>
+   ${aspEligible()?`<div class="mr-row"><span class="eyb">${T("SUNDAY ASPERGES","ASPERGES DU DIMANCHE")}</span>${seg("asp",[[true,T("Shown","Affiché")],[false,T("Omitted","Omis")]])}</div>`:""}
+   ${S.form==="LOW"&&P&&!P.isRequiem?`<div class="mr-row"><span class="eyb">${T("LEONINE PRAYERS","PRIÈRES LÉONINES")}</span>${seg("leo",[[true,T("Shown","Affichées")],[false,T("Hidden","Masquées")]])}</div>`:""}
+   ${P?.isRequiem?`<div class="mr-row"><span class="eyb">${T("ABSOLUTION AT THE CATAFALQUE","ABSOUTE AU CATAFALQUE")}</span>${seg("abs",[[false,T("None","Aucune")],[true,T("Follows the Mass","Suit la messe")]])}
+     ${S.abs?`<p>${T("Body present (adds Non intres)","Corps présent (ajoute Non intres)")}</p>${seg("body",[[false,T("Absent","Absent")],[true,T("Present","Présent")]])}<p>${T("Procession to burial (In paradisum)","Procession vers l’inhumation (In paradisum)")}</p>${seg("proc",[[false,T("No","Non")],[true,T("Yes","Oui")]])}`:""}</div>`:""}
+   ${S.form==="SUNG"?`<div class="mr-row"><span class="eyb">${T("SCHOLA PANE IN LIVE","VOLET DE LA SCHOLA EN DIRECT")}</span>${seg("dock",[[true,T("Shown","Affiché")],[false,T("Hidden","Masqué")]])}</div>`:""}
+   <div class="mr-row"><span class="eyb">${T("RUBRICS IN THE MISSAL","RUBRIQUES DANS LE MISSEL")}</span>${seg("rubrics",[[true,T("Shown","Affichées")],[false,T("Hidden","Masquées")]])}</div>
+   <div class="mr-row"><span class="eyb">${T("PARTS NOT SAID TODAY","PARTIES OMISES AUJOURD’HUI")}</span><p>${T("In the Missal, marked parts stay in place, crossed out, with “Show it anyway”.","Dans le missel, les parties signalées restent en place, barrées, avec « Afficher quand même ».")}</p>${seg("omit",[["hide",T("Hidden","Masquées")],["mark",T("Marked","Signalées")]])}</div>
+   ${S.form==="SUNG"?`<div class="mr-row"><span class="eyb">${T("YOUR PART","VOTRE PART")}</span><p>${T("The schola sings the Proper. The people may sing the responses, and the Ordinary with the schola where that is the custom.","La schola chante le Propre. Les fidèles peuvent chanter les réponses, et l’Ordinaire avec la schola là où c’est l’usage.")}</p>${seg("sing",[["listen",T("Listen","Écouter")],["responses",T("Responses","Réponses")],["ordinary",T("+ Ordinary","+ Ordinaire")]])}</div>`:""}
+   ${S.form==="SUNG"?`<div class="mr-row"><span class="eyb">SCHOLA</span><button class="mr-link" data-a="schola">${T("Open the Schola view","Ouvrir la vue de la schola")} ›</button></div>`:""}
+   <div class="mr-row"><span class="eyb">${T("PRINT","IMPRIMER")}</span><button class="mr-link" data-a="sheetPanel">${T("Make a Mass sheet","Créer une feuille de messe")} ›</button></div>
+   <div class="mr-row"><span class="eyb">${T("VOTIVE MASS","MESSE VOTIVE")}</span><button class="mr-link" data-a="votivePanel">${T("Votive Masses","Messes votives")} ›</button></div>
+   <div class="mr-row"><span class="eyb">${T("SPECIAL RITES","RITES PARTICULIERS")}</span><div class="mr-rites">${RITES.map(([r,l])=>`<button class="mr-link" data-a="rite" data-v="${r}">${esc(T(...l))}</button>`).join("")}</div></div>`);
+}
+function jumpSheet(){
+  openSheet(`<h2>${T("Go to","Aller à")}</h2><ol class="mr-toc">${CARDS.map((c,k)=>`<li><button data-a="go" data-v="${k}" class="${k===S.i?"on":""}"><small>${k+1}</small>${esc(c.title)}</button></li>`).join("")}</ol>`);
+  sheet.querySelector(".mr-toc .on")?.scrollIntoView({block:"center"});
+}
+
+/* ---------- v1.1: printable Mass sheet (Proper only, after src/calendar/print-proper.js) ---------- */
+const PRINT_NOTE=["Mass Proper only. This document omits the Ordinary, gestures, rubrics and exceptional ceremonies. Check local propers.","Propre de la messe uniquement. Ce document ne comprend ni l’Ordinaire, ni les gestes, ni les rubriques ou cérémonies particulières. Vérifier le propre local."];
+function printable(){
+  if(!P)return {ok:false,why:T("No Mass Proper is available for this day.","Aucun propre n’est disponible pour ce jour.")};
+  if(P.isRequiem||!["ordinary_mass","ordinary_mass_1962"].includes(String(P.riteProfile||"ordinary_mass").toLowerCase()))return {ok:false,why:T("This Mass has a special structure: use the Missal reader instead.","Cette messe a une structure particulière : utilisez le missel.")};
+  return {ok:true};
+}
+function sheetPanel(){
+  const pr=printable();
+  const seg=(k,arr)=>`<div class="mr-seg" role="group">${arr.map(([v,l])=>`<button data-a="pr" data-k="${k}" data-v="${v}" class="${S.pr[k]===v?"on":""}" aria-pressed="${S.pr[k]===v}">${l}</button>`).join("")}</div>`;
+  const name=P?(S.lang==="fr"&&P.nameFr&&P.nameFr!==P.name?P.nameFr:P.name):"";
+  openSheet(`<h2>${T("Mass sheet","Feuille de messe")}</h2><p class="mr-sub2">${esc(name)} · ${esc(fmtDate(S.date))}</p>
+   ${pr.ok?`<div class="mr-row"><span class="eyb">${T("TEXT","TEXTE")}</span>${seg("view",[["both",T("Both","Les deux")],["la","Latin"],["vern",T("English","Français")]])}</div>
+   <div class="mr-row"><span class="eyb">${T("LAYOUT","DISPOSITION")}</span>${seg("face",[["side",T("Side by side","En regard")],["stacked",T("Stacked","Superposé")]])}</div>
+   <div class="mr-row"><span class="eyb">${T("PAPER","FORMAT")}</span>${seg("paper",[["a4","A4"],["a5","A5"],["book",T("Booklet","Livret")]])}</div>${S.pr.paper==="book"?`<p class="mr-note">${T("A5 pages in reading order. In the print dialog choose A4 paper and the “Booklet” layout (two pages per side, double-sided, fold in half).","Pages A5 dans l’ordre de lecture. Dans la fenêtre d’impression, choisissez du papier A4 et la disposition « Livret » (deux pages par face, recto verso, pliez en deux).")}</p>`:""}
+   <div class="mr-row"><p>${esc(T(...PRINT_NOTE))}</p><p>${T("Chant scores will join the sheet once their licences are cleared.","Les partitions s’ajouteront une fois leurs droits vérifiés.")}</p></div>
+   <button class="mr-done" data-a="makeSheet">${T("Open the sheet to print or save as PDF","Ouvrir la feuille pour l’imprimer ou l’enregistrer en PDF")}</button>
+   <button class="mr-link mr-cancel" data-a="close">${T("Cancel","Annuler")}</button>`:`<div class="mr-row"><p class="mr-note warn">${esc(pr.why)}</p></div><button class="mr-done" data-a="close">${T("Done","Terminé")}</button>`}`,{done:false});
+}
+function renderPrint(){
+  buildSeq();document.documentElement.dataset.paper=S.pr.paper;let ps=document.getElementById("mrPage");if(!ps){ps=document.createElement("style");ps.id="mrPage";document.head.appendChild(ps)}ps.textContent=`@page{size:${S.pr.paper==="a4"?"A4":"A5"};margin:${S.pr.paper==="a4"?"16mm 15mm":S.pr.paper==="book"?"12mm 10mm 14mm":"12mm 11mm"}}${S.pr.paper==="book"?"@page{@bottom-center{content:counter(page);font:9pt serif}}":""}`;root.classList.add("print");$("#nav").innerHTML="";if(!dock.hidden)dock.hidden=true;
+  const pr=printable(),body=$("#body");
+  $("#ttl").innerHTML=`<span class="eyb">${T("MASS SHEET","FEUILLE DE MESSE")}</span><b>${T("Print","Imprimer")}</b>`;
+  $("#bar").innerHTML=`<div class="mr-printbar"><button class="mr-done" data-a="doPrint">${T("Print or save as PDF","Imprimer ou enregistrer en PDF")}</button><button class="mr-link" data-a="exitPrint">${T("Back to the Mass","Retour à la messe")}</button></div>`;
+  if(!pr.ok){body.innerHTML=`<p class="mr-note warn">${esc(pr.why)}</p>`;return}
+  const name=S.lang==="fr"&&P.nameFr&&P.nameFr!==P.name?P.nameFr:P.name;
+  const blocks=SEQ.filter(x=>x.b.slot);
+  const col=(u)=>{const la=(S.view!=="vern"||!u.v)&&u.la?`<div lang="la"><p>${br(u.la)}</p></div>`:"";const v=S.view!=="la"&&u.v?`<div lang="${u.vLang}"><p>${br(u.v)}</p></div>`:"";return `<div class="ps-u${S.face==="side"&&la&&v?" side":""}">${la}${v}</div>`};
+  body.innerHTML=`<article class="ps"><header><small>${esc(fmtDate(S.date))}</small><h1>${esc(name)}</h1><p>${esc(P.rank||"")} · ${esc(P.color||"")}</p>${P.commemorations?.length?`<p><i>${T("Commemorations","Commémoraisons")}: ${esc(P.commemorations.join("; "))}</i></p>`:""}</header>
+   ${blocks.map(x=>`<section><h2>${esc(T(...SLOT_L[x.b.slot]))}</h2>${x.units.filter(u=>u.la||u.v).map(col).join("")}</section>`).join("")}
+   <footer><p>${esc(T(...PRINT_NOTE))}</p><p>Missale Romanum 1962 · ${esc(P.sourcePath||"")} · Ad Orientem</p></footer></article>`;
+  body.scrollTop=0;
+}
+/* ---------- votive Mass panel ---------- */
+async function votivePanel(){
+  const I=await loadVIdx();const name=DAY?(S.lang==="fr"&&DAY.nameFr&&DAY.nameFr!==DAY.name?DAY.nameFr:DAY.name):"";
+  const rows=await Promise.all(I.votives.map(v=>votiveFor(v.id)));
+  const cls4=DAY?.rank==="IV class";
+  const g=Object.entries(I.groups).map(([gk,gl])=>{const rs=rows.filter(r=>r&&r.v.group===gk);if(!rs.length)return "";
+    return `<div class="mr-row"><span class="eyb">${esc(T(gl.en,gl.fr).toUpperCase())}</span><ul class="mr-vot">${rs.map(r=>`<li>${r.ok?`<button class="mr-vbtn${S.votive===r.id?" on":""}" data-a="votiveOn" data-v="${r.id}" aria-pressed="${S.votive===r.id}"><b>${esc(T(r.v.title.en,r.v.title.fr))}</b><small>${S.votive===r.id?T("Open now","Ouverte"):T("Open this votive Mass","Ouvrir cette messe votive")}${r.gloria?" · Gloria":""}${r.cov[S.lang]?"":" · "+T("","pièces en anglais")}</small></button>`:`<div class="mr-voff"><b>${esc(T(r.v.title.en,r.v.title.fr))}</b><small>${esc(cls4?r.why:T("Not permitted today","Non permise aujourd’hui"))}</small></div>`}</li>`).join("")}</ul></div>`}).join("");
+  
+  openSheet(`<h2>${T("Votive Mass","Messe votive")}</h2>
+   <div class="mr-row"><span class="eyb">${T("MASS OF THE DAY","MESSE DU JOUR")}</span>${S.votive?`<button class="mr-vbtn" data-a="votiveOff"><b>${esc(name)}</b><small>${T("Back to the Mass of the day","Revenir à la messe du jour")}</small></button>`:`<p class="mr-sel">${esc(name)} ✓</p>`}</div>
+   <div class="mr-row"><p>${cls4?T("Today is a IV-class day: an ordinary votive Mass (IV class) may be said for a just cause. The choice is the celebrant’s; follow the Mass your church announces.","Aujourd’hui est un jour de IVe classe : une messe votive ordinaire (IVe classe) peut être dite pour une juste cause. Le choix revient au célébrant ; suivez la messe annoncée par votre église."):T(`Today is ${DAY?.rank||""}: ordinary votive Masses (IV class) are not permitted (RG 387–389).`,`Aujourd’hui : ${(DAY?.rank||"").replace("class","classe")}. Les messes votives ordinaires (IVe classe) ne sont pas permises (RG 387–389).`)}</p></div>
+   ${g}
+   <div class="mr-row"><p class="mr-note">${T("Texts from the Missal sources (Missale Meum · Divinum Officium) through the app’s proper resolver. Masses whose English text is not in the sources stay closed.","Textes tirés des sources du missel (Missale Meum · Divinum Officium) par le résolveur de propres de l’application. Les messes dont le texte anglais manque dans les sources restent fermées.")}</p></div>`);
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",async e=>{
+  const el=e.target.closest("[data-a],#back,#more");if(!el)return;
+  if(el.id==="back"){if(sheet.classList.contains("on"))return closeSheet();return window.AO?AO.back():history.back()}
+  if(el.id==="more")return optionsSheet();
+  const a=el.dataset.a,v=el.dataset.v;
+  if(a==="close")return closeSheet();
+  if(a==="next"&&S.i<CARDS.length-1){S.i++;return render()}
+  if(a==="prev"&&S.i>0){S.i--;return render()}
+  if(a==="jump")return jumpSheet();
+  if(a==="go"){const t=+v;if(S.form==="SUNG"&&S.dock&&S.mode==="live"){if(S.sch==null)S.sch=S.i;S.pin=S.sch!==t}S.i=t;closeSheet();if(S.mode==="missal"){S.mode="live"}return render()}
+  if(a==="rejoin"){if(!S.pin)return;S.pin=false;S.sch=S.i;return drawDock()}
+  if(a==="dcol"){S.dockCol=!S.dockCol;return drawDock()}
+  if(a==="folio")return window.AO&&AO.go(el.dataset.k,{depth:v,lang:S.lang});
+  if(a==="opt1"){S[el.dataset.k]=v==="true";return render()}
+  if(a==="form"){S.form=v;S.i=0;return render()}
+  if(a==="mode"){S.mode=v;return render()}
+  if(a==="fi"){S.fi=+v;await loadDay();S.i=0;return render()}
+  if(a==="opt"){const k=el.dataset.k;S[k]=v==="true"?true:v==="false"?false:v;savePrefs();const cur=CARDS[S.i]?.title;render();return optionsSheet()}
+  if(a==="nota")return notaSheet(v);
+  if(a==="votiveOn"){S.votive=v;closeSheet();await loadDay();S.i=0;return render()}
+  if(a==="votiveOff"){S.votive=null;closeSheet();await loadDay();S.i=0;return render()}
+  if(a==="showOmit"){S.shown.add(v);return render()}
+  if(a==="hideOmit"){S.shown.delete(v);return render()}
+  if(a==="sheetPanel")return sheetPanel();
+  if(a==="votivePanel")return votivePanel();
+  if(a==="pr"){S.pr[el.dataset.k]=v;return sheetPanel()}
+  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??""};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
+  if(a==="doPrint")return window.print();
+  if(a==="exitPrint"){return window.AO&&AO.embedded?AO.back():(location.href="mass.html?"+new URLSearchParams({date:S.date,lang:S.lang}))}
+  if(a==="schola"){closeSheet();return window.AO&&AO.go("scholalive",{})}
+  if(a==="rite"){closeSheet();return window.AO&&AO.go(v,{})}
+});
+document.addEventListener("keydown",e=>{if(S.mode!=="live"||sheet.classList.contains("on"))return;if(e.key==="ArrowRight"&&S.i<CARDS.length-1){S.i++;render()}if(e.key==="ArrowLeft"&&S.i>0){S.i--;render()}});
+let tx=null;$("#body").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+$("#body").addEventListener("touchend",e=>{if(tx==null||S.mode!=="live")return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70){if(dx<0&&S.i<CARDS.length-1)S.i++;else if(dx>0&&S.i>0)S.i--;else return;render()}},{passive:true});
+if(window.AO){AO.chrome({tabbar:false,screen:"mass"});AO.on(m=>{if(m.type==="settings"&&m.lang&&m.lang!==S.lang){S.lang=m.lang;render()}if(m.type==="back"&&sheet.classList.contains("on"))closeSheet()});AO.ready&&AO.ready()}
+await Promise.all([loadDay(),loadPS()]);render();
+if(S.panel==="votive"&&!S.print)votivePanel();
+addEventListener("resize",()=>{if(!dock.hidden)drawDock()});
+window.__mass={S,get SEQ(){return SEQ},get CARDS(){return CARDS},get P(){return P}};

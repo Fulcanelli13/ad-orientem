@@ -1,0 +1,21 @@
+/* v1.1 · observances in the Calendar (src/calendar/calendar-observance.js) */
+.cell .aoMk{position:absolute;left:7px;top:4px;display:flex;gap:3px;align-items:center;line-height:1;pointer-events:none}
+.grid .cell{padding-top:13px}
+.cell .aoMk b{font-size:9px}
+.aoMk b,.aoLegend b{font:600 10px var(--cap);letter-spacing:.02em}
+.aoMk .hd,.aoLegend .hd{color:var(--gold)}
+.aoMk .ab,.aoLegend .ab{color:var(--mu)}
+.aoMk .em,.aoLegend .em{color:var(--ao-rub,#d9826c)}
+.legend.aoLegend{margin-top:6px;flex-wrap:wrap;gap:6px 14px}
+.aoTags{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.aoTag{font:600 11px var(--cap);letter-spacing:.1em;padding:4px 9px;border-radius:11px;border:1px solid rgba(201,173,120,.45);color:var(--ao-gold2,#ead6a6);white-space:nowrap}
+.aoTag.mu{border-color:rgba(255,255,255,.18);color:var(--mu)}
+.ordo .ln .x em{font-style:normal;color:var(--mu2);font-size:.86em;margin-right:4px}
+.ordo .ln .x .aoNote{display:block;margin-top:6px;font-size:14px;font-style:italic;color:var(--mu2);line-height:1.35}
+.aoLinkBtn{font:inherit;color:var(--ao-gold2,#ead6a6);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px;font-style:normal}
+.aoLinkBtn.big{font-size:17px;text-align:left;min-height:44px}
+.aoBtns{display:flex;gap:8px}.aoBtns .btn{flex:1;min-width:0}
+.aoSelObs{color:var(--gold)!important;font-size:15px!important}
+.meta2 .aoHd{color:var(--gold)}
+.aoOrdoE .aoTags{margin-top:6px}
+.aoVot{display:block;margin:6px auto 0;font-size:17px;text-decoration:none}

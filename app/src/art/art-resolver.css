@@ -1,0 +1,29 @@
+/* Art resolver frames, monogram fallback and credit viewer · ao tokens */
+.aoArtFrame{position:relative;overflow:hidden;background:#05080c}
+.aoArtFrame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.aoArtFrame[data-fit=contain]>img{object-fit:contain}
+.aoArtBk{position:absolute;inset:-12%;background:center/cover no-repeat;filter:blur(22px) brightness(.45);z-index:0}
+.aoArtView{position:absolute;right:10px;bottom:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);
+  background:rgba(7,11,17,.55);color:var(--ao-ink,#ede6d7);font:400 18px/1 var(--ao-serif,serif);cursor:pointer;backdrop-filter:blur(8px)}
+.aoArtMono{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;
+  color:var(--ao-gold,#c9ad78);background:radial-gradient(80% 70% at 50% 40%,rgba(201,173,120,.10),rgba(7,11,17,0) 70%),#070b11}
+.aoArtMono svg{width:88px;height:88px}
+.aoArtMono b{font:600 12px var(--ao-cap,serif);letter-spacing:2.4px}
+.aoArtMono small{max-width:28ch;font:italic 400 16px/1.4 var(--ao-serif,serif);color:rgba(237,230,215,.7)}
+html[data-ao-sacred-art-v1=subtle] .aoArtFrame>img{opacity:.57;filter:grayscale(.38) brightness(.76)}
+.aoArtViewer{position:fixed;inset:0;z-index:200;background:rgba(4,6,9,.96);display:flex;flex-direction:column}
+.aoArtViewerImg{position:relative;flex:1;min-height:0}
+.aoArtViewerImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.aoArtViewerCap{padding:14px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px;color:var(--ao-ink,#ede6d7)}
+.aoArtViewerCap b{font:500 22px/1.15 var(--ao-corm,serif)}
+.aoArtViewerCap span{font:400 16px var(--ao-serif,serif);color:rgba(237,230,215,.7)}
+.aoArtViewerCap a{color:var(--ao-gold2,#ead6a6);display:inline-flex;align-items:center;min-height:44px;font:400 16px var(--ao-serif,serif)}
+.aoArtViewerCap small{font:400 13px/1.35 var(--ao-serif,serif);color:rgba(237,230,215,.55)}
+.aoArtViewerCap small.n{color:var(--ao-gold,#c9ad78)}
+.aoArtViewerCap small.t{font:600 12px var(--ao-cap,serif);letter-spacing:1px;color:rgba(237,230,215,.38)}
+.aoArtViewerX{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);
+  background:rgba(7,11,17,.6);color:#ede6d7;font:300 28px/1 var(--ao-serif,serif);cursor:pointer}
+
+/* Settings · Sacred art: text only — every painting surface steps aside; layout keeps its rhythm */
+html[data-ao-sacred-art-v1="text-only"] .aoArtFrame,html[data-ao-sacred-art-v1="text-only"] .ambient,html[data-ao-sacred-art-v1="text-only"] img.bg,html[data-ao-sacred-art-v1="text-only"] .bg.mono{display:none!important}
+html[data-ao-sacred-art-v1="minimal"] img.bg,html[data-ao-sacred-art-v1="minimal"] .ambient{opacity:.18;filter:grayscale(.6) blur(2px)}

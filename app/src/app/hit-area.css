@@ -1,0 +1,16 @@
+/* 44 px hit areas around small approved controls (dots, week days, rail arrows, inline links).
+   The visible control keeps its approved size; an invisible ::after extends the touch target. */
+[data-a=rule],[data-a=slide],[data-a=homeDay],[data-a=crail],[data-a=viewer],[data-a=dyk],[data-a=openCal],
+[data-a=route],[data-a=gospel],[data-a=bf],[data-a=lyp],[data-a=selDay]{position:relative}
+[data-a=rule]::after,[data-a=slide]::after,[data-a=homeDay]::after,[data-a=crail]::after,[data-a=viewer]::after,
+[data-a=dyk]::after,[data-a=openCal]::after,[data-a=route]::after,[data-a=gospel]::after,[data-a=bf]::after,[data-a=selDay]::after{
+ content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);background:transparent}
+.ao-icb.zoom{width:44px;height:44px}
+/* inline source links in Home's Did-you-know / customs footers */
+.ft a{position:relative}.ft a::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
+/* inline "see the Ordo" link inside door notes */
+.note a{position:relative;cursor:pointer}.note a::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
+/* Schola sheet: Credo numerals and motet title fields */
+.romans button[data-a=credo]{position:relative}
+.romans button[data-a=credo]::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+.motet input[data-in]{min-height:44px}

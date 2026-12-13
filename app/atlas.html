@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ad Orientem · Sacred Atlas</title><link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/ao-icon-192.png">
+<link rel="stylesheet" href="assets/ao.css">
+<link rel="stylesheet" href="src/find/atlas.css">
+<script src="assets/ao-embed.js"></script>
+</head><body>
+<div class="AT" id="at">
+ <div class="at-map" id="map" aria-label="Map"></div>
+ <div class="at-top">
+  <button class="ao-icb at-ib" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="at-ttl" id="ttl">Sacred Atlas</div>
+  <div class="at-lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="fr">FR</button></div>
+ </div>
+ <div class="at-lens ao-seg" role="tablist" id="lens"></div>
+ <div class="at-panel" id="panel" hidden></div>
+ <div class="at-zoom" id="zoom"><button data-z="1" aria-label="Zoom in">+</button><button data-z="-1" aria-label="Zoom out">−</button></div>
+ <div class="at-legend" id="legend"></div>
+ <div class="at-vlist" id="vlist" hidden></div>
+ <p class="at-attr" id="attr"></p>
+ <div class="at-sheet" id="sheet" hidden></div>
+</div>
+<script src="src/find/saint-places.data.js"></script>
+<script type="module" src="src/find/atlas.js"></script>
+<script type="module" src="src/find/live-atlas-bridge.js"></script>
+</body></html>
