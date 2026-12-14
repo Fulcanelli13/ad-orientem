@@ -1,11 +1,6 @@
 name: Sacred Art 2026 two exact Class I colour previews
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'src/home/approved-class-i-exact-source-previews-2026.js'
-      - 'src/home/approved-dated-artwork-2026.js'
-      - 'tests/home-two-class-i-exact-source-previews-2026.mjs'
-      - '.github/workflows/sacred-art-two-exact-class-i-preview-2026.yml'
   workflow_dispatch:
 permissions:
   contents: read

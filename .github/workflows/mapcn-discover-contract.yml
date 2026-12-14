@@ -1,14 +1,7 @@
 name: MapCN Discover integration contracts
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "src/find/mapcn-discover-rail.js"
-      - "src/find/heritage-presentation.js"
-      - "src/find/explore-atlas-layout-style.js"
-      - "src/find/browser-entry.js"
-      - "tests/mapcn-discover-contract.mjs"
-      - ".github/workflows/mapcn-discover-contract.yml"
+  workflow_dispatch:
 jobs:
   contracts:
     runs-on: ubuntu-latest

@@ -11,6 +11,9 @@ on:
       - 'data/mass/independent-1962-holy-week-b09-original-image-witness.v1.json'
       - 'tools/calendar/independent-1962-holy-week-b09-image-audit.mjs'
       - '.github/workflows/1962-holy-week-printed-image-b09.yml'
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   printed-image-source-gate:
     runs-on: ubuntu-latest

@@ -39,6 +39,9 @@ on:
       - 'src/mass/host-adapter.js'
       - 'src/home/browser-entry.js'
       - '.github/workflows/mass-1962-multi-commemoration-source-audit.yml'
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   entire-calendar-witness:
     runs-on: ubuntu-latest

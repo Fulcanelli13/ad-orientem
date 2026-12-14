@@ -1,17 +1,6 @@
 name: Holywell shrine official source URL integrity
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  push:
-    paths:
-      - 'data/shrines/source-registry.v1.json'
-      - 'data/shrines/research/holywell-source-url-drift-20261016.v1.json'
-      - 'tests/shrines-holywell-source-domain-integrity.mjs'
-      - '.github/workflows/holywell-shrine-source-integrity.yml'
-  pull_request:
-    paths:
-      - 'data/shrines/source-registry.v1.json'
-      - 'data/shrines/research/holywell-source-url-drift-20261016.v1.json'
-      - 'tests/shrines-holywell-source-domain-integrity.mjs'
-      - '.github/workflows/holywell-shrine-source-integrity.yml'
   workflow_dispatch:
 permissions:
   contents: read

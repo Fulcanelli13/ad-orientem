@@ -1,15 +1,7 @@
 name: C3 Living Gallery contract
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "src/home/c3-gallery.js"
-      - "src/home/c3-styles.js"
-      - "src/home/today-h4-view.js"
-      - "src/home/presentation.js"
-      - "src/home/browser-entry.js"
-      - "tests/home-c3-gallery.mjs"
-      - ".github/workflows/home-c3-gallery.yml"
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

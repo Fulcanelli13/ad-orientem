@@ -1,15 +1,7 @@
 name: P95 two approved Directory full-frame church covers
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - data/geography/approved-place-media.v1.json
-      - data/geography/research/directory-p95-first-two-photo-covers.v1.json
-      - assets/approved/place-media/US-st-boniface-sioux-city.webp
-      - assets/approved/place-media/US-st-agnes-saint-paul.webp
-      - src/find/directory-card.js
-      - src/find/explore-presentation.js
-      - tests/directory-p95-two-verified-cover-photos.mjs
-      - .github/workflows/directory-p95-two-approved-covers.yml
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

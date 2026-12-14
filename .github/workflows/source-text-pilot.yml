@@ -1,20 +1,6 @@
 name: Source-reference owner reconciliation checks
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  push:
-    branches:
-      - feature/source-text-parsing-infrastructure-20261015
-    paths:
-      - 'src/source-text/reference-*.js'
-      - 'data/source-text/**'
-      - 'tests/source-text-references.mjs'
-      - 'docs/source-text-reference-scope.md'
-      - '.github/workflows/source-text-pilot.yml'
-  pull_request:
-    paths:
-      - 'src/source-text/reference-*.js'
-      - 'data/source-text/**'
-      - 'tests/source-text-references.mjs'
-      - '.github/workflows/source-text-pilot.yml'
   workflow_dispatch:
 jobs:
   reference-only:

@@ -1,13 +1,7 @@
 name: Sacred Atlas Wave 1 — all 56 bilingual guide draft acceptance contract
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'data/shrines/research/sacred-atlas-wave1-guides31-43-20261105.v1.json'
-      - 'data/shrines/research/sacred-atlas-wave1-guides44-56-20261105.v1.json'
-      - 'data/shrines/research/sacred-atlas-wave1-batch56-editorial-closure-20261105.v1.json'
-      - 'tests/sacred-atlas-wave1-all56-bilingual-guide-integrity.mjs'
-      - '.github/workflows/sacred-atlas-wave1-all56-bilingual-guide-integrity.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

@@ -1,15 +1,7 @@
 name: Explore MapCN Network source contracts
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "src/find/mapcn-network-*"
-      - "src/find/browser-entry.js"
-      - "src/find/explore-presentation.js"
-      - "src/find/heritage-presentation.js"
-      - "src/find/explore-atlas-layout-style.js"
-      - "tests/mapcn-network-contract.mjs"
-      - ".github/workflows/mapcn-network-contract.yml"
+  workflow_dispatch:
 jobs:
   contracts:
     runs-on: ubuntu-latest

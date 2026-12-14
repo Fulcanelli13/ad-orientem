@@ -16,6 +16,9 @@ on:
       - ".github/workflows/pray-prayer-first-phone.yml"
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   devotions-prayer-first:
     runs-on: ubuntu-latest

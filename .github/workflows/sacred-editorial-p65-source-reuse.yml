@@ -1,25 +1,7 @@
 name: Sacred editorial P65 source-owned reuse
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'src/find/place-editorial-reuse.js'
-      - 'tools/export-sacred-editorial-claude-packet.mjs'
-      - 'tests/sacred-places-p65-editorial-reuse.mjs'
-      - 'data/shrines/illustrated-place-guides-*.v1.json'
-      - 'data/saints/**'
-      - 'data/customs/customs-atlas-seed.v1.json'
-      - 'data/explore/sacred-phenomena-seed.v1.json'
-      - 'docs/SACRED-EDITORIAL-P65-CLAUDE-BOUNDED-REUSE-20261029.md'
-      - '.github/workflows/sacred-editorial-p65-source-reuse.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'src/find/place-editorial-reuse.js'
-      - 'tools/export-sacred-editorial-claude-packet.mjs'
-      - 'tests/sacred-places-p65-editorial-reuse.mjs'
-      - 'data/shrines/illustrated-place-guides-*.v1.json'
-      - 'data/saints/**'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

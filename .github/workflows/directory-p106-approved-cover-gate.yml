@@ -1,16 +1,7 @@
 name: Directory P106 four exact-site photo approvals
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - assets/approved/place-media/GB-sacred-heart-caterham.webp
-      - assets/approved/place-media/GB-st-mary-catholic-brewood.webp
-      - assets/approved/place-media/US-immaculate-conception-cathedral-lake-charles.webp
-      - assets/approved/place-media/US-holy-family-log-church-cahokia.webp
-      - data/geography/approved-place-media.v1.json
-      - data/geography/research/directory-p106-four-approved-covers.v1.json
-      - data/directory/research/p106-four-approved-bytes-audit.json
-      - tests/directory-p106-four-approved-covers.mjs
-      - .github/workflows/directory-p106-approved-cover-gate.yml
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

@@ -1,10 +1,6 @@
 name: Sacred Places P47 final 121 source review
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'data/geography/research/sacred-places-p47-final121-bulk-source-screen.v1.json'
-      - 'tests/sacred-places-p47-final121-bulk-source-screen.mjs'
-      - '.github/workflows/sacred-places-p47-final121.yml'
   workflow_dispatch:
 permissions:
   contents: read

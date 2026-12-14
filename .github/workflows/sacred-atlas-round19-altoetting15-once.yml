@@ -1,11 +1,7 @@
 name: Sacred Atlas Round 19 — one-time Altötting 15 source integrity
+# Consolidated into manual-only dispatch (completed one-off)
 on:
-  pull_request:
-    types: [opened]
-    branches: [main]
-    paths:
-      - 'tools/atlas/audit-sacred-atlas-altoetting15-originals.py'
-      - '.github/workflows/sacred-atlas-round19-altoetting15-once.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

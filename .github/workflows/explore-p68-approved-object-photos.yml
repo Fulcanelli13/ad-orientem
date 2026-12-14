@@ -12,6 +12,9 @@ on:
       - '.github/workflows/explore-p68-approved-object-photos.yml'
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   binding-and-editorial-guardrails:
     runs-on: ubuntu-latest

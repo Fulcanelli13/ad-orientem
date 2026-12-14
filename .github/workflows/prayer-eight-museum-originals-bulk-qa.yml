@@ -6,6 +6,9 @@ on:
       - "scripts/art/prayer-eight-museum-originals-bulk-qa.mjs"
       - ".github/workflows/prayer-eight-museum-originals-bulk-qa.yml"
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   eight-work-contact-sheet:
     runs-on: ubuntu-latest

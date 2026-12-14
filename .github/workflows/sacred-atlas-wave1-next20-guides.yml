@@ -1,13 +1,7 @@
 name: Sacred Atlas W1 — next 20 extended bilingual guides
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'data/shrines/research/sacred-atlas-wave1-guides11-20-20261105.v1.json'
-      - 'data/shrines/research/sacred-atlas-wave1-guides21-30-20261105.v1.json'
-      - 'data/shrines/research/sacred-atlas-wave1-batch56-editorial-closure-20261105.v1.json'
-      - 'tests/sacred-atlas-wave1-next20-bilingual-guides-contract.mjs'
-      - '.github/workflows/sacred-atlas-wave1-next20-guides.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

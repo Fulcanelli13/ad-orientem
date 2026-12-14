@@ -1,19 +1,6 @@
 name: Mass 1962 Good Friday original Solemn Prayers B12
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  push:
-    branches: ['fix/1962-good-friday-solemn-orations-actor-source-b12-20261028']
-    paths:
-      - 'src/mass/reader-good-friday.js'
-      - 'tests/good-friday-1962-solemn-prayers-b12.mjs'
-      - 'data/mass/independent-1962-good-friday-b12-solemn-prayers-speaker-and-anchors.v1.json'
-      - '.github/workflows/mass-1962-good-friday-b12-original-prayers.yml'
-  pull_request:
-    branches: [main]
-    paths:
-      - 'src/mass/reader-good-friday.js'
-      - 'tests/good-friday-1962-solemn-prayers-b12.mjs'
-      - 'data/mass/independent-1962-good-friday-b12-solemn-prayers-speaker-and-anchors.v1.json'
-      - '.github/workflows/mass-1962-good-friday-b12-original-prayers.yml'
   workflow_dispatch:
 permissions:
   contents: read

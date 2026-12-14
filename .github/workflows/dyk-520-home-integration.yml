@@ -1,16 +1,8 @@
 name: Did You Know — 520 Customs and Glossary integration
 
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - "data/did-you-know/dyk-customs-glossary-520.v1.json"
-      - "src/home/dyk-520-release.js"
-      - "src/home/did-you-know-glossary.js"
-      - "src/home/dyk-published-feed.js"
-      - "tests/dyk-520-home-integration.mjs"
-      - ".github/workflows/dyk-520-home-integration.yml"
   workflow_dispatch:
-
 permissions:
   contents: read
 

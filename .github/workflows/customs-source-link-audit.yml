@@ -1,11 +1,6 @@
 name: Customs public-source audit integrity
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - "data/customs/research/customs-source-link-access-audit.20261023.v1.json"
-      - "tests/customs-source-access-audit.mjs"
-      - ".github/workflows/customs-source-link-audit.yml"
   workflow_dispatch:
 permissions:
   contents: read

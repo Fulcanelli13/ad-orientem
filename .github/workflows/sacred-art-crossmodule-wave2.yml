@@ -26,6 +26,9 @@ on:
       - '.github/workflows/sacred-art-crossmodule-wave2.yml'
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   canonical-links:
     runs-on: ubuntu-latest

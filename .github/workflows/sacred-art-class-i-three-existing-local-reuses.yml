@@ -1,11 +1,6 @@
 name: Sacred Art Class I three exact existing local photograph reuses
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'src/home/approved-dated-artwork-2026.js'
-      - 'tests/home-class-i-three-released-photo-reuse.mjs'
-      - 'tests/home-approved-2026-bulk-source-gate.mjs'
-      - '.github/workflows/sacred-art-class-i-three-existing-local-reuses.yml'
   workflow_dispatch:
 permissions:
   contents: read

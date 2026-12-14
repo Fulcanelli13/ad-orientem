@@ -1,10 +1,6 @@
 name: Four approved module paintings — exact-object source holds
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - "tests/module-hero-four-exact-object-source-closure.mjs"
-      - "data/research/module-hero-four-exact-object-source-closure-20261101.v1.json"
-      - ".github/workflows/module-hero-four-exact-object-source-holds.yml"
   workflow_dispatch:
 permissions:
   contents: read

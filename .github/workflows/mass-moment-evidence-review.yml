@@ -20,6 +20,9 @@ on:
       - '.github/workflows/mass-moment-evidence-review.yml'
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   research-review:
     runs-on: ubuntu-latest

@@ -1,8 +1,7 @@
 name: Sacred Atlas Round 21 — one-time Commons search of 26 Places
+# Consolidated into manual-only dispatch (completed one-off)
 on:
-  pull_request:
-    types: [opened]
-    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

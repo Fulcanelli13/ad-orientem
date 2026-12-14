@@ -13,6 +13,9 @@ on:
       - ".github/workflows/nonmass-observed-back.yml"
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   nonmass-back:
     runs-on: ubuntu-latest

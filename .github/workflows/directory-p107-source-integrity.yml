@@ -1,12 +1,7 @@
 name: Directory P107 New Brighton and alternate-photo source gate
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - data/directory/research/p104-new-brighton-missing-venue-discovery-lead.json
-      - data/directory/research/p107-four-commons-original-alternatives.v1.json
-      - data/directory/research/p107-four-webp-stage-audit.v1.json
-      - tests/directory-p107-dedup-and-pinned-alternatives.mjs
-      - .github/workflows/directory-p107-source-integrity.yml
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

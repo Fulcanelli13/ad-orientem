@@ -1,14 +1,6 @@
 name: Explore — first approved exact-object photo reuse
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
-    paths:
-      - 'data/geography/approved-object-photo-reuse.v1.json'
-      - 'src/find/approved-object-photo-reuse.js'
-      - 'src/find/explore-data-service.js'
-      - 'src/find/place-profiles.js'
-      - 'tests/explore-approved-exact-object-photo-reuse-20261101.mjs'
-      - '.github/workflows/explore-first-approved-object-reuse.yml'
   workflow_dispatch:
 permissions:
   contents: read

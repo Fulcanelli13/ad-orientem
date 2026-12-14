@@ -1,15 +1,7 @@
 name: Directory P104 seven church-building identity gates
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - data/geography/seed-registry.v1.json
-      - data/shrines/source-registry.v1.json
-      - data/explore/heritage-place-reconciliation.review.v1.json
-      - data/geography/research/sacred-places-p104-seven-p97-directory-links.v1.json
-      - data/geography/research/directory-place-photo-screen-p92-20261029.v1.json
-      - data/geography/sacred-places-live-release-chain.v1.json
-      - tests/directory-p104-seven-p97-exact-place-links.mjs
-      - .github/workflows/directory-p104-seven-site-identity.yml
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

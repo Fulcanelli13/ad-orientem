@@ -1,17 +1,7 @@
 name: Schola M43 original printed facsimile crops (research only)
+# Consolidated into manual-only dispatch (completed one-off Python audit)
 on:
-  pull_request:
-    paths:
-      - "tools/schola/m43-original-engraving-crops.py"
-      - ".github/workflows/schola-m43-original-print-crops.yml"
-  push:
-    branches:
-      - "research/schola-m43-original-engraving-crops-20261109"
-    paths:
-      - "tools/schola/m43-original-engraving-crops.py"
-      - ".github/workflows/schola-m43-original-print-crops.yml"
-  workflow_dispatch: {}
-
+  workflow_dispatch:
 permissions:
   contents: read
 

@@ -1,24 +1,7 @@
 name: Source parsing and Catena chapter packs
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'src/reference/**'
-      - 'src/scripture/catena-inline.js'
-      - 'data/reference/parsing-opportunities.v1.json'
-      - 'data/scripture/catena/chunks/**'
-      - 'tests/reference-parsing.mjs'
-      - 'tests/scripture-catena-corpus.mjs'
-      - '.github/workflows/source-parsing-and-catena-packs.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'src/reference/**'
-      - 'src/scripture/catena-inline.js'
-      - 'data/reference/parsing-opportunities.v1.json'
-      - 'data/scripture/catena/chunks/**'
-      - 'tests/reference-parsing.mjs'
-      - 'tests/scripture-catena-corpus.mjs'
-      - '.github/workflows/source-parsing-and-catena-packs.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

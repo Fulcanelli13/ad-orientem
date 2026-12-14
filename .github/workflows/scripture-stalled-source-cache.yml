@@ -1,11 +1,6 @@
 name: Scripture stalled-source persistent-cache recovery
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "index.html"
-      - "tests/scripture-persistent-cache-timeout.mjs"
-      - ".github/workflows/scripture-stalled-source-cache.yml"
   workflow_dispatch:
 permissions:
   contents: read

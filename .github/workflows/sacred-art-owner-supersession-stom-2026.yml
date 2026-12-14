@@ -1,13 +1,6 @@
 name: Sacred Art later owner approval and Thyssen photo rights hold
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'src/home/class-i-2026-owner-supersessions.js'
-      - 'src/home/annual-home-artwork-2026.js'
-      - 'src/home/approved-dated-artwork-2026.js'
-      - 'tests/home-class-i-stom-emmaus-later-owner-decision.mjs'
-      - 'tests/home-2026-annual-artwork-coverage.mjs'
-      - '.github/workflows/sacred-art-owner-supersession-stom-2026.yml'
   workflow_dispatch:
 permissions:
   contents: read

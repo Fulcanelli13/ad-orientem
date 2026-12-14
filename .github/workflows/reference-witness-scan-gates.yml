@@ -1,14 +1,6 @@
 name: Reference witness and scan source gates
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "src/reference/edition-witness-contracts.js"
-      - "src/reference/witness-locators.js"
-      - "src/reference/scan-staging.js"
-      - "data/reference/research/**"
-      - "tests/reference-witness-scan-gates.mjs"
-      - ".github/workflows/reference-witness-scan-gates.yml"
   workflow_dispatch:
 permissions:
   contents: read

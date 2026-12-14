@@ -1,15 +1,8 @@
 name: Explore R69 read-only approved gallery audit
 
+# Consolidated into manual-only dispatch (completed one-off Python audit)
 on:
-  push:
-    branches:
-      - feature/explore-r69-france-sacred-art-photo-galleries-20261011
-    paths:
-      - .github/workflows/explore-r69-gallery-acquisition.yml
-      - data/geography/approved-place-gallery.v1.json
-      - tests/explore-r69-gallery-file-audit.py
   workflow_dispatch:
-
 permissions:
   contents: read
 

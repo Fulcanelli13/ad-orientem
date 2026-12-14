@@ -1,10 +1,7 @@
 name: P90 read-only verification of two original Commons church photos
+# Consolidated into manual-only dispatch (completed one-off Python audit)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - tools/directory/p90-acquire-two-commons-originals.py
-      - .github/workflows/directory-p90-two-original-photos.yml
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

@@ -1,12 +1,6 @@
 name: Prayer Janvier 1895 French printed nine-day witness
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "src/pray/holy-face-janvier-1887-b25.js"
-      - "data/pray/research/pray-holy-face-original-french-1895-printed-9day-page-map.v1.json"
-      - "tests/pray-holy-face-1895-french-print-source-page-gate.mjs"
-      - ".github/workflows/pray-holy-face-1895-french-source-page-gate.yml"
   workflow_dispatch:
 permissions:
   contents: read
