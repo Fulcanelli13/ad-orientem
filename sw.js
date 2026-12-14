@@ -58,11 +58,14 @@ const READY=new URL("__ao_bootstrap_completed__",BASE).href;
 // 512. The 2026-11-05 live postdeploy graph grew to 545 unique resources
 // (Prayer 183, Mass 190, other 172) and breached the earlier 544-item cap,
 // breaking fresh offline snapshots even though the production deploy passed.
-// 640 preserves a firm resource ceiling with ~95-file headroom and retains
-// the unchanged 35 MB byte ceiling, transactional staging and digest checks.
+// 640 preserved headroom until the 2026-12-14 post-deploy graph reached
+// 642 unique resources (Prayer 203, Mass 246, other 193), blocking fresh
+// offline snapshots and updates. 768 preserves a firm resource ceiling with
+// ~126-file headroom and retains the unchanged 35 MB byte ceiling,
+// transactional staging and digest checks.
 // Never drop ESM dependencies, icons, the prior valid snapshot, or safety
 // verification just to fit the bound.
-const MAX_ITEMS=640,MAX_BYTES=35_000_000;
+const MAX_ITEMS=768,MAX_BYTES=35_000_000;
 let stagedJob=null,activeVersion=null;
 const liveClients=new Map();
  // Only the first-use Prayer graph is promoted from a lazy module graph into
