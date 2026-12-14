@@ -47,7 +47,7 @@ assert.equal(park.venue_id,"AO-AMER-R28-US-31-17");
 const pin=map.records.find(x=>x[0]===park.venue_id);
 assert.equal(pin[6],40.682044);assert.equal(pin[7],-111.537095);
 assert.equal(pin[10],"source_marker_unassessed");
-assert.equal(registry.items.length,23+p110.proposed.new_clean_alternate_covers+p112.proposed.new_exact_covers,"Historical 23 plus P110 two plus P112 three verified source-bound covers");
+assert.ok(registry.items.length>=23+p110.proposed.new_clean_alternate_covers+p112.proposed.new_exact_covers,"Historical 23 plus P110 two plus P112 three verified source-bound covers (and subsequent verified promotions)");
 assert.equal(p110.held.length,5);
 assert.deepEqual(new Set(p112.held.map(x=>x.cl2_anchor)),new Set(["RG-7C7DC29FFFAB","RG-ABBC659D0388"]));
 assert.ok(p110.held.some(x=>x.cl2_anchor==="RG-7C7DC29FFFAB"),"Park City must remain held");

@@ -20,11 +20,13 @@ import "./full-mass-preflight-styles.js";
 import "./observed-local-orations-styles.js";
 import { readBrowserReaderUiMode } from "./reader-gate.js";
 import { mountNativeReaderPreview } from "./reader-native-preview.js";
+import {mountLiveHandoffBand} from "./reader-live-handoff-band.js";
 import { createHostIconResolver, auditHostIconBank } from "./reader-icons.js";
 import { R17_FROZEN_ACTIVE_ICON_ASSETS } from "./reader-icon-bank.js";
 import { R17_REVIEWED_POSTURE_ASSETS } from "./reader-reviewed-posture-assets.js";
 import { R17_FINAL_APPROVED_MASS_ASSETS } from "./reader-final-approved-assets.js";
 import { CANONICAL_ICON_ASSETS } from "./reader-canonical-icons.js";
+import { USER_SUPPLIED_MASS_GESTURE_ASSETS_20261112 } from "./reader-user-supplied-gesture-art-20261112.js";
 import { installShellFocusVisibilityGuard } from "../app/shell-focus-visibility.js";
 import { recoverReaderProperOmissions } from "./reader-proper-runtime-recovery.js";
 import { installPentecostSunday1960PrefaceSource } from "./1962-pentecost-sunday-prefatio1960-source.js";
@@ -51,7 +53,7 @@ export function resolveHostIconAssets(_win=globalThis){
   // The frozen modular bank is the production authority. Historical hosts may
   // still expose AO_R17_ICON_ASSETS, but that global must never override,
   // partially replace, or downgrade the certified R17 asset contract.
-  return Object.freeze({...R17_FROZEN_ACTIVE_ICON_ASSETS,...R17_REVIEWED_POSTURE_ASSETS,...R17_FINAL_APPROVED_MASS_ASSETS,...CANONICAL_ICON_ASSETS});
+  return Object.freeze({...R17_FROZEN_ACTIVE_ICON_ASSETS,...R17_REVIEWED_POSTURE_ASSETS,...R17_FINAL_APPROVED_MASS_ASSETS,...CANONICAL_ICON_ASSETS,...USER_SUPPLIED_MASS_GESTURE_ASSETS_20261112});
 }
 
 export function mapLegacyFollowMode(value) {
@@ -732,6 +734,12 @@ async function openProductionReader(prepared, { resumeRecord = null } = {}) {
   installReaderGlossaryBridge(previewState.preview);
   installReaderScriptureBridge(previewState.preview,prepared);
   installReaderSpecialMassContext(previewState.preview,prepared);
+  // Preview-only Stage B. Fails closed unless ?aoLiveBandPreview=1 and all
+  // 65 native source cuts exactly crosswalk. Never mutates reader/Schola state.
+  globalThis.AO_R17_LIVE_BAND_PREVIEW?.dispose?.();
+  globalThis.AO_R17_LIVE_BAND_PREVIEW=mountLiveHandoffBand({
+    preview:previewState.preview,prepared,doc:document,
+  });
   globalThis.AO_R17_SPECIAL_STAGE?.dispose?.();
   globalThis.AO_R17_SPECIAL_STAGE=mountSpecialMassStage({
     preview:previewState.preview,prepared,doc:document,
@@ -1011,7 +1019,7 @@ function showFailure(error, button = null) {
   }
 }
 
-export function installBrowserMassBridge({ pollMs = 80, maxPolls = 150 } = {}) {
+export function installBrowserMassBridge({ pollMs = 80, maxPolls = 625 } = {}) {
   const shellFocusGuard=installShellFocusVisibilityGuard({doc:document,win:window});
   if (globalThis.AO_R17_BROWSER_ENTRY?.installed) return globalThis.AO_R17_BROWSER_ENTRY;
   const state = { installed: false, polls: 0, controller: null, rogationPreflight: null, fullMassPreflight: null, fullMassCatalogue: null, observedSource: null, localOrations: null, allSoulsMassChoice:null };
@@ -1071,6 +1079,7 @@ export function installBrowserMassBridge({ pollMs = 80, maxPolls = 150 } = {}) {
 
 
   function tryInstall() {
+    if (state.installed) return;
     state.polls += 1;
     if (!celebrationApi()?.getResolvedMass || !runtime()?.store) {
       if (state.polls < maxPolls) setTimeout(tryInstall, pollMs);
@@ -1321,6 +1330,11 @@ export function installBrowserMassBridge({ pollMs = 80, maxPolls = 150 } = {}) {
   });
 
   tryInstall();
+  if (!state.installed && typeof window?.addEventListener === "function" && typeof document !== "undefined" && document.readyState !== "complete") {
+    window.addEventListener("load", () => {
+      if (!state.installed && state.polls < maxPolls) tryInstall();
+    }, { once: true });
+  }
   return globalThis.AO_R17_BROWSER_ENTRY;
 }
 

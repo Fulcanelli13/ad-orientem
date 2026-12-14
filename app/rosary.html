@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ad Orientem · The Holy Rosary</title><link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/ao-icon-192.png">
+<link rel="stylesheet" href="assets/ao.css">
+<link rel="stylesheet" href="src/pray/painting-player.css">
+<link rel="stylesheet" href="src/art/art-resolver.css">
+<script src="assets/ao-embed.js"></script>
+</head><body>
+<div class="pp" id="scr">
+ <div id="pv" aria-hidden="true"></div><div class="sh"></div>
+ <div class="ui" id="ui">
+  <div class="top"><button class="ao-icb pp-back" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <div class="pp-lang" id="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="fr">FR</button></div></div>
+  <div class="ttl" id="ttl"></div>
+  <div class="strand" id="strand"></div>
+  <div class="srail" id="srail" aria-hidden="true"></div>
+  <div class="reader" id="reader" aria-live="polite"></div>
+  <div class="tap-hint" id="hint"></div>
+ </div>
+ <div class="credit" id="credit"></div>
+ <div class="zone" id="zone" aria-hidden="true"></div>
+ <div class="start" id="start"><div class="eyb" id="sEyb"></div><h1 id="sH"></h1><p id="sP"></p><div class="sets" id="sSets" role="radiogroup"></div><p class="today" id="sDay"></p><button class="ao-btn go" id="sGo"></button><p class="note" id="sNote"></p></div>
+</div>
+<script type="module" src="src/pray/rosary-player.js"></script>
+</body></html>

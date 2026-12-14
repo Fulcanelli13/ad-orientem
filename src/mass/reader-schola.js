@@ -158,8 +158,15 @@ export function createNativeScholaController(args={}){
       schola:segment?Object.freeze({
         label:segment.latin??segment.english,
         latin:segment.latin,english:segment.english,
+        firstLatin:track.segments[0]?.latin??null,
+        firstCueId:track.segments[0]?.cueId??null,
         trackId:track.id,segmentId:segment.id,cueId:segment.cueId,
         index,total:track.segments.length,complete,
+        // Full chant score membership is owned by this actual native Schola
+        // track, never by a priest-card ordinal. Only exact source cues may
+        // later authorize a single approved score across multiple syllables.
+        trackSourceCueIds:Object.freeze(track.segments.map(s=>s.cueId).filter(Boolean)),
+        trackSourceLatin:track.segments.map(s=>s.latin??"").join(" "),
         benedictusHold:hold,sanctusPerformance,
         musicStatus:"EXPECTED_NOT_OBSERVED",
         owner:"R17_NATIVE_SCHOLA",

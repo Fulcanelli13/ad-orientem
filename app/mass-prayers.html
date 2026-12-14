@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ad Orientem · Before and after Mass</title><link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/ao-icon-192.png">
+<link rel="stylesheet" href="assets/ao.css">
+<link rel="stylesheet" href="src/mass/mass-reader.css">
+<script src="assets/ao-embed.js"></script>
+</head><body>
+<div class="MR" id="mr">
+ <header class="mr-top">
+  <button class="ao-icb mr-ib" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="mr-ttl" id="ttl"></div>
+  <span class="mr-ib" aria-hidden="true"></span>
+ </header>
+ <div class="mr-bar" id="bar"></div>
+ <main class="mr-body" id="body" aria-live="polite"></main>
+ <nav class="mr-nav" id="nav"></nav>
+</div>
+<script type="module" src="src/mass/mass-prayers.js"></script>
+</body></html>

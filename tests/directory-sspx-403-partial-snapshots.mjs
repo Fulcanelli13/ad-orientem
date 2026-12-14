@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from "node:fs";
+import {existsSync,mkdtempSync,mkdirSync,writeFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import path from "node:path";
-import {recordSspx403Hold} from "../tools/directory/import-sspx.mjs";
+import {recordSspx403Hold,runSspxImport} from "../tools/directory/import-sspx.mjs";
 import {validateRuntimeSnapshots} from "../tools/directory/validate-runtime-snapshots.mjs";
 
 const root=mkdtempSync(path.join(tmpdir(),"ao-directory-source-hold-"));
@@ -61,7 +61,54 @@ try{
   // Other providers never qualify for this SSPX-specific exception.
   write("fssp","validation-issues.v1.json",{issues:[{code:"UNKNOWN_LOCATION"}]});
   assert.equal(validateRuntimeSnapshots({generatedRoot:root,logger}).ok,false);
-  console.log("PASS Directory SSPX 403: explicit nonpublishable hold, strict other-source quality, stale-snapshot and malformed-marker rejection");
+
+  // #2744 regressions: HTTP 500, explicit two-path 403 hold, and --no-details + adjudications.
+  const sspx500Out=path.join(root,"sspx-500");
+  await assert.rejects(
+    runSspxImport({
+      out:sspx500Out,
+      allow403Hold:true,
+      fetchImpl:async()=>({ok:false,status:500,json:async()=>({}),text:async()=>"Internal Server Error"}),
+    }),
+    /SSPX API 500/
+  );
+  assert.equal(existsSync(path.join(sspx500Out,"source-unavailable.v1.json")),false,
+    "HTTP 500 must fail closed rather than creating a 403 availability hold");
+  assert.equal(existsSync(path.join(sspx500Out,"venues.v1.json")),false,
+    "HTTP 500 must never synthesize or emit venues");
+
+  const sspx403Out=path.join(root,"sspx-403-two-path");
+  const holdResult=await runSspxImport({
+    out:sspx403Out,
+    allow403Hold:true,
+    fetchImpl:async()=>({ok:false,status:403,json:async()=>({}),text:async()=>"Forbidden"}),
+    browserFetchFactory:async()=>({
+      fetchImpl:async()=>({ok:false,status:403,json:async()=>({}),text:async()=>"Forbidden"}),
+      close:async()=>{},
+    }),
+  });
+  assert.equal(holdResult.status,"UNAVAILABLE_UPSTREAM_403");
+  assert.equal(holdResult.publishable,false);
+  assert.equal(existsSync(path.join(sspx403Out,"source-unavailable.v1.json")),true);
+
+  let networkCalledForNoDetails=false;
+  const sspxNoDetailsOut=path.join(root,"sspx-no-details");
+  await assert.rejects(
+    runSspxImport({
+      out:sspxNoDetailsOut,
+      details:false,
+      allow403Hold:true,
+      fetchImpl:async()=>{
+        networkCalledForNoDetails=true;
+        return {ok:true,status:200,json:async()=>({total:0,items:[]})};
+      },
+    }),
+    /SSPX adjudications require detailed source records/
+  );
+  assert.equal(networkCalledForNoDetails,false,
+    "--no-details with active adjudications must fail closed before upstream acquisition");
+
+  console.log("PASS Directory SSPX 403/500/no-details: explicit nonpublishable hold, strict 500 fail-closed, early adjudication guard, and stale-snapshot rejection");
 }finally{
   rmSync(root,{recursive:true,force:true});
 }

@@ -1,0 +1,6430 @@
+{
+ "schema": "AO_ART_COVERAGE_AUDIT_V2",
+ "generated": "2026-12-11",
+ "waterfall": [
+  "EXACT approved dated/exact image (repo approved2026HomeArtwork / Class I heroes)",
+  "SLOT repo editorial slot → released exact photo (resolvePrayerEditorialArtwork); prototype stand-in only for the same approved work, flagged",
+  "ROTATION released photos only, by theme, date-seeded, no repeat on consecutive days",
+  "FALLBACK typographic monogram naming the approved work, or its hold"
+ ],
+ "framing": "artFrameMode: cover within 1.38× of the frame ratio, otherwise contain on a blurred field of the same painting",
+ "releasedPhotos": [
+  {
+   "id": "released-photo:angelus",
+   "artist": "Philippe de Champaigne",
+   "title": "The Annunciation",
+   "rights": "Met Open Access · public domain (CC0)",
+   "source": "https://www.metmuseum.org/art/collection/search/438724",
+   "releasePr": 2277,
+   "prototypeFile": "assets/art/released/angelus.webp",
+   "repoOriginal": "assets/home/c3-approved-met/angelus-frameless.webp"
+  },
+  {
+   "id": "released-photo:adoration",
+   "artist": "Jean Auguste Dominique Ingres",
+   "title": "The Virgin Adoring the Host",
+   "rights": "Met Open Access · public domain (CC0)",
+   "source": "https://www.metmuseum.org/art/collection/search/438434",
+   "releasePr": 2277,
+   "prototypeFile": "assets/art/released/adoration.webp",
+   "repoOriginal": "assets/home/c3-approved-met/adoration-frameless.webp"
+  },
+  {
+   "id": "released-photo:confession",
+   "artist": "Bartolomé Esteban Murillo",
+   "title": "The Return of the Prodigal Son",
+   "rights": "National Gallery of Art Open Access · public domain (CC0)",
+   "source": "https://www.nga.gov/artworks/34956-return-prodigal-son",
+   "releasePr": 2293,
+   "prototypeFile": "assets/art/released/confession.webp",
+   "repoOriginal": "assets/prayer/released/confession-murillo-nga-original.jpg"
+  },
+  {
+   "id": "released-photo:joseph",
+   "artist": "Philippe de Champaigne",
+   "title": "The Dream of Saint Joseph",
+   "rights": "Wikimedia Commons PD-Art · faithful public-domain reproduction; local jurisdiction may vary",
+   "source": "https://commons.wikimedia.org/wiki/File:Philippe_de_Champaigne_(1602-1674)_-_The_Dream_of_Saint_Joseph_-_NG6276_-_National_Gallery.jpg",
+   "releasePr": 2296,
+   "prototypeFile": "assets/art/released/joseph.webp",
+   "repoOriginal": "assets/prayer/released/joseph-whole-original.jpg"
+  },
+  {
+   "id": "released-photo:regina",
+   "artist": "Peter Paul Rubens",
+   "title": "Resurrection of Christ (central panel)",
+   "rights": "Wikimedia Commons PD-Art · faithful public-domain reproduction; local jurisdiction may vary",
+   "source": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Resurrection_of_Christ_triptych_(central_panel).jpg",
+   "releasePr": 2296,
+   "prototypeFile": "assets/art/released/regina.webp",
+   "repoOriginal": "assets/prayer/released/regina-whole-original.jpg"
+  },
+  {
+   "id": "released-photo:souls",
+   "artist": "Luca Giordano",
+   "title": "Madonna and Child with Souls in Purgatory",
+   "rights": "Wikimedia Commons PD-Art · faithful public-domain reproduction; local jurisdiction may vary",
+   "source": "https://commons.wikimedia.org/wiki/File:Luca_Giordano_-_Madonna_and_Child_with_Souls_in_Purgatory_-_BF.2004.1_-_Museum_of_Fine_Arts.jpg",
+   "releasePr": 2296,
+   "prototypeFile": "assets/art/released/souls.webp",
+   "repoOriginal": "assets/prayer/released/souls-whole-original.jpg"
+  },
+  {
+   "id": "released-photo:visit",
+   "artist": "Gerrit van Honthorst",
+   "title": "The Adoration of the Shepherds",
+   "rights": "Wikimedia Commons PD-Art · faithful public-domain reproduction; local jurisdiction may vary",
+   "source": "https://commons.wikimedia.org/wiki/File:Adoration_of_the_shepherds,_by_Gerard_van_Honthorst.jpg",
+   "releasePr": 2296,
+   "prototypeFile": "assets/art/released/visit.webp",
+   "repoOriginal": "assets/prayer/released/visit-whole-original.jpg"
+  },
+  {
+   "id": "released-photo:heart-jesus",
+   "artist": "Juan Patricio Morlete Ruiz",
+   "title": "The Heart of Jesus",
+   "rights": "Wikimedia Commons PD-Art · faithful public-domain reproduction; local jurisdiction may vary",
+   "source": "https://commons.wikimedia.org/wiki/File:Juan_Patricio_Morlete_Ruiz_-_The_Heart_of_Jesus_-_Google_Art_Project.jpg",
+   "releasePr": 2302,
+   "prototypeFile": "assets/art/released/heart-jesus.webp",
+   "repoOriginal": "assets/prayer/released/heart-jesus-full-original.jpg"
+  },
+  {
+   "id": "released-photo:heart-mary",
+   "artist": "Juan Patricio Morlete Ruiz",
+   "title": "The Heart of Mary",
+   "rights": "Wikimedia Commons PD-Art · faithful public-domain reproduction; local jurisdiction may vary",
+   "source": "https://commons.wikimedia.org/wiki/File:Juan_Patricio_Morlete_Ruiz_-_The_Heart_of_Mary_-_Google_Art_Project.jpg",
+   "releasePr": 2302,
+   "prototypeFile": "assets/art/released/heart-mary.webp",
+   "repoOriginal": "assets/prayer/released/heart-mary-full-original.jpg"
+  },
+  {
+   "id": "released-photo:king",
+   "artist": "Ambrosius Benson",
+   "title": "Salvator Mundi",
+   "rights": "Wikimedia Commons PD-Art · faithful public-domain reproduction; local jurisdiction may vary",
+   "source": "https://commons.wikimedia.org/wiki/File:Ambrosius_Benson_-_Salvator_Mundi.jpeg",
+   "releasePr": 2302,
+   "prototypeFile": "assets/art/released/king.webp",
+   "repoOriginal": "assets/prayer/released/king-full-original.jpg"
+  },
+  {
+   "id": "released-photo:cavallino",
+   "artist": "Bernardo Cavallino",
+   "title": "Adoration of the Shepherds",
+   "rights": "The Cleveland Museum of Art Open Access · CC0",
+   "source": "https://clevelandart.org/art/1968.100",
+   "releasePr": 2340,
+   "prototypeFile": "assets/art/released/cavallino.webp",
+   "repoOriginal": "assets/prayer/released/cavallino-shepherds-original.jpg"
+  },
+  {
+   "id": "released-photo:girardin",
+   "artist": "Laurent Girardin",
+   "title": "The Trinity",
+   "rights": "The Cleveland Museum of Art Open Access · CC0",
+   "source": "https://clevelandart.org/art/1960.79",
+   "releasePr": 2340,
+   "prototypeFile": "assets/art/released/girardin.webp",
+   "repoOriginal": "assets/prayer/released/girardin-trinity-original.jpg"
+  },
+  {
+   "id": "released-photo:hondius",
+   "artist": "Abraham Hondius",
+   "title": "Christ among the Doctors",
+   "rights": "The Metropolitan Museum of Art Open Access · public domain (CC0)",
+   "source": "https://www.metmuseum.org/art/collection/search/436672",
+   "releasePr": 2340,
+   "prototypeFile": "assets/art/released/hondius.webp",
+   "repoOriginal": "assets/prayer/released/hondius-doctors-original.jpg"
+  },
+  {
+   "id": "released-photo:latour",
+   "artist": "Georges de La Tour",
+   "title": "The Penitent Magdalen",
+   "rights": "The Metropolitan Museum of Art Open Access · public domain (CC0)",
+   "source": "https://www.metmuseum.org/art/collection/search/436839",
+   "releasePr": 2354,
+   "prototypeFile": "assets/art/released/latour.webp",
+   "repoOriginal": "assets/prayer/released/latour-penitent-magdalen-frameless.jpg"
+  },
+  {
+   "id": "released-photo:giordano-flight",
+   "artist": "Luca Giordano",
+   "title": "The Flight into Egypt",
+   "rights": "The Metropolitan Museum of Art Open Access · public domain (CC0)",
+   "source": "https://www.metmuseum.org/art/collection/search/436503",
+   "releasePr": 2354,
+   "prototypeFile": "assets/art/released/giordano-flight.webp",
+   "repoOriginal": "assets/prayer/released/giordano-flight-egypt-frameless.jpg"
+  }
+ ],
+ "repoEditorialSlots": {
+  "total": 267,
+  "byState": {
+   "PROVISIONAL_NOT_PUBLISHED": 22,
+   "APPROVED_EXACT_PHOTO_PENDING": 138,
+   "SCOPE_HOLD": 1,
+   "PUBLISHED_EXACT_PHOTO": 51,
+   "INHERITED_POOL_NO_FIXED_PAINTING": 5,
+   "PROTECTED_EXISTING_COVER": 5,
+   "SOURCE_IDENTITY_UNVERIFIED": 31,
+   "EDITORIAL_HOLD": 14
+  }
+ },
+ "prototypeImages": [
+  {
+   "key": "maratti-the-flight-into-egypt",
+   "artist": "Carlo Maratti",
+   "title": "The Flight into Egypt",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "caravaggio-inspiration-of-saint-matthew",
+   "artist": "Caravaggio",
+   "title": "Inspiration of Saint Matthew",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "crivelli-saint-thomas-aquinas",
+   "artist": "Carlo Crivelli",
+   "title": "Saint Thomas Aquinas",
+   "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "repoReleased": null,
+   "repoApprovedSlots": [
+    "COV-benediction_o_salutaris",
+    "COV-benediction_tantum_ergo",
+    "STG-pray.benediction-02",
+    "STG-pray.litany_saints-05"
+   ]
+  },
+  {
+   "key": "restout-pentecost",
+   "artist": "Jean Restout",
+   "title": "Pentecost",
+   "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "repoReleased": null,
+   "repoApprovedSlots": [
+    "COV-traditional_veni_sancte_sequence"
+   ]
+  },
+  {
+   "key": "rubens-resurrection-of-christ",
+   "artist": "Peter Paul Rubens",
+   "title": "Resurrection of Christ",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "repoReleased": "released-photo:regina",
+   "repoApprovedSlots": [
+    "COV-pray.angelus_regina",
+    "STG-pray.angelus_regina-02",
+    "STG-pray.angelus_regina-04",
+    "STG-pray.rosary-12"
+   ]
+  },
+  {
+   "key": "rubens-assumption-of-the-virgin",
+   "artist": "Peter Paul Rubens",
+   "title": "Assumption of the Virgin",
+   "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "repoReleased": null,
+   "repoApprovedSlots": [
+    "COV-prayer.hymns"
+   ]
+  },
+  {
+   "key": "champaigne-saint-augustine",
+   "artist": "Philippe de Champaigne",
+   "title": "Saint Augustine",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "champaigne-the-annunciation",
+   "artist": "Philippe de Champaigne",
+   "title": "The Annunciation",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "repoReleased": "released-photo:angelus",
+   "repoApprovedSlots": [
+    "COV-pray.angelus",
+    "STG-pray.angelus-01",
+    "STG-pray.angelus-02",
+    "STG-pray.angelus-03",
+    "COV-foundations_hail_mary",
+    "COV-novena.annunciation"
+   ]
+  },
+  {
+   "key": "champaigne-the-dream-of-saint-joseph",
+   "artist": "Philippe de Champaigne",
+   "title": "The Dream of Saint Joseph",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "repoReleased": "released-photo:joseph",
+   "repoApprovedSlots": [
+    "COV-devotion_memorare_st_joseph",
+    "COV-devotion_litany_st_joseph",
+    "COV-pray.st_joseph_seven_sorrows",
+    "STG-pray.st_joseph_seven_sorrows-01"
+   ]
+  },
+  {
+   "key": "champaigne-presentation-of-jesus-at-the-temple",
+   "artist": "Philippe de Champaigne",
+   "title": "Presentation of Jesus at the Temple",
+   "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "repoReleased": null,
+   "repoApprovedSlots": [
+    "HERO-04",
+    "STG-pray.rosary-05",
+    "STG-prayer.seven_sorrows_chaplet-01",
+    "STG-pray.st_joseph_seven_sorrows-04"
+   ]
+  },
+  {
+   "key": "tiepolo-san-polo-via-crucis-station-12-death-on-",
+   "artist": "Giandomenico Tiepolo",
+   "title": "San Polo Via Crucis — Station 12: Death on the Cross",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "subleyras-the-mass-of-saint-basil-oil-modello",
+   "artist": "Pierre Hubert Subleyras",
+   "title": "The Mass of Saint Basil — oil modello",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "cortona-the-guardian-angel",
+   "artist": "Pietro da Cortona",
+   "title": "The Guardian Angel",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "lanfranco-miracle-of-loaves-and-fishes",
+   "artist": "Giovanni Lanfranco",
+   "title": "Miracle of Loaves and Fishes",
+   "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "repoReleased": null,
+   "repoApprovedSlots": [
+    "COV-foundations_our_father",
+    "COV-foundations_grace_before_meals",
+    "COV-foundations_grace_after_meals"
+   ]
+  },
+  {
+   "key": "dyck-saint-rosalia-interceding-for-palermo",
+   "artist": "Anthony van Dyck",
+   "title": "Saint Rosalia Interceding for Palermo",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "dyck-the-lance-thrust",
+   "artist": "Anthony van Dyck",
+   "title": "The Lance Thrust",
+   "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "repoReleased": null,
+   "repoApprovedSlots": [
+    "COV-pray.precious_blood",
+    "STG-prayer.seven_sorrows_chaplet-05",
+    "COV-adoration_anima_christi"
+   ]
+  },
+  {
+   "key": "wolffort-ascension-antwerp-rosary-cycle",
+   "artist": "Artus Wolffort",
+   "title": "Ascension — Antwerp Rosary cycle",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "reni-saint-mary-magdalene",
+   "artist": "Guido Reni",
+   "title": "Saint Mary Magdalene",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "reni-archangel-michael-defeating-satan",
+   "artist": "Guido Reni",
+   "title": "Archangel Michael Defeating Satan",
+   "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "repoReleased": null,
+   "repoApprovedSlots": [
+    "COV-novena.st_michael",
+    "COV-mass_devotion_leonine",
+    "COV-devotion_prayer_st_michael"
+   ]
+  },
+  {
+   "key": "ruiz-the-heart-of-mary",
+   "artist": "Juan Patricio Morlete Ruiz",
+   "title": "The Heart of Mary",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "repoReleased": "released-photo:heart-mary",
+   "repoApprovedSlots": [
+    "COV-novena.immaculate_heart",
+    "COV-programme.first_saturday",
+    "STG-programme.first_saturday-01",
+    "COV-marian_consecration_immaculate_heart"
+   ]
+  },
+  {
+   "key": "veronese-the-martyrdom-and-last-communion-of-sai",
+   "artist": "Paolo Veronese",
+   "title": "The Martyrdom and Last Communion of Saint Lucy",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "zurbar-n-saint-francis-in-meditation-1639",
+   "artist": "Francisco de Zurbarán",
+   "title": "Saint Francis in Meditation (1639)",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "caravaggio-saint-jerome-writing-borghese-origina",
+   "artist": "Caravaggio",
+   "title": "Saint Jerome Writing (Borghese original)",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "caravaggio-the-incredulity-of-saint-thomas",
+   "artist": "Caravaggio",
+   "title": "The Incredulity of Saint Thomas",
+   "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "repoReleased": null,
+   "repoApprovedSlots": [
+    "COV-foundations_act_of_faith",
+    "COV-foundations_prayer_of_adoration",
+    "STG-pray.five_wounds-05",
+    "STG-pray.precious_blood-07"
+   ]
+  },
+  {
+   "key": "caravaggio-saint-john-the-baptist-in-the-wildern",
+   "artist": "Caravaggio",
+   "title": "Saint John the Baptist in the Wilderness",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "file-claudio-coello-santo-domingo-jpg",
+   "artist": "Artist recorded in source file",
+   "title": "Claudio coello-santo domingo.JPG",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "rizi-saint-benedict-blessing-the-bread",
+   "artist": "Juan Andrés Rizi",
+   "title": "Saint Benedict Blessing the Bread",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "murillo-the-immaculate-conception",
+   "artist": "Bartolomé Esteban Murillo",
+   "title": "The Immaculate Conception",
+   "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "repoReleased": null,
+   "repoApprovedSlots": [
+    "HERO-23",
+    "STG-pray.montfort_consecration-03",
+    "COV-litany_loreto_1962"
+   ]
+  },
+  {
+   "key": "girardin-the-trinity",
+   "artist": "Laurent Girardin",
+   "title": "The Trinity",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "repoReleased": "released-photo:girardin",
+   "repoApprovedSlots": [
+    "HERO-15",
+    "COV-foundations_sign_of_cross",
+    "COV-foundations_glory_be"
+   ]
+  },
+  {
+   "key": "lorrain-rest-on-the-flight-into-egypt",
+   "artist": "Claude Lorrain",
+   "title": "Rest on the Flight into Egypt",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "cavallino-adoration-of-the-shepherds",
+   "artist": "Bernardo Cavallino",
+   "title": "Adoration of the Shepherds",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "repoReleased": "released-photo:cavallino",
+   "repoApprovedSlots": [
+    "STG-pray.angelus-07",
+    "COV-pray.little_crown",
+    "STG-pray.little_crown-01",
+    "COV-novena.christmas",
+    "STG-novena.christmas-01"
+   ]
+  },
+  {
+   "key": "dolci-adoration-of-the-shepherds",
+   "artist": "Carlo Dolci",
+   "title": "Adoration of the Shepherds",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "ruiz-the-heart-of-jesus",
+   "artist": "Juan Patricio Morlete Ruiz",
+   "title": "The Heart of Jesus",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "repoReleased": "released-photo:heart-jesus",
+   "repoApprovedSlots": [
+    "HERO-17",
+    "COV-foundations_morning_offering",
+    "COV-foundations_act_of_love",
+    "COV-novena.sacred_heart",
+    "COV-programme.first_friday",
+    "STG-programme.first_friday-01",
+    "STG-pray.adoration.night-03",
+    "COV-sacred_heart_short_prayer",
+    "COV-sacred_heart_aspiration_trust",
+    "COV-prayer.sacred_heart"
+   ]
+  },
+  {
+   "key": "dietrich-christ-healing-the-sick",
+   "artist": "Christian Wilhelm Ernst Dietrich",
+   "title": "Christ Healing the Sick",
+   "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "repoReleased": null,
+   "repoApprovedSlots": [
+    "HERO-18",
+    "STG-pray.adoration.four_ends-04",
+    "STG-litany_loreto_1962-04",
+    "COV-pray.occasional_intercessions"
+   ]
+  },
+  {
+   "key": "fetti-the-good-samaritan",
+   "artist": "Workshop of Domenico Fetti",
+   "title": "The Good Samaritan",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "hondius-christ-among-the-doctors",
+   "artist": "Abraham Hondius",
+   "title": "Christ among the Doctors",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "repoReleased": "released-photo:hondius",
+   "repoApprovedSlots": [
+    "STG-pray.rosary-06",
+    "STG-prayer.seven_sorrows_chaplet-03",
+    "STG-pray.st_joseph_seven_sorrows-07"
+   ]
+  },
+  {
+   "key": "flandes-the-marriage-feast-at-cana",
+   "artist": "Juan de Flandes",
+   "title": "The Marriage Feast at Cana",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "tour-the-penitent-magdalen",
+   "artist": "Georges de La Tour",
+   "title": "The Penitent Magdalen",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "repoReleased": "released-photo:latour",
+   "repoApprovedSlots": [
+    "COV-daily.nightly_examen",
+    "COV-sacrament_act_of_contrition",
+    "STG-pray.montfort_consecration-01",
+    "STG-pray.montfort_consecration-02",
+    "STG-pray.confession-02"
+   ]
+  },
+  {
+   "key": "ricci-the-baptism-of-christ",
+   "artist": "Sebastiano Ricci",
+   "title": "The Baptism of Christ",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "rubens-saint-teresa-of-avila-interceding-for-sou",
+   "artist": "Workshop of Peter Paul Rubens",
+   "title": "Saint Teresa of Avila Interceding for Souls in Purgatory",
+   "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "repoReleased": null,
+   "repoApprovedSlots": [
+    "COV-novena.holy_souls",
+    "STG-novena.holy_souls-01",
+    "COV-foundations_eternal_rest",
+    "COV-dead_de_profundis",
+    "COV-dead_fidelium_deus",
+    "COV-dead_eternal_rest_singular",
+    "STG-pray.penitential_psalms-06"
+   ]
+  },
+  {
+   "key": "painter-the-mass-of-saint-gregory",
+   "artist": "Spanish Painter",
+   "title": "The Mass of Saint Gregory",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "painter-the-trinity-adored-by-all-saints",
+   "artist": "Spanish Painter",
+   "title": "The Trinity Adored by All Saints",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "franceschini-the-last-communion-of-saint-mary-of",
+   "artist": "Marcantonio Franceschini",
+   "title": "The Last Communion of Saint Mary of Egypt",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "ingres-the-virgin-adoring-the-host",
+   "artist": "Jean Auguste Dominique Ingres",
+   "title": "The Virgin Adoring the Host",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "repoReleased": "released-photo:adoration",
+   "repoApprovedSlots": [
+    "DOOR-D5",
+    "COV-adoration_spiritual_communion",
+    "COV-adoration_litany_blessed_sacrament",
+    "STG-pray.adoration.night-05",
+    "COV-pray.adoration",
+    "COV-pray.benediction",
+    "STG-pray.benediction-01",
+    "COV-pray.forty_hours"
+   ]
+  },
+  {
+   "key": "ribera-the-tears-of-saint-peter",
+   "artist": "Jusepe de Ribera",
+   "title": "The Tears of Saint Peter",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "poussin-the-agony-in-the-garden",
+   "artist": "Nicolas Poussin",
+   "title": "The Agony in the Garden",
+   "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "repoReleased": null,
+   "repoApprovedSlots": [
+    "STG-pray.adoration.night-02",
+    "COV-pray.tenebrae"
+   ]
+  },
+  {
+   "key": "manfredi-saints-peter-and-paul",
+   "artist": "Bartolomeo Manfredi",
+   "title": "Saints Peter and Paul",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "siena-the-last-supper",
+   "artist": "Ugolino da Siena",
+   "title": "The Last Supper",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "murillo-the-return-of-the-prodigal-son",
+   "artist": "Bartolomé Esteban Murillo",
+   "title": "The Return of the Prodigal Son",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "repoReleased": "released-photo:confession",
+   "repoApprovedSlots": [
+    "HERO-05",
+    "COV-pray.confession"
+   ]
+  },
+  {
+   "key": "pittoni-the-vision-of-saint-anthony-of-padua",
+   "artist": "Giovanni Battista Pittoni",
+   "title": "The Vision of Saint Anthony of Padua",
+   "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "repoReleased": null,
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "home-saraceni",
+   "artist": "Carlo Saraceni",
+   "title": "Paradise",
+   "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "repoReleased": null,
+   "repoApprovedSlots": [
+    "HERO-20",
+    "STG-pray.litany_saints-03"
+   ]
+  },
+  {
+   "key": "home-souls",
+   "artist": "Luca Giordano",
+   "title": "Madonna and Child with Souls in Purgatory",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "repoReleased": "released-photo:souls",
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "home-cavallino",
+   "artist": "Bernardo Cavallino",
+   "title": "The Adoration of the Shepherds",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "repoReleased": "released-photo:cavallino",
+   "repoApprovedSlots": [
+    "STG-pray.angelus-07",
+    "COV-pray.little_crown",
+    "STG-pray.little_crown-01",
+    "COV-novena.christmas",
+    "STG-novena.christmas-01"
+   ]
+  },
+  {
+   "key": "home-honthorst",
+   "artist": "Gerrit van Honthorst",
+   "title": "The Adoration of the Shepherds",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "repoReleased": "released-photo:visit",
+   "repoApprovedSlots": []
+  },
+  {
+   "key": "home-magdalen",
+   "artist": "Georges de La Tour",
+   "title": "The Penitent Magdalen",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "repoReleased": "released-photo:latour",
+   "repoApprovedSlots": [
+    "COV-daily.nightly_examen",
+    "COV-sacrament_act_of_contrition",
+    "STG-pray.montfort_consecration-01",
+    "STG-pray.montfort_consecration-02",
+    "STG-pray.confession-02"
+   ]
+  }
+ ],
+ "rosary": [
+  {
+   "mystery": "joy1",
+   "title": "The Annunciation",
+   "slot": "STG-pray.rosary-02",
+   "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+   "approvedWork": "Albert Bouts (Netherlandish, 1451/55–1549) — The Annunciation",
+   "outcome": "REPO_RELEASED_PHOTO",
+   "shown": {
+    "kind": "released",
+    "released": "angelus"
+   },
+   "flag": "REPO_EDITORIAL_SELECTS_DIFFERENT_WORK"
+  },
+  {
+   "mystery": "joy2",
+   "title": "The Visitation",
+   "slot": "STG-pray.rosary-03",
+   "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+   "approvedWork": "Philippe de Champaigne — The Visitation",
+   "outcome": "MISSING_APPROVED_ART · APPROVED_WORK_PHOTO_PENDING",
+   "shown": "LOCAL_PHOTO_OF_APPROVED_WORK",
+   "flag": null
+  },
+  {
+   "mystery": "joy3",
+   "title": "The Nativity",
+   "slot": "STG-pray.rosary-04",
+   "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+   "approvedWork": "Peter Paul Rubens — Adoration of the Magi",
+   "outcome": "REPO_RELEASED_PHOTO",
+   "shown": {
+    "kind": "released",
+    "released": "cavallino"
+   },
+   "flag": "REPO_EDITORIAL_SELECTS_DIFFERENT_WORK"
+  },
+  {
+   "mystery": "joy4",
+   "title": "The Presentation",
+   "slot": "STG-pray.rosary-05",
+   "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+   "approvedWork": "Philippe de Champaigne — Presentation of Jesus at the Temple",
+   "outcome": "PROTOTYPE_PHOTO_REPO_GATE_PENDING",
+   "shown": "LOCAL_PHOTO_OF_APPROVED_WORK",
+   "flag": null
+  },
+  {
+   "mystery": "joy5",
+   "title": "The Finding of Jesus in the Temple",
+   "slot": "STG-pray.rosary-06",
+   "repoState": "PUBLISHED_EXACT_PHOTO",
+   "approvedWork": "Abraham Hondius — Christ among the Doctors",
+   "outcome": "REPO_RELEASED_PHOTO",
+   "shown": {
+    "kind": "released",
+    "released": "hondius"
+   },
+   "flag": null
+  },
+  {
+   "mystery": "sor1",
+   "title": "The Agony in the Garden",
+   "slot": "STG-pray.rosary-07",
+   "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+   "approvedWork": "David Teniers the Elder — Agony in the Garden — Antwerp Rosary cycle",
+   "outcome": "MISSING_APPROVED_ART · APPROVED_WORK_PHOTO_PENDING",
+   "shown": "LOCAL_PHOTO_OF_APPROVED_WORK",
+   "flag": null
+  },
+  {
+   "mystery": "sor2",
+   "title": "The Scourging at the Pillar",
+   "slot": "STG-pray.rosary-08",
+   "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+   "approvedWork": "Caravaggio — Christ at the Column",
+   "outcome": "MISSING_APPROVED_ART · APPROVED_WORK_PHOTO_PENDING",
+   "shown": "LOCAL_PHOTO_OF_APPROVED_WORK",
+   "flag": null
+  },
+  {
+   "mystery": "sor3",
+   "title": "The Crowning with Thorns",
+   "slot": "STG-pray.rosary-09",
+   "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+   "approvedWork": "Dirck van Baburen — Christ Crowned with Thorns",
+   "outcome": "MISSING_APPROVED_ART · APPROVED_WORK_PHOTO_PENDING",
+   "shown": "LOCAL_PHOTO_OF_APPROVED_WORK",
+   "flag": null
+  },
+  {
+   "mystery": "sor4",
+   "title": "The Carrying of the Cross",
+   "slot": "STG-pray.rosary-10",
+   "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+   "approvedWork": "Domenichino (Domenico Zampieri) (Italian, 1581 - 1641) — The Way to Calvary",
+   "outcome": "MISSING_APPROVED_ART · APPROVED_WORK_PHOTO_PENDING",
+   "shown": "LOCAL_PHOTO_OF_APPROVED_WORK",
+   "flag": null
+  },
+  {
+   "mystery": "sor5",
+   "title": "The Crucifixion and Death of Our Lord",
+   "slot": "STG-pray.rosary-11",
+   "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+   "approvedWork": "Hans Jordaens III — Crucifixion",
+   "outcome": "MISSING_APPROVED_ART · APPROVED_WORK_PHOTO_PENDING",
+   "shown": "LOCAL_PHOTO_OF_APPROVED_WORK",
+   "flag": null
+  },
+  {
+   "mystery": "glo1",
+   "title": "The Resurrection",
+   "slot": "STG-pray.rosary-12",
+   "repoState": "PUBLISHED_EXACT_PHOTO",
+   "approvedWork": "Peter Paul Rubens — Resurrection of Christ",
+   "outcome": "REPO_RELEASED_PHOTO",
+   "shown": {
+    "kind": "released",
+    "released": "regina"
+   },
+   "flag": null
+  },
+  {
+   "mystery": "glo2",
+   "title": "The Ascension",
+   "slot": "STG-pray.rosary-13",
+   "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+   "approvedWork": "David Teniers — The Ascension (after Leandro Bassano)",
+   "outcome": "MISSING_APPROVED_ART · APPROVED_WORK_PHOTO_PENDING",
+   "shown": "LOCAL_PHOTO_OF_APPROVED_WORK",
+   "flag": null
+  },
+  {
+   "mystery": "glo3",
+   "title": "The Descent of the Holy Spirit",
+   "slot": "STG-pray.rosary-14",
+   "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+   "approvedWork": "Mateo Cerezo — Pentecost",
+   "outcome": "MISSING_APPROVED_ART · APPROVED_WORK_PHOTO_PENDING",
+   "shown": "LOCAL_PHOTO_OF_APPROVED_WORK",
+   "flag": null
+  },
+  {
+   "mystery": "glo4",
+   "title": "The Assumption of Our Lady",
+   "slot": "STG-pray.rosary-15",
+   "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+   "approvedWork": "Charles de La Fosse — Assumption of Mary \"",
+   "outcome": "MISSING_APPROVED_ART · APPROVED_WORK_PHOTO_PENDING",
+   "shown": "LOCAL_PHOTO_OF_APPROVED_WORK",
+   "flag": null
+  },
+  {
+   "mystery": "glo5",
+   "title": "The Coronation of Our Lady",
+   "slot": "STG-pray.rosary-16",
+   "repoState": "EDITORIAL_HOLD",
+   "approvedWork": null,
+   "outcome": "MISSING_APPROVED_ART · EDITORIAL_HOLD",
+   "shown": null,
+   "flag": null
+  }
+ ],
+ "litanies": [
+  {
+   "id": "litany_loreto_1962",
+   "shown": "Bartolomé Esteban Murillo — The Immaculate Conception",
+   "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "flag": null
+  },
+  {
+   "id": "litany_sacred_heart",
+   "shown": "Juan Patricio Morlete Ruiz — The Heart of Jesus",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "flag": null
+  },
+  {
+   "id": "adoration_litany_blessed_sacrament",
+   "shown": "Jean Auguste Dominique Ingres — The Virgin Adoring the Host",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "flag": null
+  },
+  {
+   "id": "devotion_litany_st_joseph",
+   "shown": "Philippe de Champaigne — The Dream of Saint Joseph",
+   "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "flag": "2021 invocation set: includes seven titles added in 2021. The repo has no 1962 form of this litany yet."
+  },
+  {
+   "id": "holy_name_litany",
+   "shown": "MONOGRAM_FALLBACK",
+   "state": "MISSING_APPROVED_ART",
+   "flag": null
+  },
+  {
+   "id": "holy_spirit_litany",
+   "shown": "MONOGRAM_FALLBACK",
+   "state": "MISSING_APPROVED_ART",
+   "flag": null
+  },
+  {
+   "id": "litany_saints_1962",
+   "shown": "MONOGRAM_FALLBACK",
+   "state": "MISSING_APPROVED_ART",
+   "flag": "Latin only · no verified English edition yet."
+  }
+ ],
+ "prayerBook": [
+  {
+   "id": "foundations_sign_of_cross",
+   "chapter": "essential",
+   "section": "The foundation",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-foundations_sign_of_cross",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Laurent Girardin — The Trinity",
+   "shownInPrototype": "girardin-the-trinity",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "foundations_our_father",
+   "chapter": "essential",
+   "section": "The foundation",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-foundations_our_father",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Giovanni Lanfranco — Miracle of Loaves and Fishes",
+   "shownInPrototype": "lanfranco-miracle-of-loaves-and-fishes",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "foundations_hail_mary",
+   "chapter": "essential",
+   "section": "The foundation",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-foundations_hail_mary",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Philippe de Champaigne — The Annunciation",
+   "shownInPrototype": "champaigne-the-annunciation",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "foundations_glory_be",
+   "chapter": "essential",
+   "section": "The foundation",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-foundations_glory_be",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Laurent Girardin — The Trinity",
+   "shownInPrototype": "girardin-the-trinity",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "foundations_apostles_creed",
+   "chapter": "essential",
+   "section": "The foundation",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-foundations_apostles_creed",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Jan Janssens — The Resurrection",
+   "shownInPrototype": "girardin-the-trinity",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "foundations_act_of_faith",
+   "chapter": "essential",
+   "section": "Faith, hope and charity",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-foundations_act_of_faith",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Caravaggio — The Incredulity of Saint Thomas",
+   "shownInPrototype": "caravaggio-the-incredulity-of-saint-thomas",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "foundations_act_of_hope",
+   "chapter": "essential",
+   "section": "Faith, hope and charity",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-foundations_act_of_hope",
+   "repoSlotState": "PROVISIONAL_NOT_PUBLISHED",
+   "repoApprovedWork": "Simon de Vos — Christ on the Sea of Galilee",
+   "shownInPrototype": "caravaggio-the-incredulity-of-saint-thomas",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "PROVISIONAL_NOT_PUBLISHED"
+  },
+  {
+   "id": "foundations_act_of_love",
+   "chapter": "essential",
+   "section": "Faith, hope and charity",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-foundations_act_of_love",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Jesus",
+   "shownInPrototype": "ruiz-the-heart-of-jesus",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "sacrament_act_of_contrition",
+   "chapter": "essential",
+   "section": "Contrition",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-sacrament_act_of_contrition",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Georges de La Tour — The Penitent Magdalen",
+   "shownInPrototype": "tour-the-penitent-magdalen",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "mass_confiteor",
+   "chapter": "essential",
+   "section": "Contrition",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-mass_confiteor",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Erasmus Quellinus II / Jan Erasmus Quellinus — The return of the prodigal son",
+   "shownInPrototype": "tour-the-penitent-magdalen",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "foundations_morning_offering",
+   "chapter": "day",
+   "section": "Morning",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-foundations_morning_offering",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Jesus",
+   "shownInPrototype": "ruiz-the-heart-of-jesus",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "pray.morning_evening",
+   "chapter": "day",
+   "section": "Morning",
+   "format": "JOURNEY",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "lorrain-rest-on-the-flight-into-egypt",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "angelus",
+   "chapter": "day",
+   "section": "The Angelus and Regina Cæli",
+   "format": "A1",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "champaigne-the-annunciation",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "regina_caeli",
+   "chapter": "day",
+   "section": "The Angelus and Regina Cæli",
+   "format": "A1",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "champaigne-the-annunciation",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "foundations_grace_before_meals",
+   "chapter": "day",
+   "section": "At table and at home",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-foundations_grace_before_meals",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Giovanni Lanfranco — Miracle of Loaves and Fishes",
+   "shownInPrototype": "lanfranco-miracle-of-loaves-and-fishes",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "foundations_grace_after_meals",
+   "chapter": "day",
+   "section": "At table and at home",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-foundations_grace_after_meals",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Giovanni Lanfranco — Miracle of Loaves and Fishes",
+   "shownInPrototype": "lanfranco-miracle-of-loaves-and-fishes",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "pray.meal_prayers",
+   "chapter": "day",
+   "section": "At table and at home",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "lanfranco-miracle-of-loaves-and-fishes",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "occasional_holy_family_lasance_1910_en",
+   "chapter": "day",
+   "section": "At table and at home",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "lanfranco-miracle-of-loaves-and-fishes",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "lasance_prayer_before_meditation_1908_en",
+   "chapter": "day",
+   "section": "Meditation and study",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "crivelli-saint-thomas-aquinas",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "lasance_prayer_after_meditation_1908_en",
+   "chapter": "day",
+   "section": "Meditation and study",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "crivelli-saint-thomas-aquinas",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "ignatius_suscipe_lasance_1908_en",
+   "chapter": "day",
+   "section": "Meditation and study",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "crivelli-saint-thomas-aquinas",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "thomas_aquinas_concede_mihi_lasance_1908_en",
+   "chapter": "day",
+   "section": "Meditation and study",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "crivelli-saint-thomas-aquinas",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "pray.nightly_examen",
+   "chapter": "day",
+   "section": "At night",
+   "format": "JOURNEY",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "reni-saint-mary-magdalene",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "benediction_divine_praises",
+   "chapter": "lord",
+   "section": "The Most Holy Trinity",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-benediction_divine_praises",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Hendrik van Balen (Flemish, 1575–1632) — The Trinity",
+   "shownInPrototype": "painter-the-trinity-adored-by-all-saints",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "sacrament_come_holy_spirit",
+   "chapter": "lord",
+   "section": "The Holy Ghost",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-sacrament_come_holy_spirit",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Mateo Cerezo — Pentecost",
+   "shownInPrototype": "restout-pentecost",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "traditional_veni_sancte_sequence",
+   "chapter": "lord",
+   "section": "The Holy Ghost",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-traditional_veni_sancte_sequence",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Jean Restout — Pentecost",
+   "shownInPrototype": "restout-pentecost",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "holy_spirit_litany",
+   "chapter": "lord",
+   "section": "The Holy Ghost",
+   "format": "A3",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "restout-pentecost",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "devotion_consecration_christ_king",
+   "chapter": "lord",
+   "section": "Christ the King and the Sacred Heart",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-devotion_consecration_christ_king",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Joos van Cleve — Christ as Salvator Mundi \" \"",
+   "shownInPrototype": "ruiz-the-heart-of-jesus",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "consecration_human_race_sacred_heart",
+   "chapter": "lord",
+   "section": "Christ the King and the Sacred Heart",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "ruiz-the-heart-of-jesus",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "litany_sacred_heart",
+   "chapter": "lord",
+   "section": "Christ the King and the Sacred Heart",
+   "format": "A3",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "ruiz-the-heart-of-jesus",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "sacred_heart_short_prayer",
+   "chapter": "lord",
+   "section": "Christ the King and the Sacred Heart",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-sacred_heart_short_prayer",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Jesus",
+   "shownInPrototype": "ruiz-the-heart-of-jesus",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "sacred_heart_aspiration_trust",
+   "chapter": "lord",
+   "section": "Christ the King and the Sacred Heart",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-sacred_heart_aspiration_trust",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Jesus",
+   "shownInPrototype": "ruiz-the-heart-of-jesus",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "pray.sacred_heart",
+   "chapter": "lord",
+   "section": "Christ the King and the Sacred Heart",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "ruiz-the-heart-of-jesus",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "holy_name_litany",
+   "chapter": "lord",
+   "section": "The Holy Name and the Holy Face",
+   "format": "A3",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "ruiz-the-heart-of-jesus",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "holy_face_golden_arrow",
+   "chapter": "lord",
+   "section": "The Holy Name and the Holy Face",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "ruiz-the-heart-of-jesus",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "pray.stations",
+   "chapter": "lord",
+   "section": "The Passion",
+   "format": "R4_STAGE",
+   "repoSlot": "COV-pray.stations",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Sodoma (Italian, 1477–1549) — The Crucifixion",
+   "shownInPrototype": "dyck-the-lance-thrust",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "pray.seven_words",
+   "chapter": "lord",
+   "section": "The Passion",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-pray.seven_words",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Sodoma (Italian, 1477–1549) — The Crucifixion",
+   "shownInPrototype": "dyck-the-lance-thrust",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "marian_hail_holy_queen",
+   "chapter": "lady",
+   "section": "Prayers and antiphons",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-marian_hail_holy_queen",
+   "repoSlotState": "EDITORIAL_HOLD",
+   "repoApprovedWork": null,
+   "shownInPrototype": "rubens-assumption-of-the-virgin",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "EDITORIAL_HOLD"
+  },
+  {
+   "id": "marian_memorare",
+   "chapter": "lady",
+   "section": "Prayers and antiphons",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-marian_memorare",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "William-Adolphe Bouguereau — The Virgin of Consolation",
+   "shownInPrototype": "rubens-assumption-of-the-virgin",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "sub_tuum",
+   "chapter": "lady",
+   "section": "Prayers and antiphons",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-sub_tuum",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "William-Adolphe Bouguereau — The Virgin of Consolation",
+   "shownInPrototype": "rubens-assumption-of-the-virgin",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "pray.rosary",
+   "chapter": "lady",
+   "section": "The Holy Rosary",
+   "format": "ROSARY_CAM",
+   "repoSlot": "COV-pray.rosary",
+   "repoSlotState": "PROTECTED_EXISTING_COVER",
+   "repoApprovedWork": "Lorenzo Lotto — Madonna del Rosario",
+   "shownInPrototype": "wolffort-ascension-antwerp-rosary-cycle",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "PROTECTED_EXISTING_COVER"
+  },
+  {
+   "id": "litany_loreto_1962",
+   "chapter": "lady",
+   "section": "The Litany of Loreto",
+   "format": "A3",
+   "repoSlot": "COV-litany_loreto_1962",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Bartolomé Esteban Murillo — The Immaculate Conception",
+   "shownInPrototype": "murillo-the-immaculate-conception",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "marian_consecration_immaculate_heart",
+   "chapter": "lady",
+   "section": "Consecration to Our Lady",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-marian_consecration_immaculate_heart",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Mary",
+   "shownInPrototype": "ruiz-the-heart-of-mary",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "pray.montfort_consecration",
+   "chapter": "lady",
+   "section": "Consecration to Our Lady",
+   "format": "JOURNEY",
+   "repoSlot": "COV-pray.montfort_consecration",
+   "repoSlotState": "EDITORIAL_HOLD",
+   "repoApprovedWork": null,
+   "shownInPrototype": "ruiz-the-heart-of-mary",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "EDITORIAL_HOLD"
+  },
+  {
+   "id": "montfort_augustine_prayer",
+   "chapter": "lady",
+   "section": "Consecration to Our Lady",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "ruiz-the-heart-of-mary",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "montfort_consecration_act_1863",
+   "chapter": "lady",
+   "section": "Consecration to Our Lady",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "ruiz-the-heart-of-mary",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "massFourEndsDeclaration1904",
+   "chapter": "mass",
+   "section": "Before and after Mass",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "painter-the-mass-of-saint-gregory",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "mass.prepare",
+   "chapter": "mass",
+   "section": "Before and after Mass",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "painter-the-mass-of-saint-gregory",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "mass_devotion_leonine",
+   "chapter": "mass",
+   "section": "Before and after Mass",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-mass_devotion_leonine",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Guido Reni — Archangel Michael Defeating Satan",
+   "shownInPrototype": "reni-archangel-michael-defeating-satan",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "communion:beforeThomas",
+   "chapter": "mass",
+   "section": "Before Holy Communion",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "siena-the-last-supper",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "communion:beforeAmbrose",
+   "chapter": "mass",
+   "section": "Before Holy Communion",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "siena-the-last-supper",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "adoration_lord_i_am_not_worthy",
+   "chapter": "mass",
+   "section": "Before Holy Communion",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-adoration_lord_i_am_not_worthy",
+   "repoSlotState": "EDITORIAL_HOLD",
+   "repoApprovedWork": null,
+   "shownInPrototype": "siena-the-last-supper",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "EDITORIAL_HOLD"
+  },
+  {
+   "id": "adoration_spiritual_communion",
+   "chapter": "mass",
+   "section": "Before Holy Communion",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-adoration_spiritual_communion",
+   "repoSlotState": "SOURCE_IDENTITY_UNVERIFIED",
+   "repoApprovedWork": "Jean-Auguste-Dominique Ingres — The Virgin Adoring the Host",
+   "shownInPrototype": "siena-the-last-supper",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "SOURCE_IDENTITY_UNVERIFIED"
+  },
+  {
+   "id": "adoration_anima_christi",
+   "chapter": "mass",
+   "section": "Thanksgiving after Communion",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-adoration_anima_christi",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Anthony van Dyck — The Lance Thrust",
+   "shownInPrototype": "dyck-the-lance-thrust",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "communion:afterThomas",
+   "chapter": "mass",
+   "section": "Thanksgiving after Communion",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "communion:afterBonaventure",
+   "chapter": "mass",
+   "section": "Thanksgiving after Communion",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "communion:thanksgivingMyGoodJesus",
+   "chapter": "mass",
+   "section": "Thanksgiving after Communion",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "communion:eucharisticHeartAspiration",
+   "chapter": "mass",
+   "section": "Thanksgiving after Communion",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "communion:holySpiritAugustineTraditional",
+   "chapter": "mass",
+   "section": "Thanksgiving after Communion",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "communion:ourLadyAfterCommunionTraditional",
+   "chapter": "mass",
+   "section": "Thanksgiving after Communion",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "communion:sacredHeartIntercession1910",
+   "chapter": "mass",
+   "section": "Thanksgiving after Communion",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "communion:enEgo",
+   "chapter": "mass",
+   "section": "Thanksgiving after Communion",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "franceschini-the-last-communion-of-saint-mary-of",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "pray.night_home_adoration",
+   "chapter": "mass",
+   "section": "Adoration and Benediction",
+   "format": "JOURNEY",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "ingres-the-virgin-adoring-the-host",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "pray.adoration",
+   "chapter": "mass",
+   "section": "Adoration and Benediction",
+   "format": "R4_STAGE",
+   "repoSlot": "COV-pray.adoration",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Jean-Auguste-Dominique Ingres — The Virgin Adoring the Host",
+   "shownInPrototype": "ingres-the-virgin-adoring-the-host",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "foundations_prayer_of_adoration",
+   "chapter": "mass",
+   "section": "Adoration and Benediction",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-foundations_prayer_of_adoration",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Caravaggio — The Incredulity of Saint Thomas",
+   "shownInPrototype": "caravaggio-the-incredulity-of-saint-thomas",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "adoration_litany_blessed_sacrament",
+   "chapter": "mass",
+   "section": "Adoration and Benediction",
+   "format": "A3",
+   "repoSlot": "COV-adoration_litany_blessed_sacrament",
+   "repoSlotState": "SOURCE_IDENTITY_UNVERIFIED",
+   "repoApprovedWork": "Jean-Auguste-Dominique Ingres — The Virgin Adoring the Host",
+   "shownInPrototype": "ingres-the-virgin-adoring-the-host",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "SOURCE_IDENTITY_UNVERIFIED"
+  },
+  {
+   "id": "pray.benediction",
+   "chapter": "mass",
+   "section": "Adoration and Benediction",
+   "format": "R4_STAGE",
+   "repoSlot": "COV-pray.benediction",
+   "repoSlotState": "PROTECTED_EXISTING_COVER",
+   "repoApprovedWork": "Jean-Auguste-Dominique Ingres — The Virgin Adoring the Host",
+   "shownInPrototype": "ingres-the-virgin-adoring-the-host",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "PROTECTED_EXISTING_COVER"
+  },
+  {
+   "id": "benediction_o_salutaris",
+   "chapter": "mass",
+   "section": "Adoration and Benediction",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-benediction_o_salutaris",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Carlo Crivelli — Saint Thomas Aquinas",
+   "shownInPrototype": "crivelli-saint-thomas-aquinas",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "benediction_tantum_ergo",
+   "chapter": "mass",
+   "section": "Adoration and Benediction",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-benediction_tantum_ergo",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Carlo Crivelli — Saint Thomas Aquinas",
+   "shownInPrototype": "crivelli-saint-thomas-aquinas",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "benediction_versicles",
+   "chapter": "mass",
+   "section": "Adoration and Benediction",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-benediction_versicles",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Hubert and Jan van Eyck — Adoration of the Mystic Lamb",
+   "shownInPrototype": "ingres-the-virgin-adoring-the-host",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "benediction_adoremus_ps116",
+   "chapter": "mass",
+   "section": "Adoration and Benediction",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-benediction_adoremus_ps116",
+   "repoSlotState": "SOURCE_IDENTITY_UNVERIFIED",
+   "repoApprovedWork": "Hubert and Jan van Eyck — Adoration of the Mystic Lamb",
+   "shownInPrototype": "ingres-the-virgin-adoring-the-host",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "SOURCE_IDENTITY_UNVERIFIED"
+  },
+  {
+   "id": "pray.forty_hours",
+   "chapter": "mass",
+   "section": "Adoration and Benediction",
+   "format": "R4_STAGE",
+   "repoSlot": "COV-pray.forty_hours",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Jean-Auguste-Dominique Ingres — The Virgin Adoring the Host",
+   "shownInPrototype": "ingres-the-virgin-adoring-the-host",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "pray.confession",
+   "chapter": "mass",
+   "section": "Confession",
+   "format": "R4_STAGE",
+   "repoSlot": "COV-pray.confession",
+   "repoSlotState": "PROTECTED_EXISTING_COVER",
+   "repoApprovedWork": "Bartolomé Esteban Murillo — The Return of the Prodigal Son",
+   "shownInPrototype": "murillo-the-return-of-the-prodigal-son",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "PROTECTED_EXISTING_COVER"
+  },
+  {
+   "id": "confAfterExaminationTraditional",
+   "chapter": "mass",
+   "section": "Confession",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "murillo-the-return-of-the-prodigal-son",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "confJosephPurity1896",
+   "chapter": "mass",
+   "section": "Confession",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "murillo-the-return-of-the-prodigal-son",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "confThanksgivingLasance1910",
+   "chapter": "mass",
+   "section": "Confession",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "murillo-the-return-of-the-prodigal-son",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "devotion_memorare_st_joseph",
+   "chapter": "saints",
+   "section": "St Joseph",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-devotion_memorare_st_joseph",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Philippe de Champaigne — The Dream of Saint Joseph",
+   "shownInPrototype": "champaigne-the-dream-of-saint-joseph",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "devotion_ad_te_beate_ioseph",
+   "chapter": "saints",
+   "section": "St Joseph",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-devotion_ad_te_beate_ioseph",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Gerard David — The Rest on the Flight into Egypt",
+   "shownInPrototype": "champaigne-the-dream-of-saint-joseph",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "devotion_litany_st_joseph",
+   "chapter": "saints",
+   "section": "St Joseph",
+   "format": "A3",
+   "repoSlot": "COV-devotion_litany_st_joseph",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Philippe de Champaigne — The Dream of Saint Joseph",
+   "shownInPrototype": "champaigne-the-dream-of-saint-joseph",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "pray.st_joseph_seven_sorrows",
+   "chapter": "saints",
+   "section": "St Joseph",
+   "format": "JOURNEY",
+   "repoSlot": "COV-pray.st_joseph_seven_sorrows",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Philippe de Champaigne — The Dream of Saint Joseph",
+   "shownInPrototype": "champaigne-the-dream-of-saint-joseph",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "st_joseph_seven_sundays",
+   "chapter": "saints",
+   "section": "St Joseph",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "champaigne-the-dream-of-saint-joseph",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "foundations_guardian_angel",
+   "chapter": "saints",
+   "section": "The Holy Angels",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-foundations_guardian_angel",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Marcantonio Franceschini — The Guardian Angel",
+   "shownInPrototype": "reni-archangel-michael-defeating-satan",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "devotion_prayer_st_michael",
+   "chapter": "saints",
+   "section": "The Holy Angels",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-devotion_prayer_st_michael",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Guido Reni — Archangel Michael Defeating Satan",
+   "shownInPrototype": "reni-archangel-michael-defeating-satan",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "devotion_st_anthony_lost_items",
+   "chapter": "saints",
+   "section": "The saints",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-devotion_st_anthony_lost_items",
+   "repoSlotState": "PROVISIONAL_NOT_PUBLISHED",
+   "repoApprovedWork": "Antonio del Castillo y Saavedra — The Apparition of the Christ Child to Saint Anthony of Padua",
+   "shownInPrototype": "pittoni-the-vision-of-saint-anthony-of-padua",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "PROVISIONAL_NOT_PUBLISHED"
+  },
+  {
+   "id": "pray.litany_saints",
+   "chapter": "saints",
+   "section": "The saints",
+   "format": "A3",
+   "repoSlot": "COV-pray.litany_saints",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Hubert and Jan van Eyck — Adoration of the Mystic Lamb",
+   "shownInPrototype": "pittoni-the-vision-of-saint-anthony-of-padua",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "church_prayer_for_pope",
+   "chapter": "saints",
+   "section": "Holy Church, priests and vocations",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-church_prayer_for_pope",
+   "repoSlotState": "PROVISIONAL_NOT_PUBLISHED",
+   "repoApprovedWork": "Francisco Goya — Saint Gregory the Great, Pope",
+   "shownInPrototype": "manfredi-saints-peter-and-paul",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "PROVISIONAL_NOT_PUBLISHED"
+  },
+  {
+   "id": "priest_intercession_eternal_priest_1914_en",
+   "chapter": "saints",
+   "section": "Holy Church, priests and vocations",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "manfredi-saints-peter-and-paul",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "priest_intercession_vocations_raccolta_1910",
+   "chapter": "saints",
+   "section": "Holy Church, priests and vocations",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "manfredi-saints-peter-and-paul",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "priest_intercession_perseverance_raccolta_1910",
+   "chapter": "saints",
+   "section": "Holy Church, priests and vocations",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "manfredi-saints-peter-and-paul",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "pray.for_priests",
+   "chapter": "saints",
+   "section": "Holy Church, priests and vocations",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-pray.for_priests",
+   "repoSlotState": "EDITORIAL_HOLD",
+   "repoApprovedWork": null,
+   "shownInPrototype": "manfredi-saints-peter-and-paul",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "EDITORIAL_HOLD"
+  },
+  {
+   "id": "weekday_magnificat",
+   "chapter": "office",
+   "section": "Canticles",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-weekday_magnificat",
+   "repoSlotState": "SOURCE_IDENTITY_UNVERIFIED",
+   "repoApprovedWork": "Philippe de Champaigne — The Visitation (1643–48)",
+   "shownInPrototype": "champaigne-presentation-of-jesus-at-the-temple",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "SOURCE_IDENTITY_UNVERIFIED"
+  },
+  {
+   "id": "weekday_benedictus",
+   "chapter": "office",
+   "section": "Canticles",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-weekday_benedictus",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Francesco Albani — French: La Prédication de saint Jean Baptiste | Predication of Saint John the Baptist",
+   "shownInPrototype": "champaigne-presentation-of-jesus-at-the-temple",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "hymn:te_deum",
+   "chapter": "office",
+   "section": "Canticles",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "champaigne-presentation-of-jesus-at-the-temple",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "pray.penitential_psalms",
+   "chapter": "office",
+   "section": "The seven penitential psalms",
+   "format": "A3",
+   "repoSlot": "COV-pray.penitential_psalms",
+   "repoSlotState": "EDITORIAL_HOLD",
+   "repoApprovedWork": null,
+   "shownInPrototype": "ribera-the-tears-of-saint-peter",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "EDITORIAL_HOLD"
+  },
+  {
+   "id": "psalm:6",
+   "chapter": "office",
+   "section": "The seven penitential psalms",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "ribera-the-tears-of-saint-peter",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "psalm:31",
+   "chapter": "office",
+   "section": "The seven penitential psalms",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "ribera-the-tears-of-saint-peter",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "psalm:37",
+   "chapter": "office",
+   "section": "The seven penitential psalms",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "ribera-the-tears-of-saint-peter",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "psalm:50",
+   "chapter": "office",
+   "section": "The seven penitential psalms",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "ribera-the-tears-of-saint-peter",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "psalm:101",
+   "chapter": "office",
+   "section": "The seven penitential psalms",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "ribera-the-tears-of-saint-peter",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "dead_de_profundis",
+   "chapter": "office",
+   "section": "The seven penitential psalms",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-dead_de_profundis",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Peter Paul Rubens — Saint Teresa of Avila Interceding for Souls in Purgatory",
+   "shownInPrototype": "rubens-saint-teresa-of-avila-interceding-for-sou",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "psalm:142",
+   "chapter": "office",
+   "section": "The seven penitential psalms",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "ribera-the-tears-of-saint-peter",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "hymn:veni_creator",
+   "chapter": "office",
+   "section": "Hymns of the year",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "hymn:ave_maris_stella",
+   "chapter": "office",
+   "section": "Hymns of the year",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "hymn:audi_benigne_conditor",
+   "chapter": "office",
+   "section": "Hymns of the year",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "hymn:ex_more_docti",
+   "chapter": "office",
+   "section": "Hymns of the year",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "hymn:o_sol_salutis",
+   "chapter": "office",
+   "section": "Hymns of the year",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "hymn:vexilla_regis",
+   "chapter": "office",
+   "section": "Hymns of the year",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "hymn:lustra_sex",
+   "chapter": "office",
+   "section": "Hymns of the year",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "hymn:ad_regias_agni",
+   "chapter": "office",
+   "section": "Hymns of the year",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "hymn:ad_cenam_agni",
+   "chapter": "office",
+   "section": "Hymns of the year",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "hymn:aeterne_rex",
+   "chapter": "office",
+   "section": "Hymns of the year",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "caravaggio-saint-jerome-writing-borghese-origina",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "pray.tenebrae",
+   "chapter": "office",
+   "section": "The Divine Office",
+   "format": "R4_STAGE",
+   "repoSlot": "COV-pray.tenebrae",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Nicolas Poussin — The Agony in the Garden",
+   "shownInPrototype": "poussin-the-agony-in-the-garden",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "cer.vespers",
+   "chapter": "office",
+   "section": "The Divine Office",
+   "format": "R4_STAGE",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "rizi-saint-benedict-blessing-the-bread",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "office.compline_1960",
+   "chapter": "office",
+   "section": "The Divine Office",
+   "format": "COMPLINE_1960",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "rizi-saint-benedict-blessing-the-bread",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "cer.compline",
+   "chapter": "office",
+   "section": "The Divine Office",
+   "format": "R4_STAGE",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "rizi-saint-benedict-blessing-the-bread",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "pray.divine_mercy",
+   "chapter": "novenas",
+   "section": "Chaplets",
+   "format": "CHAPLET",
+   "repoSlot": "COV-pray.divine_mercy",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Eugeniusz Kazimirowski — Divine Mercy (the original, 1934)",
+   "shownInPrototype": "tiepolo-san-polo-via-crucis-station-12-death-on-",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "pray.five_wounds",
+   "chapter": "novenas",
+   "section": "Chaplets",
+   "format": "CHAPLET",
+   "repoSlot": "COV-pray.five_wounds",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Anthony van Dyck — Saint Francis of Assisi at the foot of the Cross",
+   "shownInPrototype": "tiepolo-san-polo-via-crucis-station-12-death-on-",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "pray.precious_blood",
+   "chapter": "novenas",
+   "section": "Chaplets",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-pray.precious_blood",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Anthony van Dyck — The Lance Thrust",
+   "shownInPrototype": "dyck-the-lance-thrust",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "pray.little_crown",
+   "chapter": "novenas",
+   "section": "Chaplets",
+   "format": "CHAPLET",
+   "repoSlot": "COV-pray.little_crown",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Bernardo Cavallino — Adoration of the Shepherds",
+   "shownInPrototype": "cavallino-adoration-of-the-shepherds",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "programme.first_friday",
+   "chapter": "novenas",
+   "section": "First Fridays and First Saturdays",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-programme.first_friday",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Jesus",
+   "shownInPrototype": "ruiz-the-heart-of-jesus",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "programme.first_saturday",
+   "chapter": "novenas",
+   "section": "First Fridays and First Saturdays",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-programme.first_saturday",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Mary",
+   "shownInPrototype": "ruiz-the-heart-of-mary",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "novena:christmas",
+   "chapter": "novenas",
+   "section": "Novenas to Our Lord",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.christmas",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Bernardo Cavallino — Adoration of the Shepherds",
+   "shownInPrototype": "cavallino-adoration-of-the-shepherds",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "novena:divine_infant_king",
+   "chapter": "novenas",
+   "section": "Novenas to Our Lord",
+   "format": "NOVENA_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "dolci-adoration-of-the-shepherds",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "novena:sacred_heart",
+   "chapter": "novenas",
+   "section": "Novenas to Our Lord",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.sacred_heart",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Jesus",
+   "shownInPrototype": "ruiz-the-heart-of-jesus",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "novena:christ_the_king",
+   "chapter": "novenas",
+   "section": "Novenas to Our Lord",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.christ_the_king",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Joos van Cleve — Christ as Salvator Mundi \" \"",
+   "shownInPrototype": "dolci-adoration-of-the-shepherds",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "novena:holy_face_1887",
+   "chapter": "novenas",
+   "section": "Novenas to Our Lord",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.holy_face_1887",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Eustache Le Sueur — Eustache Le Sueur Ecce Homo",
+   "shownInPrototype": "dolci-adoration-of-the-shepherds",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "novena:corpus_christi",
+   "chapter": "novenas",
+   "section": "Novenas to Our Lord",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.corpus_christi",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Giovanni Lanfranco — The Last Supper",
+   "shownInPrototype": "dolci-adoration-of-the-shepherds",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "novena:holy_ghost",
+   "chapter": "novenas",
+   "section": "Novenas to Our Lord",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.holy_ghost",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Mateo Cerezo — Pentecost",
+   "shownInPrototype": "dolci-adoration-of-the-shepherds",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "novena:immaculate_conception",
+   "chapter": "novenas",
+   "section": "Novenas to Our Lady",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.immaculate_conception",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Diego Velázquez — Immaculate Conception",
+   "shownInPrototype": "maratti-the-flight-into-egypt",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "novena:icksp_immaculate_conception",
+   "chapter": "novenas",
+   "section": "Novenas to Our Lady",
+   "format": "NOVENA_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "maratti-the-flight-into-egypt",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "novena:annunciation",
+   "chapter": "novenas",
+   "section": "Novenas to Our Lady",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.annunciation",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Philippe de Champaigne — The Annunciation",
+   "shownInPrototype": "champaigne-the-annunciation",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "novena:assumption",
+   "chapter": "novenas",
+   "section": "Novenas to Our Lady",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.assumption",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Charles de La Fosse — Assumption of Mary \"",
+   "shownInPrototype": "maratti-the-flight-into-egypt",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "novena:seven_sorrows",
+   "chapter": "novenas",
+   "section": "Novenas to Our Lady",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.seven_sorrows",
+   "repoSlotState": "SOURCE_IDENTITY_UNVERIFIED",
+   "repoApprovedWork": "Master of the Female Half-Lengths (attributed) — Virgin of the Seven Sorrows",
+   "shownInPrototype": "maratti-the-flight-into-egypt",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "SOURCE_IDENTITY_UNVERIFIED"
+  },
+  {
+   "id": "novena:perpetual_help",
+   "chapter": "novenas",
+   "section": "Novenas to Our Lady",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.perpetual_help",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Traditional iconography of Our Lady of Perpetual Help; photograph of Redemptorist Baclaran poster — Our Holy Mother of Perpetual Succour — clean full-length devotional reproduction",
+   "shownInPrototype": "maratti-the-flight-into-egypt",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "novena:immaculate_heart",
+   "chapter": "novenas",
+   "section": "Novenas to Our Lady",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.immaculate_heart",
+   "repoSlotState": "PUBLISHED_EXACT_PHOTO",
+   "repoApprovedWork": "Juan Patricio Morlete Ruiz — The Heart of Mary",
+   "shownInPrototype": "ruiz-the-heart-of-mary",
+   "shownState": "REPO_RELEASED_PHOTO_SAME_WORK",
+   "status": "REPO_RELEASED_PHOTO"
+  },
+  {
+   "id": "novena:st_joseph",
+   "chapter": "novenas",
+   "section": "Novenas to the saints and for the souls",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.st_joseph",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Guercino — Saint Joseph with the Flowering Rod",
+   "shownInPrototype": "dyck-saint-rosalia-interceding-for-palermo",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "novena:st_michael",
+   "chapter": "novenas",
+   "section": "Novenas to the saints and for the souls",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.st_michael",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Guido Reni — Archangel Michael Defeating Satan",
+   "shownInPrototype": "reni-archangel-michael-defeating-satan",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "novena:st_anthony_nine_tuesdays",
+   "chapter": "novenas",
+   "section": "Novenas to the saints and for the souls",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.st_anthony_nine_tuesdays",
+   "repoSlotState": "PROVISIONAL_NOT_PUBLISHED",
+   "repoApprovedWork": "Antonio del Castillo y Saavedra — The Apparition of the Christ Child to Saint Anthony of Padua",
+   "shownInPrototype": "dyck-saint-rosalia-interceding-for-palermo",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "PROVISIONAL_NOT_PUBLISHED"
+  },
+  {
+   "id": "novena:st_therese",
+   "chapter": "novenas",
+   "section": "Novenas to the saints and for the souls",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.st_therese",
+   "repoSlotState": "PROTECTED_EXISTING_COVER",
+   "repoApprovedWork": "Historical photograph of St Thérèse — Therese_lisieux_portrait.jpg",
+   "shownInPrototype": "dyck-saint-rosalia-interceding-for-palermo",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "PROTECTED_EXISTING_COVER"
+  },
+  {
+   "id": "weekly:st_therese_perpetual",
+   "chapter": "novenas",
+   "section": "Novenas to the saints and for the souls",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "dyck-saint-rosalia-interceding-for-palermo",
+   "shownState": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "novena:holy_souls",
+   "chapter": "novenas",
+   "section": "Novenas to the saints and for the souls",
+   "format": "NOVENA_BOOK",
+   "repoSlot": "COV-novena.holy_souls",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Peter Paul Rubens — Saint Teresa of Avila Interceding for Souls in Purgatory",
+   "shownInPrototype": "rubens-saint-teresa-of-avila-interceding-for-sou",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "occasional_for_sick_lasance_1911_en",
+   "chapter": "last",
+   "section": "For particular needs",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "dietrich-christ-healing-the-sick",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "occasional_peace_raccolta_1910_18",
+   "chapter": "last",
+   "section": "For particular needs",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "dietrich-christ-healing-the-sick",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "occasional_travel_lasance_1911_en",
+   "chapter": "last",
+   "section": "For particular needs",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "dietrich-christ-healing-the-sick",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "occasional_discernment_lasance_1911_en",
+   "chapter": "last",
+   "section": "For particular needs",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "dietrich-christ-healing-the-sick",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "pray.occasional_intercessions",
+   "chapter": "last",
+   "section": "For particular needs",
+   "format": "JOURNEY",
+   "repoSlot": "COV-pray.occasional_intercessions",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Christian Wilhelm Ernst Dietrich — Christ Healing the Sick",
+   "shownInPrototype": "dietrich-christ-healing-the-sick",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "pray.good_death",
+   "chapter": "last",
+   "section": "A holy death",
+   "format": "JOURNEY",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "poussin-the-agony-in-the-garden",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "pray.dying_companion",
+   "chapter": "last",
+   "section": "A holy death",
+   "format": "JOURNEY",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "poussin-the-agony-in-the-garden",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "good_death_jesus_mary_joseph",
+   "chapter": "last",
+   "section": "A holy death",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "poussin-the-agony-in-the-garden",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "good_death_proficiscere",
+   "chapter": "last",
+   "section": "A holy death",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "poussin-the-agony-in-the-garden",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "communion:mercifulJesusDying1911",
+   "chapter": "last",
+   "section": "A holy death",
+   "format": "IVORY_BOOK",
+   "repoSlot": null,
+   "repoSlotState": null,
+   "repoApprovedWork": null,
+   "shownInPrototype": "poussin-the-agony-in-the-garden",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "CHAPTER_OR_SECTION_PLATE_ONLY"
+  },
+  {
+   "id": "foundations_eternal_rest",
+   "chapter": "last",
+   "section": "The faithful departed",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-foundations_eternal_rest",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Peter Paul Rubens — Saint Teresa of Avila Interceding for Souls in Purgatory",
+   "shownInPrototype": "rubens-saint-teresa-of-avila-interceding-for-sou",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "dead_fidelium_deus",
+   "chapter": "last",
+   "section": "The faithful departed",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-dead_fidelium_deus",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Peter Paul Rubens — Saint Teresa of Avila Interceding for Souls in Purgatory",
+   "shownInPrototype": "rubens-saint-teresa-of-avila-interceding-for-sou",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "dead_de_profundis",
+   "chapter": "last",
+   "section": "The faithful departed",
+   "format": "IVORY_BOOK",
+   "repoSlot": "COV-dead_de_profundis",
+   "repoSlotState": "APPROVED_EXACT_PHOTO_PENDING",
+   "repoApprovedWork": "Peter Paul Rubens — Saint Teresa of Avila Interceding for Souls in Purgatory",
+   "shownInPrototype": "rubens-saint-teresa-of-avila-interceding-for-sou",
+   "shownState": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+   "status": "APPROVED_WORK_PHOTO_PENDING"
+  },
+  {
+   "id": "officium_defunctorum_vespers",
+   "chapter": "office",
+   "format": "A3",
+   "shownInPrototype": "released-photo:souls",
+   "status": "REPO_RELEASED_PHOTO",
+   "note": "Repo dead_* cover slots select Rubens, St Teresa interceding (photo pending); the Office uses the released Giordano 'souls' photo."
+  }
+ ],
+ "home2026": {
+  "note": "Home hero by date is resolved in the live SPA by the repo’s approved2026HomeArtwork waterfall; the counts below are the repo’s own 2026 annual index statuses (no image is implied).",
+  "repoAnnualIndexByStatus": {
+   "DATE_SELECTION_IMAGE_UNRELEASED": 53,
+   "SEASONAL_REUSE_IMAGE_UNAVAILABLE": 105,
+   "RESEARCH_LEAD_NOT_DATE_APPROVED": 151,
+   "NO_APPROVED_DATE_IMAGE": 56
+  },
+  "slots": [
+   {
+    "slot": "Painted shortcut · Rosary",
+    "art": "wolffort-ascension-antwerp-rosary-cycle"
+   },
+   {
+    "slot": "Painted shortcut · Divine Office",
+    "art": "champaigne-saint-augustine"
+   },
+   {
+    "slot": "Painted shortcut · Angelus/Regina",
+    "art": "champaigne-the-annunciation | rubens-resurrection-of-christ (Paschaltide)"
+   },
+   {
+    "slot": "Painted shortcut · Daily prayers",
+    "art": "girardin-the-trinity"
+   },
+   {
+    "slot": "Painted shortcut · All prayers",
+    "art": "painter-the-trinity-adored-by-all-saints"
+   }
+  ],
+  "prototypeHomeImages": [
+   {
+    "key": "wolffort-ascension-antwerp-rosary-cycle",
+    "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "repoReleased": null
+   },
+   {
+    "key": "champaigne-saint-augustine",
+    "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "repoReleased": null
+   },
+   {
+    "key": "rubens-resurrection-of-christ",
+    "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "repoReleased": "released-photo:regina"
+   },
+   {
+    "key": "champaigne-the-annunciation",
+    "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "repoReleased": "released-photo:angelus"
+   },
+   {
+    "key": "girardin-the-trinity",
+    "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "repoReleased": "released-photo:girardin"
+   },
+   {
+    "key": "painter-the-trinity-adored-by-all-saints",
+    "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "repoReleased": null
+   },
+   {
+    "key": "champaigne-the-dream-of-saint-joseph",
+    "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "repoReleased": "released-photo:joseph"
+   },
+   {
+    "key": "cortona-the-guardian-angel",
+    "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "repoReleased": null
+   },
+   {
+    "key": "dyck-the-lance-thrust",
+    "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "repoReleased": null
+   },
+   {
+    "key": "home-honthorst",
+    "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "repoReleased": "released-photo:visit"
+   },
+   {
+    "key": "home-magdalen",
+    "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "repoReleased": "released-photo:latour"
+   },
+   {
+    "key": "home-souls",
+    "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "repoReleased": "released-photo:souls"
+   },
+   {
+    "key": "ingres-the-virgin-adoring-the-host",
+    "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "repoReleased": "released-photo:adoration"
+   },
+   {
+    "key": "murillo-the-immaculate-conception",
+    "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "repoReleased": null
+   },
+   {
+    "key": "rubens-saint-teresa-of-avila-interceding-for-sou",
+    "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "repoReleased": null
+   },
+   {
+    "key": "ruiz-the-heart-of-jesus",
+    "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "repoReleased": "released-photo:heart-jesus"
+   },
+   {
+    "key": "ruiz-the-heart-of-mary",
+    "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "repoReleased": "released-photo:heart-mary"
+   },
+   {
+    "key": "siena-the-last-supper",
+    "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "repoReleased": null
+   },
+   {
+    "key": "home-saraceni",
+    "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "repoReleased": null
+   },
+   {
+    "key": "home-cavallino",
+    "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "repoReleased": "released-photo:cavallino"
+   }
+  ],
+  "days": [
+   {
+    "date": "2026-01-01",
+    "rank": "I",
+    "principalId": "sancti:01-01:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Circumcision",
+     "artist": "Tintoretto and workshop"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-02",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-01-03",
+    "rank": "IV",
+    "principalId": "commune:C10b:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-01-04",
+    "rank": "II",
+    "principalId": "tempora:Nat2-0:2:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-05",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-01-06",
+    "rank": "I",
+    "principalId": "sancti:01-06:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Adoration of the Magi",
+     "artist": "Peter Paul Rubens"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-07",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-01-08",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-01-09",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-01-10",
+    "rank": "IV",
+    "principalId": "commune:C10b:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-01-11",
+    "rank": "II",
+    "principalId": "tempora:Epi1-0:2:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-12",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-01-13",
+    "rank": "II",
+    "principalId": "sancti:01-13:2:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-14",
+    "rank": "III",
+    "principalId": "sancti:01-14:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-15",
+    "rank": "III",
+    "principalId": "sancti:01-15:3:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-16",
+    "rank": "III",
+    "principalId": "sancti:01-16:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-17",
+    "rank": "III",
+    "principalId": "sancti:01-17:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-18",
+    "rank": "II",
+    "principalId": "tempora:Epi2-0:2:g",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-19",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-01-20",
+    "rank": "III",
+    "principalId": "sancti:01-20:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-21",
+    "rank": "III",
+    "principalId": "sancti:01-21:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-22",
+    "rank": "III",
+    "principalId": "sancti:01-22:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-23",
+    "rank": "III",
+    "principalId": "sancti:01-23:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-24",
+    "rank": "III",
+    "principalId": "sancti:01-24:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-25",
+    "rank": "II",
+    "principalId": "tempora:Epi3-0:2:g",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-26",
+    "rank": "III",
+    "principalId": "sancti:01-26:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-27",
+    "rank": "III",
+    "principalId": "sancti:01-27:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-28",
+    "rank": "III",
+    "principalId": "sancti:01-28:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-29",
+    "rank": "III",
+    "principalId": "sancti:01-29:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-30",
+    "rank": "III",
+    "principalId": "sancti:01-30:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-01-31",
+    "rank": "III",
+    "principalId": "sancti:01-31:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-01",
+    "rank": "II",
+    "principalId": "tempora:Quadp1-0:2:v",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-02",
+    "rank": "II",
+    "principalId": "sancti:02-02:2:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-03",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-02-04",
+    "rank": "III",
+    "principalId": "sancti:02-04:3:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-05",
+    "rank": "III",
+    "principalId": "sancti:02-05:3:r",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-06",
+    "rank": "III",
+    "principalId": "sancti:02-06:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-07",
+    "rank": "III",
+    "principalId": "sancti:02-07:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-08",
+    "rank": "II",
+    "principalId": "tempora:Quadp2-0:2:v",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-09",
+    "rank": "III",
+    "principalId": "sancti:02-09:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-10",
+    "rank": "III",
+    "principalId": "sancti:02-10:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-11",
+    "rank": "III",
+    "principalId": "sancti:02-11:3:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-12",
+    "rank": "III",
+    "principalId": "sancti:02-12:3:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-13",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-02-14",
+    "rank": "IV",
+    "principalId": "commune:C10c:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-02-15",
+    "rank": "II",
+    "principalId": "tempora:Quadp3-0:2:v",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-16",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-02-17",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-02-18",
+    "rank": "I",
+    "principalId": "tempora:Quadp3-3:1:v",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Penitent Magdalen",
+     "artist": "Georges de La Tour"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-19",
+    "rank": "III",
+    "principalId": "tempora:Quadp3-4:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-02-20",
+    "rank": "III",
+    "principalId": "tempora:Quadp3-5:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-02-21",
+    "rank": "III",
+    "principalId": "tempora:Quadp3-6:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-02-22",
+    "rank": "I",
+    "principalId": "tempora:Quad1-0:1:v",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Christ in the Desert",
+     "artist": "Ivan Kramskoi"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-23",
+    "rank": "III",
+    "principalId": "tempora:Quad1-1:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-02-24",
+    "rank": "II",
+    "principalId": "sancti:02-24:2:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-25",
+    "rank": "II",
+    "principalId": "tempora:Quad1-3:2:v",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-26",
+    "rank": "III",
+    "principalId": "tempora:Quad1-4:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-02-27",
+    "rank": "II",
+    "principalId": "tempora:Quad1-5:2:v",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-02-28",
+    "rank": "II",
+    "principalId": "tempora:Quad1-6:2:v",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-03-01",
+    "rank": "I",
+    "principalId": "tempora:Quad2-0:1:v",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Transfiguration",
+     "artist": "Raphael"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-03-02",
+    "rank": "III",
+    "principalId": "tempora:Quad2-1:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-03",
+    "rank": "III",
+    "principalId": "tempora:Quad2-2:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-04",
+    "rank": "III",
+    "principalId": "tempora:Quad2-3:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-05",
+    "rank": "III",
+    "principalId": "tempora:Quad2-4:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-06",
+    "rank": "III",
+    "principalId": "tempora:Quad2-5:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-07",
+    "rank": "III",
+    "principalId": "tempora:Quad2-6:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-08",
+    "rank": "I",
+    "principalId": "tempora:Quad3-0:1:v",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Christ Exorcising Devils from a Man — AI reinterpretation after Giacomo Cavedone",
+     "artist": "AI-derived after Giacomo Cavedone"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-03-09",
+    "rank": "III",
+    "principalId": "tempora:Quad3-1:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-10",
+    "rank": "III",
+    "principalId": "tempora:Quad3-2:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-11",
+    "rank": "III",
+    "principalId": "tempora:Quad3-3:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-12",
+    "rank": "III",
+    "principalId": "tempora:Quad3-4:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-13",
+    "rank": "III",
+    "principalId": "tempora:Quad3-5:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-14",
+    "rank": "III",
+    "principalId": "tempora:Quad3-6:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-15",
+    "rank": "I",
+    "principalId": "tempora:Quad4-0:1:pv",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Miracle of Loaves and Fishes",
+     "artist": "Giovanni Lanfranco"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-03-16",
+    "rank": "III",
+    "principalId": "tempora:Quad4-1:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-17",
+    "rank": "III",
+    "principalId": "tempora:Quad4-2:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-18",
+    "rank": "III",
+    "principalId": "tempora:Quad4-3:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-19",
+    "rank": "I",
+    "principalId": "sancti:03-19:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Dream of Saint Joseph",
+     "artist": "Philippe de Champaigne"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-03-20",
+    "rank": "III",
+    "principalId": "tempora:Quad4-5:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-21",
+    "rank": "III",
+    "principalId": "tempora:Quad4-6:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-22",
+    "rank": "I",
+    "principalId": "tempora:Quad5-0:1:v",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Christ Escapes the Stoning — AI reinterpretation after Lucas van Doetechum",
+     "artist": "AI-derived after Lucas van Doetechum"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-03-23",
+    "rank": "III",
+    "principalId": "tempora:Quad5-1:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-24",
+    "rank": "III",
+    "principalId": "tempora:Quad5-2:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-25",
+    "rank": "I",
+    "principalId": "sancti:03-25:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Annunciation",
+     "artist": "Philippe de Champaigne"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-03-26",
+    "rank": "III",
+    "principalId": "tempora:Quad5-4:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-27",
+    "rank": "III",
+    "principalId": "tempora:Quad5-5Feria:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-28",
+    "rank": "III",
+    "principalId": "tempora:Quad5-6:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-03-29",
+    "rank": "I",
+    "principalId": "tempora:Quad6-0r:1:rv",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Entry of Christ into Jerusalem",
+     "artist": "Anthony van Dyck"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-03-30",
+    "rank": "I",
+    "principalId": "tempora:Quad6-1:1:v",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Anointing at Bethany",
+     "artist": "Peter Paul Rubens and Anthony van Dyck"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-03-31",
+    "rank": "I",
+    "principalId": "tempora:Quad6-2:1:v",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Taking of Christ",
+     "artist": "Caravaggio"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-01",
+    "rank": "I",
+    "principalId": "tempora:Quad6-3:1:v",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Denial of Saint Peter",
+     "artist": "Caravaggio"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-02",
+    "rank": "I",
+    "principalId": "tempora:Quad6-4r:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "La Petite Cène",
+     "artist": "Philippe de Champaigne"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-03",
+    "rank": "I",
+    "principalId": "tempora:Quad6-5r:1:bv",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "San Polo Via Crucis — Station 12: Death on the Cross",
+     "artist": "Giandomenico Tiepolo"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-04",
+    "rank": "I",
+    "principalId": "tempora:Quad6-6r:1:vw",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Easter Vigil prophecy illustrations: God Creating the World; The Destruction of Pharaoh’s Host",
+     "artist": "James Tissot; John Martin"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-05",
+    "rank": "I",
+    "principalId": "tempora:Pasc0-0:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Holy Women at the Tomb",
+     "artist": "William-Adolphe Bouguereau"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-06",
+    "rank": "I",
+    "principalId": "tempora:Pasc0-1:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Supper at Emmaus",
+     "artist": "Matthias Stom"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-07",
+    "rank": "I",
+    "principalId": "tempora:Pasc0-2:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Christ's First Apparition to the Disciples (Rockox Triptych central panel)",
+     "artist": "Peter Paul Rubens"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-08",
+    "rank": "I",
+    "principalId": "tempora:Pasc0-3:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Second Miraculous Draught of Fishes — AI visual draft after James Tissot",
+     "artist": "AI-derived after James Tissot"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-09",
+    "rank": "I",
+    "principalId": "tempora:Pasc0-4:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Christ and St Mary Magdalen at the Tomb",
+     "artist": "Rembrandt"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-10",
+    "rank": "I",
+    "principalId": "tempora:Pasc0-5:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Missione degli Apostoli",
+     "artist": "Tommaso Minardi (with workshop/Fontana association)"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-11",
+    "rank": "I",
+    "principalId": "tempora:Pasc0-6:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Peter and John Running to the Sepulchre",
+     "artist": "Eugène Burnand"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-12",
+    "rank": "I",
+    "principalId": "tempora:Pasc1-0:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Incredulity of Saint Thomas",
+     "artist": "Caravaggio"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-13",
+    "rank": "III",
+    "principalId": "sancti:04-13:3:r",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-14",
+    "rank": "III",
+    "principalId": "sancti:04-14:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-15",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-04-16",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-04-17",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-04-18",
+    "rank": "IV",
+    "principalId": "commune:C10Pasc:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-04-19",
+    "rank": "II",
+    "principalId": "tempora:Pasc2-0:2:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-20",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-04-21",
+    "rank": "III",
+    "principalId": "sancti:04-21:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-22",
+    "rank": "III",
+    "principalId": "sancti:04-22:3:r",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-23",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-04-24",
+    "rank": "III",
+    "principalId": "sancti:04-24:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-25",
+    "rank": "II",
+    "principalId": "sancti:04-25:2:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-26",
+    "rank": "II",
+    "principalId": "tempora:Pasc3-0r:2:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-27",
+    "rank": "III",
+    "principalId": "sancti:04-27:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-28",
+    "rank": "III",
+    "principalId": "sancti:04-28:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-29",
+    "rank": "III",
+    "principalId": "sancti:04-29:3:r",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-04-30",
+    "rank": "III",
+    "principalId": "sancti:04-30:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-01",
+    "rank": "I",
+    "principalId": "sancti:05-01r:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Saint Joseph the Carpenter",
+     "artist": "Georges de La Tour"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-02",
+    "rank": "III",
+    "principalId": "sancti:05-02:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-03",
+    "rank": "II",
+    "principalId": "tempora:Pasc4-0:2:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-04",
+    "rank": "III",
+    "principalId": "sancti:05-04:3:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-05",
+    "rank": "III",
+    "principalId": "sancti:05-05:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-06",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-05-07",
+    "rank": "III",
+    "principalId": "sancti:05-07:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-08",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-05-09",
+    "rank": "III",
+    "principalId": "sancti:05-09:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-10",
+    "rank": "II",
+    "principalId": "tempora:Pasc5-0:2:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-11",
+    "rank": "II",
+    "principalId": "sancti:05-11r:2:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-12",
+    "rank": "III",
+    "principalId": "sancti:05-12:3:r",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-13",
+    "rank": "II",
+    "principalId": "tempora:Pasc5-3:2:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-14",
+    "rank": "I",
+    "principalId": "tempora:Pasc5-4:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Ascension of Christ",
+     "artist": "Hans Süss von Kulmbach"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-15",
+    "rank": "III",
+    "principalId": "sancti:05-15:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-16",
+    "rank": "III",
+    "principalId": "sancti:05-16:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-17",
+    "rank": "II",
+    "principalId": "tempora:Pasc6-0:2:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-18",
+    "rank": "III",
+    "principalId": "sancti:05-18:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-19",
+    "rank": "III",
+    "principalId": "sancti:05-19:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-20",
+    "rank": "III",
+    "principalId": "sancti:05-20:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-21",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-05-22",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-05-23",
+    "rank": "I",
+    "principalId": "tempora:Pasc6-6:1:r",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Pentecost",
+     "artist": "Juan Bautista Maíno"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-24",
+    "rank": "I",
+    "principalId": "tempora:Pasc7-0:1:r",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Pentecost",
+     "artist": "Jean II Restout"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-25",
+    "rank": "I",
+    "principalId": "tempora:Pasc7-1:1:r",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Nicodemus",
+     "artist": "Henry Ossawa Tanner"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-26",
+    "rank": "I",
+    "principalId": "tempora:Pasc7-2:1:r",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Parable of the Good Shepherd",
+     "artist": "16th-century Netherlandish; attribution to Pieter Bruegel disputed"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-27",
+    "rank": "I",
+    "principalId": "tempora:Pasc7-3:1:r",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "La Petite Cène",
+     "artist": "Philippe de Champaigne"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-28",
+    "rank": "I",
+    "principalId": "tempora:Pasc7-4:1:r",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Sending Out of the Twelve Disciples",
+     "artist": "Anonymous North Netherlandish"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-29",
+    "rank": "I",
+    "principalId": "tempora:Pasc7-5:1:r",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Christ Healing the Paralytic — AI visual draft after Johannes Wierix",
+     "artist": "AI-derived after Johannes Wierix"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-30",
+    "rank": "I",
+    "principalId": "tempora:Pasc7-6:1:r",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Jesus Restoring to Health Peter's Wife's Mother",
+     "artist": "John Bridges"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-05-31",
+    "rank": "I",
+    "principalId": "tempora:Pent01-0r:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Trinity",
+     "artist": "Laurent Girardin"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-01",
+    "rank": "III",
+    "principalId": "sancti:06-01:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-02",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-06-03",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-06-04",
+    "rank": "I",
+    "principalId": "tempora:Pent01-4:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Virgin Adoring the Host",
+     "artist": "Jean-Auguste-Dominique Ingres"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-05",
+    "rank": "III",
+    "principalId": "sancti:06-05:3:r",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-06",
+    "rank": "III",
+    "principalId": "sancti:06-06:3:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-07",
+    "rank": "II",
+    "principalId": "tempora:Pent02-0r:2:g",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-08",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-06-09",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-06-10",
+    "rank": "III",
+    "principalId": "sancti:06-10:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-11",
+    "rank": "III",
+    "principalId": "sancti:06-11:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-12",
+    "rank": "I",
+    "principalId": "tempora:Pent02-5:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Heart of Jesus",
+     "artist": "Juan Patricio Morlete Ruiz"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-13",
+    "rank": "III",
+    "principalId": "sancti:06-13:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-14",
+    "rank": "II",
+    "principalId": "tempora:Pent03-0r:2:g",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-15",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-06-16",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-06-17",
+    "rank": "III",
+    "principalId": "sancti:06-17r:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-18",
+    "rank": "III",
+    "principalId": "sancti:06-18:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-19",
+    "rank": "III",
+    "principalId": "sancti:06-19:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-20",
+    "rank": "IV",
+    "principalId": "commune:C10t:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-06-21",
+    "rank": "II",
+    "principalId": "tempora:Pent04-0:2:g",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-22",
+    "rank": "III",
+    "principalId": "sancti:06-22:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-23",
+    "rank": "II",
+    "principalId": "sancti:06-23:2:v",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-24",
+    "rank": "I",
+    "principalId": "sancti:06-24:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Birth of Saint John the Baptist",
+     "artist": "Andrea Sacchi"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-25",
+    "rank": "III",
+    "principalId": "sancti:06-25:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-26",
+    "rank": "III",
+    "principalId": "sancti:06-26:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-27",
+    "rank": "IV",
+    "principalId": "commune:C10t:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-06-28",
+    "rank": "II",
+    "principalId": "tempora:Pent05-0:2:g",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-29",
+    "rank": "I",
+    "principalId": "sancti:06-29:1:r",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Saints Peter and Paul",
+     "artist": "Bartolomeo Manfredi"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-06-30",
+    "rank": "III",
+    "principalId": "sancti:06-30:3:r",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-01",
+    "rank": "I",
+    "principalId": "sancti:07-01:1:r",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Lance Thrust",
+     "artist": "Anthony van Dyck"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-02",
+    "rank": "II",
+    "principalId": "sancti:07-02:2:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-03",
+    "rank": "III",
+    "principalId": "sancti:07-03r:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-04",
+    "rank": "IV",
+    "principalId": "commune:C10t:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-07-05",
+    "rank": "II",
+    "principalId": "tempora:Pent06-0:2:g",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-06",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-07-07",
+    "rank": "III",
+    "principalId": "sancti:07-07:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-08",
+    "rank": "III",
+    "principalId": "sancti:07-08:3:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-09",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-07-10",
+    "rank": "III",
+    "principalId": "sancti:07-10:3:r",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-11",
+    "rank": "IV",
+    "principalId": "commune:C10t:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-07-12",
+    "rank": "II",
+    "principalId": "tempora:Pent07-0:2:g",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-13",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-07-14",
+    "rank": "III",
+    "principalId": "sancti:07-14:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-15",
+    "rank": "III",
+    "principalId": "sancti:07-15:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-16",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-07-17",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-07-18",
+    "rank": "III",
+    "principalId": "sancti:07-18:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-19",
+    "rank": "II",
+    "principalId": "tempora:Pent08-0:2:g",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-20",
+    "rank": "III",
+    "principalId": "sancti:07-20:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-21",
+    "rank": "III",
+    "principalId": "sancti:07-21r:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-22",
+    "rank": "III",
+    "principalId": "sancti:07-22:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-23",
+    "rank": "III",
+    "principalId": "sancti:07-23:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-24",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-07-25",
+    "rank": "II",
+    "principalId": "sancti:07-25:2:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-26",
+    "rank": "II",
+    "principalId": "tempora:Pent09-0:2:g",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-27",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-07-28",
+    "rank": "III",
+    "principalId": "sancti:07-28:3:r",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-29",
+    "rank": "III",
+    "principalId": "sancti:07-29:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-07-30",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-07-31",
+    "rank": "III",
+    "principalId": "sancti:07-31:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-01",
+    "rank": "IV",
+    "principalId": "commune:C10t:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-08-02",
+    "rank": "II",
+    "principalId": "tempora:Pent10-0:2:g",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-03",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-08-04",
+    "rank": "III",
+    "principalId": "sancti:08-04:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-05",
+    "rank": "III",
+    "principalId": "sancti:08-05:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-06",
+    "rank": "II",
+    "principalId": "sancti:08-06:2:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-07",
+    "rank": "III",
+    "principalId": "sancti:08-07:3:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-08",
+    "rank": "III",
+    "principalId": "sancti:08-08:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-09",
+    "rank": "II",
+    "principalId": "tempora:Pent11-0:2:g",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-10",
+    "rank": "II",
+    "principalId": "sancti:08-10:2:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-11",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-08-12",
+    "rank": "III",
+    "principalId": "sancti:08-12:3:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-13",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-08-14",
+    "rank": "II",
+    "principalId": "sancti:08-14:2:v",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-15",
+    "rank": "I",
+    "principalId": "sancti:08-15:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Assumption of the Virgin",
+     "artist": "Peter Paul Rubens"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-16",
+    "rank": "II",
+    "principalId": "tempora:Pent12-0:2:g",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-17",
+    "rank": "III",
+    "principalId": "sancti:08-17:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-18",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-08-19",
+    "rank": "III",
+    "principalId": "sancti:08-19:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-20",
+    "rank": "III",
+    "principalId": "sancti:08-20:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-21",
+    "rank": "III",
+    "principalId": "sancti:08-21:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-22",
+    "rank": "II",
+    "principalId": "sancti:08-22:2:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-23",
+    "rank": "II",
+    "principalId": "tempora:Pent13-0:2:g",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-24",
+    "rank": "II",
+    "principalId": "sancti:08-24:2:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-25",
+    "rank": "III",
+    "principalId": "sancti:08-25:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-26",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-08-27",
+    "rank": "III",
+    "principalId": "sancti:08-27:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-28",
+    "rank": "III",
+    "principalId": "sancti:08-28:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-29",
+    "rank": "III",
+    "principalId": "sancti:08-29:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-30",
+    "rank": "II",
+    "principalId": "tempora:Pent14-0:2:g",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-08-31",
+    "rank": "III",
+    "principalId": "sancti:08-31:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-01",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-09-02",
+    "rank": "III",
+    "principalId": "sancti:09-02:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-03",
+    "rank": "III",
+    "principalId": "sancti:09-03:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-04",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-09-05",
+    "rank": "III",
+    "principalId": "sancti:09-05:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-06",
+    "rank": "II",
+    "principalId": "tempora:Pent15-0:2:g",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-07",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-09-08",
+    "rank": "II",
+    "principalId": "sancti:09-08:2:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-09",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-09-10",
+    "rank": "III",
+    "principalId": "sancti:09-10:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-11",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-09-12",
+    "rank": "III",
+    "principalId": "sancti:09-12:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-13",
+    "rank": "II",
+    "principalId": "tempora:Pent16-0:2:g",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-14",
+    "rank": "II",
+    "principalId": "sancti:09-14:2:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-15",
+    "rank": "II",
+    "principalId": "sancti:09-15:2:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-16",
+    "rank": "III",
+    "principalId": "sancti:09-16:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-17",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-09-18",
+    "rank": "III",
+    "principalId": "sancti:09-18:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-19",
+    "rank": "III",
+    "principalId": "sancti:09-19:3:r",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-20",
+    "rank": "II",
+    "principalId": "tempora:Pent17-0:2:g",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-21",
+    "rank": "II",
+    "principalId": "sancti:09-21:2:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-22",
+    "rank": "III",
+    "principalId": "sancti:09-22:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-23",
+    "rank": "II",
+    "principalId": "tempora:093-3:2:v",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-24",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-09-25",
+    "rank": "II",
+    "principalId": "tempora:093-5:2:v",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-26",
+    "rank": "II",
+    "principalId": "tempora:093-6:2:v",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-27",
+    "rank": "II",
+    "principalId": "tempora:Pent18-0:2:g",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-28",
+    "rank": "III",
+    "principalId": "sancti:09-28:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-29",
+    "rank": "I",
+    "principalId": "sancti:09-29:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Saint Michael Defeating Satan",
+     "artist": "Guido Reni"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-09-30",
+    "rank": "III",
+    "principalId": "sancti:09-30:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-01",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-10-02",
+    "rank": "III",
+    "principalId": "sancti:10-02:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-03",
+    "rank": "III",
+    "principalId": "sancti:10-03:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-04",
+    "rank": "II",
+    "principalId": "tempora:Pent19-0:2:g",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-05",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-10-06",
+    "rank": "III",
+    "principalId": "sancti:10-06:3:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-07",
+    "rank": "II",
+    "principalId": "sancti:10-07:2:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-08",
+    "rank": "III",
+    "principalId": "sancti:10-08:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-09",
+    "rank": "III",
+    "principalId": "sancti:10-09:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-10",
+    "rank": "III",
+    "principalId": "sancti:10-10:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-11",
+    "rank": "II",
+    "principalId": "tempora:Pent20-0:2:g",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-12",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-10-13",
+    "rank": "III",
+    "principalId": "sancti:10-13:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-14",
+    "rank": "III",
+    "principalId": "sancti:10-14:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-15",
+    "rank": "III",
+    "principalId": "sancti:10-15:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-16",
+    "rank": "III",
+    "principalId": "sancti:10-16:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-17",
+    "rank": "III",
+    "principalId": "sancti:10-17:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-18",
+    "rank": "II",
+    "principalId": "tempora:Pent21-0:2:g",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-19",
+    "rank": "III",
+    "principalId": "sancti:10-19:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-20",
+    "rank": "III",
+    "principalId": "sancti:10-20:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-21",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-10-22",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-10-23",
+    "rank": "III",
+    "principalId": "sancti:10-23r:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-24",
+    "rank": "III",
+    "principalId": "sancti:10-24:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-25",
+    "rank": "I",
+    "principalId": "sancti:10-DU:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Salvator Mundi",
+     "artist": "Ambrosius Benson"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-26",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-10-27",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-10-28",
+    "rank": "II",
+    "principalId": "sancti:10-28:2:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-10-29",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-10-30",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-10-31",
+    "rank": "IV",
+    "principalId": "commune:C10t:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-11-01",
+    "rank": "I",
+    "principalId": "sancti:11-01:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Paradise",
+     "artist": "Carlo Saraceni"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-02",
+    "rank": "I",
+    "principalId": "sancti:11-02m1:1:b",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "An Angel Frees the Souls of Purgatory",
+     "artist": "Ludovico Carracci"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-03",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-11-04",
+    "rank": "III",
+    "principalId": "sancti:11-04:3:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-05",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-11-06",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-11-07",
+    "rank": "IV",
+    "principalId": "commune:C10t:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-11-08",
+    "rank": "II",
+    "principalId": "tempora:Epi5-0:2:g",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-09",
+    "rank": "II",
+    "principalId": "sancti:11-09:2:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-10",
+    "rank": "III",
+    "principalId": "sancti:11-10:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-11",
+    "rank": "III",
+    "principalId": "sancti:11-11:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-12",
+    "rank": "III",
+    "principalId": "sancti:11-12:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-13",
+    "rank": "III",
+    "principalId": "sancti:11-13:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-14",
+    "rank": "III",
+    "principalId": "sancti:11-14:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-15",
+    "rank": "II",
+    "principalId": "tempora:Epi6-0:2:g",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-16",
+    "rank": "III",
+    "principalId": "sancti:11-16:3:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-17",
+    "rank": "III",
+    "principalId": "sancti:11-17:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-18",
+    "rank": "III",
+    "principalId": "sancti:11-18r:3:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-19",
+    "rank": "III",
+    "principalId": "sancti:11-19:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-20",
+    "rank": "III",
+    "principalId": "sancti:11-20:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-21",
+    "rank": "III",
+    "principalId": "sancti:11-21:3:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-22",
+    "rank": "II",
+    "principalId": "tempora:Pent24-0:2:g",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-23",
+    "rank": "III",
+    "principalId": "sancti:11-23:3:r",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-24",
+    "rank": "III",
+    "principalId": "sancti:11-24:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-25",
+    "rank": "III",
+    "principalId": "sancti:11-25:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-26",
+    "rank": "III",
+    "principalId": "sancti:11-26:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-27",
+    "rank": "IV",
+    "principalId": ":feria:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-11-28",
+    "rank": "IV",
+    "principalId": "commune:C10t:4:w",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-11-29",
+    "rank": "I",
+    "principalId": "tempora:Adv1-0:1:v",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Great Day of His Wrath",
+     "artist": "John Martin"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-11-30",
+    "rank": "II",
+    "principalId": "sancti:11-30:2:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-01",
+    "rank": "III",
+    "principalId": "tempora:Adv1-2:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-12-02",
+    "rank": "III",
+    "principalId": "sancti:12-02:3:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-03",
+    "rank": "III",
+    "principalId": "sancti:12-03:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-04",
+    "rank": "III",
+    "principalId": "sancti:12-04:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-05",
+    "rank": "III",
+    "principalId": "tempora:Adv1-6:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-12-06",
+    "rank": "I",
+    "principalId": "tempora:Adv2-0:1:v",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Family of Christ",
+     "artist": "Michael Willmann"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-07",
+    "rank": "III",
+    "principalId": "sancti:12-07:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-08",
+    "rank": "I",
+    "principalId": "sancti:12-08:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Immaculate Conception",
+     "artist": "Bartolomé Esteban Murillo"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-09",
+    "rank": "III",
+    "principalId": "tempora:Adv2-3:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-12-10",
+    "rank": "III",
+    "principalId": "tempora:Adv2-4:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-12-11",
+    "rank": "III",
+    "principalId": "sancti:12-11:3:w",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-12",
+    "rank": "III",
+    "principalId": "tempora:Adv2-6:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-12-13",
+    "rank": "I",
+    "principalId": "tempora:Adv3-0:1:pv",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Saint John the Baptist Interrogated about Christ",
+     "artist": "Bernardo Strozzi"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-14",
+    "rank": "III",
+    "principalId": "tempora:Adv3-1:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-12-15",
+    "rank": "III",
+    "principalId": "tempora:Adv3-2:3:v",
+    "status": "SEASONAL_REUSE_IMAGE_UNAVAILABLE",
+    "selection": null,
+    "contextualReuseEligible": true
+   },
+   {
+    "date": "2026-12-16",
+    "rank": "II",
+    "principalId": "tempora:Adv3-3:2:v",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-17",
+    "rank": "II",
+    "principalId": "tempora:Adv3-4:2:v",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-18",
+    "rank": "II",
+    "principalId": "tempora:Adv3-5:2:v",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-19",
+    "rank": "II",
+    "principalId": "tempora:Adv3-6:2:v",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-20",
+    "rank": "I",
+    "principalId": "tempora:Adv4-0:1:v",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "La Prédication de saint Jean Baptiste",
+     "artist": "Giovanni Battista Gaulli"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-21",
+    "rank": "II",
+    "principalId": "sancti:12-21:2:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-22",
+    "rank": "II",
+    "principalId": "tempora:Adv4-2:2:v",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-23",
+    "rank": "II",
+    "principalId": "tempora:Adv4-3:2:v",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-24",
+    "rank": "I",
+    "principalId": "sancti:12-24:1:v",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "The Dream of Saint Joseph",
+     "artist": "Philippe de Champaigne"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-25",
+    "rank": "I",
+    "principalId": "sancti:12-25m1:1:w",
+    "status": "DATE_SELECTION_IMAGE_UNRELEASED",
+    "selection": {
+     "title": "Adoration of the Shepherds",
+     "artist": "Bernardo Cavallino"
+    },
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-26",
+    "rank": "II",
+    "principalId": "sancti:12-26:2:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-27",
+    "rank": "II",
+    "principalId": "tempora:Nat1-0:2:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-28",
+    "rank": "II",
+    "principalId": "sancti:12-28:2:r",
+    "status": "RESEARCH_LEAD_NOT_DATE_APPROVED",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-29",
+    "rank": "II",
+    "principalId": "tempora:Nat1-1:2:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-30",
+    "rank": "II",
+    "principalId": "tempora:Nat1-1:2:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   },
+   {
+    "date": "2026-12-31",
+    "rank": "II",
+    "principalId": "tempora:Nat1-1:2:w",
+    "status": "NO_APPROVED_DATE_IMAGE",
+    "selection": null,
+    "contextualReuseEligible": false
+   }
+  ]
+ },
+ "formation": {
+  "sevenSacraments": [
+   {
+    "module": "baptism",
+    "art": "ricci-the-baptism-of-christ",
+    "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "repoReleased": null
+   },
+   {
+    "module": "confirmation",
+    "art": "restout-pentecost",
+    "state": "REPO_APPROVED_WORK_PHOTO_GATE_PENDING",
+    "repoReleased": null
+   },
+   {
+    "module": "communion",
+    "art": "siena-the-last-supper",
+    "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "repoReleased": null
+   },
+   {
+    "module": "confession",
+    "art": "murillo-the-return-of-the-prodigal-son",
+    "state": "REPO_RELEASED_PHOTO_SAME_WORK",
+    "repoReleased": "released-photo:confession"
+   },
+   {
+    "module": "extreme",
+    "art": "franceschini-the-last-communion-of-saint-mary-of",
+    "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "repoReleased": null
+   },
+   {
+    "module": "orders",
+    "art": "subleyras-the-mass-of-saint-basil-oil-modello",
+    "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "repoReleased": null
+   },
+   {
+    "module": "matrimony",
+    "art": "flandes-the-marriage-feast-at-cana",
+    "state": "PROTOTYPE_ONLY_NO_REPO_RECORD",
+    "repoReleased": null
+   }
+  ],
+  "notInPrototype": [
+   {
+    "module": "Ceremonies of the Year",
+    "state": "MODULE_NOT_IN_PROTOTYPE_YET · Wave B"
+   },
+   {
+    "module": "Catechism Guided Reader",
+    "state": "MODULE_NOT_IN_PROTOTYPE_YET · Wave B"
+   },
+   {
+    "module": "Mass Explorer",
+    "state": "MODULE_NOT_IN_PROTOTYPE_YET · Wave B"
+   },
+   {
+    "module": "Latin Course v2",
+    "state": "MODULE_NOT_IN_PROTOTYPE_YET · Wave B"
+   },
+   {
+    "module": "Traditional Life",
+    "state": "MODULE_NOT_IN_PROTOTYPE_YET · Wave B"
+   },
+   {
+    "module": "Spiritual Life",
+    "state": "MODULE_NOT_IN_PROTOTYPE_YET · Wave B"
+   }
+  ]
+ },
+ "chaplets": {
+  "mercy": [
+   {
+    "slot": "COV-pray.divine_mercy",
+    "state": "APPROVED_EXACT_PHOTO_PENDING",
+    "work": "Eugeniusz Kazimirowski — Divine Mercy (the original, 1934)",
+    "rotation": "FIXED_SELECTED_COVER_NO_ROTATION"
+   },
+   {
+    "slot": "STG-pray.divine_mercy-01",
+    "state": "APPROVED_EXACT_PHOTO_PENDING",
+    "work": "Eugeniusz Kazimirowski — Divine Mercy (the original, 1934)",
+    "rotation": "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY"
+   }
+  ],
+  "wounds": [
+   {
+    "slot": "COV-pray.five_wounds",
+    "state": "APPROVED_EXACT_PHOTO_PENDING",
+    "work": "Anthony van Dyck — Saint Francis of Assisi at the foot of the Cross",
+    "rotation": "FIXED_SELECTED_COVER_NO_ROTATION"
+   },
+   {
+    "slot": "STG-pray.five_wounds-01",
+    "state": "SOURCE_IDENTITY_UNVERIFIED",
+    "work": "null — Preparation for the Crucifixion",
+    "rotation": "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY"
+   },
+   {
+    "slot": "STG-pray.five_wounds-02",
+    "state": "APPROVED_EXACT_PHOTO_PENDING",
+    "work": "Sodoma (Italian, 1477–1549) — The Crucifixion",
+    "rotation": "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY"
+   },
+   {
+    "slot": "STG-pray.five_wounds-03",
+    "state": "APPROVED_EXACT_PHOTO_PENDING",
+    "work": "Sodoma (Italian, 1477–1549) — The Crucifixion",
+    "rotation": "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY"
+   },
+   {
+    "slot": "STG-pray.five_wounds-04",
+    "state": "APPROVED_EXACT_PHOTO_PENDING",
+    "work": "Wouter Crabeth II — Dutch: De ongelovige Thomas. | The incredulity of St Thomas",
+    "rotation": "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY"
+   },
+   {
+    "slot": "STG-pray.five_wounds-05",
+    "state": "APPROVED_EXACT_PHOTO_PENDING",
+    "work": "Caravaggio — The Incredulity of Saint Thomas",
+    "rotation": "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY"
+   }
+  ],
+  "little": [
+   {
+    "slot": "COV-pray.little_crown",
+    "state": "PUBLISHED_EXACT_PHOTO",
+    "work": "Bernardo Cavallino — Adoration of the Shepherds",
+    "rotation": "FIXED_SELECTED_COVER_NO_ROTATION"
+   },
+   {
+    "slot": "STG-pray.little_crown-01",
+    "state": "PUBLISHED_EXACT_PHOTO",
+    "work": "Bernardo Cavallino — Adoration of the Shepherds",
+    "rotation": "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY"
+   }
+  ],
+  "sorrows": [
+   {
+    "slot": "COV-prayer.seven_sorrows_chaplet",
+    "state": "PROTECTED_EXISTING_COVER",
+    "work": "Master of the Female Half-Lengths (attributed) — The Virgin of the Seven Sorrows",
+    "rotation": "FIXED_SELECTED_COVER_NO_ROTATION"
+   },
+   {
+    "slot": "STG-prayer.seven_sorrows_chaplet-01",
+    "state": "APPROVED_EXACT_PHOTO_PENDING",
+    "work": "Philippe de Champaigne — Presentation of Jesus at the Temple",
+    "rotation": "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY"
+   },
+   {
+    "slot": "STG-prayer.seven_sorrows_chaplet-02",
+    "state": "PUBLISHED_EXACT_PHOTO",
+    "work": "Luca Giordano — The Flight into Egypt",
+    "rotation": "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY"
+   },
+   {
+    "slot": "STG-prayer.seven_sorrows_chaplet-03",
+    "state": "PUBLISHED_EXACT_PHOTO",
+    "work": "Abraham Hondius — Christ among the Doctors",
+    "rotation": "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY"
+   },
+   {
+    "slot": "STG-prayer.seven_sorrows_chaplet-04",
+    "state": "APPROVED_EXACT_PHOTO_PENDING",
+    "work": "Attributed in Commons filename to Delacroix — Solesmes — Fourth Station of the Way of the Cross",
+    "rotation": "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY"
+   },
+   {
+    "slot": "STG-prayer.seven_sorrows_chaplet-05",
+    "state": "APPROVED_EXACT_PHOTO_PENDING",
+    "work": "Anthony van Dyck — The Lance Thrust",
+    "rotation": "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY"
+   },
+   {
+    "slot": "STG-prayer.seven_sorrows_chaplet-06",
+    "state": "APPROVED_EXACT_PHOTO_PENDING",
+    "work": "Ludovico Carracci — The Lamentation",
+    "rotation": "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY"
+   },
+   {
+    "slot": "STG-prayer.seven_sorrows_chaplet-07",
+    "state": "APPROVED_EXACT_PHOTO_PENDING",
+    "work": "Annibale Carracci — The Burial of Christ",
+    "rotation": "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY"
+   }
+  ]
+ },
+ "rotationRules": {
+  "FIXED_SELECTED_COVER_NO_ROTATION": "never rotates",
+  "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY": "changes only with the stage (one slot per stage)",
+  "ROTATE_ONLY_MULTIPLE_SAME_OCCASION_EXPLICITLY_APPROVED_WORKS": "rotates only among same-occasion approved works with photos (none has more than one today)",
+  "DO_NOT_ENABLE_ROTATION_FROM_DERIVED_POOL": "no derived pool",
+  "counts": {
+   "ROTATE_ONLY_MULTIPLE_SAME_OCCASION_EXPLICITLY_APPROVED_WORKS": 23,
+   "DO_NOT_ENABLE_ROTATION_FROM_DERIVED_POOL": 9,
+   "FIXED_SELECTED_COVER_NO_ROTATION": 99,
+   "FIXED_UNTIL_MEANINGFUL_NEXT_STAGE_STATION_MYSTERY_OR_DAY": 136
+  }
+ },
+ "slotImageAdapter": {
+  "file": "src/art/slot-images.js",
+  "bound": 10,
+  "boundSlots": [
+   {
+    "slot": "STG-pray.rosary-03",
+    "src": "assets/art/slots/rosary-03-visitation.webp",
+    "w": 1115,
+    "h": 1500,
+    "artist": "Philippe de Champaigne",
+    "title": "The Visitation",
+    "license": "Public domain",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Philippe_de_Champaigne_-_The_Visitation_-_y1994-17_-_Princeton_University_Art_Museum.jpg",
+    "sha256": "5cdb0b547e6940e073170a9c97d3063f75222194c04573701318db337182f0e0",
+    "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoWork": "Philippe de Champaigne — The Visitation",
+    "engineState": "LOCAL_PHOTO_OF_APPROVED_WORK",
+    "keyframes": "bespoke: ann, pater, b[0..9], gloria, fatima"
+   },
+   {
+    "slot": "STG-pray.rosary-05",
+    "src": "assets/art/slots/rosary-05-presentation.webp",
+    "w": 1150,
+    "h": 1500,
+    "artist": "Philippe de Champaigne",
+    "title": "Presentation of Jesus at the Temple",
+    "license": "Public domain",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Philippe_de_Champaigne-Pr%C3%A9sentation_au_temple.jpg",
+    "sha256": "e5012dd1f87251972486fb282b9acb1050609f9ece0319a4c5eab49642eca44f",
+    "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoWork": "Philippe de Champaigne — Presentation of Jesus at the Temple",
+    "engineState": "LOCAL_PHOTO_OF_APPROVED_WORK",
+    "keyframes": "bespoke: ann, pater, b[0..9], gloria, fatima"
+   },
+   {
+    "slot": "STG-pray.rosary-07",
+    "src": "assets/art/slots/rosary-07-agony.webp",
+    "w": 1111,
+    "h": 1500,
+    "artist": "David Teniers the Elder",
+    "title": "Agony in the Garden — Antwerp Rosary cycle",
+    "license": "Public domain",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:David_Teniers_the_Elder_-_The_Agony_in_the_Garden.jpg",
+    "sha256": "f335fbffc21653cee833c4ce1907c38b62c71e884ec81d022002b70e66d111df",
+    "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoWork": "David Teniers the Elder — Agony in the Garden — Antwerp Rosary cycle",
+    "engineState": "LOCAL_PHOTO_OF_APPROVED_WORK",
+    "keyframes": "bespoke: ann, pater, b[0..9], gloria, fatima"
+   },
+   {
+    "slot": "STG-pray.rosary-08",
+    "src": "assets/art/slots/rosary-08-scourging.webp",
+    "w": 1500,
+    "h": 1145,
+    "artist": "Caravaggio",
+    "title": "Christ at the Column",
+    "license": "Public domain",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Christ_at_the_Column-Caravaggio_(c._1607).jpg",
+    "sha256": "7855f9ad9b657618aafaa7a8379f55c193cf175e291fe50f4297f5fec42c5171",
+    "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoWork": "Caravaggio — Christ at the Column",
+    "engineState": "LOCAL_PHOTO_OF_APPROVED_WORK",
+    "keyframes": "bespoke: ann, pater, b[0..9], gloria, fatima"
+   },
+   {
+    "slot": "STG-pray.rosary-09",
+    "src": "assets/art/slots/rosary-09-thorns.webp",
+    "w": 1500,
+    "h": 1115,
+    "artist": "Dirck van Baburen",
+    "title": "Christ Crowned with Thorns",
+    "license": "Public domain",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Le_Couronnement_d%27%C3%A9pines.JPG",
+    "sha256": "260dfc151dd94cd54aada09c9968da86127f99d14ac94b1e8e4d6e3c5f99e3a9",
+    "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoWork": "Dirck van Baburen — Christ Crowned with Thorns",
+    "engineState": "LOCAL_PHOTO_OF_APPROVED_WORK",
+    "keyframes": "bespoke: ann, pater, b[0..9], gloria, fatima"
+   },
+   {
+    "slot": "STG-pray.rosary-10",
+    "src": "assets/art/slots/rosary-10-carrying-cross.webp",
+    "w": 1500,
+    "h": 1195,
+    "artist": "Domenichino (Domenico Zampieri)",
+    "title": "The Way to Calvary",
+    "license": "Public domain",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Domenichino_(Domenico_Zampieri)_(Italian)_-_The_Way_to_Calvary_-_Google_Art_Project.jpg",
+    "sha256": "a37c1e07a79e5b4dc5ceb24afcc7dc8ffe62b204d7788583bfbd8e769bcde9da",
+    "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoWork": "Domenichino (Domenico Zampieri) (Italian, 1581 - 1641) — The Way to Calvary",
+    "engineState": "LOCAL_PHOTO_OF_APPROVED_WORK",
+    "keyframes": "bespoke: ann, pater, b[0..9], gloria, fatima"
+   },
+   {
+    "slot": "STG-pray.rosary-11",
+    "src": "assets/art/slots/rosary-11-crucifixion.webp",
+    "w": 1500,
+    "h": 1163,
+    "artist": "Hans Jordaens III",
+    "title": "Crucifixion",
+    "license": "Public domain",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Hans_Jordaens_(III)_-_The_Crucifixion.jpg",
+    "sha256": "154bcc06f22d1b62254cd1498ec66adfb438b7e261ddf069084e38b0bd349b25",
+    "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoWork": "Hans Jordaens III — Crucifixion",
+    "engineState": "LOCAL_PHOTO_OF_APPROVED_WORK",
+    "keyframes": "bespoke: ann, pater, b[0..9], gloria, fatima, salve"
+   },
+   {
+    "slot": "STG-pray.rosary-13",
+    "src": "assets/art/slots/rosary-13-ascension.webp",
+    "w": 553,
+    "h": 800,
+    "artist": "David Teniers",
+    "title": "The Ascension (after Leandro Bassano)",
+    "license": "Public domain",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:David_Teniers_-_The_Ascension_(copy_after_Leandro_Bassano)_WLC_P635.jpg",
+    "sha256": "3567a20eff5a1d97bc92d426b6438ac706ae78b621e2870c336377f571cc12c0",
+    "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoWork": "David Teniers — The Ascension (after Leandro Bassano)",
+    "engineState": "LOCAL_PHOTO_OF_APPROVED_WORK",
+    "keyframes": "bespoke: ann, pater, b[0..9], gloria, fatima"
+   },
+   {
+    "slot": "STG-pray.rosary-14",
+    "src": "assets/art/slots/rosary-14-pentecost.webp",
+    "w": 567,
+    "h": 479,
+    "artist": "Mateo Cerezo",
+    "title": "Pentecost",
+    "license": "Public domain",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Mateo_cerezo-la_venida_del_espiritu_santo.JPG",
+    "sha256": "7e860beb93de6b56496d5c90dfe1b8cea26c60388b99bcaa15d4e3cd66859362",
+    "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoWork": "Mateo Cerezo — Pentecost",
+    "engineState": "LOCAL_PHOTO_OF_APPROVED_WORK",
+    "keyframes": "bespoke: ann, pater, b[0..9], gloria, fatima"
+   },
+   {
+    "slot": "STG-pray.rosary-15",
+    "src": "assets/art/slots/rosary-15-assumption.webp",
+    "w": 1017,
+    "h": 1500,
+    "artist": "Charles de La Fosse",
+    "title": "Assumption of Mary",
+    "license": "Public domain",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Charles_de_La_Fosse_-_L%27Assomption_vers_1680.jpg",
+    "sha256": "7cf3addb37cfb4b5558f4e9a79250701874f6ddf0785d1d50e354a4e8535620f",
+    "repoState": "APPROVED_EXACT_PHOTO_PENDING",
+    "repoWork": "Charles de La Fosse — Assumption of Mary \"",
+    "engineState": "LOCAL_PHOTO_OF_APPROVED_WORK",
+    "keyframes": "bespoke: ann, pater, b[0..9], gloria, fatima, salve"
+   }
+  ],
+  "editorialHold": [
+   "STG-pray.rosary-16",
+   "STG-pray.rosary-17"
+  ],
+  "note": "registerSlotImages binds a local photo of a slot's approved work by slotId; refuses holds, provisional and unverified slots."
+ },
+ "sanctoralCrosswalk": {
+  "file": "src/art/sanctoral-art-place-crosswalk.data.js",
+  "rule": "placePhotoIsNotPainting"
+ },
+ "gaps": {
+  "rosaryMissing": [
+   "glo5"
+  ],
+  "prototypeOnlyImages": [
+   "maratti-the-flight-into-egypt",
+   "caravaggio-inspiration-of-saint-matthew",
+   "champaigne-saint-augustine",
+   "tiepolo-san-polo-via-crucis-station-12-death-on-",
+   "subleyras-the-mass-of-saint-basil-oil-modello",
+   "cortona-the-guardian-angel",
+   "dyck-saint-rosalia-interceding-for-palermo",
+   "wolffort-ascension-antwerp-rosary-cycle",
+   "reni-saint-mary-magdalene",
+   "veronese-the-martyrdom-and-last-communion-of-sai",
+   "zurbar-n-saint-francis-in-meditation-1639",
+   "caravaggio-saint-jerome-writing-borghese-origina",
+   "caravaggio-saint-john-the-baptist-in-the-wildern",
+   "file-claudio-coello-santo-domingo-jpg",
+   "rizi-saint-benedict-blessing-the-bread",
+   "lorrain-rest-on-the-flight-into-egypt",
+   "dolci-adoration-of-the-shepherds",
+   "fetti-the-good-samaritan",
+   "flandes-the-marriage-feast-at-cana",
+   "ricci-the-baptism-of-christ",
+   "painter-the-mass-of-saint-gregory",
+   "painter-the-trinity-adored-by-all-saints",
+   "franceschini-the-last-communion-of-saint-mary-of",
+   "ribera-the-tears-of-saint-peter",
+   "manfredi-saints-peter-and-paul",
+   "siena-the-last-supper",
+   "pittoni-the-vision-of-saint-anthony-of-padua"
+  ]
+ }
+}

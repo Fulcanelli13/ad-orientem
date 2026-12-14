@@ -66,6 +66,9 @@ for(const row of newSites){
   assert.equal(approved[0].asset_path,released.asset_path);
   assert.equal(approved[0].derivative_sha256,released.derivative_sha256);
   assert.ok(approved[0].rights_verified&&approved[0].subject_verified&&approved[0].crop_reviewed);
+ }else if(approved[0]?.source_place_ref==="ATLAS_PROMOTION_2026-12-08"){
+  assert.equal(approved.length,1,"User-authorized ATLAS_PROMOTION_2026-12-08 cover valid");
+  assert.ok(approved[0].rights_verified&&approved[0].subject_verified&&approved[0].crop_reviewed);
  }else assert.equal(approved.length,0,"Unreviewed R70 hero cannot publish");
  assert.equal(gallery.items.some(x=>x.place_id===row.id),false,"Unreviewed gallery cannot publish");
  const pilgrimages=seed.pilgrimages.filter(x=>x.destination_shrine_id===sh[0].shrine_id);
@@ -89,6 +92,8 @@ for(const row of newSites){
  assert.ok(profile.sources.some(s=>s.url===row.s1[0]));
  if(b7Verified.has(row.id)){
   assert.equal(profile.media?.asset_path,b7Verified.get(row.id).asset_path,"B7 approved R70 Place photo must surface");
+ }else if(hero.items.find(x=>x.place_id===row.id)?.source_place_ref==="ATLAS_PROMOTION_2026-12-08"){
+  assert.equal(profile.media?.asset_path,hero.items.find(x=>x.place_id===row.id).asset_path);
  }else assert.equal(profile.media,null);
  assert.equal(profile.gallery.length,0);
  for(const lang of ["en","fr"]){

@@ -1,0 +1,64 @@
+/* =====================================================================
+   AD ORIENTEM · shared design system  (v1 · integrated prototype)
+   One type system, one palette, one set of components for every module.
+   ===================================================================== */
+@font-face{font-family:'Cinzel';font-weight:400 800;font-display:swap;src:url(fonts/cinzel.woff) format('woff')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/ebg.woff) format('woff')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400 800;font-display:swap;src:url(fonts/ebgi.woff) format('woff')}
+/* Cormorant for display, with EB Garamond's lining figures (Cormorant's old-style "1" reads as "ı") */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/corm.woff) format('woff');unicode-range:U+0000-002F,U+003A-10FFFF}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400 800;font-display:swap;src:url(fonts/cormi.woff) format('woff');unicode-range:U+0000-002F,U+003A-10FFFF}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/ebg.woff) format('woff');unicode-range:U+0030-0039}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400 800;font-display:swap;src:url(fonts/ebgi.woff) format('woff');unicode-range:U+0030-0039}
+
+:root{
+ /* palette */
+ --ao-night:#06090e;--ao-bg:#070b11;--ao-bg2:#0b1119;--ao-raise:#0f1620;--ao-sheet:#0b1018;
+ --ao-ink:#ede6d7;--ao-mu:rgba(237,230,215,.70);--ao-mu2:rgba(237,230,215,.48);--ao-mu3:rgba(237,230,215,.30);
+ --ao-line:rgba(255,255,255,.085);--ao-line2:rgba(255,255,255,.14);--ao-card:rgba(255,255,255,.032);
+ --ao-gold:#c9ad78;--ao-gold2:#ead6a6;--ao-gold-grad:linear-gradient(180deg,#efdcae,#cdb07a);--ao-on-gold:#1a1307;
+ --ao-rub:#d9826c;--ao-staff:rgba(214,104,82,.75);
+ /* liturgical colours */
+ --lc-w:#efe6d2;--lc-r:#b3392f;--lc-g:#3f8158;--lc-v:#76519d;--lc-b:#2c2c31;--lc-pv:#d48ea4;
+ /* type */
+ --ao-cap:'Cinzel',Georgia,serif;--ao-corm:'Cormorant Garamond','EB Garamond',Georgia,serif;--ao-serif:'EB Garamond',Georgia,serif;
+ /* geometry */
+ --ao-r-s:12px;--ao-r-m:18px;--ao-r-l:24px;--ao-gutter:16px;
+ --ao-ease:cubic-bezier(.22,.8,.22,1);
+ /* legacy aliases used by the module prototypes */
+ --cap:var(--ao-cap);--corm:var(--ao-corm);--serif:var(--ao-serif);--ease:var(--ao-ease);
+}
+/* ---- type scale ---- */
+.ao-eyb{font:600 10px/1.3 var(--ao-cap);letter-spacing:2.3px;text-transform:uppercase;color:var(--ao-gold)}
+.ao-eyb.rub{color:var(--ao-rub)}.ao-eyb.mu{color:var(--ao-mu2)}
+.ao-h1{font:500 36px/1.03 var(--ao-corm);letter-spacing:-.2px;margin:0;text-wrap:balance}
+.ao-h2{font:500 25px/1.1 var(--ao-corm);margin:0}
+.ao-h3{font:500 20px/1.15 var(--ao-corm);margin:0}
+.ao-la{font:italic 500 16.5px/1.25 var(--ao-corm);color:var(--ao-gold2)}
+.ao-body{font:400 16.5px/1.45 var(--ao-serif);color:var(--ao-mu)}
+.ao-small{font:400 13.5px/1.35 var(--ao-serif);color:var(--ao-mu2)}
+/* ---- surfaces ---- */
+.ao-card{border:1px solid var(--ao-line);border-radius:var(--ao-r-m);background:var(--ao-card)}
+.ao-glass{background:rgba(9,13,19,.42);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+/* ---- controls ---- */
+.ao-icb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ao-ink);background:rgba(9,13,19,.42);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer}
+.ao-icb svg{width:19px;height:19px}
+.ao-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 18px;border-radius:16px;border:0;background:var(--ao-gold-grad);color:var(--ao-on-gold);font:600 19px/1 var(--ao-corm);cursor:pointer;box-shadow:0 10px 28px rgba(201,173,120,.16),0 1px 0 rgba(255,255,255,.5) inset}
+.ao-btn.ghost{background:none;box-shadow:none;border:1px solid rgba(201,173,120,.5);color:var(--ao-gold2)}
+.ao-seg{display:flex;padding:3px;border-radius:12px;background:rgba(255,255,255,.05);gap:2px}
+.ao-seg button{flex:1;padding:7px 8px;border:0;border-radius:9px;background:none;font:400 14px var(--ao-serif);color:var(--ao-mu);cursor:pointer;white-space:nowrap}
+.ao-seg button.on,.ao-seg button[aria-pressed=true]{background:rgba(201,173,120,.2);color:var(--ao-ink);box-shadow:0 0 0 1px rgba(201,173,120,.4) inset}
+.ao-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ao-line2);border-radius:999px;padding:4px 10px;font:600 9px var(--ao-cap);letter-spacing:1.5px;color:var(--ao-mu)}
+.ao-sw{width:9px;height:9px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset}
+/* ---- navigation bar used by every module ---- */
+.ao-nav{height:96px;padding:46px 14px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ao-nav .ttl{font:600 10.5px var(--ao-cap);letter-spacing:3px;color:var(--ao-mu);text-transform:uppercase;text-align:center;flex:1}
+/* ---- liturgical colour of the day: one accent, propagated to every module ----
+   The shell sets html[data-lc] on itself and on every module page.            */
+:root,[data-lc=w]{--lc:#e9dcb8;--lc-ink:#f3e7c6;--lc-soft:rgba(233,220,184,.16);--lc-line:rgba(233,220,184,.42);--lc-glow:rgba(236,220,180,.16);--lc-deep:#3a3220}
+[data-lc=g]{--lc:#4f9a6b;--lc-ink:#9fd1b0;--lc-soft:rgba(79,154,107,.16);--lc-line:rgba(111,182,137,.48);--lc-glow:rgba(63,129,88,.22);--lc-deep:#10281b}
+[data-lc=v]{--lc:#8a63b3;--lc-ink:#c9b0e6;--lc-soft:rgba(138,99,179,.18);--lc-line:rgba(160,124,200,.5);--lc-glow:rgba(118,81,157,.24);--lc-deep:#22163a}
+[data-lc=r]{--lc:#c4483a;--lc-ink:#eda497;--lc-soft:rgba(196,72,58,.17);--lc-line:rgba(214,104,90,.5);--lc-glow:rgba(179,57,47,.22);--lc-deep:#34110d}
+[data-lc=pv]{--lc:#d48ea4;--lc-ink:#f0c3d1;--lc-soft:rgba(212,142,164,.17);--lc-line:rgba(222,160,180,.5);--lc-glow:rgba(212,142,164,.2);--lc-deep:#3a1d27}
+[data-lc=b]{--lc:#8d8d96;--lc-ink:#cfcfd6;--lc-soft:rgba(160,160,170,.12);--lc-line:rgba(170,170,180,.38);--lc-glow:rgba(150,150,160,.1);--lc-deep:#18181c}
+.ao-lc-glow{background:radial-gradient(120% 70% at 50% 0%,var(--lc-glow),transparent 70%)}

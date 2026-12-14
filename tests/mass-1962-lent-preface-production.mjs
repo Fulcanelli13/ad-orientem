@@ -50,9 +50,15 @@ try{
    const results=[];
    for(const date of dates){
      try{
-       const resolution=await host.resolveDay(date);
+       let resolution=await host.resolveDay(date);
+       for(let attempt=0;attempt<2&&!resolution?.proper?.data;attempt+=1){
+         resolution=await host.resolveDay(date);
+       }
        const id=resolution?.day?.main?.id;
        const original=resolution?.proper?.data;
+       if(!original){
+         throw new Error(`Missing resolved Proper for ${date}: status=${resolution?.status??null}, error=${resolution?.error??null}, properStatus=${resolution?.proper?.status??null}, properError=${resolution?.proper?.error??null}`);
+       }
        const originalLatin=String(original?.preface?.lat??original?.preface?.la??"");
        const before=originalLatin.split("\n")[0];
        const owner=authenticated1962PrefaceRecoveryOwner(id,original?.sourcePath);

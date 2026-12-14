@@ -4,7 +4,7 @@ import {fileURLToPath} from "node:url";
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const output=resolve(root,"dist/web-preview");
-const folders=["assets","data","src"];
+const folders=["assets","data","src","app"];
 const rootFiles=["index.html","sacred-music.html","sw.js","mass-bg.png","Ad-Orientem-v43.19.webmanifest"];
 const generated=/^ao-(?:boot|inline|packed)-[\w.-]+\.(?:css|js)$/;
 const disallowed=/^(?:\.|docs|tests|tools|research|legacy|review|reviews|node_modules)(?:\/|$)/;
@@ -30,6 +30,7 @@ const excludedResearchPaths=[
  "data/artwork/releases/2026-03-15-07-01-two-frozen-class-i-source-manifest.v1.json",
  "data/artwork/releases/2026-03-15-07-01-two-class-i-photo-byte-proof.v1.json",
  "data/artwork/releases/2026-11-01-saraceni-met-cc0-byte-proof.v1.json",
+ "data/artwork/releases/2026-04-07-rubens-rockox-kmska307-source.v1.json",
  "data/geography/research",
  "data/office/research",
  "data/prayer/stations/san-polo-tiepolo-oils-1747",

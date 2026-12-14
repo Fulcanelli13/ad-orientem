@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="assets/ao.css"><script src="assets/ao-embed.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ad Orientem · Angelus & Regina Cæli · definitive</title><link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/ao-icon-192.png">
+
+<style>
+:root{--tx:#eee9df;--mu:rgba(238,233,223,.7);--mu2:rgba(238,233,223,.46);--bd:rgba(255,255,255,.11);--gold:#c9ad78;--gold2:#f1d9a3;--rub:#dc9580;--ico:#dcc38c;--lit:#4f8f66;--litL:#7fb895;
+ --cap:'Cinzel',Georgia,serif;--serif:'EB Garamond',Georgia,serif;--corm:'Cormorant Garamond','EB Garamond',Georgia,serif;--ease:cubic-bezier(.22,.8,.22,1)}
+*{box-sizing:border-box}html,body{margin:0;background:#030507;color:var(--tx);font:18px/1.45 var(--serif)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+/* ---------- review panel ---------- */
+.stage{display:grid;grid-template-columns:minmax(290px,360px) 390px;gap:40px;justify-content:center;align-items:start;padding:24px 20px 60px}
+@media(max-width:840px){.stage{grid-template-columns:1fr;padding:12px}.phone{margin:auto}}
+.side h1{font:600 15px var(--cap);letter-spacing:2px;color:var(--gold);margin:4px 0 6px}.side p{color:var(--mu);font-size:15px;margin:0 0 10px}
+.side h3{font:600 10.5px var(--cap);letter-spacing:2.2px;color:var(--gold);margin:18px 0 7px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px}.ctl button{flex:1 1 auto;border:1px solid var(--bd);border-radius:10px;padding:6px 8px;font-size:14px;color:var(--mu);background:rgba(16,22,31,.6)}.ctl button.on{border-color:var(--gold);color:var(--tx)}
+.ctl.chips button{flex:0 0 auto;font-size:13px;padding:4px 9px;border-radius:999px}
+input[type=date],select{width:100%;background:#101720;border:1px solid var(--bd);border-radius:9px;color:var(--tx);padding:7px;font:15px var(--serif);margin-bottom:6px;color-scheme:dark}
+#res{font-size:14.5px;color:var(--mu);line-height:1.4;border-left:2px solid rgba(201,173,120,.5);padding:2px 0 2px 10px}#res b{color:var(--tx);font-weight:500}.stt{display:inline-block;font:600 9px var(--cap);letter-spacing:1px;color:var(--gold);border:1px solid rgba(201,173,120,.4);border-radius:999px;padding:0 6px;margin-left:4px}
+#pv2 button{display:block;width:100%;text-align:left;border:1px solid var(--bd);border-radius:12px;padding:8px 11px;margin:0 0 6px;background:rgba(16,22,31,.6)}#pv2 button.on{border-color:rgba(201,173,120,.6);background:rgba(201,173,120,.08)}
+#pv2 b{font:600 11.5px var(--cap);letter-spacing:1px}#pv2 span{display:block;font-size:13.5px;color:var(--mu)}
+.src{font-size:13px;color:var(--mu2);margin-top:14px;line-height:1.4}
+/* ---------- phone ---------- */
+.phone{width:390px;height:844px;border-radius:52px;background:#000;padding:11px;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 1px #2a2f36 inset;position:sticky;top:16px}
+.scr{width:100%;height:100%;border-radius:42px;overflow:hidden;position:relative;background:#04060a;isolation:isolate}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:118px;height:33px;background:#000;border-radius:20px;z-index:90}
+.sb{position:absolute;top:0;left:0;right:0;height:48px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 6px;font:600 14px -apple-system,system-ui,sans-serif;z-index:80;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.scrn{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s}.scrn.on{opacity:1;pointer-events:auto}
+.eyb{font:600 10px var(--cap);letter-spacing:2.2px;color:var(--gold)}
+.ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(10,14,20,.45);border:1px solid rgba(255,255,255,.13);font-size:17px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);flex:none}
+/* ================= THE PRAYER (A1) ================= */
+#pv{position:absolute;inset:0;overflow:hidden;background:#04060a}
+#pv .kb{position:absolute;inset:0;animation:kb 40s ease-in-out infinite alternate;transform-origin:50% 30%}
+@keyframes kb{to{transform:scale(1.035) translate(-.6%,-.4%)}}
+#pv .art{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;transition:transform 3s var(--ease),opacity 1.6s;will-change:transform}
+#pv .art.on{opacity:1}
+#s-prayer .sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,9,.6) 0%,rgba(4,6,9,0) 17%,rgba(4,6,9,0) 32%,rgba(4,6,9,.7) 50%,rgba(4,6,9,.92) 66%,#04060a 100%);transition:opacity .8s}
+#s-prayer .top{position:absolute;top:52px;left:16px;right:16px;height:38px;display:flex;justify-content:space-between;align-items:center;z-index:20;transition:opacity .6s}
+#plabel{position:absolute;left:0;right:0;top:48px;text-align:center;pointer-events:none;text-shadow:0 0 6px rgba(0,0,0,.9),0 1px 14px rgba(0,0,0,.8)}
+.tr{display:flex;gap:8px;align-items:center}
+.lang{display:flex;padding:3px;border-radius:999px;background:rgba(10,14,20,.45);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lang button{font:600 9.5px var(--cap);letter-spacing:1.2px;padding:6px 8px;border-radius:999px;color:var(--mu2);transition:all .3s}.lang button.on{background:rgba(241,217,163,.92);color:#1a1206}
+.bells{position:absolute;top:124px;left:0;right:0;display:flex;justify-content:center;gap:14px;z-index:6;transition:opacity .6s;pointer-events:none}
+.bells span{display:flex;gap:4px}.bells i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .6s,box-shadow .6s}
+.bells span.on i{background:var(--gold2);box-shadow:0 0 6px rgba(241,217,163,.7)}
+#srail{position:absolute;right:13px;top:36%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;z-index:8;transition:opacity .6s}
+#srail button{padding:4px 6px}#srail i{display:block;width:4px;height:4px;border-radius:2px;background:rgba(255,255,255,.34);transition:all .35s}#srail button.on i{height:20px;background:var(--gold2)}
+/* the reader */
+#reader{position:absolute;left:0;right:0;bottom:0;max-height:63%;overflow-y:auto;scrollbar-width:none;padding:0 38px 30px 12px;z-index:7;transition:opacity .4s,transform .6s var(--ease)}
+#reader::-webkit-scrollbar{display:none}
+#reader.scrolls{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(180deg,transparent 0,#000 34px,#000 calc(100% - 26px),transparent);padding-top:26px}
+#reader.fade{opacity:0;transform:translateY(12px)}
+#reader .hd{padding-left:52px;margin-bottom:12px}
+#reader h2{font:600 29px/1.05 var(--cap);margin:6px 0 0;letter-spacing:.4px;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.body .blk{margin:0 0 16px;cursor:pointer;position:relative}
+.row{display:grid;grid-template-columns:34px 16px 1fr;column-gap:2px;align-items:start}
+.row+.row{margin-top:3px}
+.rl{display:flex;justify-content:center}
+.sg{font:500 17px/1.6 var(--serif);color:var(--rub);padding-top:1px}
+.tx{display:grid}.tx>span{grid-area:1/1;transition:opacity .55s var(--ease),filter .55s var(--ease)}
+.tx .b{opacity:0;filter:blur(6px);pointer-events:none}.blk.v .tx .a{opacity:0;filter:blur(6px)}.blk.v .tx .b{opacity:1;filter:none}
+.vr .tx{font:500 21px/1.36 var(--corm);color:var(--tx)}
+.pr .tx{font:400 18.5px/1.52 var(--serif);color:#e8e0d0}
+.or{font-style:italic;color:var(--mu)}
+.ter{font:600 9.5px var(--cap);letter-spacing:1.4px;color:var(--gold);white-space:nowrap;margin-left:2px}
+/* prayers distinct from the versicles · three treatments */
+.pv-incipit .inc{font:600 12.5px var(--cap);letter-spacing:1.5px;color:var(--gold2)}
+.pv-incipit .pr{margin-top:20px}
+.cap{display:grid;grid-template-columns:34px 16px 1fr;column-gap:2px;margin:0 0 6px}
+.cap span{grid-column:3;display:flex;align-items:center;gap:10px;font:600 9.5px var(--cap);letter-spacing:2.2px;color:var(--gold)}
+.cap span:before,.cap span:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(201,173,120,.55))}.cap span:after{background:linear-gradient(90deg,rgba(201,173,120,.55),transparent)}
+.pv-rule .pr{margin-top:20px}
+.pv-veil .pr{margin-top:18px;padding:10px 0 12px;background:radial-gradient(90% 100% at 42% 50%,rgba(201,173,120,.13),rgba(201,173,120,.04) 60%,transparent 80%)}
+/* recitation in a group: the part that is yours is brighter */
+.grp.you-lead .row.r .tx,.grp.you-resp .row.v .tx{opacity:.5}
+.grp .row.r .sg{color:#e7b4a2}
+/* posture and gesture icons from the Mass bank, aligned with their paragraph */
+.ico{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:2px}
+.pi{display:block;width:30px;height:30px;color:var(--ico)}.pi svg{width:100%;height:100%;display:block}
+.pi.mask{background:var(--ico);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.ico small{font:600 7.4px/1.15 var(--cap);letter-spacing:.4px;color:rgba(220,195,140,.92);text-align:center;max-width:36px}
+.cr{padding-left:52px;font:italic 12.5px var(--serif);color:var(--mu2);margin-top:4px}
+/* the painting alone */
+#s-prayer.view .sh,#s-prayer.view #reader,#s-prayer.view .bells,#s-prayer.view #srail{opacity:0;pointer-events:none}
+#s-prayer.view .top .tr{opacity:0}
+#vcap{position:absolute;left:24px;right:24px;bottom:34px;font:italic 13px var(--serif);color:var(--mu);opacity:0;transition:opacity .8s;text-shadow:0 1px 8px rgba(0,0,0,.8);pointer-events:none}
+#s-prayer.view #vcap{opacity:1}
+/* settings sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:40;transform:translateY(105%);transition:transform .5s var(--ease)}.sheet.on{transform:none}
+.sheet .in{background:rgba(10,13,18,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid rgba(201,173,120,.25);border-radius:24px 24px 0 0;padding:10px 20px 28px}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.22);margin:0 auto 10px}
+.sl{font:600 9.5px var(--cap);letter-spacing:2px;color:var(--gold);margin:12px 0 6px}
+.seg{display:flex;gap:4px;padding:3px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--bd)}
+.seg button{flex:1;padding:8px 6px;border-radius:9px;font-size:14.5px;color:var(--mu);line-height:1.2}.seg button.on{background:rgba(241,217,163,.92);color:#1a1206}
+.hint2{font:italic 13.5px var(--serif);color:var(--mu2);margin:5px 2px 0;min-height:4px}
+.done{display:block;width:100%;margin-top:18px;height:46px;border-radius:14px;border:1px solid rgba(201,173,120,.45);color:var(--gold2);font:600 11px var(--cap);letter-spacing:2px}
+/* ================= THE APP · PRAY SECTION ON HOME ================= */
+#s-home{background:#070b11;padding:58px 18px 0}
+.hhead{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 16px}.hhead .brand{font:600 15px var(--cap);letter-spacing:2.6px;color:var(--gold)}#hdate{font-size:15px;color:var(--mu)}
+.hsec{display:flex;justify-content:space-between;align-items:baseline;margin:6px 4px 9px}.hsec .lbl{font:600 11px var(--cap);letter-spacing:2.4px;color:var(--litL)}.hsec a{font-size:14px;color:var(--mu2)}
+.hcard{position:relative;height:250px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.1);cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.himg{position:absolute;inset:-4%;background-size:cover;animation:kb 30s ease-in-out infinite alternate}
+.hsh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,9,.15),rgba(4,6,9,.05) 35%,rgba(4,6,9,.86) 78%)}
+.hin{position:absolute;left:18px;right:16px;bottom:15px}.hin b{display:block;font:600 24px/1.1 var(--cap);margin:6px 0 10px;letter-spacing:.3px}
+.hrow{display:flex;align-items:center;gap:10px}.hpos .ico{flex-direction:row;gap:6px;margin:0}.hpos .pi{width:22px;height:22px}.hpos small{font-size:8px;max-width:none}
+.now{font:600 9.5px var(--cap);letter-spacing:1.6px;color:#0c1712;background:var(--litL);border-radius:999px;padding:3px 9px}
+.hbtn{margin-left:auto;font:600 10.5px var(--cap);letter-spacing:1.6px;color:var(--gold2);border:1px solid rgba(241,217,163,.5);border-radius:999px;padding:7px 14px;background:rgba(4,6,9,.3)}
+.hnext{margin:10px 6px 22px;font-size:14.5px;color:var(--mu)}.hnext span{font:600 9px var(--cap);letter-spacing:1.6px;color:var(--mu2);margin-right:6px}
+.hrow2{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border:1px solid var(--bd);border-radius:16px;background:#0d131b;margin-bottom:8px;color:var(--mu);font-size:16.5px}.hrow2 small{font-size:13.5px;color:var(--mu2)}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:84px;border-top:1px solid var(--bd);background:rgba(7,11,17,.97);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:22px}
+.tabs div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 9px var(--cap);letter-spacing:1px;color:var(--mu2)}.tabs div.on{color:var(--litL)}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5}
+/* ================= THE PHONE HOME SCREEN WIDGET ================= */
+#s-widget{background:radial-gradient(120% 70% at 30% 10%,#26324a 0%,#121826 45%,#07090f 100%)}
+#s-widget .grid{position:absolute;left:22px;right:22px;top:258px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:22px}
+.app{display:flex;flex-direction:column;align-items:center;gap:5px;font:500 11px -apple-system,system-ui,sans-serif;color:rgba(255,255,255,.88)}
+.app i{width:60px;height:60px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.08)}
+.app i svg{width:28px;height:28px;stroke:rgba(255,255,255,.82);fill:none;stroke-width:1.6}
+.app.ao i{background:radial-gradient(circle at 50% 35%,#1d2633,#07090d);border-color:rgba(201,173,120,.5)}.app.ao i svg{stroke:#d6b878}
+.widget{position:absolute;border-radius:24px;overflow:hidden;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+#wmed{left:22px;right:22px;top:62px;height:170px}
+#wsm{left:22px;top:468px;width:158px;height:158px}
+.wimg{position:absolute;inset:0;background-size:cover}
+.wsh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,6,9,.86) 0%,rgba(4,6,9,.55) 46%,rgba(4,6,9,.05) 78%)}
+#wsm .wsh{background:linear-gradient(180deg,rgba(4,6,9,0) 30%,rgba(4,6,9,.85))}
+.win{position:absolute;left:16px;top:14px;bottom:14px;display:flex;flex-direction:column}
+.wapp{font:600 8px var(--cap);letter-spacing:1.8px;color:var(--gold)}
+.win b{font:600 21px/1.1 var(--cap);margin:8px 0 2px}.wt{font-size:15px;color:var(--mu)}
+.wpos{margin-top:auto}.wpos .ico{flex-direction:row;gap:6px;margin:0}.wpos .pi{width:20px;height:20px}.wpos small{font-size:7.5px;max-width:none}
+.wbells{display:flex;gap:7px;margin-top:8px}.wbells span{display:flex;gap:3px}.wbells i{width:4px;height:4px;border-radius:50%;background:var(--gold2)}
+#wsm .win{top:auto;left:14px;bottom:12px}#wsm b{font-size:17px;margin:0}#wsm .wt{font-size:13px}
+.dock{position:absolute;left:14px;right:14px;bottom:14px;height:90px;border-radius:30px;background:rgba(255,255,255,.14);backdrop-filter:blur(20px);display:grid;grid-template-columns:repeat(4,1fr);place-items:center}
+.dock .app span{display:none}
+/* v1.0 · Pillar 7 tap targets: 44 px controls (rail dots keep their look inside a 44 px button) */
+.ic{width:44px;height:44px}
+#lang button{min-width:44px;min-height:44px}
+#srail{gap:0}.hbtn{min-height:44px;min-width:44px}#srail button{min-width:44px;min-height:44px;display:grid;place-items:center;padding:0}
+</style><style id="ao-harmony">/* ---- shell embedding: the module fills the shell's screen ---- */
+html.ao-embed,html.ao-embed body{width:100%;height:100%;margin:0;background:var(--ao-bg);overflow:hidden}
+html.ao-embed .stage{display:block!important;padding:0!important;margin:0!important;min-height:0!important;width:100%!important;height:100%!important}
+html.ao-embed .side,html.ao-embed .notes{display:none!important}
+html.ao-embed .phone{width:100%!important;height:100%!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;position:relative!important;top:0!important;margin:0!important;background:var(--ao-bg)!important}
+html.ao-embed .scr{border-radius:0!important;width:100%!important;height:100%!important}
+html.ao-embed .notch,html.ao-embed .sb{display:none!important}
+
+/* Angelus: already on the shared system; align the remaining controls */
+html.ao-embed .row .ico small{display:none}
+html.ao-embed .sheet .seg button.on{background:var(--lc-soft);color:var(--ao-ink);box-shadow:0 0 0 1px var(--lc-line) inset}
+html.ao-embed .done{border-radius:16px;background:linear-gradient(180deg,#efdcae,#cdb07a);color:#1a1307;border:0;font:600 19px var(--ao-corm);letter-spacing:0}
+</style></head><body>
+<div class="stage">
+ <aside class="side"><h1>ANGELUS · REGINA CÆLI</h1>
+  <p>The definitive A1: one painting per recitation, the camera moving from Gabriel to Our Lady to the light, the three bells, one stage at a time. The panel below is only for reviewing; it is not part of the app.</p>
+  <h3>SCREEN</h3><div class="ctl" id="scr"></div>
+  <h3>DAY AND HOUR</h3><input type="date" id="date"><div class="ctl" id="occ"></div><div class="ctl chips" id="pre" style="margin-top:8px"></div>
+  <h3>WHAT THE APP DECIDES</h3><div id="res"></div>
+  <h3>PRAYERS DISTINCT FROM ℣ ℟</h3><div id="pv2"></div>
+  <h3>ARTWORK</h3><select id="artsel"></select>
+  <div class="src">Texts: the app’s canonical Angelus, Regina Cæli and historical conclusion, unchanged. Posture: kneeling on weekdays, standing on Saturday evening, Sunday and throughout Eastertide; at <i>Et Verbum caro factum est</i> a bow of the head when kneeling, a genuflexion when standing (the app’s existing policy). Regina Cæli from noon on Holy Saturday until noon on the Saturday after Pentecost. Icons: Ad Orientem Mass bank (kneel, stand, genuflect, head bow).</div></aside>
+ <div class="phone"><div class="scr"><div class="notch"></div><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <!-- the prayer -->
+  <div class="scrn" id="s-prayer">
+   <div id="pv"><div class="kb"><img class="art on" alt=""><img class="art" alt=""></div></div><div class="sh"></div>
+   <div class="top"><button class="ic" data-back aria-label="Back">‹</button><span class="eyb" id="plabel"></span><div class="tr"><div class="lang" id="lang"></div><button class="ic" data-settings aria-label="Form and recitation">⋯</button></div></div>
+   <div class="bells" id="bells"></div><div id="srail"></div>
+   <div id="reader"></div><div id="vcap"></div>
+   <div class="sheet" id="sheet"><div class="in"></div></div>
+  </div>
+  <!-- the app home: the Pray section -->
+  <div class="scrn" id="s-home">
+   <div class="hhead"><span class="brand">AD ORIENTEM</span><span id="hdate"></span></div>
+   <div class="hsec"><span class="lbl">PRAY</span><span>All prayers ›</span></div>
+   <div class="hcard" id="hcard" data-open></div><div class="hnext" id="hnext"></div>
+   <div class="hrow2">Holy Rosary <small>Glorious mysteries ›</small></div><div class="hrow2">Compline <small>Tonight ›</small></div>
+   <nav class="tabs"><div class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>TODAY</div><div><svg viewBox="0 0 24 24"><path d="M4 21V11l8-6 8 6v10M9 21v-6h6v6M12 2v3"/></svg>MASS</div><div><svg viewBox="0 0 24 24"><path d="M12 3c-1.5 3-2 6-2 9l-4 7h4l2-4 2 4h4l-4-7c0-3-.5-6-2-9z"/></svg>PRAY</div><div><svg viewBox="0 0 24 24"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>FORMATION</div><div><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>EXPLORE</div></nav>
+  </div>
+  <!-- the phone home screen -->
+  <div class="scrn" id="s-widget">
+   <div class="widget" id="wmed"></div>
+   <div class="grid">
+    <div class="app"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></i>Calendar</div>
+    <div class="app"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></i>Clock</div>
+    <div class="app"><i><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></i>Mail</div>
+    <div class="app"><i><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg></i>Camera</div>
+    <div class="app"><i><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></i>Notes</div>
+    <div class="app"><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i>Maps</div>
+    <div class="app"><i><svg viewBox="0 0 24 24"><path d="M7 15a5 5 0 1 1 9.6-2H17a3 3 0 0 1 0 6H8a3 3 0 0 1-1-4"/></svg></i>Weather</div>
+    <div class="app"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></i>Settings</div>
+   </div>
+   <div class="widget" id="wsm"></div>
+   <div class="dock"><div class="app"><i><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2 1a11 11 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg></i><span>Phone</span></div><div class="app"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i><span>Messages</span></div><div class="app"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg></i><span>Browser</span></div><div class="app ao" data-open><i><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8h10" stroke-width="2"/></svg></i><span>Ad Orientem</span></div></div>
+  </div>
+ </div></div>
+</div>
+<script src="src/pray/angelus-a1.js"></script><script id="ao-harmony-js">(function(){if(!window.AO||!AO.embedded)return;
+ var q=AO.params;
+ function apply(m){if(m.date)S.date=m.date;if(m.occ)S.occ=m.occ;if(m.lang)S.vern=m.lang}
+ // Production choices from the merge specification: Caption treatment, approved paintings only.
+ICONS.headbow='assets/icons/bow.png';
+ S.pv='rule';S.art='app';S.stage=0;S.screen='prayer';apply({date:q.date,occ:q.occ,lang:q.lang});save();screen('prayer');
+ document.addEventListener('click',function(e){if(e.target.closest('[data-back]')){e.stopImmediatePropagation();e.preventDefault();AO.back()}},true);
+ AO.on(function(m){if(m.type==='settings'){var b=S.date+S.occ+S.vern;apply(m);if(b!==S.date+S.occ+S.vern){save();refresh(true)}}if(m.lc)document.documentElement.dataset.lc=m.lc});
+ if(q.lc)document.documentElement.dataset.lc=q.lc;
+ AO.chrome({tabbar:false});AO.ready({module:'angelus'});
+})();
+</script></body></html>

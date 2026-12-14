@@ -84,6 +84,8 @@ on:
       - 'tests/reader-participation-neume-policy.mjs'
       - 'src/mass/reader-inline-proper-reference.js'
       - 'src/mass/reader-inline-all-saints-reference.js'
+      - 'src/mass/reader-inline-st-andrew-reference.js'
+      - 'tests/reader-inline-st-andrew-phone.mjs'
       - 'src/mass/reader-inline-proper-registry.js'
       - 'tests/reader-inline-proper-registry.mjs'
       - 'tests/reader-inline-all-saints-phone.mjs'
@@ -182,6 +184,8 @@ jobs:
           node --check tests/reader-participation-neume-policy.mjs
           node --check src/mass/reader-inline-proper-reference.js
           node --check src/mass/reader-inline-all-saints-reference.js
+          node --check src/mass/reader-inline-st-andrew-reference.js
+          node --check tests/reader-inline-st-andrew-phone.mjs
           node --check src/mass/reader-inline-proper-registry.js
           node --check tests/reader-inline-proper-registry.mjs
           node --check tests/reader-inline-all-saints-phone.mjs
@@ -245,6 +249,7 @@ jobs:
           node tests/reader-ordo-inline-source-notation-phone.mjs
           node tests/reader-inline-proper-july07-phone.mjs
           node tests/reader-inline-all-saints-phone.mjs
+          node tests/reader-inline-st-andrew-phone.mjs
 
       - name: Retain real Ordo source notation screenshots
         if: always()
@@ -342,5 +347,14 @@ jobs:
         with:
           name: mass-dismissal-variant-source-neumes
           path: .tmp/mass-dismissal-variant-preview/*.png
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Retain St Andrew 320 and 390 px notation screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mass-1961-inline-st-andrew-screens
+          path: .tmp/mass-inline-st-andrew/*.png
           if-no-files-found: warn
           retention-days: 14

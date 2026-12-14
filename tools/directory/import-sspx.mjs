@@ -576,16 +576,35 @@ export async function recordSspx403Hold({out="data/directory/generated/sspx",
   return evidence;
 }
 
+async function loadAdjudicationsManifest(adjudicationsFile) {
+  const manifest = JSON.parse(
+    await fs.readFile(
+      path.resolve(adjudicationsFile ?? "data/directory/research/sspx-physical-adjudications.v1.json"),
+      "utf8"
+    )
+  );
+  if (manifest.schema !== "AO_DIRECTORY_SSPX_ADJUDICATIONS_V1" || !Array.isArray(manifest.decisions)) {
+    throw new Error("SSPX adjudications manifest schema mismatch");
+  }
+  return manifest;
+}
+
 export async function runSspxImport(options = {}) {
   let browserSession=null;
   let effectiveOptions=options;
   let summaries;
+  const manifest = options.snapshotOnly
+    ? null
+    : await loadAdjudicationsManifest(options.adjudicationsFile);
+  if (manifest && options.details === false && manifest.decisions.length) {
+    throw new Error("SSPX adjudications require detailed source records");
+  }
   try{
     try{
       summaries=await fetchAllSspxPlaceSummaries(effectiveOptions);
     }catch(error){
       if(!/SSPX API 403/.test(String(error?.message??error)))throw error;
-      browserSession=await createSspxBrowserFetch();
+      browserSession=await (options.browserFetchFactory ? options.browserFetchFactory() : createSspxBrowserFetch());
       effectiveOptions={...options,fetchImpl:browserSession.fetchImpl};
       try{
         summaries=await fetchAllSspxPlaceSummaries(effectiveOptions);
@@ -630,14 +649,6 @@ export async function runSspxImport(options = {}) {
       ? summaries
       : await fetchSspxPlaceDetails(summaries, effectiveOptions);
 
-  const manifest = JSON.parse(await fs.readFile(path.resolve(options.adjudicationsFile ??
-    "data/directory/research/sspx-physical-adjudications.v1.json"), "utf8"));
-  if(manifest.schema !== "AO_DIRECTORY_SSPX_ADJUDICATIONS_V1" || !Array.isArray(manifest.decisions)) {
-    throw new Error("SSPX adjudications manifest schema mismatch");
-  }
-  if(options.details === false && manifest.decisions.length) {
-    throw new Error("SSPX adjudications require detailed source records");
-  }
   const dataset = buildCanonicalSspxDataset(places, {
     retrievedAt, adjudications: manifest.decisions,
   });

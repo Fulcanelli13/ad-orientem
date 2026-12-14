@@ -43,6 +43,7 @@ const p107Stage=read("data/directory/research/p107-four-webp-stage-audit.v1.json
 const p107Final=read("data/directory/research/p107-jihlava-final-image-editorial-qa.v1.json");
 assert.ok(approved.items.length>=31+p95.photos.length+p102.photos.length+p106.photos.length,"Historical shrine, P95/P102/P106 approved covers must remain intact as later covers are released");
 const finder=read("data/geography/research/photo-finder-20261030/decisions.json");
+const atlasPromotionStaging=new Map(read("data/geography/research/sacred-atlas-142-uncovered-commons-staging-20261207.v1.json").places.map(x=>[x.place_id,x]));
 const finderCredits=readFileSync("data/geography/research/photo-finder-20261030/credits.csv","utf8").split("\n");
 const shrineRecovery=read("data/geography/research/shrine-seven-photo-recovery-20261021.v1.json");
 const shrineCandidates=new Map(shrineRecovery.candidates.map(x=>[x.place_id,x]));
@@ -246,6 +247,15 @@ for(const item of approved.items){
     assert.ok(source.independent_site&&source.depiction);
     assert.ok(item.review_method.includes("PR visual review required before merge"),
       "Do not falsely substitute source metadata for final visual acceptance");
+  }else if(item.source_place_ref==="ATLAS_PROMOTION_2026-12-08"){
+    const staged=atlasPromotionStaging.get(item.place_id);
+    const cand=staged?.candidates?.find(c=>c.byte_verified&&c.source_sha1===item.source_sha1);
+    assert.ok(staged&&cand,"Promoted batch photo must match a byte-verified staging candidate");
+    assert.equal(item.credit,cand.author||cand.credit||"Wikimedia Commons contributor");
+    assert.equal(item.license,cand.license);
+    assert.equal(item.license_url,cand.license_url);
+    assert.match(item.asset_path,/^assets\/approved\/place-media\/ao-20261208-[a-f0-9]{12}\.webp$/);
+    assert.ok(item.review_method.includes("User-authorized batch promotion"));
   }else{
     const c=shrineCandidates.get(item.place_id)||b2Candidates.get(item.place_id);
     assert.ok(c&&c.image_review_state==="EDITORIALLY_ACCEPTED_EXACT_SITE_AND_FULL_FRAME_20261021",
@@ -255,7 +265,7 @@ for(const item of approved.items){
     assert.equal(item.license,c.license);
   }
   const asset=readFileSync(item.asset_path);
-  assert.ok(asset.length>(item.source_place_ref==="PHOTO_FINDER_2026-10-30_R1"?3000:50000),"Approved WebP must contain verified nonempty image bytes");
+  assert.ok(asset.length>(["PHOTO_FINDER_2026-10-30_R1","ATLAS_PROMOTION_2026-12-08"].includes(item.source_place_ref)?3000:50000),"Approved WebP must contain verified nonempty image bytes");
   assert.equal(asset.toString("ascii",0,4),"RIFF","Optimized asset must be WebP");
   assert.equal(asset.toString("ascii",8,12),"WEBP","Optimized asset must be WebP");
   assert.equal(createHash("sha256").update(asset).digest("hex"),item.derivative_sha256,

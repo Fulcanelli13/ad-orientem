@@ -1,0 +1,575 @@
+{
+ "schema": "ao.formation.fr-titles.v1",
+ "status": "PROVISIONAL_TRANSLATION",
+ "note": "Machine-assisted French titles drafted for editorial review. Not yet reviewed by a native-speaking theologian. Typography: non-breaking space (U+00A0) before ? : ! and inside « ».",
+ "files": {
+  "apologetics.json": {
+   "APOL-001": {
+    "en": "Does God exist?",
+    "fr": "Dieu existe-t-il ?"
+   },
+   "APOL-002": {
+    "en": "Are faith and reason opposed?",
+    "fr": "La foi et la raison s’opposent-elles ?"
+   },
+   "APOL-003": {
+    "en": "If God is good, why is there evil and suffering?",
+    "fr": "Si Dieu est bon, pourquoi le mal et la souffrance ?"
+   },
+   "APOL-004": {
+    "en": "Are miracles possible and credible?",
+    "fr": "Les miracles sont-ils possibles et crédibles ?"
+   },
+   "APOL-005": {
+    "en": "Why do we need revelation at all?",
+    "fr": "Pourquoi avons-nous besoin d’une révélation ?"
+   },
+   "APOL-006": {
+    "en": "How can anyone know which religion is true?",
+    "fr": "Comment savoir quelle religion est vraie ?"
+   },
+   "APOL-007": {
+    "en": "Can we trust what we know about the historical Jesus?",
+    "fr": "Peut-on se fier à ce que l’on sait du Jésus historique ?"
+   },
+   "APOL-008": {
+    "en": "Did Jesus really claim to be divine?",
+    "fr": "Jésus a-t-il vraiment affirmé être Dieu ?"
+   },
+   "APOL-009": {
+    "en": "Did Jesus really rise from the dead?",
+    "fr": "Jésus est-il vraiment ressuscité des morts ?"
+   },
+   "APOL-010": {
+    "en": "Do the Trinity and Incarnation make sense?",
+    "fr": "La Trinité et l’Incarnation ont-elles un sens ?"
+   },
+   "APOL-011": {
+    "en": "Why is Christ the unique Saviour and mediator?",
+    "fr": "Pourquoi le Christ est-il l’unique Sauveur et médiateur ?"
+   },
+   "APOL-012": {
+    "en": "Is the Bible inspired and trustworthy?",
+    "fr": "La Bible est-elle inspirée et digne de foi ?"
+   },
+   "APOL-013": {
+    "en": "How do we know which books belong in the Bible?",
+    "fr": "Comment savoir quels livres font partie de la Bible ?"
+   },
+   "APOL-014": {
+    "en": "Is sola Scriptura biblical or historically credible?",
+    "fr": "La sola Scriptura est-elle biblique ou historiquement crédible ?"
+   },
+   "APOL-015": {
+    "en": "What is Apostolic Tradition, and why is it authoritative?",
+    "fr": "Qu’est-ce que la Tradition apostolique, et d’où vient son autorité ?"
+   },
+   "APOL-016": {
+    "en": "Why did Christ establish a visible Church?",
+    "fr": "Pourquoi le Christ a-t-il fondé une Église visible ?"
+   },
+   "APOL-017": {
+    "en": "How can the Church be holy when Catholics and clergy sin so badly?",
+    "fr": "Comment l’Église peut-elle être sainte quand catholiques et clercs pèchent si gravement ?"
+   },
+   "APOL-018": {
+    "en": "Did Christ give Peter a unique office?",
+    "fr": "Le Christ a-t-il confié à Pierre une charge unique ?"
+   },
+   "APOL-019": {
+    "en": "Why believe in apostolic succession?",
+    "fr": "Pourquoi croire à la succession apostolique ?"
+   },
+   "APOL-020": {
+    "en": "What does papal and ecclesial infallibility actually mean?",
+    "fr": "Que signifie réellement l’infaillibilité du pape et de l’Église ?"
+   },
+   "APOL-021": {
+    "en": "Can doctrine develop without changing the faith?",
+    "fr": "La doctrine peut-elle se développer sans changer la foi ?"
+   },
+   "APOL-022": {
+    "en": "Is Anglicanism a branch of the Catholic Church, and are Anglican Orders valid?",
+    "fr": "L’anglicanisme est-il une branche de l’Église catholique, et les ordinations anglicanes sont-elles valides ?"
+   },
+   "APOL-023": {
+    "en": "Why did Christ give the Church sacraments?",
+    "fr": "Pourquoi le Christ a-t-il donné des sacrements à l’Église ?"
+   },
+   "APOL-024": {
+    "en": "Does Baptism really regenerate, and why baptise infants?",
+    "fr": "Le baptême régénère-t-il vraiment, et pourquoi baptiser les petits enfants ?"
+   },
+   "APOL-025": {
+    "en": "What does Confirmation actually do?",
+    "fr": "Qu’opère réellement la confirmation ?"
+   },
+   "APOL-026": {
+    "en": "Why confess sins to a priest?",
+    "fr": "Pourquoi confesser ses péchés à un prêtre ?"
+   },
+   "APOL-027": {
+    "en": "What is Anointing / Extreme Unction, and is it biblical?",
+    "fr": "Qu’est-ce que l’onction des malades (extrême-onction), et est-elle biblique ?"
+   },
+   "APOL-028": {
+    "en": "Why is Christian marriage sacramental and indissoluble?",
+    "fr": "Pourquoi le mariage chrétien est-il sacramentel et indissoluble ?"
+   },
+   "APOL-029": {
+    "en": "Why does the Church need a sacramental priesthood?",
+    "fr": "Pourquoi l’Église a-t-elle besoin d’un sacerdoce sacramentel ?"
+   },
+   "APOL-030": {
+    "en": "Is Christ really present in the Eucharist?",
+    "fr": "Le Christ est-il réellement présent dans l’Eucharistie ?"
+   },
+   "APOL-031": {
+    "en": "Is the Mass really a sacrifice—and does it re-sacrifice Christ?",
+    "fr": "La messe est-elle vraiment un sacrifice — et sacrifie-t-elle le Christ de nouveau ?"
+   },
+   "APOL-032": {
+    "en": "Why call Mary Mother of God, and was she perpetually virgin?",
+    "fr": "Pourquoi appeler Marie Mère de Dieu, et est-elle restée toujours vierge ?"
+   },
+   "APOL-033": {
+    "en": "Why believe in the Immaculate Conception and Assumption?",
+    "fr": "Pourquoi croire à l’Immaculée Conception et à l’Assomption ?"
+   },
+   "APOL-034": {
+    "en": "Do Catholics worship Mary?",
+    "fr": "Les catholiques adorent-ils Marie ?"
+   },
+   "APOL-035": {
+    "en": "Why ask saints to pray for us?",
+    "fr": "Pourquoi demander aux saints de prier pour nous ?"
+   },
+   "APOL-036": {
+    "en": "Are statues, icons and sacred images idolatry?",
+    "fr": "Statues, icônes et images saintes sont-elles de l’idolâtrie ?"
+   },
+   "APOL-037": {
+    "en": "Why venerate relics and other sacred things?",
+    "fr": "Pourquoi vénérer les reliques et les autres objets sacrés ?"
+   },
+   "APOL-038": {
+    "en": "Are we saved by faith, works, grace—or all three?",
+    "fr": "Sommes-nous sauvés par la foi, les œuvres, la grâce — ou les trois ?"
+   },
+   "APOL-039": {
+    "en": "Is there salvation outside the Catholic Church?",
+    "fr": "Y a-t-il un salut hors de l’Église catholique ?"
+   },
+   "APOL-040": {
+    "en": "Why believe in Purgatory and pray for the dead?",
+    "fr": "Pourquoi croire au purgatoire et prier pour les défunts ?"
+   },
+   "APOL-041": {
+    "en": "Is Hell real, eternal and compatible with a loving God?",
+    "fr": "L’enfer est-il réel, éternel et compatible avec un Dieu d’amour ?"
+   },
+   "APOL-042": {
+    "en": "What does Christianity actually mean by Heaven, resurrection and eternal life?",
+    "fr": "Qu’entend vraiment le christianisme par le ciel, la résurrection et la vie éternelle ?"
+   },
+   "APOL-043": {
+    "en": "Predestination, free will and assurance: can a Catholic know he is saved?",
+    "fr": "Prédestination, libre arbitre et assurance : un catholique peut-il savoir qu’il est sauvé ?"
+   },
+   "APOL-044": {
+    "en": "What is the relationship between biblical Israel, Judaism and the Catholic Church?",
+    "fr": "Quel rapport entre l’Israël biblique, le judaïsme et l’Église catholique ?"
+   },
+   "APOL-045": {
+    "en": "Did the Old Covenant end, continue or change in Christ?",
+    "fr": "L’Ancienne Alliance a-t-elle pris fin, continué ou changé dans le Christ ?"
+   },
+   "APOL-046": {
+    "en": "Christianity and Islam: where do they agree and fundamentally differ?",
+    "fr": "Christianisme et islam : où s’accordent-ils et où divergent-ils fondamentalement ?"
+   },
+   "APOL-047": {
+    "en": "Can people in non-Christian religions be saved?",
+    "fr": "Les fidèles des religions non chrétiennes peuvent-ils être sauvés ?"
+   },
+   "APOL-048": {
+    "en": "Are all religions different paths to the same God?",
+    "fr": "Toutes les religions sont-elles des chemins différents vers le même Dieu ?"
+   },
+   "APOL-049": {
+    "en": "What is the Catholic answer to atheism and secular humanism?",
+    "fr": "Quelle est la réponse catholique à l’athéisme et à l’humanisme séculier ?"
+   },
+   "APOL-050": {
+    "en": "Is morality objective, and what is natural law?",
+    "fr": "La morale est-elle objective, et qu’est-ce que la loi naturelle ?"
+   },
+   "APOL-051": {
+    "en": "What is conscience, and can conscience be wrong?",
+    "fr": "Qu’est-ce que la conscience, et peut-elle se tromper ?"
+   },
+   "APOL-052": {
+    "en": "Can a good end justify a bad means?",
+    "fr": "Une fin bonne peut-elle justifier un moyen mauvais ?"
+   },
+   "APOL-053": {
+    "en": "Does Catholicism claim anything about society and political authority?",
+    "fr": "Le catholicisme a-t-il quelque chose à dire sur la société et l’autorité politique ?"
+   },
+   "APOL-054": {
+    "en": "Were the Crusades simply wars of Catholic aggression?",
+    "fr": "Les croisades n’étaient-elles que des guerres d’agression catholiques ?"
+   },
+   "APOL-055": {
+    "en": "What was the Inquisition, and was it uniquely cruel?",
+    "fr": "Qu’était l’Inquisition, et fut-elle d’une cruauté sans égale ?"
+   },
+   "APOL-056": {
+    "en": "Did the Church persecute science?",
+    "fr": "L’Église a-t-elle persécuté la science ?"
+   },
+   "APOL-057": {
+    "en": "Does corruption, abuse or scandal disprove Catholicism?",
+    "fr": "La corruption, les abus ou le scandale réfutent-ils le catholicisme ?"
+   },
+   "APOL-058": {
+    "en": "What is the Catholic record on slavery, colonialism and treatment of other peoples?",
+    "fr": "Quel est le bilan catholique sur l’esclavage, la colonisation et le traitement des autres peuples ?"
+   },
+   "APOL-059": {
+    "en": "Why has the Church opposed Communism, radical secularism and certain modern ideologies?",
+    "fr": "Pourquoi l’Église s’est-elle opposée au communisme, au sécularisme radical et à certaines idéologies modernes ?"
+   },
+   "APOL-060": {
+    "en": "Why has the Church condemned Freemasonry and secret-society ideology?",
+    "fr": "Pourquoi l’Église a-t-elle condamné la franc-maçonnerie et l’idéologie des sociétés secrètes ?"
+   }
+  },
+  "crisis.json": {
+   "CR-ORG-01": {
+    "en": "Was there already a crisis before Vatican II?",
+    "fr": "Y avait-il déjà une crise avant Vatican II ?"
+   },
+   "CR-ORG-02": {
+    "en": "Why did John XXIII call Vatican II?",
+    "fr": "Pourquoi Jean XXIII a-t-il convoqué Vatican II ?"
+   },
+   "CR-ORG-03": {
+    "en": "Modernism, nouvelle théologie and ressourcement: renewal or return of errors?",
+    "fr": "Modernisme, nouvelle théologie et ressourcement : renouveau ou retour des erreurs ?"
+   },
+   "CR-ORG-04": {
+    "en": "Was the Liturgical Movement already divided before the Council?",
+    "fr": "Le Mouvement liturgique était-il déjà divisé avant le Concile ?"
+   },
+   "CR-ORG-05": {
+    "en": "Was Europe already dechristianising before Vatican II? — the French case",
+    "fr": "L’Europe se déchristianisait-elle déjà avant Vatican II ? — le cas français"
+   },
+   "CR-ORG-06": {
+    "en": "How did war, technology, democracy and decolonisation change the Church’s situation?",
+    "fr": "Comment la guerre, la technique, la démocratie et la décolonisation ont-elles changé la situation de l’Église ?"
+   },
+   "CR-ORG-07": {
+    "en": "Why were major preparatory schemas rejected or rewritten?",
+    "fr": "Pourquoi des schémas préparatoires majeurs ont-ils été rejetés ou réécrits ?"
+   },
+   "CR-ORG-08": {
+    "en": "Was Vatican II captured, hijacked or legitimately redirected?",
+    "fr": "Vatican II a-t-il été accaparé, détourné ou légitimement réorienté ?"
+   },
+   "CR-ORG-09": {
+    "en": "Did Vatican II cause, expose, accelerate or fail to cure an existing crisis?",
+    "fr": "Vatican II a-t-il causé, révélé, accéléré ou échoué à guérir une crise préexistante ?"
+   },
+   "CR-LIT-01": {
+    "en": "How far had Roman liturgical reform already gone before Vatican II?",
+    "fr": "Jusqu’où la réforme liturgique romaine était-elle déjà allée avant Vatican II ?"
+   },
+   "CR-LIT-02": {
+    "en": "What did Sacrosanctum Concilium actually require—and what did it not require?",
+    "fr": "Qu’exigeait réellement Sacrosanctum Concilium — et que n’exigeait-elle pas ?"
+   },
+   "CR-LIT-03": {
+    "en": "What changed in the 1964–1967 transitional reforms and experiments?",
+    "fr": "Qu’est-ce qui a changé avec les réformes et expériences transitoires de 1964–1967 ?"
+   },
+   "CR-LIT-04": {
+    "en": "Who produced the postconciliar reform? — Consilium, Bugnini, Missa normativa and Protestant observers",
+    "fr": "Qui a produit la réforme postconciliaire ? — le Consilium, Bugnini, la Missa normativa et les observateurs protestants"
+   },
+   "CR-LIT-05": {
+    "en": "Is the 1969/70 Missal an organic development of the Roman Rite or a substantial reconstruction?",
+    "fr": "Le missel de 1969/70 est-il un développement organique du rite romain ou une reconstruction substantielle ?"
+   },
+   "CR-LIT-06": {
+    "en": "What changed in the Offertory, Roman Canon and Eucharistic Prayers?",
+    "fr": "Qu’est-ce qui a changé dans l’offertoire, le canon romain et les prières eucharistiques ?"
+   },
+   "CR-LIT-07": {
+    "en": "Did sacrificial, propitiatory, penitential and ascetical language become less explicit?",
+    "fr": "Le langage sacrificiel, propitiatoire, pénitentiel et ascétique est-il devenu moins explicite ?"
+   },
+   "CR-LIT-08": {
+    "en": "Did the new lectionary simply give Catholics more Scripture, or did selection and omission matter?",
+    "fr": "Le nouveau lectionnaire a-t-il simplement donné davantage d’Écriture aux catholiques, ou la sélection et les omissions ont-elles compté ?"
+   },
+   "CR-LIT-09": {
+    "en": "What happened to Latin, vernacular worship and Gregorian chant?",
+    "fr": "Qu’est-il advenu du latin, du culte en langue vernaculaire et du chant grégorien ?"
+   },
+   "CR-LIT-10": {
+    "en": "Did Vatican II require Mass facing the people? — orientation and ad populum",
+    "fr": "Vatican II exigeait-il la messe face au peuple ? — orientation et ad populum"
+   },
+   "CR-LIT-11": {
+    "en": "What happened to Communion discipline? — hand/tongue, kneeling, rails and tabernacle practice",
+    "fr": "Qu’est-il advenu de la discipline de la communion ? — main ou langue, agenouillement, tables de communion et tabernacle"
+   },
+   "CR-LIT-12": {
+    "en": "Which postconciliar practices were law, permission, experiment, custom, toleration or abuse?",
+    "fr": "Parmi les pratiques postconciliaires, lesquelles relevaient de la loi, de la permission, de l’expérience, de la coutume, de la tolérance ou de l’abus ?"
+   },
+   "CR-DOC-01": {
+    "en": "What was Modernism, and did it really disappear after its condemnation?",
+    "fr": "Qu’était le modernisme, et a-t-il vraiment disparu après sa condamnation ?"
+   },
+   "CR-DOC-02": {
+    "en": "Can doctrine develop without contradicting earlier doctrine?",
+    "fr": "La doctrine peut-elle se développer sans contredire la doctrine antérieure ?"
+   },
+   "CR-DOC-03": {
+    "en": "Did Vatican II change doctrine, language, pastoral method—or all three?",
+    "fr": "Vatican II a-t-il changé la doctrine, le langage, la méthode pastorale — ou les trois ?"
+   },
+   "CR-DOC-04": {
+    "en": "Religious liberty: development, correction or contradiction?",
+    "fr": "Liberté religieuse : développement, correction ou contradiction ?"
+   },
+   "CR-DOC-05": {
+    "en": "Church and State, Social Kingship and the postconciliar settlement",
+    "fr": "L’Église et l’État, la royauté sociale du Christ et le règlement postconciliaire"
+   },
+   "CR-DOC-06": {
+    "en": "Ecumenism and the claim that the Catholic Church is the one true Church",
+    "fr": "L’œcuménisme et l’affirmation que l’Église catholique est la seule vraie Église"
+   },
+   "CR-DOC-07": {
+    "en": "Extra Ecclesiam nulla salus: did Catholic teaching on salvation outside the Church change?",
+    "fr": "Hors de l’Église point de salut : l’enseignement catholique sur le salut hors de l’Église a-t-il changé ?"
+   },
+   "CR-DOC-08": {
+    "en": "Judaism, the Old Covenant and the mission of the Church",
+    "fr": "Le judaïsme, l’Ancienne Alliance et la mission de l’Église"
+   },
+   "CR-DOC-09": {
+    "en": "How may ambiguous or non-definitive magisterial teaching be questioned, clarified or corrected?",
+    "fr": "Comment un enseignement magistériel ambigu ou non définitif peut-il être questionné, clarifié ou corrigé ?"
+   },
+   "CR-DOC-10": {
+    "en": "Continuity and rupture: what is the right method for judging disputed teaching?",
+    "fr": "Continuité et rupture : quelle est la bonne méthode pour juger un enseignement disputé ?"
+   },
+   "CR-ECC-01": {
+    "en": "What does indefectibility actually guarantee?",
+    "fr": "Que garantit réellement l’indéfectibilité ?"
+   },
+   "CR-ECC-02": {
+    "en": "Can the Church undergo catastrophic institutional failure without defecting?",
+    "fr": "L’Église peut-elle subir un effondrement institutionnel catastrophique sans faire défection ?"
+   },
+   "CR-ECC-03": {
+    "en": "Can Church authority impose harmful discipline or a seriously deficient liturgical reform?",
+    "fr": "L’autorité de l’Église peut-elle imposer une discipline nuisible ou une réforme liturgique gravement déficiente ?"
+   },
+   "CR-ECC-04": {
+    "en": "Can a pope become a heretic, and what follows if he does?",
+    "fr": "Un pape peut-il devenir hérétique, et qu’en résulte-t-il s’il le devient ?"
+   },
+   "CR-ECC-05": {
+    "en": "What is the canonical and ecclesial status of the SSPX?",
+    "fr": "Quel est le statut canonique et ecclésial de la FSSPX ?"
+   },
+   "CR-ECC-06": {
+    "en": "Supplied jurisdiction and a claimed state of necessity: how strong is the SSPX case?",
+    "fr": "Juridiction de suppléance et état de nécessité invoqué : quelle est la force de l’argumentation de la FSSPX ?"
+   },
+   "CR-ECC-07": {
+    "en": "Were Archbishop Lefebvre’s 1988 consecrations schismatic?",
+    "fr": "Les sacres de 1988 par Mgr Lefebvre étaient-ils schismatiques ?"
+   },
+   "CR-ECC-08": {
+    "en": "What is the strongest sedevacantist argument, and where does it fail or remain disputed?",
+    "fr": "Quel est l’argument sédévacantiste le plus fort, et où échoue-t-il ou reste-t-il disputé ?"
+   },
+   "CR-ECC-09": {
+    "en": "Sedeprivationism and conclavism: do they solve the visibility problem?",
+    "fr": "Sédéprivationnisme et conclavisme : résolvent-ils le problème de la visibilité ?"
+   },
+   "CR-ECC-10": {
+    "en": "What does una cum signify, and what can legitimately be inferred from it?",
+    "fr": "Que signifie una cum, et que peut-on légitimement en déduire ?"
+   },
+   "CR-ECC-11": {
+    "en": "From collegiality to synodality: organic development or new ecclesiology?",
+    "fr": "De la collégialité à la synodalité : développement organique ou nouvelle ecclésiologie ?"
+   },
+   "CR-ECC-12": {
+    "en": "Does modern synodality change who teaches, governs or decides in the Church?",
+    "fr": "La synodalité moderne change-t-elle qui enseigne, gouverne ou décide dans l’Église ?"
+   },
+   "CR-AUT-01": {
+    "en": "What is Catholic obedience—and what is it not?",
+    "fr": "Qu’est-ce que l’obéissance catholique — et que n’est-elle pas ?"
+   },
+   "CR-AUT-02": {
+    "en": "When may or must a Catholic refuse an order?",
+    "fr": "Quand un catholique peut-il ou doit-il refuser un ordre ?"
+   },
+   "CR-AUT-03": {
+    "en": "When may Catholics resist, correct or publicly criticise ecclesiastical superiors?",
+    "fr": "Quand les catholiques peuvent-ils résister à leurs supérieurs ecclésiastiques, les corriger ou les critiquer publiquement ?"
+   },
+   "CR-AUT-04": {
+    "en": "What levels of assent are owed to different kinds of magisterial teaching?",
+    "fr": "Quels degrés d’assentiment sont dus aux différents types d’enseignement magistériel ?"
+   },
+   "CR-AUT-05": {
+    "en": "What should a Catholic do when he has serious difficulty with non-definitive teaching?",
+    "fr": "Que doit faire un catholique qui éprouve une difficulté sérieuse face à un enseignement non définitif ?"
+   },
+   "CR-AUT-06": {
+    "en": "How much authority does the Pope have over the liturgy and ancient rites?",
+    "fr": "Quelle autorité le pape a-t-il sur la liturgie et les rites anciens ?"
+   },
+   "CR-AUT-07": {
+    "en": "Can Church authority restrict a rite that was not juridically abrogated?",
+    "fr": "L’autorité de l’Église peut-elle restreindre un rite qui n’a pas été juridiquement abrogé ?"
+   },
+   "CR-AUT-08": {
+    "en": "Is ‘recognise and resist’ a coherent Catholic position?",
+    "fr": "« Reconnaître et résister » est-elle une position catholique cohérente ?"
+   },
+   "CR-AUT-09": {
+    "en": "When does criticism become contempt, factionalism or private judgment?",
+    "fr": "Quand la critique devient-elle mépris, esprit de faction ou jugement privé ?"
+   },
+   "CR-AUT-10": {
+    "en": "How should an ordinary Catholic live faithfully during an ecclesial crisis?",
+    "fr": "Comment un catholique ordinaire peut-il vivre fidèlement en temps de crise ecclésiale ?"
+   },
+   "CR-MOR-01": {
+    "en": "Did the crisis in moral theology begin before Vatican II?",
+    "fr": "La crise de la théologie morale a-t-elle commencé avant Vatican II ?"
+   },
+   "CR-MOR-02": {
+    "en": "Conscience: judge of moral truth or creator of moral truth?",
+    "fr": "La conscience : juge de la vérité morale ou créatrice de la vérité morale ?"
+   },
+   "CR-MOR-03": {
+    "en": "Why did Humanae vitae become a crisis of authority and moral method?",
+    "fr": "Pourquoi Humanae vitae est-elle devenue une crise de l’autorité et de la méthode morale ?"
+   },
+   "CR-MOR-04": {
+    "en": "Is ‘responsible dissent’ from non-infallible moral teaching legitimate?",
+    "fr": "Le « dissentiment responsable » à l’égard d’un enseignement moral non infaillible est-il légitime ?"
+   },
+   "CR-MOR-05": {
+    "en": "Proportionalism and consequentialism: can good consequences justify an otherwise evil act?",
+    "fr": "Proportionnalisme et conséquentialisme : de bonnes conséquences peuvent-elles justifier un acte par ailleurs mauvais ?"
+   },
+   "CR-MOR-06": {
+    "en": "Fundamental option, mortal sin and intrinsically evil acts",
+    "fr": "Option fondamentale, péché mortel et actes intrinsèquement mauvais"
+   },
+   "CR-MOR-07": {
+    "en": "Did Veritatis splendor settle the postconciliar moral-theology crisis?",
+    "fr": "Veritatis splendor a-t-elle réglé la crise postconciliaire de la théologie morale ?"
+   },
+   "CR-MOR-08": {
+    "en": "Amoris laetitia: continuity, qualification or conflict with prior sacramental and moral discipline?",
+    "fr": "Amoris laetitia : continuité, nuance ou conflit avec la discipline sacramentelle et morale antérieure ?"
+   },
+   "CR-IDM-01": {
+    "en": "Did Catholic mission change from conversion to dialogue?",
+    "fr": "La mission catholique est-elle passée de la conversion au dialogue ?"
+   },
+   "CR-IDM-02": {
+    "en": "Did Vatican II abandon the conversion of non-Catholic Christians?",
+    "fr": "Vatican II a-t-il renoncé à la conversion des chrétiens non catholiques ?"
+   },
+   "CR-IDM-03": {
+    "en": "Mortalium animos and Vatican II: contradiction or development in ecumenism?",
+    "fr": "Mortalium animos et Vatican II : contradiction ou développement en matière d’œcuménisme ?"
+   },
+   "CR-IDM-04": {
+    "en": "Imperfect communion, subsistit in and ‘sister Churches’: what do these expressions mean?",
+    "fr": "Communion imparfaite, subsistit in et « Églises sœurs » : que signifient ces expressions ?"
+   },
+   "CR-IDM-05": {
+    "en": "Common prayer, ecumenical cooperation and sacramental sharing: what changed?",
+    "fr": "Prière commune, coopération œcuménique et partage sacramentel : qu’est-ce qui a changé ?"
+   },
+   "CR-IDM-06": {
+    "en": "What does ‘proselytism’ mean, and does rejecting it weaken missionary conversion?",
+    "fr": "Que signifie « prosélytisme », et le rejeter affaiblit-il la conversion missionnaire ?"
+   },
+   "CR-IDM-07": {
+    "en": "Assisi 1986: legitimate peace witness or objectively indifferentist sign?",
+    "fr": "Assise 1986 : témoignage légitime pour la paix ou signe objectivement indifférentiste ?"
+   },
+   "CR-IDM-08": {
+    "en": "Inculturation versus syncretism: where is the boundary?",
+    "fr": "Inculturation ou syncrétisme : où passe la frontière ?"
+   },
+   "CR-IDM-09": {
+    "en": "Why have some Catholic schools, universities and institutions lost a distinct Catholic identity?",
+    "fr": "Pourquoi certaines écoles, universités et institutions catholiques ont-elles perdu une identité catholique distincte ?"
+   },
+   "CR-IDM-10": {
+    "en": "Did the postconciliar missionary strategy slow or accelerate secularisation?",
+    "fr": "La stratégie missionnaire postconciliaire a-t-elle freiné ou accéléré la sécularisation ?"
+   },
+   "CR-GOV-01": {
+    "en": "Who was actually responsible when the postconciliar crisis unfolded?",
+    "fr": "Qui était réellement responsable lorsque la crise postconciliaire s’est déployée ?"
+   },
+   "CR-GOV-02": {
+    "en": "What happened to seminaries and priestly formation?",
+    "fr": "Qu’est-il advenu des séminaires et de la formation sacerdotale ?"
+   },
+   "CR-GOV-03": {
+    "en": "What happened to religious orders, discipline and charism?",
+    "fr": "Qu’est-il advenu des ordres religieux, de leur discipline et de leur charisme ?"
+   },
+   "CR-GOV-04": {
+    "en": "Why was theological dissent so difficult to control?",
+    "fr": "Pourquoi la dissidence théologique a-t-elle été si difficile à maîtriser ?"
+   },
+   "CR-GOV-05": {
+    "en": "Did episcopal conferences and bureaucracy diffuse personal responsibility?",
+    "fr": "Les conférences épiscopales et la bureaucratie ont-elles dilué la responsabilité personnelle ?"
+   },
+   "CR-GOV-06": {
+    "en": "Why did liturgical abuse persist despite Roman prohibitions?",
+    "fr": "Pourquoi les abus liturgiques ont-ils persisté malgré les interdictions romaines ?"
+   },
+   "CR-GOV-07": {
+    "en": "Why were canon law and ecclesiastical discipline so often under-enforced?",
+    "fr": "Pourquoi le droit canonique et la discipline ecclésiastique ont-ils été si souvent mal appliqués ?"
+   },
+   "CR-GOV-08": {
+    "en": "The abuse crisis: what failed in episcopal governance and accountability?",
+    "fr": "La crise des abus : qu’est-ce qui a failli dans le gouvernement et la responsabilité des évêques ?"
+   },
+   "CR-GOV-09": {
+    "en": "Financial, institutional and personnel oversight: where did governance fail?",
+    "fr": "Supervision financière, institutionnelle et du personnel : où le gouvernement a-t-il failli ?"
+   },
+   "CR-GOV-10": {
+    "en": "Does synodality repair weak governance or diffuse responsibility further?",
+    "fr": "La synodalité répare-t-elle un gouvernement faible ou dilue-t-elle davantage la responsabilité ?"
+   }
+  }
+ }
+}

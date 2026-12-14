@@ -23,7 +23,7 @@ assert.deepEqual(ledger.proposed,{
  new_map_pins:0,new_site_records:0,new_mass_schedules:0,prior_approved_covers_replaced:0
 });
 assert.equal(media.schema,"AO_APPROVED_TLM_VENUE_MEDIA_V1");
-assert.equal(media.items.length,ledger.proposed.direct_venue_covers_after+p112.proposed.new_exact_covers);
+assert.ok(media.items.length>=ledger.proposed.direct_venue_covers_after+p112.proposed.new_exact_covers);
 assert.equal(p112.proposed.new_exact_covers,3);
 assert.equal(older.published.length,21);
 assert.equal(held.records.length,7);

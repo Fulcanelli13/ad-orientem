@@ -11,7 +11,6 @@ on:
       - "tools/directory/report-icksp-live-schedule-drift.mjs"
       - "tests/directory-sspx-403-partial-snapshots.mjs"
       - "tests/directory-icksp-live-schedule-drift.mjs"
-      - "package.json"
   schedule:
     - cron: "17 3 * * 1"
   push:
@@ -74,9 +73,9 @@ jobs:
           npm run directory:import:ibp
           # Both official acquisition paths can return HTTP 403. Only that
           # exact double-denial produces an explicit nonpublishable hold;
-          # every malformed payload, validation error or other HTTP failure
-          # still fails closed.
-          npm run directory:import:sspx -- --no-details --allow-403-hold
+          # HTTP 500, malformed payloads, validation errors, or --no-details
+          # with active adjudications fail closed.
+          npm run directory:import:sspx -- --allow-403-hold
       - name: Record live-versus-curated ICKSP schedule differences
         run: |
           node tests/directory-icksp-live-schedule-drift.mjs

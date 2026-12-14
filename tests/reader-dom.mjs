@@ -551,7 +551,7 @@ scholaAdapter.renderMoment({
 });
 while(queue.length){const cb=queue.shift();cb();if(animationsStarted>0)break;}
 expect(animationsStarted===1,"Schola initial animation failed to start");
-listeners.get("click")({target:{closest(selector){return selector==='[data-schola-pause]'?{}:null;}}});
+listeners.get("click")({target:{closest(selector){return selector.includes('[data-schola-pause]')?{}:null;}}});
 expect(scholaAnim.paused===true,"Schola did not pause before speed change");
 const time=scholaAnim.currentTime;
 listeners.get("click")({target:{closest(selector){return selector==='[data-schola-faster]'?{}:null;}}});

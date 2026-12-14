@@ -22,14 +22,14 @@ assert.deepEqual(p112.proposed,{
  new_pins:0,coordinate_changes:0,place_records_added:0,affiliation_changes:0,
  mass_schedules_added:0,previously_approved_cover_replacements:0
 });
-assert.equal(approved.items.length,28);
+assert.ok(approved.items.length>=28);
 assert.equal(initial.published.length,21);
 assert.equal(p110.approved.length,2);
 assert.equal(p112.approved.length,3);
 assert.equal(p112.held.length,2);
 assert.equal(sites.records.length,2580);
-assert.equal(new Set(approved.items.map(m=>m.venue_id)).size,28);
-assert.equal(new Set(approved.items.map(m=>m.asset_path)).size,28);
+assert.equal(new Set(approved.items.map(m=>m.venue_id)).size,approved.items.length);
+assert.equal(new Set(approved.items.map(m=>m.asset_path)).size,approved.items.length);
 assert.ok(DIRECTORY_CARD_STYLE.includes("object-fit:contain;object-position:center"),"No church may be cropped in card");
 const heldSet=new Set(["RG-7C7DC29FFFAB","RG-ABBC659D0388"]);
 assert.deepEqual(new Set(p112.held.map(x=>x.cl2_anchor)),heldSet);

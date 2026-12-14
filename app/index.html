@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-lc="r"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ad Orientem · integrated prototype</title><link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/ao-icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="assets/pwa/ao-touch-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ad Orientem"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#080c12">
+<meta name="claude:search" content="An interactive phone prototype of a Catholic prayer and liturgy app, shown in a phone frame beside a review panel of screens. It covers Home, the Calendar and Ordo, a painted church for prayer, the Rosary, litanies, the Way of the Cross, a map-first Sacred Atlas and a sung-Mass reader with chant notation. Dark night palette with gold and serif type.">
+<link rel="stylesheet" href="assets/ao.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#020407;color:var(--ao-ink);font:17px/1.45 var(--ao-serif)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+.stage{display:grid;grid-template-columns:minmax(300px,390px) 390px;gap:46px;justify-content:center;align-items:start;padding:26px 20px 70px}
+@media(max-width:880px){.stage{grid-template-columns:1fr}.phone{margin:auto}}
+/* ---------- review panel ---------- */
+.side h1{font:600 14px/1.5 var(--ao-cap);letter-spacing:2.2px;color:var(--ao-gold);margin:2px 0 8px}
+.side p{color:var(--ao-mu);font-size:15.5px;margin:0 0 10px}
+.side h3{font:600 10px var(--ao-cap);letter-spacing:2.3px;color:var(--ao-gold);margin:20px 0 8px;display:flex;align-items:center;gap:10px}
+.side h3:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,173,120,.35),transparent)}
+.grp{font:600 8.5px var(--ao-cap);letter-spacing:1.8px;color:var(--ao-mu2);margin:10px 0 5px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px}
+.ctl button{border:1px solid var(--ao-line2);border-radius:10px;padding:6px 10px;font-size:14.5px;color:var(--ao-mu);background:rgba(16,22,31,.6);transition:all .25s}
+.ctl button.on{border-color:var(--lc-line);color:var(--ao-ink);background:var(--lc-soft)}
+.ctl button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset}
+.why{margin:0;padding:0;list-style:none}.why li{font-size:14.5px;color:var(--ao-mu);padding:5px 0 5px 16px;position:relative;line-height:1.38;border-bottom:1px solid rgba(255,255,255,.04)}
+.why li:before{content:"";position:absolute;left:2px;top:12px;width:5px;height:5px;transform:rotate(45deg);background:var(--lc)}
+.why b{color:var(--ao-ink);font-weight:500}
+.ds{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:4px}
+.ds span{height:30px;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset;position:relative}
+.ds span small{position:absolute;bottom:-15px;left:0;right:0;text-align:center;font:600 7px var(--ao-cap);letter-spacing:1px;color:var(--ao-mu2)}
+.type{margin-top:24px;padding:12px 14px;border:1px solid var(--ao-line);border-radius:14px;background:var(--ao-card)}
+.type div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 0}
+.type em{font:italic 12px var(--ao-serif);color:var(--ao-mu2);white-space:nowrap}
+details.brief{margin-top:18px;border:1px solid var(--ao-line2);border-radius:12px;padding:10px 12px;background:rgba(16,22,31,.5)}
+details.brief summary{cursor:pointer;font:600 10px var(--ao-cap);letter-spacing:2px;color:var(--ao-gold)}
+details.brief div{font-size:13.5px;color:var(--ao-mu);line-height:1.45}details.brief code{font-size:12px;color:var(--ao-gold2)}
+details.brief h4{font:600 9.5px var(--ao-cap);letter-spacing:1.6px;color:var(--ao-ink);margin:12px 0 4px}
+/* ---------- phone ---------- */
+.phone{width:390px;height:844px;border-radius:54px;background:#000;padding:11px;box-shadow:0 40px 110px rgba(0,0,0,.75),0 0 0 1px #2a2f36 inset;position:sticky;top:16px}
+.scr{width:100%;height:100%;border-radius:44px;overflow:hidden;position:relative;background:var(--ao-bg);isolation:isolate}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:118px;height:33px;background:#000;border-radius:20px;z-index:200}
+.sb{position:absolute;top:0;left:0;right:0;height:46px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 32px 7px 36px;font:600 14.5px -apple-system,system-ui,sans-serif;z-index:190;pointer-events:none;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.sb i{font-style:normal;letter-spacing:1px;font-size:12px}
+.frames{position:absolute;inset:0}
+.frames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--ao-bg);transition:transform .55s var(--ao-ease),opacity .45s var(--ao-ease)}
+.frames iframe.enter-r{transform:translateX(100%)}.frames iframe.exit-l{transform:translateX(-24%);opacity:.5}
+.frames iframe.enter-l{transform:translateX(-24%);opacity:.5}.frames iframe.exit-r{transform:translateX(100%)}
+.frames iframe.fade{opacity:0}
+/* tab bar shared by every root screen; the active tab carries the day's liturgical colour */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;padding:9px 18px 0;display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(180deg,rgba(7,11,17,.84),rgba(7,11,17,.97));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--ao-line);z-index:150;transition:transform .45s var(--ao-ease),opacity .35s}
+.tabbar.off{transform:translateY(100%);opacity:0;pointer-events:none}
+.tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 12.5px var(--ao-serif);color:var(--ao-mu2)}
+.tabbar button.on{color:var(--ao-ink)}
+.tabbar button.on:before{content:"";position:absolute;top:-10px;width:22px;height:2px;border-radius:2px;background:var(--lc-ink)}
+.tabbar svg{width:23px;height:23px}
+.tabbar .ic{display:block;width:26px;height:26px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;opacity:.9}
+.tabbar button.on .ic{opacity:1}
+.home-ind{position:absolute;left:50%;bottom:8px;width:134px;height:5px;border-radius:3px;background:rgba(255,255,255,.85);transform:translateX(-50%);z-index:210;pointer-events:none}
+.toast{position:absolute;left:50%;bottom:130px;transform:translate(-50%,20px);background:rgba(20,26,36,.97);border:1px solid var(--ao-line2);border-radius:14px;padding:10px 16px;font-size:14.5px;opacity:0;transition:all .4s;z-index:300;pointer-events:none;width:max-content;max-width:330px;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ov{position:absolute;inset:0;z-index:260;display:flex;align-items:flex-end;background:rgba(2,4,7,.55);opacity:0;transition:opacity .3s;pointer-events:none}
+.ov.on{opacity:1;pointer-events:auto}
+.ov .sh{width:100%;max-height:86%;overflow:auto;background:linear-gradient(180deg,#121924,#0b1018);border-top:1px solid var(--ao-line2);border-radius:22px 22px 0 0;padding:10px 18px 34px;transform:translateY(30px);transition:transform .35s var(--ao-ease)}
+.ov.on .sh{transform:none}
+.ov .grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);margin:2px auto 12px}
+.ov h2{font:500 26px var(--ao-corm);margin:0 0 2px}.ov .eyb{font:600 10px var(--ao-cap);letter-spacing:2.2px;color:var(--ao-gold)}
+.ov .row{padding:14px 0;border-bottom:1px solid var(--ao-line)}.ov .row p{margin:4px 0 10px;font-size:15px;color:var(--ao-mu)}
+.ov .seg{display:flex;border:1px solid var(--ao-line2);border-radius:12px;overflow:hidden}
+.ov .seg button{flex:1;min-height:44px;font-size:15px;color:var(--ao-mu);text-align:center;padding:0 6px}
+.ov .seg button.on{background:var(--lc-soft);color:var(--ao-ink)}
+.ov .seg button+button{border-left:1px solid var(--ao-line2)}
+.ov .acts{display:flex;gap:10px;margin-top:16px}.ov .acts button{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--ao-line2);text-align:center;font-size:16px}
+.ov .acts .pri{background:linear-gradient(180deg,#efdcae,#cdb07a);color:#15110a;border:0}
+@media(prefers-reduced-motion:reduce){.ov,.ov .sh,.frames iframe{transition:none!important}}
+html[data-ao-motion=reduce] .frames iframe{transition:none!important}
+</style></head><body>
+<div class="stage">
+ <aside class="side" id="side"></aside>
+ <div class="phone"><div class="scr">
+  <div class="notch"></div><div class="sb"><span id="clock">16:20</span><i>●●● ▮</i></div>
+  <div class="frames" id="frames"></div>
+  <nav class="tabbar" id="tabbar"></nav>
+  <div class="home-ind"></div>
+  <div class="toast" id="toast"></div>
+  <div class="ov" id="ov" aria-hidden="true"></div>
+ </div></div>
+</div>
+<script src="src/app/door-router.js"></script>
+<script>
+const LCMAP={"2026-10-01":"g","2026-10-02":"w","2026-10-03":"w","2026-10-04":"g","2026-10-05":"g","2026-10-06":"w","2026-10-07":"w","2026-10-08":"w","2026-10-09":"w","2026-10-10":"w","2026-10-11":"g","2026-10-12":"g","2026-10-13":"w","2026-10-14":"r","2026-10-15":"w","2026-10-16":"w","2026-10-17":"w","2026-10-18":"g","2026-10-19":"w","2026-10-20":"w","2026-10-21":"g","2026-10-22":"g","2026-10-23":"w","2026-10-24":"w","2026-10-25":"w","2026-10-26":"g","2026-10-27":"g","2026-10-28":"r","2026-10-29":"g","2026-10-30":"g","2026-10-31":"w","2026-11-01":"w","2026-11-02":"b","2026-11-03":"g","2026-11-04":"w","2026-11-05":"g","2026-11-06":"g","2026-11-07":"w","2026-11-08":"g","2026-11-09":"w","2026-11-10":"w","2026-11-11":"w","2026-11-12":"r","2026-11-13":"w","2026-11-14":"r","2026-11-15":"g","2026-11-16":"w","2026-11-17":"w","2026-11-18":"w","2026-11-19":"w","2026-11-20":"w","2026-11-21":"w","2026-11-22":"g","2026-11-23":"r","2026-11-24":"w","2026-11-25":"r","2026-11-26":"w","2026-11-27":"g","2026-11-28":"w","2026-11-29":"v","2026-11-30":"r","2026-12-01":"v","2026-12-02":"r","2026-12-03":"w","2026-12-04":"w","2026-12-05":"v","2026-12-06":"v","2026-12-07":"w","2026-12-08":"w","2026-12-09":"v","2026-12-10":"v","2026-12-11":"w","2026-12-12":"v","2026-12-13":"pv","2026-12-14":"v","2026-12-15":"v","2026-12-16":"v","2026-12-17":"v","2026-12-18":"v","2026-12-19":"v","2026-12-20":"v","2026-12-21":"r","2026-12-22":"v","2026-12-23":"v","2026-12-24":"v","2026-12-25":"w","2026-12-26":"r","2026-12-27":"w","2026-12-28":"r","2026-12-29":"w","2026-12-30":"w","2026-12-31":"w","2027-01-01":"w","2027-01-02":"w","2027-01-03":"w","2027-01-04":"w","2027-01-05":"w","2027-01-06":"w","2027-01-07":"w","2027-01-08":"w","2027-01-09":"w","2027-01-10":"w","2027-01-11":"w","2027-01-12":"w","2027-01-13":"w","2027-01-14":"w","2027-01-15":"w","2027-01-16":"r","2027-01-17":"g","2027-01-18":"g","2027-01-19":"g","2027-01-20":"r","2027-01-21":"r","2027-01-22":"r","2027-01-23":"w","2027-01-24":"v","2027-01-25":"w","2027-01-26":"r","2027-01-27":"w","2027-01-28":"w","2027-01-29":"w","2027-01-30":"r","2027-01-31":"v","2027-02-01":"r","2027-02-02":"w","2027-02-03":"v","2027-02-04":"w","2027-02-05":"r","2027-02-06":"w","2027-02-07":"v","2027-02-08":"w","2027-02-09":"w","2027-02-10":"v","2027-02-11":"v","2027-02-12":"v","2027-02-13":"v","2027-02-14":"v","2027-02-15":"v","2027-02-16":"v","2027-02-17":"v","2027-02-18":"v","2027-02-19":"v","2027-02-20":"v","2027-02-21":"v","2027-02-22":"w","2027-02-23":"v","2027-02-24":"r","2027-02-25":"v","2027-02-26":"v","2027-02-27":"v","2027-02-28":"v"};
+const TODAY='2026-11-12';
+const DR=self.AODoorRouter,R=Object.fromEntries(Object.entries(DR.ROUTES).map(([k,v])=>[k,v.page]));
+const S={date:TODAY,hour:'auto',lang:'en',route:'today',params:{},stack:[],tabbar:true,tab:'today',lc:LCMAP[TODAY]||'r',sub:'home'};
+const $=s=>document.querySelector(s);
+const ICO={today:'<i class="ic" style="--i:url(assets/icons/home.png)"></i>',pray:'<i class="ic" style="--i:url(assets/icons/prayer.png)"></i>',formation:'<i class="ic" style="--i:url(assets/icons/book.png)"></i>',explore:'<i class="ic" style="--i:url(assets/icons/sacred-atlas.svg)"></i>'};
+const W={en:{today:'Today',pray:'Pray',formation:'Formation',explore:'Explore',outside:'Outside this prototype'},fr:{today:'Aujourd’hui',pray:'Prier',formation:'Formation',explore:'Explorer',outside:'Hors de ce prototype'}};
+const HOURS={auto:null,morning:'06:30',office:'09:30',noon:'12:00',rosary:'16:00',evening:'18:00',night:'22:00'};
+function nowHM(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function occ(){const h=+(HOURS[S.hour]||nowHM()).slice(0,2);return h<11?'m':h<17?'n':'e'}
+function params(extra){return Object.assign({embed:1,lang:S.lang,date:S.date,lc:S.lc,occ:occ(),art:S.art||'full',motion:S.motion||'system'},extra||{})}
+/* routes, query rules and the back stack live in src/app/door-router.js */
+function url(route,p){return DR.url(route,p)}
+function render(route,p={},dir='r'){S.modInner=false;
+ const fr=$('#frames'),old=[...fr.querySelectorAll('iframe')];
+ const f=document.createElement('iframe');f.src=url(route,params(p));f.title='Ad Orientem';f.className=dir==='fade'?'fade':'enter-'+dir;fr.appendChild(f);
+ f.addEventListener('load',()=>{requestAnimationFrame(()=>{requestAnimationFrame(()=>{f.className='';old.forEach(o=>{o.className=dir==='fade'?'fade':dir==='r'?'exit-l':'exit-r';setTimeout(()=>o.remove(),600)})})})},{once:true});
+ S.route=route;S.params=p;
+ const tab=DR.tabOf(route);if(tab)S.tab=tab;
+ S.tabbar=DR.isRoot(route);renderTab();side();
+}
+const NAV=DR.createStack({render,bottom:()=>post({type:'back'}),overlay:(r,p)=>openSettings(p),confirm:(g,ok)=>guardSheet(g,ok)});
+Object.defineProperty(S,'stack',{get:()=>NAV.stack,set:v=>{NAV.stack=v}});
+function load(route,p={},dir='r'){if((DR.ROUTES[route]||{}).kind==='overlay'){openSettings();return}NAV.replace(route,p,dir)}
+function go(route,p={},push=true){NAV.go(route,p,push)}
+function back(){if(S.modInner){post({type:'back'});return}NAV.back()}
+function post(m){const f=[...document.querySelectorAll('#frames iframe')].pop();if(f&&f.contentWindow)f.contentWindow.postMessage(Object.assign({ao:1},m),'*')}
+function settings(){post({type:'settings',lang:S.lang,date:S.date,hour:S.hour,lc:S.lc,occ:occ(),art:S.art,motion:S.motion})}
+window.addEventListener('message',e=>{const m=e.data;if(!m||!m.ao)return;
+ if(m.type==='go')go(m.route,m.params||{});
+ else if(m.type==='back')back();
+ else if(m.type==='chrome'){if('inner' in m)S.modInner=!!m.inner;if('tabbar' in m)S.tabbar=!!m.tabbar;if(m.lc&&m.lc!==S.lc){S.lc=m.lc;document.documentElement.dataset.lc=S.lc;side()}if(m.screen){S.sub=m.screen;side()}renderTab()}
+ else if(m.type==='toast')toast(m.text);
+ else if(m.type==='pref'&&['lang','art','motion'].includes(m.k)){S[m.k]=m.v;savePref();applyPref();settings();if(m.k==='lang'){renderTab();side()}}
+ else if(m.type==='guard')NAV.setGuard(m);
+ else if(m.type==='ready'){settings()}
+});
+function renderTab(){const t=W[S.lang];$('#tabbar').innerHTML=['today','pray','formation','explore'].map(k=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${ICO[k]}<span>${t[k]}</span></button>`).join('');$('#tabbar').classList.toggle('off',!S.tabbar);
+ $('#clock').textContent=HOURS[S.hour]||nowHM()}
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+/* ---------- review panel ---------- */
+const DAYS=[['2026-11-12','Today · Thu 12 Nov','St Martin I, Pope & Martyr · red · Gospel “Thou art Peter”'],['2026-11-15','Sun 15 Nov','VI Sunday after Epiphany · green · Lord’s Day'],
+ ['2026-11-01','Sun 1 Nov','All Saints · approved painting (Saraceni)'],['2026-11-02','Mon 2 Nov','All Souls · black · Requiem'],['2026-11-29','Sun 29 Nov','I Sunday of Advent · violet'],
+ ['2026-12-04','Fri 4 Dec','First Friday · Sacred Heart · St Barbara’s branches'],['2026-12-05','Sat 5 Dec','First Saturday · Immaculate Heart'],['2026-12-08','Tue 8 Dec','Immaculate Conception · white'],
+ ['2026-12-13','Sun 13 Dec','Gaudete · rose · St Lucy customs'],['2026-12-25','Fri 25 Dec','Christmas · approved painting (Cavallino)']];
+const LCN={w:'#efe6d2',r:'#b3392f',g:'#3f8158',v:'#76519d',b:'#2c2c31',pv:'#d48ea4'};
+const WHY={
+ system:['<b>One design system</b> for every module: Cinzel for labels, Cormorant for titles, EB Garamond for reading; one navy, one gold, one ivory; the same back button, sheets, segmented controls and buttons everywhere. Fonts are embedded, so it reads the same offline.','<b>The day’s liturgical colour</b> is the second accent everywhere: the active tab, the selected day, tabs, chips and glows follow red, white, green, violet, rose or black — never louder than the gold.','<b>One shell</b>: one status bar and one tab bar for Today and Pray; immersive readers (Angelus, Benediction, Way of the Cross) take the whole screen and return with the same back gesture.'],
+ home:['<b>Swipeable Sacred Art hero</b>: today’s celebration, the daily observance and the Gospel share one space. Paintings are never butchered: portrait works fill, landscape works sit whole on a blurred field. Each is labelled approved, subject or thematic; tap ⤢ to inspect.','<b>Calendar ribbon with a door</b>: an arched Calendar door beside the week, distinct from choosing a day; ‹ › move by week.','<b>Pray Now</b> keeps the hour-aware rule (now vs next) with a generous painting, then a rail of painted shortcuts: Rosary, Divine Office, Angelus/Regina Cæli, Daily prayers, All prayers.','<b>Customs rail</b> with explicit windows (Today, Continuing, Approaching, Later); <b>Did you know</b> rotates through the published 653-record bank with sources; <b>Coming up</b> stays compact. No Introit hero, no ribbon, no Sanctorale box.'],
+ door:['<b>The Mass door is no longer a form</b>: the Ordo at a glance, the form of celebration, and two compact rows — Schola & music, Reading the Mass — that open sheets.','<b>Before Mass and Thanksgiving</b> are full modules with Brief/Full, not prayer pickers.','<b>Begin (LIVE)</b> and the <b>Missal reader</b> share the dock.'],
+ cal:['<b>Day</b>: the shared altar card, the Ordo, Open this Mass, the season, then “Also today” for commemorations only — never the principal saint twice.','<b>Month</b>: All / Temporale / Sanctorale filter restored, Grid or printed Ordo.','<b>Liturgical year</b>: the ring stays; the long list of ended seasons is gone — a season bar, a detail card on tap, and a compact rail of great feasts.'],
+ pray:['<b>Church only</b> (R2): the Pray tab is the walkable church. The lectern opens the illustrated Prayer Book with its Tabula and thumb index; each altar and chapel opens its own <b>prayer gallery</b> — its altarpiece, its sections as painted cards, its prayers read in place on the book’s ivory page; the west door returns Home.','<b>Places</b>: tap a row to open at once, or <b>Visit</b> to glide there (≤1 s). Walking is faster (4.1 m/s); the entrance glide is 850 ms. Pins carry the painting of their place; the door and the lectern their icons.','Prayers keep tap-to-swap Latin ⇄ vernacular, older forms inside their prayer, guided readers marked as such, the Hours shown as not yet available; the 3D loop stops when hidden.'],
+
+ pass:['<b>v1.0 Wave A</b> · art resolver (released photos → approved work → rotation → monogram), all 15 Rosary mysteries with a set selector, six litanies in A3, sixteen novenas with their repo texts, visible translation status, and four audit ledgers in <code>audits/</code>.','<b>Rosary</b> · moving through the painting: Joyful, Sorrowful and Glorious mysteries on the physical strand (crucifix, 1 + 3, chain, medal, decades); texts from the repo’s guided bead meditations and canonical prayers; the Visitation waits for an approved painting.','<b>Litanies · Office of the Dead</b> · A3 (Cinematic → Veil above 40 % of the screen, Focus on source lines, tap-swap Latin ⇄ vernacular, ◐ painting alone). The Office is the research-staged 1960 Vespers.','<b>Stations</b> · the R4 Way of the Cross engine, unchanged.','<b>Ordo</b> · Calendar polish: rubrical basis disclosure, attested-only Gloria/Credo/Preface, expandable Ordo rows, 12 px labels and 44 px targets.','<b>Sacred Atlas</b> · Explore tab: map-first sheet (preview → Discover) with approved photograph, credit and licence or the honest no-photo symbol; TLM venue cards in the three visual lanes; schedule badges never show unverified times.','<b>Schola LIVE split</b> · Priest pane over a resizable, collapsible GABC staff (Exsurge, research transcription labelled); Catch up with the priest pins the Schola; REJOIN EXPECTED MUSIC appears only while pinned. 65-card model.'],
+ devo:['<b>Angelus</b>: the definitive A1 with the <b>Caption</b> treatment and approved paintings only (Champaigne · Rubens · Cavallino), date and hour from the shell.','<b>Benediction · Way of the Cross</b>: R4 interaction kept (swipe views, fluid prayer pane, scroll-gated advance, painting after the genuflection, LIVE rail); chrome and sheets on the shared system.','<b>Confession</b> (new, same engine): twelve cards from the pew to the confessional and back to the tabernacle — preparation with the Veni Sancte Spiritus, the examination by commandments, waiting apart, the grille opened, under the seal, counsel and penance, the Act of Contrition, the priest’s raised hand at the absolution (Murillo’s Prodigal Son grows after it), thanksgiving. Three views: model, your eyes (kneeling at the grille), plan. Texts from the app’s own confession guide; the app rehearses, it never celebrates the sacrament.','<b>The Seven Sacraments</b> (Formation tab): Baptism at the door and the font, Confirmation by the bishop at the rail, Holy Communion for first communicants, Extreme Unction in a bedroom with the sick-call table, a priestly ordination (prostration, imposition of hands in silence, the chalice), Matrimony (consent, joined hands, ring, Nuptial Mass). Same engine and reader; texts from the app’s own Formation guides; minister’s formulas are not reproduced.','<b>The rest, same engine</b>: Forty Hours (exposition, canopy procession, watch, closing Benediction), the Visit (the app’s seven stages), solemn Vespers (incensing at the Magnificat), Compline (to the Salve Regina and the great silence), Tenebrae (the fifteen-candle hearse put out psalm by psalm, the altar dark at the Benedictus, the hidden candle, the strepitus); Candlemas, Ash Wednesday, Palm Sunday (the knock at the door), Holy Thursday (repose, stripping), Good Friday (prostration, Flectamus genua, the Cross unveiled in three stages, veneration), the Easter Vigil (new fire, Lumen Christi in the dark, the font, the promises, the bells at the Gloria), Corpus Christi, the Rogations and the Absolution at the catafalque. Cards cite the app’s guide registry and the guide lines of its own Mass readers.']
+};
+function side(){
+ const sub=S.route==='today'?(S.sub==='door'?'door':S.sub==='cal'?'cal':'home'):S.route==='pray'||S.route==='church'?'pray':['rosary','litany','officedead','atlas','scholalive','novena','compline1960','psalms','journey','chaplet','mass'].includes(S.route)?'pass':'devo';
+ const B=(a,v,l,on)=>`<button class="${on?'on':''}" data-a="${a}" data-v="${v}">${l}</button>`;
+ $('#side').innerHTML=`<h1>AD ORIENTEM · INTEGRATED PROTOTYPE</h1>
+ <p>Home, the Mass door, the Calendar, the Pray module, the Angelus, Benediction and the Way of the Cross, running in one app shell with one design system. The colour of the day (today: <b style="color:var(--lc-ink)">${{w:'white',r:'red',g:'green',v:'violet',b:'black',pv:'rose'}[S.lc]}</b>) tints the whole app.</p>
+ <h3>SCREEN</h3><div class="grp">TODAY</div><div class="ctl">${B('scr','home','Home',sub==='home'&&S.route==='today')}${B('scr','door','Mass door',sub==='door')}${B('scr','schola','Schola sheet',false)}${B('scr','cal:day','Calendar · Day',false)}${B('scr','cal:month','Month',false)}${B('scr','cal:year','Year',false)}</div>
+ <div class="grp">PRAY</div><div class="ctl">${B('scr','pray','Enter Church',S.route==='pray'||S.route==='church')}${B('scr','angelus','Angelus',S.route==='angelus')}${B('scr','benediction','Benediction',S.route==='benediction')}${B('scr','stations','Way of the Cross',S.route==='stations')}${B('scr','confession','Confession',S.route==='confession')}</div>
+ <div class="grp">v1.0 · PRAYER FORMATS</div><div class="ctl">${B('scr','rosary','Rosary',S.route==='rosary')}${B('scr','stations','Stations (R4)',S.route==='stations')}${B('scr','litany','Litanies (A3)',S.route==='litany')}${B('scr','novena','Novenas',S.route==='novena')}${B('scr','mass','Mass reader',S.route==='mass')}${B('scr','compline1960','Compline 1960',S.route==='compline1960')}${B('scr','chaplet','Chaplets',S.route==='chaplet')}${B('scr','psalms','Penitential Psalms',S.route==='psalms')}${B('scr','settings','Settings',false)}${B('scr','officedead','Office of the Dead (A3)',S.route==='officedead')}${B('scr','cal:month','Ordo',false)}${B('scr','atlas','Sacred Atlas',S.route==='atlas')}${B('scr','scholalive','Schola LIVE split',S.route==='scholalive')}</div>
+ <div class="grp">FORMATION · SACRAMENTS</div><div class="ctl">${B('scr','formation','The Seven',S.route==='formation')}${B('scr','baptism','Baptism',S.route==='baptism')}${B('scr','confirmation','Confirmation',S.route==='confirmation')}${B('scr','communion','Communion',S.route==='communion')}${B('scr','extreme','Extreme Unction',S.route==='extreme')}${B('scr','orders','Holy Orders',S.route==='orders')}${B('scr','matrimony','Matrimony',S.route==='matrimony')}</div>
+ <div class="grp">OFFICE · DEVOTIONS</div><div class="ctl">${B('scr','forty','Forty Hours',S.route==='forty')}${B('scr','visit','Visit',S.route==='visit')}${B('scr','vespers','Vespers',S.route==='vespers')}${B('scr','compline','Compline',S.route==='compline')}${B('scr','tenebrae','Tenebrae',S.route==='tenebrae')}</div>
+ <div class="grp">HOLY WEEK · SPECIAL RITES</div><div class="ctl">${B('scr','candlemas','Candlemas',S.route==='candlemas')}${B('scr','ashes','Ashes',S.route==='ashes')}${B('scr','palms','Palms',S.route==='palms')}${B('scr','holythursday','Holy Thursday',S.route==='holythursday')}${B('scr','goodfriday','Good Friday',S.route==='goodfriday')}${B('scr','vigil','Easter Vigil',S.route==='vigil')}${B('scr','corpus','Corpus Christi',S.route==='corpus')}${B('scr','rogations','Rogations',S.route==='rogations')}${B('scr','absolution','Absolution',S.route==='absolution')}</div>
+ <h3>DAY</h3><div class="ctl">${DAYS.map(([d,a,b])=>`<button class="${S.date===d?'on':''}" data-a="day" data-v="${d}" title="${b}"><i style="background:${LCN[LCMAP[d]]}"></i>${a}</button>`).join('')}</div>
+ <h3>HOUR</h3><div class="ctl">${[['auto','Now'],['morning','06:30'],['office','09:30'],['noon','12:00'],['rosary','16:00'],['evening','18:00'],['night','22:00']].map(([k,l])=>B('hour',k,l,S.hour===k)).join('')}</div>
+ <h3>LANGUAGE</h3><div class="ctl">${B('lang','en','English',S.lang==='en')}${B('lang','fr','Français',S.lang==='fr')}</div>
+ <h3>DESIGN SYSTEM</h3><div class="ds"><span style="background:#070b11"><small>NIGHT</small></span><span style="background:#ede6d7"><small>IVORY</small></span><span style="background:linear-gradient(180deg,#efdcae,#cdb07a)"><small>GOLD</small></span><span style="background:#d9826c"><small>RUBRIC</small></span><span style="background:var(--lc)"><small>DAY</small></span><span style="background:var(--lc-soft);box-shadow:0 0 0 1px var(--lc-line) inset"><small>DAY · SOFT</small></span></div>
+ <div class="type"><div><span class="ao-eyb">Cinzel · labels</span><em>10 px · 2.3 tracking</em></div><div><span style="font:500 26px var(--ao-corm)">Cormorant · titles</span><em>20–40 px</em></div><div><span style="font:16.5px var(--ao-serif)">EB Garamond · reading</span><em>15–18 px</em></div></div>
+ <h3>WHAT CHANGED</h3><ul class="why">${WHY.system.concat(WHY[sub]).map(x=>`<li>${x}</li>`).join('')}</ul>
+ <details class="brief"><summary>IMPLEMENTATION NOTES (FOR CHATGPT)</summary><div>
+ <h4>ARCHITECTURE</h4>Every module is a page that links <code>assets/ao.css</code> (tokens, fonts, components) and <code>assets/ao-embed.js</code> (navigation + chrome contract). In production these become the app’s shared stylesheet and router; no module keeps its own palette or font loading.
+ <h4>LITURGICAL COLOUR</h4>Set <code>data-lc</code> (w r g v pv b) on the root from the resolved day’s <code>colorCode</code>; components read <code>--lc</code>, <code>--lc-ink</code>, <code>--lc-soft</code>, <code>--lc-line</code>, <code>--lc-glow</code>. Gold stays the brand accent.
+ <h4>HOME</h4>Hero slides: celebration (approved dated art → subject → thematic), observance (weekday pattern overridden by First Friday/Saturday, Ember, holy days), Gospel (<code>proper.data.gospel</code> + subject art, evangelist fallback). Art frames: cover when the painting’s ratio is within 1.38× of the frame, otherwise contain on a blurred field. Customs windows are explicit per custom (<code>CW</code>), never a universal offset.
+ <h4>DATA</h4>Day facts from the resolver and <code>calendarOrdoMassFacts</code> as before; DYK from <code>dyk-customs-glossary-520.v1.json</code> (653 records; the undated ones feed Did you know, the dated ones feed the Customs rail).
+ <h4>MODULES</h4>Angelus: <code>pv='rule'</code> (Caption), <code>art='app'</code>. Pray: <code>AOPrayerRouter.open(route)</code> hands registered routes to the shell. Benediction/Stations: R4 logic unchanged.
+ </div></details>`;
+}
+document.addEventListener('click',e=>{
+ const tb=e.target.closest('[data-tab]');if(tb){const k=tb.dataset.tab,T={today:'today',pray:'pray',formation:'formation',explore:'atlas'}[k];if(!T){toast(W[S.lang].outside);return}
+  if(k==='today'&&S.route==='today'){post({type:'cmd',cmd:'home'});return}
+  if(S.route!==T)NAV.reset(T,T==='pray'?{mode:'church'}:{},'fade');return}
+ const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v;
+ if(a==='scr'){
+  if(['home','door','schola'].includes(v)||v.startsWith('cal')){const cmd=v.startsWith('cal')?'cal':v;const sv=v.split(':')[1];S.stack=[];
+   if(S.route!=='today'){load('today',{cmd,v:sv||''},'fade');setTimeout(()=>post({type:'cmd',cmd,v:sv}),900)}else post({type:'cmd',cmd,v:sv})}
+  else{S.stack=(v==='pray'||v==='church'||v==='atlas')?[]:[['today',{}]];load(v,v==='pray'?{mode:'church'}:{},'fade')}}
+ if(a==='day'){S.date=v;S.lc=LCMAP[v]||S.lc;document.documentElement.dataset.lc=S.lc;post({type:'settings',lang:S.lang,date:S.date,hour:S.hour,lc:S.lc,occ:occ()});if(S.route!=='today'&&S.route!=='pray'&&S.route!=='church')load(S.route,S.params,'fade');side()}
+ if(a==='hour'){S.hour=v;settings();renderTab();side();if(S.route==='angelus')load('angelus',{},'fade')}
+ if(a==='lang'){S.lang=v;settings();renderTab();side();if(S.route!=='today')load(S.route,S.params,'fade')}
+});
+
+/* ---------- utility overlay: Settings (contract surface "settings") · leave guard ---------- */
+const PREF=(()=>{try{return JSON.parse(localStorage.getItem('ao.prefs')||'{}')}catch(e){return{}}})();
+S.art=PREF.art||'full';S.motion=PREF.motion||'system';
+function savePref(){try{localStorage.setItem('ao.prefs',JSON.stringify({art:S.art,motion:S.motion}))}catch(e){}}
+function applyPref(){document.documentElement.dataset.aoMotion=S.motion==='reduce'?'reduce':'';}
+const SL={en:{eyb:'SETTINGS',h:'Settings',lang:'Language',art:'Sacred art',artP:'Paintings everywhere, a quiet monogram in their place, or text alone.',full:'Full',minimal:'Minimal',text:'Text only',motion:'Motion',motionP:'Follow the device, or keep transitions still.',sys:'Device',still:'Still',done:'Done',guardH:'Leave the Mass?',stay:'Stay',leave:'Leave'},
+ fr:{eyb:'RÉGLAGES',h:'Réglages',lang:'Langue',art:'Art sacré',artP:'Les peintures partout, un monogramme discret à leur place, ou le texte seul.',full:'Complet',minimal:'Discret',text:'Texte seul',motion:'Mouvement',motionP:'Suivre l’appareil, ou garder les transitions immobiles.',sys:'Appareil',still:'Immobile',done:'Terminé',guardH:'Quitter la messe ?',stay:'Rester',leave:'Quitter'}};
+function sheet(html){const o=$('#ov');o.innerHTML=`<div class="sh" role="dialog" aria-modal="true">${html}</div>`;o.classList.add('on');o.setAttribute('aria-hidden','false');o.onclick=e=>{if(e.target===o)closeOv()};setTimeout(()=>{const b=o.querySelector('button');b&&b.focus()},50)}
+function closeOv(){const o=$('#ov');o.classList.remove('on');o.setAttribute('aria-hidden','true')}
+function openSettings(){const t=SL[S.lang],seg=(k,arr)=>`<div class="seg" role="group">${arr.map(([v,l])=>`<button class="${S[k]===v?'on':''}" data-a="pref" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${l}</button>`).join('')}</div>`;
+ sheet(`<div class="grab"></div><h2>${t.h}</h2>
+ <div class="row"><div class="eyb">${t.lang.toUpperCase()}</div><p></p>${seg('lang',[['en','English'],['fr','Français']])}</div>
+ <div class="row"><div class="eyb">${t.art.toUpperCase()}</div><p>${t.artP}</p>${seg('art',[['full',t.full],['minimal',t.minimal],['text-only',t.text]])}</div>
+ <div class="row"><div class="eyb">${t.motion.toUpperCase()}</div><p>${t.motionP}</p>${seg('motion',[['system',t.sys],['reduce',t.still]])}</div>
+ <div class="acts"><button data-a="allset">${S.lang==='fr'?'Tous les réglages':'All settings'}</button><button class="pri" data-a="ovclose">${t.done}</button></div>`)}
+function guardSheet(g,ok){const t=SL[S.lang];sheet(`<div class="grab"></div><div class="eyb">LIVE</div><h2>${t.guardH}</h2><p style="color:var(--ao-mu);font-size:16px">${(S.lang==='fr'?g.fr:g.en)||''}</p>
+ <div class="acts"><button data-a="ovclose">${t.stay}</button><button class="pri" data-a="guardok">${t.leave}</button></div>`);S._guardOk=ok}
+document.addEventListener('click',e=>{const el=e.target.closest('#ov [data-a]');if(!el)return;e.stopImmediatePropagation();const a=el.dataset.a;
+ if(a==='ovclose')closeOv();
+ if(a==='allset'){closeOv();go('preferences',{})}
+ if(a==='guardok'){closeOv();const f=S._guardOk;S._guardOk=null;f&&f()}
+ if(a==='pref'){const k=el.dataset.k,v=el.dataset.v;S[k]=v;savePref();applyPref();settings();if(k==='lang'){renderTab();side();if(S.route!=='today')load(S.route,S.params,'fade')}openSettings()}
+},true);
+applyPref();
+document.documentElement.dataset.lc=S.lc;
+load('today',{},'fade');setInterval(()=>{if(S.hour==='auto')$('#clock').textContent=nowHM()},20000);
+</script>
+<script>/* v1.2 · offline worker: registered only where the browser allows it (installed app, secure origin). */
+window.AO_SW=(async()=>{try{if(!("serviceWorker" in navigator)||!window.isSecureContext)return {ok:false,why:"unsupported"};const r=await navigator.serviceWorker.register("sw.js",{scope:"./"});return {ok:true,reg:r}}catch(e){return {ok:false,why:String(e&&e.name||e)}}})();</script>
+</body></html>

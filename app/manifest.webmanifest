@@ -1,0 +1,30 @@
+{
+  "name": "Ad Orientem",
+  "short_name": "Ad Orientem",
+  "description": "Traditional Roman Rite companion · Compagnon du rite romain traditionnel",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080c12",
+  "theme_color": "#080c12",
+  "lang": "en",
+  "categories": [
+    "lifestyle",
+    "books",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "./assets/pwa/ao-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/pwa/ao-install-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

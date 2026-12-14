@@ -1,0 +1,89 @@
+/* Formation · shared styles (hub, study reader, Latin, glossary, settings) — ao.css tokens */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ao-bg);color:var(--ao-ink);font:18px/1.5 var(--ao-serif)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:var(--ao-gold2)}
+.LF{position:relative;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden}
+html:not(.ao-embed) body{display:grid;place-items:center;background:#020407}
+html:not(.ao-embed) .LF{width:368px;height:822px;border-radius:40px;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 10px #000}
+.lf-top{flex:none;display:flex;align-items:center;gap:6px;padding:calc(6px + env(safe-area-inset-top)) 8px 4px;min-height:56px}
+.lf-ib{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ao-ink)}
+.lf-ib svg{width:22px;height:22px}
+.lf-ttl{flex:1;min-width:0;text-align:center}
+.lf-ttl .eyb{display:block}
+.lf-ttl b{display:block;font:500 19px/1.15 var(--ao-corm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lf-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 110px;scrollbar-width:none}
+.lf-body::-webkit-scrollbar{display:none}
+.eyb{font:600 11px var(--ao-cap);letter-spacing:1.8px;color:var(--ao-gold);text-transform:uppercase}
+h1.lf-h{font:500 32px/1.05 var(--ao-corm);margin:4px 0 6px}
+.lf-intro{font:italic 16px/1.45 var(--ao-serif);color:var(--ao-mu);margin:0 0 14px}
+.lf-status{font:13px/1.45 var(--ao-serif);color:#e9d6a8;border:1px solid rgba(201,173,120,.35);background:rgba(201,173,120,.06);border-radius:12px;padding:8px 12px;margin:8px 0 14px}
+.lf-status b{font:600 10.5px var(--ao-cap);letter-spacing:1.2px;display:block;color:var(--ao-gold);margin-bottom:2px}
+.lf-track{margin:18px 0 8px;border-top:1px solid var(--ao-line);padding-top:14px}
+.lf-track h2{font:500 24px/1.1 var(--ao-corm);margin:2px 0 4px}
+.lf-track>p{font:italic 15px/1.4 var(--ao-serif);color:var(--ao-mu);margin:0 0 8px}
+.lf-mod{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 0;border-bottom:1px solid var(--ao-line)}
+.lf-mod:last-child{border-bottom:0}
+.lf-mod .tx{flex:1;min-width:0}
+.lf-mod b{display:block;font:500 19px/1.2 var(--ao-corm);color:var(--ao-ink)}
+.lf-mod small{display:block;font:14px/1.35 var(--ao-serif);color:var(--ao-mu)}
+.lf-mod .ch{flex:none;color:var(--ao-mu2);font-size:20px}
+.lf-tag{display:inline-block;font:600 9.5px var(--ao-cap);letter-spacing:1px;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--ao-mu2);margin-left:6px;vertical-align:2px;white-space:nowrap}
+.lf-tag.rs{color:#e6c98f;border-color:rgba(230,201,143,.45)}
+.lf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:6px 0 4px}
+.lf-chipb{min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid var(--ao-line2,rgba(255,255,255,.12));background:rgba(255,255,255,.025);font:500 16px/1.2 var(--ao-corm)}
+.lf-search{display:flex;gap:8px;margin:4px 0 12px}
+.lf-search input{flex:1;min-width:0;min-height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(10,14,20,.9);color:var(--ao-ink);padding:0 16px;font:17px var(--ao-serif)}
+.lf-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 10px;padding:0 18px}
+.lf-chips::-webkit-scrollbar{display:none}
+.lf-chips button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font:500 14px var(--ao-serif);white-space:nowrap;color:var(--ao-mu)}
+.lf-chips button.on{border-color:var(--ao-gold);color:var(--ao-gold2);background:rgba(201,173,120,.1)}
+.lf-grp{margin:16px 0 4px}
+.lf-grp>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;font:600 12px var(--ao-cap);letter-spacing:1.4px;color:var(--ao-gold);text-transform:uppercase}
+.lf-grp>summary::-webkit-details-marker{display:none}
+.lf-grp>summary span{margin-left:auto;color:var(--ao-mu2);font:13px var(--ao-serif);letter-spacing:0;text-transform:none}
+.lf-item{display:block;width:100%;min-height:52px;padding:10px 0;border-top:1px solid var(--ao-line)}
+.lf-item b{display:block;font:500 18px/1.25 var(--ao-corm)}
+.lf-item small{display:block;font:13px/1.35 var(--ao-serif);color:var(--ao-mu2)}
+.lf-item.dim b{color:var(--ao-mu)}
+.lf-art h1{font:500 28px/1.1 var(--ao-corm);margin:2px 0 8px}
+.lf-art .q{font:italic 17px/1.45 var(--ao-serif);color:var(--ao-mu);margin:0 0 10px}
+.lf-blk{margin:14px 0}
+.lf-blk h3{font:600 11.5px var(--ao-cap);letter-spacing:1.2px;color:var(--ao-gold);text-transform:uppercase;margin:0 0 4px}
+.lf-blk p{margin:0 0 8px}
+.lf-blk .la{font-style:italic;color:#e6dcc6}
+.lf-blk .attr{font:italic 14px var(--ao-serif);color:var(--ao-mu)}
+.lf-src{display:flex;flex-wrap:wrap;gap:4px 10px;margin:2px 0 0;font:13px/1.3 var(--ao-serif);color:var(--ao-mu2)}
+.lf-src a{display:inline-flex;align-items:center;min-height:44px;color:var(--ao-gold2);text-decoration:underline;text-underline-offset:3px}
+.lf-src span{display:inline-flex;align-items:center;min-height:44px}
+.lf-note{font:italic 14px/1.4 var(--ao-serif);color:var(--ao-mu2);margin:6px 0}
+.lf-note.warn{color:#e6c98f}
+.lf-links{display:grid;gap:8px;margin:14px 0}
+.lf-link{display:block;width:100%;min-height:52px;padding:9px 12px;border-radius:12px;border:1px solid rgba(201,173,120,.35);background:rgba(201,173,120,.06)}
+.lf-link b{display:block;font:500 17px var(--ao-corm)}.lf-link small{font:italic 13px var(--ao-serif);color:var(--ao-mu)}
+.lf-nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--ao-line);background:rgba(5,7,10,.92)}
+.lf-nav button{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font:600 12px var(--ao-cap);letter-spacing:1.2px}
+.lf-nav button:disabled{opacity:.35}
+.lf-nav span{font:14px var(--ao-serif);color:var(--ao-mu2)}
+.lf-seg{display:flex;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.lf-seg button{flex:1;min-height:44px;min-width:44px;border-radius:999px;font:500 15px var(--ao-serif);color:var(--ao-mu);text-align:center;padding:0 10px}
+.lf-seg button.on{background:rgba(201,173,120,.16);color:var(--ao-ink)}
+.lf-row{padding:14px 0;border-top:1px solid var(--ao-line)}
+.lf-row p{font:15px/1.4 var(--ao-serif);color:var(--ao-mu);margin:4px 0 8px}
+.lf-card{border:1px solid var(--ao-line2,rgba(255,255,255,.12));border-radius:16px;padding:14px;margin:10px 0;background:rgba(255,255,255,.02)}
+.lf-opt{display:block;width:100%;min-height:48px;padding:10px 14px;margin:6px 0;border-radius:12px;border:1px solid rgba(255,255,255,.16);font:17px var(--ao-serif)}
+.lf-opt.ok{border-color:#8fc78a;background:rgba(143,199,138,.12)}.lf-opt.no{border-color:#d48a7a;background:rgba(212,138,122,.1)}
+.lf-fb{font:15px/1.4 var(--ao-serif);margin:8px 0;color:var(--ao-mu)}
+.lf-flash{min-height:180px;display:grid;place-items:center;text-align:center;border-radius:18px;border:1px solid rgba(201,173,120,.35);background:radial-gradient(80% 80% at 50% 30%,rgba(201,173,120,.08),transparent);padding:18px;width:100%}
+.lf-flash b{font:500 34px var(--ao-corm);display:block}.lf-flash small{font:italic 15px var(--ao-serif);color:var(--ao-mu)}
+.lf-tbl{width:100%;border-collapse:collapse;font:15px var(--ao-serif)}
+.lf-tbl td,.lf-tbl th{padding:6px 4px;border-bottom:1px solid var(--ao-line);text-align:left;vertical-align:top}
+.lf-tbl th{font:600 10.5px var(--ao-cap);letter-spacing:1px;color:var(--ao-gold)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+html[data-ao-motion=reduce] *{transition:none!important;animation:none!important}
+.lf-nav button{display:grid;place-items:center}
+.lf-opt.sel{border-color:var(--ao-gold);background:rgba(201,173,120,.12)}
+/* inside the app shell the phone status bar overlays the top 46 px (as in the Mass reader) */
+html.ao-embed .lf-top{padding-top:46px}
+html.ao-embed .lf-nav{padding-bottom:26px}
+.lf-blk p,.lf-art h1,.lf-item b{overflow-wrap:anywhere}

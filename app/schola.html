@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ad Orientem · LIVE · Schola</title><link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/ao-icon-192.png">
+<link rel="stylesheet" href="assets/ao.css">
+<link rel="stylesheet" href="src/mass/schola.css">
+<script src="assets/ao-embed.js"></script>
+</head><body>
+<div class="SC" id="sc">
+ <header class="sc-top">
+  <button class="ao-icb sc-ib" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="ao-section-jump" id="jump" type="button" aria-expanded="false"><span class="eyb" id="part"></span><span class="row"><span data-role="section-title" id="sect"></span><span class="ao-section-catchup" id="cu"></span><span class="caret" aria-hidden="true">⌄</span></span></button>
+  <div class="sc-lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="fr">FR</button></div>
+ </header>
+ <section class="sc-priest" id="priest" aria-live="polite"></section>
+ <div class="sc-rejoin" id="rejoin" hidden></div>
+ <div class="sc-split" id="split" role="separator" aria-orientation="horizontal" tabindex="0"><i></i></div>
+ <section class="sc-schola" id="schola"></section>
+ <footer class="sc-pill" id="pill"></footer>
+ <div class="sc-menu" id="menu" hidden></div>
+</div>
+<script type="module" src="src/mass/schola.js"></script>
+</body></html>

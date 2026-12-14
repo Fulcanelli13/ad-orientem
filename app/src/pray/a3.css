@@ -1,0 +1,105 @@
+/* Ad Orientem · A3 "The painting" — Cinematic / Veil / Focus
+   Grammar from the approved A3 renderer (Essential prayers, five premium prototypes)
+   and its repo port (PR #2906): the painting fills the viewport, text is overlaid
+   on it, never put in a separate panel. Art frame rule from INTEGRATION_NOTES:
+   cover within 1.38× of the frame ratio, otherwise contain on a blurred field. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#030507;color:var(--ao-ink);font-family:var(--ao-serif)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+.A3{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#030507;isolation:isolate}
+html:not(.ao-embed) body{display:grid;place-items:center;min-height:100vh;background:#020407}
+html:not(.ao-embed) .A3{width:min(100vw,390px);height:min(100dvh,844px)}
+.A3 .ambient{position:absolute;inset:-6%;background-position:center;background-size:cover;filter:blur(34px) brightness(.34) saturate(.85);transform:scale(1.06);z-index:0;pointer-events:none}
+.A3 .bg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;object-position:50% 30%;animation:kb 32s ease-in-out infinite alternate;transition:opacity 1s}
+.A3 .bg.cover{object-fit:cover}.A3 .bg.contain{object-fit:contain;object-position:50% 12%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06) translate(-1%,-.6%)}}
+.A3 .sh{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .8s;background:linear-gradient(180deg,rgba(4,6,9,.5) 0%,rgba(4,6,9,0) 20%,rgba(4,6,9,.05) 42%,rgba(4,6,9,.6) 62%,rgba(4,6,9,.9) 80%,#04060a 100%)}
+.A3 .veil{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;transition:opacity .9s ease;background:linear-gradient(180deg,transparent 14%,rgba(4,6,9,.3) 30%,rgba(4,6,9,.82) 52%,rgba(4,6,9,.95) 100%)}
+.A3[data-mode=veil] .veil{opacity:1}
+.A3.view .ct,.A3.view .sh,.A3.view .veil,.A3.view .modes,.A3.view .rail,.A3.view .choir{opacity:0!important;pointer-events:none}
+.A3.view .bg{animation-play-state:paused}
+
+/* top: back · modes · see the painting */
+.A3 .top{position:absolute;top:46px;left:12px;right:12px;height:44px;display:flex;align-items:center;justify-content:space-between;gap:6px;z-index:40}
+html:not(.ao-embed) .A3 .top{top:16px}
+.A3 .top .ao-icb{width:44px;height:44px;flex:none}
+.A3 .modes{display:flex;gap:0;padding:0 2px;border-radius:999px;background:rgba(9,13,19,.42);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .6s;min-width:0}
+.A3 .modes button{height:44px;padding:0 11px;border-radius:999px;font:600 12px var(--ao-cap);letter-spacing:.6px;color:var(--ao-mu);white-space:nowrap}
+.A3 .modes button[aria-pressed=true]{background:var(--lc-soft);box-shadow:inset 0 0 0 1px var(--lc-line);color:var(--ao-ink)}
+.A3 .modes button:disabled{opacity:.35;cursor:not-allowed}
+.A3 .vtog{font:19px var(--ao-serif)}
+
+.A3 .ct{position:absolute;left:22px;right:50px;bottom:40px;z-index:3;transition:opacity .7s,transform .7s var(--ao-ease);display:flex;flex-direction:column;max-height:calc(100% - 150px)}
+.A3.has-choir .ct{bottom:110px;max-height:calc(100% - 206px)}
+.A3 .eyb{font:600 10px var(--ao-cap);letter-spacing:2.2px;color:var(--ao-gold)}
+.A3 h2{font:600 clamp(23px,6.6vw,30px)/1.06 var(--ao-cap);margin:6px 0 12px;letter-spacing:.4px;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.A3 .tx{font:500 var(--ao-type-prayer,clamp(20px,5.65vw,24px))/1.4 var(--ao-corm);overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;max-height:min(30dvh,260px);flex:0 1 auto;min-height:0;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 22px),transparent);padding-bottom:18px}
+.A3 .tx::-webkit-scrollbar{display:none}
+.A3[data-mode=veil] .tx{max-height:min(54dvh,520px)}
+.A3[data-mode=focus] .tx,.A3[data-mode=focus] .lift{display:none}
+.A3 .lift{display:none;align-self:flex-start;min-width:44px;min-height:44px;margin:-8px 0 0 -10px;font:20px var(--ao-serif);color:var(--ao-gold2)}
+.A3[data-mode=veil] .lift{display:block}
+.A3.lowered .tx,.A3.lowered .cr,.A3.lowered .src{display:none}
+.A3 .cr{font:italic 14px/1.35 var(--ao-serif);color:var(--ao-mu2);margin-top:10px}
+.A3 .src{margin-top:6px;font:14px/1.4 var(--ao-serif);color:var(--ao-mu2)}
+.A3 .src summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 11px var(--ao-cap);letter-spacing:1.5px;color:var(--ao-gold);list-style:none}
+.A3 .src summary::-webkit-details-marker{display:none}
+.A3 .src p{margin:0 0 6px}.A3 .src a{display:inline-block;min-height:44px;min-width:44px;line-height:44px}
+.A3 .note{font:italic 15px/1.4 var(--ao-serif);color:var(--ao-gold2);border-left:2px solid var(--lc-line);padding-left:10px;margin:0 0 10px}
+
+/* tap-to-swap Latin ⇄ vernacular (one face at a time, never one over another) */
+.sw{cursor:pointer;outline-offset:5px}
+.sw .st{display:grid}.sw .st>*{grid-area:1/1;transition:opacity .6s var(--ao-ease),filter .6s var(--ao-ease),transform .6s var(--ao-ease)}
+.sw .b{opacity:0;filter:blur(7px);transform:translateY(5px);pointer-events:none}
+.sw.v .a{opacity:0;filter:blur(7px);transform:translateY(-5px);pointer-events:none}.sw.v .b{opacity:1;filter:none;transform:none;pointer-events:auto}
+.sw .hint{display:grid;margin-top:10px}.sw .hint>*{grid-area:1/1;transition:opacity .5s;font:600 10px var(--ao-cap);letter-spacing:1.8px;color:var(--ao-gold)}
+.sw .hint .hb{opacity:0}.sw.v .hint .ha{opacity:0}.sw.v .hint .hb{opacity:1}
+
+/* litany rows (Choir): invocation in ink, response in gold */
+.lr{margin:0 0 4px}.lr.gap{height:12px}
+.lr .r{font-style:italic;color:var(--ao-gold2)}
+.lr .vr{color:var(--ao-rub);font:600 .8em var(--ao-serif);margin-right:6px}
+.choir{position:absolute;left:14px;right:14px;bottom:28px;z-index:6;min-height:56px;display:flex;align-items:center;gap:12px;padding:8px 16px;border-radius:18px;border:1px solid var(--lc-line);background:rgba(9,13,19,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:opacity .6s}
+.choir .k{font:600 10px var(--ao-cap);letter-spacing:1.8px;color:var(--ao-mu2)}
+.choir .v{flex:1;font:italic 500 20px/1.2 var(--ao-corm);color:var(--ao-gold2)}
+.choir .r{font:600 15px var(--ao-serif);color:var(--ao-rub)}
+
+/* Office of the Dead blocks */
+.ob{margin:0 0 6px}
+.ob.ant{color:var(--ao-ink)}.ob .lab{font:600 .72em var(--ao-serif);color:var(--ao-rub);margin-right:6px}
+.ob.v{padding-left:1.6em;text-indent:-1.6em}
+.ob .n{display:inline-block;width:1.6em;text-indent:0;font:600 .6em var(--ao-serif);color:var(--ao-rub);vertical-align:.25em}
+.ob .ast,.ob .crs{color:var(--ao-rub)}
+.ob .sub{font-size:.62em;color:var(--ao-mu2);vertical-align:.2em}
+.ob.title{font:italic 16px var(--ao-serif);color:var(--ao-mu2)}
+.ob.rub{font:italic 16px var(--ao-serif);color:var(--ao-rub);margin-top:8px}
+
+/* Focus: one source-bounded passage at a time */
+.focus{display:none;text-align:center}
+.A3[data-mode=focus] .focus{display:block}
+.focus .tr{min-height:44px;padding:0 12px;font:600 11px var(--ao-cap);letter-spacing:1.5px;color:var(--ao-gold2)}
+.focus .stage{display:flex;align-items:center;justify-content:center;width:100%;min-height:clamp(150px,24dvh,220px);padding:12px 2px;text-align:center}
+.focus .pv{display:block;font:500 clamp(25px,7vw,31px)/1.3 var(--ao-corm);text-shadow:0 2px 17px rgba(0,0,0,.96),0 0 4px rgba(0,0,0,.8);animation:vf .8s var(--ao-ease)}
+.focus .pv .r{font-style:italic;color:var(--ao-gold2)}
+@keyframes vf{from{opacity:0;transform:translateY(6px)}}
+.focus .pg{font:600 11px var(--ao-cap);letter-spacing:2px;color:var(--ao-gold2);margin:2px 0}
+.focus .fh{font:600 10px var(--ao-cap);letter-spacing:1.5px;color:var(--ao-mu2);margin-top:6px}
+.A3[data-mode=focus] .ct{right:22px}
+
+/* rail: the documents in this set (44 px hit areas) */
+.A3 .rail{position:absolute;right:2px;top:50%;transform:translateY(-58%);display:flex;flex-direction:column;z-index:8;transition:opacity .6s}
+.A3 .rail button{width:46px;height:46px;display:grid;place-items:center}
+.A3 .rail button i{display:block;width:4px;height:4px;border-radius:2px;background:rgba(255,255,255,.34);transition:all .3s}
+.A3 .rail button[aria-current=true] i{height:22px;background:var(--ao-gold2)}
+@media(max-width:340px){.A3 .modes button{padding:0 8px;letter-spacing:.2px}.A3 .ct{left:18px;right:44px}}
+@media(max-height:720px){.A3 .tx{max-height:24dvh}.A3[data-mode=veil] .tx{max-height:46dvh}}
+@media(prefers-reduced-motion:reduce){.A3 .bg{animation:none}.sw .st>*,.focus .pv{transition:none;animation:none}}
+/* v1.0: no approved painting → the art engine's monogram; source flags; EN-only texts */
+.A3 .bg.mono{position:absolute;inset:0;width:100%;height:100%}
+.A3 .bg.mono .aoArtMono{justify-content:flex-start;padding-top:22%}
+.A3 .note.flag{color:var(--ao-gold2);border-left:2px solid rgba(201,173,120,.5);padding-left:10px;text-align:left}
+.A3 .sw.nolat .hint{display:none}
+.A3 .bg.mono .aoArtMono{justify-content:center;padding:0;background:radial-gradient(70% 50% at 50% 45%,rgba(201,173,120,.08),transparent 70%),#070b11}
+.A3 .bg.mono .aoArtMono svg{width:min(62vw,260px);height:auto;opacity:.18}
+.A3 .bg.mono .aoArtMono b,.A3 .bg.mono .aoArtMono small{display:none}
+.A3 .modes button{min-width:44px;flex:none}

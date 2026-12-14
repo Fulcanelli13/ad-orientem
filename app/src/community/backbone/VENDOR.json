@@ -1,0 +1,73 @@
+{
+ "schema": "AO_COMMUNITY_BACKBONE_VENDOR_V1",
+ "repository": "Fulcanelli13/ad-orientem-production",
+ "pr": 34,
+ "branch": "community/33-canonical-identity-backbone",
+ "commit": "b9dc3ebdebc17795d37ea8ef658ae26bb9aa908f",
+ "path": "review/community/",
+ "copiedUnmodified": [
+  {
+   "file": "identity-backbone.mjs",
+   "blob": "8fc28c2c0c13138d6944135e319813170d3cfb49",
+   "servedAs": "identity-backbone.js"
+  },
+  {
+   "file": "personal-context.mjs",
+   "blob": "af59906737e6a7bbf5502f695c713596414697b7",
+   "servedAs": "personal-context.js"
+  },
+  {
+   "file": "celebration-context.mjs",
+   "blob": "213b0496d544c01273d1e3e6c95e2afcea8f04ac",
+   "servedAs": "celebration-context.js"
+  },
+  {
+   "file": "noticeboard.mjs",
+   "blob": "15f341e5318942084a113e07ceb2fff881a2bed5",
+   "servedAs": "noticeboard.js"
+  },
+  {
+   "file": "editorial-review.mjs",
+   "blob": "e1bef174be416155fb4d43b15bb155ae1775921c",
+   "servedAs": "editorial-review.js"
+  },
+  {
+   "file": "event-participation.mjs",
+   "blob": "51ce2b33d1f144074cee9b7c2c7295fa12b0874b",
+   "servedAs": "event-participation.js"
+  },
+  {
+   "file": "prayer-session.mjs",
+   "blob": "ca7939769a53f3ce6eb8f2f27df9f5a84389c788",
+   "servedAs": "prayer-session.js"
+  },
+  {
+   "file": "directory-registry-adapter.mjs",
+   "blob": "a216041b1063d249a83c74a35dc5405dd391897a",
+   "servedAs": "directory-registry-adapter.js"
+  },
+  {
+   "file": "retained-pilot.mjs",
+   "blob": "b2d343717aa8764c65724f82dd8b640ccd60fc7a",
+   "servedAs": "retained-pilot.js"
+  },
+  {
+   "file": "review-gateway.mjs",
+   "blob": "abe8a28c9c852cdb8ed8e47c8ec96aa72dc3878e",
+   "servedAs": "review-gateway.js"
+  },
+  {
+   "file": "retained-pilot.json",
+   "blob": "2df6846dc5b7d9b0bc0822091553092ee017fcbf"
+  },
+  {
+   "file": "directory-classifications.retained.json",
+   "blob": "dea2c81768c576bd5af8edac7c72f9b422ead1c6"
+  }
+ ],
+ "testsRunHere": "node <module>.test.mjs for the ten modules: 327 checks passed (Node 22.23.5, 14 Dec 2026)",
+ "notVendored": [
+  "community-browser-service.mjs, domain-store.mjs, fixture-credentials.mjs: Node-only (node:http, node:sqlite, node:crypto); the browser adapter in ../community-service.js takes their place for preview"
+ ],
+ "naming": "Bytes unchanged; .mjs files are served with a .js extension so any static host gives them a JavaScript MIME type. review-gateway.js still imports './event-participation.mjs' and is kept for reference only; community-service.js composes the modules itself."
+}

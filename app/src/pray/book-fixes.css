@@ -1,0 +1,13 @@
+/* Prayer Book fixes (v1.0 Wave A) — no change to the approved look.
+   1) the 40 px glass back button keeps its 40 px disc but gets a 44 px hit area;
+   2) no drop cap on litany / versicle lines that hang their indent (it overlapped line 2). */
+button.bk.bk{width:44px;height:44px;background:none;box-shadow:none;position:relative;isolation:isolate}
+button.bk.bk::before{content:"";position:absolute;inset:2px;border-radius:50%;background:rgba(255,255,255,.06);box-shadow:0 0 0 1px var(--ao-line2) inset;z-index:-1}
+.tx>p.l:first-child:first-letter{float:none;font:inherit;color:inherit;margin:0}
+/* 3) church pins and the Places pill: 44 px hit areas around the same visuals */
+button.pin[data-a=pin]{min-width:44px;min-height:44px;justify-content:flex-end}
+button.places[data-a=places]{min-height:44px}
+/* 4) 44 px hit areas, same visuals: breadcrumb, Latin/vernacular switch, chapter prev/next, chapter rail */
+.crumb,.lang button,.pnav button,.chs button,[data-a=ch],[data-a=tab],[data-a=tl],[data-a=up]{position:relative}
+.crumb::after,.lang button::after,.pnav button::after,[data-a=ch]::after,[data-a=tab]::after,[data-a=tl]::after{
+ content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
