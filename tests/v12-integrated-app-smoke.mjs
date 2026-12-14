@@ -7,7 +7,7 @@ const appDir = join(root, "app");
 
 // 1. Offline packs manifest: every listed file must exist on disk
 const packs = JSON.parse(readFileSync(join(appDir, "offline-packs.json"), "utf8"));
-assert.equal(packs.version, "v1.2-integrated-1");
+assert.equal(packs.version, "v1.2-integrated-2");
 let missingPackFiles = [];
 for (const pk of packs.packs || []) {
   for (const rel of pk.files || []) {
@@ -16,9 +16,9 @@ for (const pk of packs.packs || []) {
 }
 assert.deepEqual(missingPackFiles, [], "Missing files in offline-packs.json: " + missingPackFiles.slice(0, 10).join(", "));
 
-// 2. Velázquez Coronation bound in slot-images.js + art-registry.data.js (15/15 Rosary)
+// 2. Velázquez Coronation + ad-orientem-production master paintings bound in slot-images.js
 const { SLOT_IMAGES } = await import("../app/src/art/slot-images.js");
-assert.equal(Object.keys(SLOT_IMAGES).length, 11, "Expected 11 bound Rosary slot images (including STG-pray.rosary-16)");
+assert.ok(Object.keys(SLOT_IMAGES).length >= 75, "Expected >= 75 bound approved slot images");
 assert.ok(SLOT_IMAGES["STG-pray.rosary-16"], "STG-pray.rosary-16 (Coronation) must be bound");
 assert.ok(existsSync(join(appDir, SLOT_IMAGES["STG-pray.rosary-16"].src)), "Velazquez Coronation WebP must exist");
 

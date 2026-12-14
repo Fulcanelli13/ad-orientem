@@ -6,7 +6,7 @@
 const CORE = "ao-core-";
 const PACK = "ao-pack-";
 const MANIFEST = "offline-packs.json";
-const VERSION="v1.2-integrated-1"; // rewritten by tools/build_offline_packs.py so every release re-installs the worker
+const VERSION="v1.2-integrated-2"; // rewritten by tools/build_offline_packs.py so every release re-installs the worker
 
 async function manifest() {
   const r = await fetch(MANIFEST, { cache: "no-store" });
