@@ -1,11 +1,6 @@
 name: Biblical Atlas historical toponym research
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "data/explore/biblical-atlas-toponym-audit.research.v1.json"
-      - "tests/atlas-historical-toponym-audit.mjs"
-      - ".github/workflows/atlas-historical-toponym-research.yml"
   workflow_dispatch:
 permissions:
   contents: read

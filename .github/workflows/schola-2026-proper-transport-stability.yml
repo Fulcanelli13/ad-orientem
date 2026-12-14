@@ -1,16 +1,8 @@
 name: Schola 2026 Proper transport/source identity
 
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'src/app/source-transport-compat.js'
-      - 'tests/source-transport-compat.mjs'
-      - 'src/mass/reader-schola-2026-proper-repeatability.js'
-      - 'tests/reader-schola-2026-proper-repeatability.mjs'
-      - 'scripts/schola/build-2026-selected-repertoire.mjs'
-      - '.github/workflows/schola-2026-proper-transport-stability.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
 

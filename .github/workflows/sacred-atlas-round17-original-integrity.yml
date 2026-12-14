@@ -10,6 +10,9 @@ on:
       - '.github/workflows/sacred-atlas-round17-original-integrity.yml'
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   one-time-ten-originals-research:
     if: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'research/sacred-atlas-round17-bulk-source-recovery-20261104' }}

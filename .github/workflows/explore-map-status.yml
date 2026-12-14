@@ -1,17 +1,8 @@
 name: Explore map status acceptance
 
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    branches: [main]
-    paths:
-      - "src/find/map-status.js"
-      - "src/find/map-runtime.js"
-      - "src/find/heritage-style.js"
-      - "tests/explore-map-status.mjs"
-      - ".github/workflows/explore-map-status.yml"
   workflow_dispatch:
-
 jobs:
   map-status:
     runs-on: ubuntu-latest

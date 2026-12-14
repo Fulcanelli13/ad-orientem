@@ -8,6 +8,9 @@ on:
       - docs/DIRECTORY-COMMONS-BULK-METADATA-20261029.md
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   commons-bulk-meta-contract:
     runs-on: ubuntu-latest

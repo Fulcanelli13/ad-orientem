@@ -1,17 +1,6 @@
 name: Biblical Atlas contextual historical names review
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  push:
-    paths:
-      - "data/explore/biblical-atlas-contextual-name-proposals.research.v1.json"
-      - "docs/research/BIBLICAL-ATLAS-CONTEXTUAL-NAME-DECISIONS-20261015.md"
-      - "tests/atlas-contextual-name-proposals.mjs"
-      - ".github/workflows/atlas-contextual-name-proposals.yml"
-  pull_request:
-    paths:
-      - "data/explore/biblical-atlas-contextual-name-proposals.research.v1.json"
-      - "docs/research/BIBLICAL-ATLAS-CONTEXTUAL-NAME-DECISIONS-20261015.md"
-      - "tests/atlas-contextual-name-proposals.mjs"
-      - ".github/workflows/atlas-contextual-name-proposals.yml"
   workflow_dispatch:
 permissions:
   contents: read

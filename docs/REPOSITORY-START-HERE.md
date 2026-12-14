@@ -4,6 +4,7 @@
 
 ## Start here
 
+- [Permanent GitHub operating restrictions](governance/GITHUB-OPERATING-RESTRICTIONS.md) · [Repository agent rules](../AGENTS.md)
 - [Product architecture](ARCHITECTURE.md) · [PR/reconciliation policy](PR-PIPELINE-POLICY.md) · [Release checklist](RELEASE-CHECKLIST.md)
 - [App convergence](APP-CONVERGENCE.md) · [R17 Mass evidence](R17-CONVERGENCE-PROVENANCE.md) · [Directory owner](DIRECTORY-SOT-V1.md) · [Explore geography owner](EXPLORE-GEOGRAPHY-SOT-V1.md)
 - [Canonical historical work register — #342](https://github.com/Fulcanelli13/ad-orientem/issues/342): evidence ledger, **not a queue of PRs to blindly resurrect**

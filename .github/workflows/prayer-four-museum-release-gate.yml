@@ -12,6 +12,9 @@ on:
       - "tests/prayer-museum-four-*"
       - ".github/workflows/prayer-four-museum-release-gate.yml"
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   source-integrity:
     runs-on: ubuntu-latest

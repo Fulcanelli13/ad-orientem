@@ -1,11 +1,6 @@
 name: Lotto Rosary archived original-photo fidelity (read-only, €0)
+# Consolidated into manual-only dispatch (completed one-off Python audit)
 on:
-  push:
-    branches: [main]
-    paths: [.github/workflows/lotto-photo-fidelity-20261026.yml]
-  pull_request:
-    branches: [main]
-    paths: [.github/workflows/lotto-photo-fidelity-20261026.yml]
   workflow_dispatch:
 permissions:
   contents: read

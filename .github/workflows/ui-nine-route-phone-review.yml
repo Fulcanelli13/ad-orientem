@@ -10,6 +10,9 @@ on:
       - "docs/design/UI-NINE-ROUTE-PHONE-REVIEW-20261030.md"
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   bilingual-phone-matrix:
     runs-on: ubuntu-latest

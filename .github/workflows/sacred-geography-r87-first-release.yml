@@ -1,15 +1,6 @@
 name: Sacred Geography R87 first canonical release
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    branches: [main]
-    paths:
-      - 'data/geography/**'
-      - 'data/shrines/source-registry.v1.json'
-      - 'src/find/geography-contracts.js'
-      - 'src/find/shrines-contracts.js'
-      - 'tests/sacred-geography-r87-first-release.mjs'
-      - '.github/workflows/sacred-geography-r87-first-release.yml'
   workflow_dispatch:
 permissions:
   contents: read

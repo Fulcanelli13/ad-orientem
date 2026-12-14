@@ -1,10 +1,6 @@
 name: TLM CL2 23 weak-link source triage (research only)
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    paths:
-      - 'data/directory/research/cl2-23-legacy-source-links-20261111.v1.json'
-      - 'tests/tlm-cl2-23-legacy-source-triage.mjs'
-      - '.github/workflows/tlm-cl2-23-source-link-triage.yml'
   workflow_dispatch:
 permissions:
   contents: read

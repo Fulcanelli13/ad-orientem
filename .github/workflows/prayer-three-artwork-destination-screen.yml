@@ -9,6 +9,9 @@ on:
       - "tests/prayer-artwork-three-destination-screen.mjs"
       - ".github/workflows/prayer-three-artwork-destination-screen.yml"
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   real-screen:
     runs-on: ubuntu-latest

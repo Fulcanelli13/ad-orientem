@@ -1,11 +1,7 @@
 name: Directory P84 worldwide bulk review builder contracts
+# Consolidated into manual-only dispatch (completed one-off Python audit)
 on:
-  pull_request:
-    paths:
-      - tools/directory/build-p84-worldwide-bulk-photo-review.py
-      - tests/directory-p84-bulk-photo-review-test.py
-      - .github/workflows/directory-p84-one-worldwide-photo-review.yml
-      - .github/workflows/directory-p84-bulk-review-contracts.yml
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

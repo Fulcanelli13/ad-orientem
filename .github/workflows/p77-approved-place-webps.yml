@@ -1,15 +1,7 @@
 name: P77 21 approved Place WebP binary and UI integration
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'assets/approved/place-gallery/p77-*.webp'
-      - 'data/geography/approved-place-gallery.v1.json'
-      - 'data/geography/research/p77-approved-exterior-gallery-manifest.v1.json'
-      - 'src/find/place-profiles.js'
-      - 'tests/explore-r69-multi-place-gallery.mjs'
-      - 'tests/explore-p77-reviewed-place-photos.mjs'
-      - '.github/workflows/p77-approved-place-webps.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

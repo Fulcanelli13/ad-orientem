@@ -1,8 +1,6 @@
 name: Original-subject pixel quality checks (read-only)
+# Consolidated into manual-only dispatch (completed one-off Python audit)
 on:
-  push:
-    branches: [main]
-    paths: [.github/workflows/hero-subject-quality-20261026.yml]
   workflow_dispatch:
 permissions:
   contents: read

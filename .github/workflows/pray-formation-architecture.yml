@@ -1,25 +1,8 @@
 name: Pray Formation architecture crosswalk
 
+# Consolidated into manual-only dispatch (folded into ci-consolidated-specialists.yml)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "data/app/pray-formation-ia-crosswalk.2026-10-10.v1.json"
-      - "docs/PRAY-FORMATION-REORGANISATION-2026-10-10.md"
-      - "tests/pray-formation-architecture.mjs"
-      - "src/pray/presentation-runtime.js"
-      - "src/learn/presentation.js"
-      - "src/apostolate/**"
-      - ".github/workflows/pray-formation-architecture.yml"
-  push:
-    branches: [main]
-    paths:
-      - "data/app/pray-formation-ia-crosswalk.2026-10-10.v1.json"
-      - "tests/pray-formation-architecture.mjs"
-      - "src/pray/presentation-runtime.js"
-      - "src/learn/presentation.js"
-      - "src/apostolate/**"
-
+  workflow_dispatch:
 permissions:
   contents: read
 

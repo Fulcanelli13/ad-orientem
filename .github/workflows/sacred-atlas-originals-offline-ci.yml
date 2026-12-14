@@ -9,6 +9,9 @@ on:
       - ".github/workflows/sacred-atlas-originals-offline-ci.yml"
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   source-safety-no-network:
     runs-on: ubuntu-latest

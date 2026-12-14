@@ -1,13 +1,6 @@
 name: Customs canonical P0/P1 guidance parity
+# Consolidated into manual-only dispatch (100% covered by required-main-gate / npm test)
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - "data/customs/customs-p0-guidance-en-fr.v1.json"
-      - "data/customs/customs-p1-guidance-en-fr.v1.json"
-      - "tests/customs-weiser-p0-six.mjs"
-      - "tests/customs-weiser-p1-five.mjs"
-      - ".github/workflows/customs-guidance-parity.yml"
   workflow_dispatch:
 permissions:
   contents: read

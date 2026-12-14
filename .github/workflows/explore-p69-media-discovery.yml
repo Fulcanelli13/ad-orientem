@@ -1,13 +1,7 @@
 name: Explore P69 bulk Commons media discovery safeguards
+# Consolidated into manual-only dispatch (completed one-off Python audit)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'tools/discover-sacred-media-p69.py'
-      - 'tests/test_explore_p69_media_discovery.py'
-      - 'data/geography/research/media-discovery-p69-batch0.v1.jsonl'
-      - 'docs/EXPLORE-P69-BULK-MEDIA-DISCOVERY-20261029.md'
-      - '.github/workflows/explore-p69-media-discovery.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

@@ -13,6 +13,9 @@ on:
       - ".github/workflows/my-customs-prayers-acceptance.yml"
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   my-customs:
     runs-on: ubuntu-latest
