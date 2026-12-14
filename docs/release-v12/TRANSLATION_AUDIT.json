@@ -1,6 +1,6 @@
 {
  "schema": "AO_TRANSLATION_AUDIT_V2",
- "generated": "2026-12-11",
+ "generated": "2026-12-14",
  "repo": {
   "ref": "Fulcanelli13/ad-orientem@main 14cd9d3"
  },
@@ -48,7 +48,12 @@
   "atlas.html · REPO_SOURCED_TEXT": 1,
   "mass.html · LA_ONLY_WITH_NOTICE": 1,
   "mass-prayers.html · EN_FALLBACK_WITH_NOTICE": 1,
-  "atlas.html · REPO_SOURCED_GUIDE": 1
+  "atlas.html · REPO_SOURCED_GUIDE": 1,
+  "catena.html · EN_FALLBACK_WITH_NOTICE": 1,
+  "guides.html · RESEARCH_STAGED": 2,
+  "guides.html · REPO_SOURCED_GUIDE": 1,
+  "apostolate.html · REPO_SOURCED_GUIDE": 1,
+  "catena.html · PROVISIONAL_UI_TRANSLATION": 1
  },
  "violations": [],
  "rows": [
@@ -8463,7 +8468,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@334586 … ]]} const BEN={ entry:{la:\"Ingressus\",t:",
+   "where": "@337915 … ]]} const BEN={ entry:{la:\"Ingressus\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8476,7 +8481,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@334679 … ,you:\"kneel\",shot:\"wide\",dur:11000, who:",
+   "where": "@338008 … ,you:\"kneel\",shot:\"wide\",dur:11000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8491,7 +8496,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@335304 … A2\"],\"kneel\"]]}, proc:{la:\"Processio\",t:",
+   "where": "@338633 … A2\"],\"kneel\"]]}, proc:{la:\"Processio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8506,7 +8511,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@335381 … ,you:\"stand\",shot:\"nave\",dur:15000, who:",
+   "where": "@338710 … ,you:\"stand\",shot:\"nave\",dur:15000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8521,7 +8526,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@336454 … el\"]]}, expo:{la:\"O salutaris Hostia\",t:",
+   "where": "@339783 … el\"]]}, expo:{la:\"O salutaris Hostia\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8536,7 +8541,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@336552 … dur:15500,sch:\"O salutaris Hostia\", who:",
+   "where": "@339881 … dur:15500,sch:\"O salutaris Hostia\", who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8551,7 +8556,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@337444 … ,\"P\",\"kneel\"]]}, inc:{la:\"Incensatio\",t:",
+   "where": "@340773 … ,\"P\",\"kneel\"]]}, inc:{la:\"Incensatio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8566,7 +8571,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@337520 … ,you:\"kneel\",shot:\"foot\",dur:13200, who:",
+   "where": "@340849 … ,you:\"kneel\",shot:\"foot\",dur:13200, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8581,7 +8586,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@337810 … cmds:incense(0)}, ador:{la:\"Adoratio\",t:",
+   "where": "@341139 … cmds:incense(0)}, ador:{la:\"Adoratio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8596,7 +8601,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@337881 … you:\"kneel\",shot:\"throne\",dur:9000, who:",
+   "where": "@341210 … you:\"kneel\",shot:\"throne\",dur:9000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8611,7 +8616,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@338107 … r\",cmds:[]}, cv:{la:\"Christus vincit\",t:",
+   "where": "@341436 … r\",cmds:[]}, cv:{la:\"Christus vincit\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8626,7 +8631,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@338204 … you:\"kneel\",shot:\"throne\",dur:8000, who:",
+   "where": "@341533 … you:\"kneel\",shot:\"throne\",dur:8000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8641,7 +8646,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@338517 … it:{la:\"Litaniae Sacratissimi Cordis\",t:",
+   "where": "@341846 … it:{la:\"Litaniae Sacratissimi Cordis\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8654,7 +8659,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@338614 … ),you:\"kneel\",shot:\"wide\",dur:9000, who:",
+   "where": "@341943 … ),you:\"kneel\",shot:\"wide\",dur:9000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8669,7 +8674,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@338825 … cons:{la:\"Consecratio generis humani\",t:",
+   "where": "@342154 … cons:{la:\"Consecratio generis humani\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8682,7 +8687,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@338932 … ),you:\"kneel\",shot:\"wide\",dur:9000, who:",
+   "where": "@342261 … ),you:\"kneel\",shot:\"wide\",dur:9000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8697,7 +8702,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@339150 … ons\",cmds:[]}, tant:{la:\"Tantum ergo\",t:",
+   "where": "@342479 … ons\",cmds:[]}, tant:{la:\"Tantum ergo\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8710,7 +8715,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@339238 … \"foot\",dur:17000,sch:\"Tantum ergo\", who:",
+   "where": "@342567 … \"foot\",dur:17000,sch:\"Tantum ergo\", who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8725,7 +8730,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@339680 … e(5200)]}, panem:{la:\"Panem de caelo\",t:",
+   "where": "@343009 … e(5200)]}, panem:{la:\"Panem de caelo\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8738,7 +8743,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@339766 … ),you:\"kneel\",shot:\"foot\",dur:6000, who:",
+   "where": "@343095 … ),you:\"kneel\",shot:\"foot\",dur:6000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8753,7 +8758,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@339953 … t:\"panem\",cmds:[]}, orem:{la:\"Oremus\",t:",
+   "where": "@343282 … t:\"panem\",cmds:[]}, orem:{la:\"Oremus\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8766,7 +8771,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@340022 … ),you:\"kneel\",shot:\"foot\",dur:7000, who:",
+   "where": "@343351 … ),you:\"kneel\",shot:\"foot\",dur:7000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8781,7 +8786,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@340285 … P\",\"stand\"]]}, bless:{la:\"Benedictio\",t:",
+   "where": "@343614 … P\",\"stand\"]]}, bless:{la:\"Benedictio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8794,7 +8799,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@340382 … s\",dur:27000,silence:[11800,20000], who:",
+   "where": "@343711 … s\",dur:27000,silence:[11800,20000], who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8809,7 +8814,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@341929 … ,null]]}, praise:{la:\"Laudes divinae\",t:",
+   "where": "@345258 … ,null]]}, praise:{la:\"Laudes divinae\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8822,7 +8827,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@342016 … ),you:\"kneel\",shot:\"wide\",dur:9000, who:",
+   "where": "@345345 … ),you:\"kneel\",shot:\"wide\",dur:9000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8837,7 +8842,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@342270 … raise\",cmds:[]}, repo:{la:\"Repositio\",t:",
+   "where": "@345599 … raise\",cmds:[]}, repo:{la:\"Repositio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8852,7 +8857,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@342344 … you:\"kneel\",shot:\"altar\",dur:14500, who:",
+   "where": "@345673 … you:\"kneel\",shot:\"altar\",dur:14500, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8867,7 +8872,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@343073 … \",\"cand\",false]]}, out:{la:\"Recessus\",t:",
+   "where": "@346402 … \",\"cand\",false]]}, out:{la:\"Recessus\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8882,7 +8887,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@343165 … ,you:\"kneel\",shot:\"wide\",dur:11000, who:",
+   "where": "@346494 … ,you:\"kneel\",shot:\"wide\",dur:11000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8897,7 +8902,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@350069 … \"Ayez pitié de nous.\"]}; const WOC_OPEN=",
+   "where": "@353398 … \"Ayez pitié de nous.\"]}; const WOC_OPEN=",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8912,7 +8917,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@351319 … _SEQ=[\"open\"]; WOC.open={la:\"Initium\",t:",
+   "where": "@354648 … _SEQ=[\"open\"]; WOC.open={la:\"Initium\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8927,7 +8932,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@351397 … ),you:\"kneel\",shot:\"wide\",dur:9000, who:",
+   "where": "@354726 … ),you:\"kneel\",shot:\"wide\",dur:9000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8942,7 +8947,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@352541 … you:\"stand\",shot:\"walk\"+n,dur:9000, who:",
+   "where": "@355870 … you:\"stand\",shot:\"walk\"+n,dur:9000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8957,7 +8962,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@353967 … \"+n,\"s\"+n)} WOC.close={la:\"Conclusio\",t:",
+   "where": "@357296 … \"+n,\"s\"+n)} WOC.close={la:\"Conclusio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8972,7 +8977,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@354049 … ,you:\"kneel\",shot:\"wide\",dur:12000, who:",
+   "where": "@357378 … ,you:\"kneel\",shot:\"wide\",dur:12000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -8987,7 +8992,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@358135 … witch(st.text){ case\"entry\":return note(",
+   "where": "@361464 … witch(st.text){ case\"entry\":return note(",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9002,7 +9007,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@358363 … ent présent au Saint-Sacrement.\"))+foot(",
+   "where": "@361692 … ent présent au Saint-Sacrement.\"))+foot(",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9017,7 +9022,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@358565 … ne rubrique.\")); case\"proc\":return note(",
+   "where": "@361894 … ne rubrique.\")); case\"proc\":return note(",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9032,7 +9037,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@358974 … lutaris[S.lang]); case\"inc\":return note(",
+   "where": "@362303 … lutaris[S.lang]); case\"inc\":return note(",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9047,7 +9052,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@359153 … n adoration.\")); case\"ador\":return note(",
+   "where": "@362482 … n adoration.\")); case\"ador\":return note(",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9062,7 +9067,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@359294 … vant le Saint-Sacrement exposé.\"))+foot(",
+   "where": "@362623 … vant le Saint-Sacrement exposé.\"))+foot(",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9077,7 +9082,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@360289 … ?\"En silence\":\"In silence\"}</div>`+note(",
+   "where": "@363618 … ?\"En silence\":\"In silence\"}</div>`+note(",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9092,7 +9097,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@360540 … and l’ostensoir trace la croix.\"))+foot(",
+   "where": "@363869 … and l’ostensoir trace la croix.\"))+foot(",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9107,7 +9112,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@360967 … s_ps116[S.lang]); case\"out\":return note(",
+   "where": "@364296 … s_ps116[S.lang]); case\"out\":return note(",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9122,7 +9127,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@361109 … ; case\"open\":return note(WOC_OPEN)+foot(",
+   "where": "@364438 … ; case\"open\":return note(WOC_OPEN)+foot(",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9137,7 +9142,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@362442 … \"} ›</button>`} case\"close\":return note(",
+   "where": "@365771 … \"} ›</button>`} case\"close\":return note(",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9152,7 +9157,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@362818 … in(\"\")} return \"\"} const STEPS_FOOT={cv:",
+   "where": "@366147 … in(\"\")} return \"\"} const STEPS_FOOT={cv:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9167,7 +9172,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@363011 …  de l’Institut.\")}; const YOUTXT={kneel:",
+   "where": "@366340 …  de l’Institut.\")}; const YOUTXT={kneel:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9180,7 +9185,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@363037 … YOUTXT={kneel:T(\"Kneel\",\"À genoux\"),bow:",
+   "where": "@366366 … YOUTXT={kneel:T(\"Kneel\",\"À genoux\"),bow:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9195,7 +9200,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@363105 … À genoux · inclinaison profonde\"),stand:",
+   "where": "@366434 … À genoux · inclinaison profonde\"),stand:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9208,7 +9213,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@363135 … e\"),stand:T(\"Stand\",\"Debout\"),genuflect:",
+   "where": "@366464 … e\"),stand:T(\"Stand\",\"Debout\"),genuflect:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9223,7 +9228,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@363242 … youText(st){if(st.text===\"bless\")return ",
+   "where": "@366571 … youText(st){if(st.text===\"bless\")return ",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9238,7 +9243,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@363347 … énédiction\");if(st.text===\"tant\")return ",
+   "where": "@366676 … énédiction\");if(st.text===\"tant\")return ",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9253,7 +9258,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@363457 … mur cernui\");if(st.text===\"proc\")return ",
+   "where": "@366786 … mur cernui\");if(st.text===\"proc\")return ",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9268,7 +9273,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@363545 … f(st.n===12&&st.text===\"station\")return ",
+   "where": "@366874 … f(st.n===12&&st.text===\"station\")return ",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9283,7 +9288,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@400987 … */ const CONF={ prep:{la:\"Præparatio\",t:",
+   "where": "@404316 … */ const CONF={ prep:{la:\"Præparatio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9298,7 +9303,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@401071 … \"),you:\"kneel\",shot:\"pew\",dur:8000, who:",
+   "where": "@404400 … \"),you:\"kneel\",shot:\"pew\",dur:8000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9313,7 +9318,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@401461 … ds:[]}, exam:{la:\"Examen conscientiæ\",t:",
+   "where": "@404790 … ds:[]}, exam:{la:\"Examen conscientiæ\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9326,7 +9331,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@401555 … ),you:\"kneel\",shot:\"exam\",dur:6000, who:",
+   "where": "@404884 … ),you:\"kneel\",shot:\"exam\",dur:6000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9341,7 +9346,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@401817 … xam\",cmds:[]}, wait:{la:\"Exspectatio\",t:",
+   "where": "@405146 … xam\",cmds:[]}, wait:{la:\"Exspectatio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9356,7 +9361,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@401897 … ),you:\"stand\",shot:\"pew\",dur:10500, who:",
+   "where": "@405226 … ),you:\"stand\",shot:\"pew\",dur:10500, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9371,7 +9376,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@402501 … \"Q\",\"kneel\"]]}, enter:{la:\"Ingressus\",t:",
+   "where": "@405830 … \"Q\",\"kneel\"]]}, enter:{la:\"Ingressus\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9384,7 +9389,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@402625 … \"),you:\"kneel\",shot:\"box\",dur:9000, who:",
+   "where": "@405954 … \"),you:\"kneel\",shot:\"box\",dur:9000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9399,7 +9404,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@403155 … w\"]]}, last:{la:\"Benedic mihi, Pater\",t:",
+   "where": "@406484 … w\"]]}, last:{la:\"Benedic mihi, Pater\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9412,7 +9417,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@403274 … you:\"kneel\",shot:\"inside\",dur:6000, who:",
+   "where": "@406603 … you:\"kneel\",shot:\"inside\",dur:6000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9427,7 +9432,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@403466 … clast\",cmds:[]}, sins:{la:\"Accusatio\",t:",
+   "where": "@406795 … clast\",cmds:[]}, sins:{la:\"Accusatio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9442,7 +9447,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@403572 … you:\"kneel\",shot:\"inside\",dur:6000, who:",
+   "where": "@406901 … you:\"kneel\",shot:\"inside\",dur:6000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9457,7 +9462,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@403769 … sins\",cmds:[]}, close:{la:\"Conclusio\",t:",
+   "where": "@407098 … sins\",cmds:[]}, close:{la:\"Conclusio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9472,7 +9477,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@403867 … you:\"kneel\",shot:\"inside\",dur:6000, who:",
+   "where": "@407196 … you:\"kneel\",shot:\"inside\",dur:6000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9487,7 +9492,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@404076 … , counsel:{la:\"Monitio et pœnitentia\",t:",
+   "where": "@407405 … , counsel:{la:\"Monitio et pœnitentia\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9500,7 +9505,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@404208 … you:\"kneel\",shot:\"inside\",dur:7000, who:",
+   "where": "@407537 … you:\"kneel\",shot:\"inside\",dur:7000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9515,7 +9520,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@404433 … l\"]]}, contr:{la:\"Actus contritionis\",t:",
+   "where": "@407762 … l\"]]}, contr:{la:\"Actus contritionis\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9528,7 +9533,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@404536 … ),you:\"bow\",shot:\"inside\",dur:7000, who:",
+   "where": "@407865 … ),you:\"bow\",shot:\"inside\",dur:7000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9543,7 +9548,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@404784 … YOU\",\"kbow\"]]}, absol:{la:\"Absolutio\",t:",
+   "where": "@408113 … YOU\",\"kbow\"]]}, absol:{la:\"Absolutio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9556,7 +9561,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@404896 … ,you:\"bow\",shot:\"inside\",dur:11000, who:",
+   "where": "@408225 … ,you:\"bow\",shot:\"inside\",dur:11000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9571,7 +9576,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@405320 … ,\"YOU\",\"kneel\"]]}, leave:{la:\"Exitus\",t:",
+   "where": "@408649 … ,\"YOU\",\"kneel\"]]}, leave:{la:\"Exitus\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9584,7 +9589,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@405424 … ,you:\"stand\",shot:\"walk\",dur:13500, who:",
+   "where": "@408753 … ,you:\"stand\",shot:\"walk\",dur:13500, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9599,7 +9604,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@406072 … neel\"]]}, after:{la:\"Gratiarum actio\",t:",
+   "where": "@409401 … neel\"]]}, after:{la:\"Gratiarum actio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9614,7 +9619,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@406157 … ,you:\"kneel\",shot:\"after\",dur:8000, who:",
+   "where": "@409486 … ,you:\"kneel\",shot:\"after\",dur:8000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9629,7 +9634,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@407847 … (esc).join(\"<br>\")}</p>`).join(\"\")+foot(",
+   "where": "@411176 … (esc).join(\"<br>\")}</p>`).join(\"\")+foot(",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9644,7 +9649,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@409442 … onf\")return _youText(st);const m={cprep:",
+   "where": "@412771 … onf\")return _youText(st);const m={cprep:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9659,7 +9664,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@409520 … anc\"),cexam:T(\"Kneel\",\"À genoux\"),cwait:",
+   "where": "@412849 … anc\"),cexam:T(\"Kneel\",\"À genoux\"),cwait:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9674,7 +9679,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@409580 … art\",\"Debout, un peu à l’écart\"),center:",
+   "where": "@412909 … art\",\"Debout, un peu à l’écart\"),center:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9689,7 +9694,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@409641 … self\",\"À genoux · signez-vous\"), ccontr:",
+   "where": "@412970 … self\",\"À genoux · signez-vous\"), ccontr:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9704,7 +9709,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@409699 … wed\",\"À genoux · tête inclinée\"),cabsol:",
+   "where": "@413028 … wed\",\"À genoux · tête inclinée\"),cabsol:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9719,7 +9724,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@409780 …  · inclinez-vous · signez-vous\"),cleave:",
+   "where": "@413109 …  · inclinez-vous · signez-vous\"),cleave:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9734,7 +9739,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@409849 … evez-vous et sortez en silence\"),cafter:",
+   "where": "@413178 … evez-vous et sortez en silence\"),cafter:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9749,7 +9754,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@409934 … ant le tabernacle\")};return m[st.text]||",
+   "where": "@413263 … ant le tabernacle\")};return m[st.text]||",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9764,7 +9769,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@417109 … }</div></div></div>`; const WT=()=>foot(",
+   "where": "@420438 … }</div></div></div>`; const WT=()=>foot(",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9779,7 +9784,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@424069 … }; const SAC={ bap:{world:\"church\",name:",
+   "where": "@427398 … }; const SAC={ bap:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9794,7 +9799,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@424993 …  steps:{ door:{la:\"Ad fores ecclesiæ\",t:",
+   "where": "@428322 …  steps:{ door:{la:\"Ad fores ecclesiæ\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9807,7 +9812,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@425084 … ),you:\"stand\",shot:\"door\",dur:8000, who:",
+   "where": "@428413 … ),you:\"stand\",shot:\"door\",dur:8000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9822,7 +9827,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@425893 … :180}]]}, salt:{la:\"Exorcismus · sal\",t:",
+   "where": "@429222 … :180}]]}, salt:{la:\"Exorcismus · sal\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9837,7 +9842,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@425997 … ),you:\"stand\",shot:\"door\",dur:9000, who:",
+   "where": "@429326 … ),you:\"stand\",shot:\"door\",dur:9000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9852,7 +9857,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@426542 …  entry:{la:\"Ingredere in templum Dei\",t:",
+   "where": "@429871 …  entry:{la:\"Ingredere in templum Dei\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9867,7 +9872,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@426651 … ),you:\"walk\",shot:\"walk\",dur:12000, who:",
+   "where": "@429980 … ),you:\"walk\",shot:\"walk\",dur:12000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9882,7 +9887,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@427018 … ext:()=>PR(\"foundations_apostles_creed\",",
+   "where": "@430347 … ext:()=>PR(\"foundations_apostles_creed\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9897,7 +9902,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@427098 …  · CREDO\"))+PR(\"foundations_our_father\",",
+   "where": "@430427 …  · CREDO\"))+PR(\"foundations_our_father\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9910,7 +9915,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@427508 … nounce:{la:\"Ephpheta · abrenuntiatio\",t:",
+   "where": "@430837 … nounce:{la:\"Ephpheta · abrenuntiatio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9925,7 +9930,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@427614 … ),you:\"stand\",shot:\"font\",dur:9000, who:",
+   "where": "@430943 … ),you:\"stand\",shot:\"font\",dur:9000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9940,7 +9945,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@428643 … p\",\"P\",null]]}, water:{la:\"Baptismus\",t:",
+   "where": "@431972 … p\",\"P\",null]]}, water:{la:\"Baptismus\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9955,7 +9960,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@428716 … ,you:\"stand\",shot:\"font\",dur:13000, who:",
+   "where": "@432045 … ,you:\"stand\",shot:\"font\",dur:13000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9970,7 +9975,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@429742 … chrism:{la:\"Chrisma · vestis · lumen\",t:",
+   "where": "@433071 … chrism:{la:\"Chrisma · vestis · lumen\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -9985,7 +9990,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@429874 … ,you:\"stand\",shot:\"font\",dur:11000, who:",
+   "where": "@433203 … ,you:\"stand\",shot:\"font\",dur:11000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10000,7 +10005,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@430402 … \"P\",null]]}, after:{la:\"Vade in pace\",t:",
+   "where": "@433731 … \"P\",null]]}, after:{la:\"Vade in pace\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10015,7 +10020,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@430478 … ,you:\"stand\",shot:\"after\",dur:7000, who:",
+   "where": "@433807 … ,you:\"stand\",shot:\"after\",dur:7000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10030,7 +10035,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@430852 … \"),cmds:[]}}}, cfm:{world:\"church\",name:",
+   "where": "@434181 … \"),cmds:[]}}}, cfm:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10045,7 +10050,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@431735 … :74}}}, steps:{ prep:{la:\"Præparatio\",t:",
+   "where": "@435064 … :74}}}, steps:{ prep:{la:\"Præparatio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10058,7 +10063,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@431826 … ),you:\"kneel\",shot:\"wide\",dur:7000, who:",
+   "where": "@435155 … ),you:\"kneel\",shot:\"wide\",dur:7000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10073,7 +10078,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@432233 … ATION\")+PR(\"sacrament_come_holy_spirit\",",
+   "where": "@435562 … ATION\")+PR(\"sacrament_come_holy_spirit\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10086,7 +10091,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@432342 … ke:{la:\"Spiritus Sanctus superveniat\",t:",
+   "where": "@435671 … ke:{la:\"Spiritus Sanctus superveniat\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10101,7 +10106,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@432456 … ,you:\"kneel\",shot:\"wide\",dur:10000, who:",
+   "where": "@435785 … ,you:\"kneel\",shot:\"wide\",dur:10000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10116,7 +10121,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@432854 … \"crozier\"]]}, anoint:{la:\"Chrismatio\",t:",
+   "where": "@436183 … \"crozier\"]]}, anoint:{la:\"Chrismatio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10129,7 +10134,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@432956 … ,you:\"kneel\",shot:\"rail\",dur:12500, who:",
+   "where": "@436285 … ,you:\"kneel\",shot:\"rail\",dur:12500, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10144,7 +10149,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@433678 … p\",\"B\",null]]}, cheek:{la:\"Pax tecum\",t:",
+   "where": "@437007 … p\",\"B\",null]]}, cheek:{la:\"Pax tecum\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10159,7 +10164,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@433774 … ),you:\"kneel\",shot:\"rail\",dur:8000, who:",
+   "where": "@437103 … ),you:\"kneel\",shot:\"rail\",dur:8000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10174,7 +10179,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@434449 … ),you:\"kneel\",shot:\"wide\",dur:9000, who:",
+   "where": "@437778 … ),you:\"kneel\",shot:\"wide\",dur:9000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10189,7 +10194,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@434972 … crozier\"]]}}}, com:{world:\"church\",name:",
+   "where": "@438301 … crozier\"]]}}}, com:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10204,7 +10209,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@435916 … :46}}}, steps:{ prep:{la:\"Præparatio\",t:",
+   "where": "@439245 … :46}}}, steps:{ prep:{la:\"Præparatio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10217,7 +10222,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@436026 … ),you:\"kneel\",shot:\"pews\",dur:7000, who:",
+   "where": "@439355 … ),you:\"kneel\",shot:\"pews\",dur:7000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10232,7 +10237,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@436350 … NION\"),cmds:[]}, conf:{la:\"Confiteor\",t:",
+   "where": "@439679 … NION\"),cmds:[]}, conf:{la:\"Confiteor\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10247,7 +10252,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@436427 … ,you:\"kneel\",shot:\"wide\",dur:10000, who:",
+   "where": "@439756 … ,you:\"kneel\",shot:\"wide\",dur:10000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10262,7 +10267,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@437033 … \"kneel\"]]}, ecce:{la:\"Ecce Agnus Dei\",t:",
+   "where": "@440362 … \"kneel\"]]}, ecce:{la:\"Ecce Agnus Dei\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10275,7 +10280,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@437129 … ,you:\"kneel\",shot:\"wide\",dur:12000, who:",
+   "where": "@440458 … ,you:\"kneel\",shot:\"wide\",dur:12000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10290,7 +10295,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@438289 … \"]]}, rail:{la:\"Corpus Domini nostri\",t:",
+   "where": "@441618 … \"]]}, rail:{la:\"Corpus Domini nostri\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10305,7 +10310,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@438392 … ,you:\"kneel\",shot:\"rail\",dur:12000, who:",
+   "where": "@441721 … ,you:\"kneel\",shot:\"rail\",dur:12000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10320,7 +10325,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@439311 … eel\"]]}, thanks:{la:\"Gratiarum actio\",t:",
+   "where": "@442640 … eel\"]]}, thanks:{la:\"Gratiarum actio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10335,7 +10340,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@439393 … ,you:\"kneel\",shot:\"pews\",dur:11000, who:",
+   "where": "@442722 … ,you:\"kneel\",shot:\"pews\",dur:11000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10350,7 +10355,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@440496 … \"],\"kneel\"]]}}}, ext:{world:\"room\",name:",
+   "where": "@443825 … \"],\"kneel\"]]}}}, ext:{world:\"room\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10365,7 +10370,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@441189 … :34}}}, steps:{ room:{la:\"Præparatio\",t:",
+   "where": "@444518 … :34}}}, steps:{ room:{la:\"Præparatio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10380,7 +10385,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@441275 … ),you:\"kneel\",shot:\"room\",dur:7000, who:",
+   "where": "@444604 … ),you:\"kneel\",shot:\"room\",dur:7000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10395,7 +10400,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@441698 … ,true]]}, arrive:{la:\"Pax huic domui\",t:",
+   "where": "@445027 … ,true]]}, arrive:{la:\"Pax huic domui\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10410,7 +10415,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@441818 … ,you:\"kneel\",shot:\"door\",dur:11000, who:",
+   "where": "@445147 … ,you:\"kneel\",shot:\"door\",dur:11000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10425,7 +10430,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@442757 … \"F0\",null]]}, confess:{la:\"Confessio\",t:",
+   "where": "@446086 … \"F0\",null]]}, confess:{la:\"Confessio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10440,7 +10445,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@442831 … ),you:\"kneel\",shot:\"bed\",dur:10000, who:",
+   "where": "@446160 … ),you:\"kneel\",shot:\"bed\",dur:10000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10455,7 +10460,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@443543 … rop\",\"P\",null]]}, viat:{la:\"Viaticum\",t:",
+   "where": "@446872 … rop\",\"P\",null]]}, viat:{la:\"Viaticum\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10470,7 +10475,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@443613 … ),you:\"kneel\",shot:\"bed\",dur:12000, who:",
+   "where": "@446942 … ),you:\"kneel\",shot:\"bed\",dur:12000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10485,7 +10490,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@443910 … assage.\"), text:()=>PR(\"mass_confiteor\",",
+   "where": "@447239 … assage.\"), text:()=>PR(\"mass_confiteor\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10498,7 +10503,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@444617 … ),you:\"kneel\",shot:\"bed\",dur:13000, who:",
+   "where": "@447946 … ),you:\"kneel\",shot:\"bed\",dur:13000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10513,7 +10518,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@445392 … \",\"P\",null]]}, pray:{la:\"Commendatio\",t:",
+   "where": "@448721 … \",\"P\",null]]}, pray:{la:\"Commendatio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10526,7 +10531,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@445481 … ),you:\"kneel\",shot:\"room\",dur:8000, who:",
+   "where": "@448810 … ),you:\"kneel\",shot:\"room\",dur:8000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10541,7 +10546,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@445827 … SICK\")+PR(\"sacrament_act_of_contrition\",",
+   "where": "@449156 … SICK\")+PR(\"sacrament_act_of_contrition\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10554,7 +10559,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@446124 … false]]}, death:{la:\"Requiem æternam\",t:",
+   "where": "@449453 … false]]}, death:{la:\"Requiem æternam\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10569,7 +10574,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@446217 … ),you:\"kneel\",shot:\"room\",dur:7000, who:",
+   "where": "@449546 … ),you:\"kneel\",shot:\"room\",dur:7000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10584,7 +10589,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@446437 …  OCCURS\")+PR(\"foundations_eternal_rest\",",
+   "where": "@449766 …  OCCURS\")+PR(\"foundations_eternal_rest\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10597,7 +10602,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@446539 … nd\",true]]}}}, ord:{world:\"church\",name:",
+   "where": "@449868 … nd\",true]]}}}, ord:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10612,7 +10617,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@447590 … ,k:66}}}, steps:{ call:{la:\"Accedant\",t:",
+   "where": "@450919 … ,k:66}}}, steps:{ call:{la:\"Accedant\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10627,7 +10632,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@447691 … ,you:\"kneel\",shot:\"wide\",dur:11000, who:",
+   "where": "@451020 … ,you:\"kneel\",shot:\"wide\",dur:11000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10642,7 +10647,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@448455 … l\"]]}, prostr:{la:\"Litaniæ Sanctorum\",t:",
+   "where": "@451784 … l\"]]}, prostr:{la:\"Litaniæ Sanctorum\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10657,7 +10662,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@448590 … ,you:\"kneel\",shot:\"wide\",dur:11000, who:",
+   "where": "@451919 … ,you:\"kneel\",shot:\"wide\",dur:11000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10672,7 +10677,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@449312 … eel\"]]}, hands:{la:\"Impositio manuum\",t:",
+   "where": "@452641 … eel\"]]}, hands:{la:\"Impositio manuum\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10685,7 +10690,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@449430 … ose\",dur:15000,silence:[600,13600], who:",
+   "where": "@452759 … ose\",dur:15000,silence:[600,13600], who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10700,7 +10705,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@450591 … tio manuum · traditio instrumentorum\",t:",
+   "where": "@453920 … tio manuum · traditio instrumentorum\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10715,7 +10720,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@450713 … you:\"kneel\",shot:\"close\",dur:12000, who:",
+   "where": "@454042 … you:\"kneel\",shot:\"close\",dur:12000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10730,7 +10735,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@451520 … ]]}, pray:{la:\"Rogate Dominum messis\",t:",
+   "where": "@454849 … ]]}, pray:{la:\"Rogate Dominum messis\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10743,7 +10748,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@451609 … ),you:\"kneel\",shot:\"wide\",dur:8000, who:",
+   "where": "@454938 … ),you:\"kneel\",shot:\"wide\",dur:8000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10758,7 +10763,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@452146 … 2\"],null]]}}}, mat:{world:\"church\",name:",
+   "where": "@455475 … 2\"],null]]}}}, mat:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10773,7 +10778,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@452967 … :80}}}, steps:{ prep:{la:\"Præparatio\",t:",
+   "where": "@456296 … :80}}}, steps:{ prep:{la:\"Præparatio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10788,7 +10793,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@453052 … ),you:\"stand\",shot:\"wide\",dur:7000, who:",
+   "where": "@456381 … ),you:\"stand\",shot:\"wide\",dur:7000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10803,7 +10808,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@453445 … N\"),cmds:[]}, consent:{la:\"Consensus\",t:",
+   "where": "@456774 … N\"),cmds:[]}, consent:{la:\"Consensus\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10818,7 +10823,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@453523 … ,you:\"stand\",shot:\"close\",dur:9000, who:",
+   "where": "@456852 … ,you:\"stand\",shot:\"close\",dur:9000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10833,7 +10838,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@454120 … BR\",0]]}, join:{la:\"Ego coniungo vos\",t:",
+   "where": "@457449 … BR\",0]]}, join:{la:\"Ego coniungo vos\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10848,7 +10853,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@454250 … you:\"stand\",shot:\"close\",dur:10000, who:",
+   "where": "@457579 … you:\"stand\",shot:\"close\",dur:10000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10863,7 +10868,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@454939 … GR\",0]]}, ring:{la:\"Benedictio anuli\",t:",
+   "where": "@458268 … GR\",0]]}, ring:{la:\"Benedictio anuli\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10878,7 +10883,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@455008 … you:\"stand\",shot:\"close\",dur:10000, who:",
+   "where": "@458337 … you:\"stand\",shot:\"close\",dur:10000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10893,7 +10898,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@455548 … R\",0]]}, mass:{la:\"Missa pro sponsis\",t:",
+   "where": "@458877 … R\",0]]}, mass:{la:\"Missa pro sponsis\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10908,7 +10913,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@455634 … ),you:\"kneel\",shot:\"wide\",dur:9000, who:",
+   "where": "@458963 … ),you:\"kneel\",shot:\"wide\",dur:9000, who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10923,7 +10928,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@458015 … genoux\"),stand:T(\"Stand\",\"Debout\"),walk:",
+   "where": "@461344 … genoux\"),stand:T(\"Stand\",\"Debout\"),walk:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10938,7 +10943,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@458059 … alk in procession\",\"En procession\"),bow:",
+   "where": "@461388 … alk in procession\",\"En procession\"),bow:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10953,7 +10958,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@458113 … \",\"À genoux · inclinez-vous\"),genuflect:",
+   "where": "@461442 … \",\"À genoux · inclinez-vous\"),genuflect:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10966,7 +10971,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@474231 … SAC,{ fh:{world:\"church\",full:true,name:",
+   "where": "@477560 … SAC,{ fh:{world:\"church\",full:true,name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10981,7 +10986,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@474813 … yTick, steps:{ arrive:{la:\"Ingressus\",t:",
+   "where": "@478142 … yTick, steps:{ arrive:{la:\"Ingressus\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -10994,7 +10999,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@474908 … u:\"genuflect\",shot:\"wide\",dur:12000,who:",
+   "where": "@478237 … u:\"genuflect\",shot:\"wide\",dur:12000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11009,7 +11014,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@475513 … YOU\",\"kneel\"]]}, expo:{la:\"Expositio\",t:",
+   "where": "@478842 … YOU\",\"kneel\"]]}, expo:{la:\"Expositio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11024,7 +11029,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@475587 … ,you:\"kneel\",shot:\"altar\",dur:16000,who:",
+   "where": "@478916 … ,you:\"kneel\",shot:\"altar\",dur:16000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11039,7 +11044,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@475965 … ncent.\"), text:()=>RG(\"FORTY-day1-mass\",",
+   "where": "@479294 … ncent.\"), text:()=>RG(\"FORTY-day1-mass\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11052,7 +11057,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@476047 … verture\"))+RP(\"benediction_o_salutaris\",",
+   "where": "@479376 … verture\"))+RP(\"benediction_o_salutaris\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11065,7 +11070,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@476614 … l\")]}, proc:{la:\"Litaniæ · processio\",t:",
+   "where": "@479943 … l\")]}, proc:{la:\"Litaniæ · processio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11080,7 +11085,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@476732 … ou:\"kneel\",shot:\"followP\",dur:30000,who:",
+   "where": "@480061 … ou:\"kneel\",shot:\"followP\",dur:30000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11095,7 +11100,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@477148 … lise.\"), text:()=>RG(\"FORTY-day1-rites\",",
+   "where": "@480477 … lise.\"), text:()=>RG(\"FORTY-day1-rites\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11108,7 +11113,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@477256 … ssion\"))+RG(\"RUNTIME-fortyStageBody-04\",",
+   "where": "@480585 … ssion\"))+RG(\"RUNTIME-fortyStageBody-04\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11123,7 +11128,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@477813 … th\",\"face\",0)]}, adore:{la:\"Adoratio\",t:",
+   "where": "@481142 … th\",\"face\",0)]}, adore:{la:\"Adoratio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11138,7 +11143,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@477929 … ),you:\"kneel\",shot:\"wide\",dur:12000,who:",
+   "where": "@481258 … ),you:\"kneel\",shot:\"wide\",dur:12000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11153,7 +11158,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@478199 … .\"), text:()=>RG(\"FORTY-day1-adoration\",",
+   "where": "@481528 … .\"), text:()=>RG(\"FORTY-day1-adoration\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11166,7 +11171,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@478276 … mence\"))+RG(\"RUNTIME-fortyStageBody-02\",",
+   "where": "@481605 … mence\"))+RG(\"RUNTIME-fortyStageBody-02\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11179,7 +11184,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@478348 … r en adoration\"))+RG(\"FORTY-day2-vigil\",",
+   "where": "@481677 … r en adoration\"))+RG(\"FORTY-day2-vigil\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11194,7 +11199,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@478697 … }, close:{la:\"Benedictio · repositio\",t:",
+   "where": "@482026 … }, close:{la:\"Benedictio · repositio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11207,7 +11212,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@478828 … tar\",dur:18000,silence:[5200,11000],who:",
+   "where": "@482157 … tar\",dur:18000,silence:[5200,11000],who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11222,7 +11227,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@479226 … ition\"))+RG(\"RUNTIME-fortyStageBody-06\",",
+   "where": "@482555 … ition\"))+RG(\"RUNTIME-fortyStageBody-06\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11235,7 +11240,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@479809 … ,\"kneel\")]}}}, vis:{world:\"church\",name:",
+   "where": "@483138 … ,\"kneel\")]}}}, vis:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11250,7 +11255,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@480185 … }}, steps:{}}, ves:{world:\"church\",name:",
+   "where": "@483514 … }}, steps:{}}, ves:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11265,7 +11270,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@480713 … steps:{ deus:{la:\"Deus in adiutorium\",t:",
+   "where": "@484042 … steps:{ deus:{la:\"Deus in adiutorium\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11278,7 +11283,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@480810 … ),you:\"stand\",shot:\"choir\",dur:7000,who:",
+   "where": "@484139 … ),you:\"stand\",shot:\"choir\",dur:7000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11293,7 +11298,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@481383 … e secourir.\")+RP(\"foundations_glory_be\",",
+   "where": "@484712 … e secourir.\")+RP(\"foundations_glory_be\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11308,7 +11313,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@481821 … h\",\"pose\",\"stand\")]}, ps:{la:\"Psalmi\",t:",
+   "where": "@485150 … h\",\"pose\",\"stand\")]}, ps:{la:\"Psalmi\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11323,7 +11328,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@481900 … ,you:\"stand\",shot:\"choir\",dur:12000,who:",
+   "where": "@485229 … ,you:\"stand\",shot:\"choir\",dur:12000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11338,7 +11343,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@482525 …  Bréviaire.\")+RP(\"foundations_glory_be\",",
+   "where": "@485854 …  Bréviaire.\")+RP(\"foundations_glory_be\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11353,7 +11358,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@482748 … d\")])]}, cap:{la:\"Capitulum · hymnus\",t:",
+   "where": "@486077 … d\")])]}, cap:{la:\"Capitulum · hymnus\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11368,7 +11373,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@482841 … ),you:\"stand\",shot:\"choir\",dur:8000,who:",
+   "where": "@486170 … ),you:\"stand\",shot:\"choir\",dur:8000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11383,7 +11388,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@483284 … VII.\"),cmds:[]}, mag:{la:\"Magnificat\",t:",
+   "where": "@486613 … VII.\"),cmds:[]}, mag:{la:\"Magnificat\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11398,7 +11403,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@483394 … ,you:\"stand\",shot:\"altar\",dur:18000,who:",
+   "where": "@486723 … ,you:\"stand\",shot:\"altar\",dur:18000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11413,7 +11418,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@483734 … le.\"), text:()=>RP(\"weekday_magnificat\",",
+   "where": "@487063 … le.\"), text:()=>RP(\"weekday_magnificat\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11426,7 +11431,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@484349 … l)]}, orat:{la:\"Oratio · Benedicamus\",t:",
+   "where": "@487678 … l)]}, orat:{la:\"Oratio · Benedicamus\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11441,7 +11446,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@484450 … ),you:\"stand\",shot:\"choir\",dur:7000,who:",
+   "where": "@487779 … ),you:\"stand\",shot:\"choir\",dur:7000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11456,7 +11461,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@484912 … ],-90)]}, ant:{la:\"Antiphona finalis\",t:",
+   "where": "@488241 … ],-90)]}, ant:{la:\"Antiphona finalis\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11471,7 +11476,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@485011 … \"),you:\"kneel\",shot:\"wide\",dur:8000,who:",
+   "where": "@488340 … \"),you:\"kneel\",shot:\"wide\",dur:8000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11486,7 +11491,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@485321 … ), text:()=>RP(\"marian_hail_holy_queen\",",
+   "where": "@488650 … ), text:()=>RP(\"marian_hail_holy_queen\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11499,7 +11504,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@485481 … ,\"kneel\")]}}}, cpl:{world:\"church\",name:",
+   "where": "@488810 … ,\"kneel\")]}}}, cpl:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11514,7 +11519,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@485828 … :{ jube:{la:\"Iube, domne, benedicere\",t:",
+   "where": "@489157 … :{ jube:{la:\"Iube, domne, benedicere\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11529,7 +11534,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@485940 … ),you:\"stand\",shot:\"choir\",dur:7000,who:",
+   "where": "@489269 … ),you:\"stand\",shot:\"choir\",dur:7000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11544,7 +11549,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@486545 … 0,\"dim\",true)]}, conf:{la:\"Confiteor\",t:",
+   "where": "@489874 … 0,\"dim\",true)]}, conf:{la:\"Confiteor\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11559,7 +11564,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@486634 … r\"),you:\"bow\",shot:\"choir\",dur:9000,who:",
+   "where": "@489963 … r\"),you:\"bow\",shot:\"choir\",dur:9000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11574,7 +11579,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@487159 … h\",\"pose\",\"stand\")]}, ps:{la:\"Psalmi\",t:",
+   "where": "@490488 … h\",\"pose\",\"stand\")]}, ps:{la:\"Psalmi\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11589,7 +11594,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@487251 … ),you:\"stand\",shot:\"choir\",dur:9000,who:",
+   "where": "@490580 … ),you:\"stand\",shot:\"choir\",dur:9000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11604,7 +11609,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@487744 … stand\")])]}, nunc:{la:\"Nunc dimittis\",t:",
+   "where": "@491073 … stand\")])]}, nunc:{la:\"Nunc dimittis\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11617,7 +11622,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@487817 … ),you:\"stand\",shot:\"choir\",dur:8000,who:",
+   "where": "@491146 … ),you:\"stand\",shot:\"choir\",dur:8000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11632,7 +11637,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@488352 … \"),you:\"kneel\",shot:\"wide\",dur:9000,who:",
+   "where": "@491681 … \"),you:\"kneel\",shot:\"wide\",dur:9000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11647,7 +11652,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@488835 … ht\",true)]}}}, ten:{world:\"church\",name:",
+   "where": "@492164 … ht\",true)]}}}, ten:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11662,7 +11667,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@489791 … Lit:true, steps:{ intro:{la:\"Tenebræ\",t:",
+   "where": "@493120 … Lit:true, steps:{ intro:{la:\"Tenebræ\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11677,7 +11682,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@489859 … ,you:\"kneel\",shot:\"hearse\",dur:7000,who:",
+   "where": "@493188 … ,you:\"kneel\",shot:\"hearse\",dur:7000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11692,7 +11697,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@490156 …  cierges.\"), text:()=>RG(\"TEN-overview\",",
+   "where": "@493485 …  cierges.\"), text:()=>RG(\"TEN-overview\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11705,7 +11710,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@490202 … ebrae\",\"Ténèbres\"))+RG(\"TEN-ceremonial\",",
+   "where": "@493531 … ebrae\",\"Ténèbres\"))+RG(\"TEN-ceremonial\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11720,7 +11725,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@490274 … nial\")),cmds:[]}, mat:{la:\"Matutinum\",t:",
+   "where": "@493603 … nial\")),cmds:[]}, mat:{la:\"Matutinum\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11735,7 +11740,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@490370 … you:\"kneel\",shot:\"hearse\",dur:17000,who:",
+   "where": "@493699 … you:\"kneel\",shot:\"hearse\",dur:17000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11750,7 +11755,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@490611 … ndelier.\"), text:()=>RG(\"TEN-structure\",",
+   "where": "@493940 … ndelier.\"), text:()=>RG(\"TEN-structure\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11765,7 +11770,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@490664 … ure\",\"La structure\"))+RG(\"TEN-lesson-1\",",
+   "where": "@493993 … ure\",\"La structure\"))+RG(\"TEN-lesson-1\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11780,7 +11785,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@490724 … ,\"Les Lamentations\"))+RG(\"TEN-lesson-2\",",
+   "where": "@494053 … ,\"Les Lamentations\"))+RG(\"TEN-lesson-2\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11793,7 +11798,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@490778 … e\",\"Saint Augustin\"))+RG(\"TEN-lesson-3\",",
+   "where": "@494107 … e\",\"Saint Augustin\"))+RG(\"TEN-lesson-3\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11808,7 +11813,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@491014 … rse\",n)]}).flat()]}, lau:{la:\"Laudes\",t:",
+   "where": "@494343 … rse\",n)]}).flat()]}, lau:{la:\"Laudes\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11823,7 +11828,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@491115 … you:\"kneel\",shot:\"hearse\",dur:11000,who:",
+   "where": "@494444 … you:\"kneel\",shot:\"hearse\",dur:11000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11838,7 +11843,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@491349 … sommet.\"), text:()=>RG(\"TEN-laudsPsalm\",",
+   "where": "@494678 … sommet.\"), text:()=>RG(\"TEN-laudsPsalm\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11851,7 +11856,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@491385 … lm\",T(\"Lauds\",\"Laudes\"))+RG(\"TEN-day-2\",",
+   "where": "@494714 … lm\",T(\"Lauds\",\"Laudes\"))+RG(\"TEN-day-2\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11864,7 +11869,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@491647 … .3,4.3]],-90)]}, ben:{la:\"Benedictus\",t:",
+   "where": "@494976 … .3,4.3]],-90)]}, ben:{la:\"Benedictus\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11879,7 +11884,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@491761 … ),you:\"kneel\",shot:\"wide\",dur:16000,who:",
+   "where": "@495090 … ),you:\"kneel\",shot:\"wide\",dur:16000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11894,7 +11899,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@492135 … el.\"), text:()=>RP(\"weekday_benedictus\",",
+   "where": "@495464 … el.\"), text:()=>RP(\"weekday_benedictus\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11907,7 +11912,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@492537 … :{la:\"Christus factus est · Miserere\",t:",
+   "where": "@495866 … :{la:\"Christus factus est · Miserere\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11922,7 +11927,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@492653 … \"),you:\"kneel\",shot:\"wide\",dur:9000,who:",
+   "where": "@495982 … \"),you:\"kneel\",shot:\"wide\",dur:9000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11937,7 +11942,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@492933 … cto tono.\"), text:()=>RG(\"TEN-christus\",",
+   "where": "@496262 … cto tono.\"), text:()=>RG(\"TEN-christus\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11950,7 +11955,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@492996 … ,\"Christus factus est\"))+RG(\"TEN-pater\",",
+   "where": "@496325 … ,\"Christus factus est\"))+RG(\"TEN-pater\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11965,7 +11970,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@493066 … ater noster en silence\"))+RP(\"psalm:50\",",
+   "where": "@496395 … ater noster en silence\"))+RP(\"psalm:50\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11980,7 +11985,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@493194 … 3\"],\"kneel\")]}, strep:{la:\"Strepitus\",t:",
+   "where": "@496523 … 3\"],\"kneel\")]}, strep:{la:\"Strepitus\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -11995,7 +12000,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@493267 … ,you:\"kneel\",shot:\"hearse\",dur:9000,who:",
+   "where": "@496596 … ,you:\"kneel\",shot:\"hearse\",dur:9000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12010,7 +12015,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@494858 … >(i===0?RG(\"RUNTIME-renderAdoration-01\",",
+   "where": "@498187 … >(i===0?RG(\"RUNTIME-renderAdoration-01\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12025,7 +12030,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@495008 … =1?RP(\"foundations_prayer_of_adoration\",",
+   "where": "@498337 … =1?RP(\"foundations_prayer_of_adoration\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12040,7 +12045,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@495095 … :\"\")+(i===4?RP(\"foundations_our_father\",",
+   "where": "@498424 … :\"\")+(i===4?RP(\"foundations_our_father\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12053,7 +12058,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@495615 … .assign(SAC,{ cand:{world:\"church\",name:",
+   "where": "@498944 … .assign(SAC,{ cand:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12068,7 +12073,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@496439 … s:{ bless:{la:\"Benedictio candelarum\",t:",
+   "where": "@499768 … s:{ bless:{la:\"Benedictio candelarum\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12081,7 +12086,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@496535 … ),you:\"stand\",shot:\"altar\",dur:8000,who:",
+   "where": "@499864 … ),you:\"stand\",shot:\"altar\",dur:8000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12096,7 +12101,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@497142 … }, sprink:{la:\"Aspersio · incensatio\",t:",
+   "where": "@500471 … }, sprink:{la:\"Aspersio · incensatio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12111,7 +12116,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@497235 … ),you:\"stand\",shot:\"altar\",dur:8000,who:",
+   "where": "@500564 … ),you:\"stand\",shot:\"altar\",dur:8000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12126,7 +12131,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@497777 … moke\",null)]}, dist:{la:\"Distributio\",t:",
+   "where": "@501106 … moke\",null)]}, dist:{la:\"Distributio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12139,7 +12144,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@497878 … ),you:\"kneel\",shot:\"rail\",dur:14000,who:",
+   "where": "@501207 … ),you:\"kneel\",shot:\"rail\",dur:14000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12154,7 +12159,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@498907 … thprop\",\"candU\")]}, orat:{la:\"Oratio\",t:",
+   "where": "@502236 … thprop\",\"candU\")]}, orat:{la:\"Oratio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12169,7 +12174,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@499017 … \"),you:\"stand\",shot:\"wide\",dur:6000,who:",
+   "where": "@502346 … \"),you:\"stand\",shot:\"wide\",dur:6000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12184,7 +12189,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@499523 … you:\"walk\",shot:\"followP\",dur:26000,who:",
+   "where": "@502852 … you:\"walk\",shot:\"followP\",dur:26000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12199,7 +12204,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@500327 … .4,8.7]],0,1.45)]}, ret:{la:\"Reditus\",t:",
+   "where": "@503656 … .4,8.7]],0,1.45)]}, ret:{la:\"Reditus\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12214,7 +12219,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@500402 … \"),you:\"stand\",shot:\"wide\",dur:7000,who:",
+   "where": "@503731 … \"),you:\"stand\",shot:\"wide\",dur:7000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12229,7 +12234,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@500851 … ,\"stand\")]}}}, ash:{world:\"church\",name:",
+   "where": "@504180 … ,\"stand\")]}}}, ash:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12242,7 +12247,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@501440 … teps:{ bless:{la:\"Benedictio cinerum\",t:",
+   "where": "@504769 … teps:{ bless:{la:\"Benedictio cinerum\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12257,7 +12262,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@501538 … ),you:\"stand\",shot:\"altar\",dur:8000,who:",
+   "where": "@504867 … ),you:\"stand\",shot:\"altar\",dur:8000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12272,7 +12277,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@502162 … ),you:\"stand\",shot:\"altar\",dur:8000,who:",
+   "where": "@505491 … ),you:\"stand\",shot:\"altar\",dur:8000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12287,7 +12292,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@502688 … null)]}, dist:{la:\"Impositio cinerum\",t:",
+   "where": "@506017 … null)]}, dist:{la:\"Impositio cinerum\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12302,7 +12307,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@502782 … ),you:\"kneel\",shot:\"rail\",dur:14000,who:",
+   "where": "@506111 … ),you:\"kneel\",shot:\"rail\",dur:14000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12317,7 +12322,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@503765 … ],[-2.45,8.7]],0)]}, end:{la:\"Oratio\",t:",
+   "where": "@507094 … ],[-2.45,8.7]],0)]}, end:{la:\"Oratio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12332,7 +12337,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@503848 … \"),you:\"stand\",shot:\"wide\",dur:6000,who:",
+   "where": "@507177 … \"),you:\"stand\",shot:\"wide\",dur:6000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12347,7 +12352,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@504282 … .86]],0)]}}}, palm:{world:\"church\",name:",
+   "where": "@507611 … .86]],0)]}}}, palm:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12360,7 +12365,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@504856 … eps:{ bless:{la:\"Benedictio palmarum\",t:",
+   "where": "@508185 … eps:{ bless:{la:\"Benedictio palmarum\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12375,7 +12380,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@504950 … ),you:\"stand\",shot:\"altar\",dur:8000,who:",
+   "where": "@508279 … ),you:\"stand\",shot:\"altar\",dur:8000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12390,7 +12395,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@505633 … moke\",null)]}, dist:{la:\"Distributio\",t:",
+   "where": "@508962 … moke\",null)]}, dist:{la:\"Distributio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12405,7 +12410,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@505732 … ),you:\"kneel\",shot:\"rail\",dur:12000,who:",
+   "where": "@509061 … ),you:\"kneel\",shot:\"rail\",dur:12000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12420,7 +12425,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@506390 … [0,1.66]],0)]}, gosp:{la:\"Evangelium\",t:",
+   "where": "@509719 … [0,1.66]],0)]}, gosp:{la:\"Evangelium\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12435,7 +12440,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@506498 … \"),you:\"stand\",shot:\"wide\",dur:6000,who:",
+   "where": "@509827 … \"),you:\"stand\",shot:\"wide\",dur:6000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12450,7 +12455,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@506791 … you:\"walk\",shot:\"followP\",dur:16000,who:",
+   "where": "@510120 … you:\"walk\",shot:\"followP\",dur:16000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12465,7 +12470,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@507548 … false)]}, door:{la:\"Attollite portas\",t:",
+   "where": "@510877 … false)]}, door:{la:\"Attollite portas\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12480,7 +12485,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@507635 … \"),you:\"walk\",shot:\"back\",dur:12000,who:",
+   "where": "@510964 … \"),you:\"walk\",shot:\"back\",dur:12000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12495,7 +12500,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@508393 … 5,8.7]],0,1.4)]}, end:{la:\"Conclusio\",t:",
+   "where": "@511722 … 5,8.7]],0,1.4)]}, end:{la:\"Conclusio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12510,7 +12515,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@508483 … \"),you:\"stand\",shot:\"wide\",dur:6000,who:",
+   "where": "@511812 … \"),you:\"stand\",shot:\"wide\",dur:6000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12525,7 +12530,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@508859 … }}}, hth:{world:\"church\",full:true,name:",
+   "where": "@512188 … }}}, hth:{world:\"church\",full:true,name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12540,7 +12545,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@509622 … ue)}, steps:{ transl:{la:\"Translatio\",t:",
+   "where": "@512951 … ue)}, steps:{ transl:{la:\"Translatio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12555,7 +12560,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@509742 … ),you:\"kneel\",shot:\"altar\",dur:9000,who:",
+   "where": "@513071 … ),you:\"kneel\",shot:\"altar\",dur:9000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12570,7 +12575,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@510536 … \"face\",\"P\")]}, follow:{la:\"Processio\",t:",
+   "where": "@513865 … \"face\",\"P\")]}, follow:{la:\"Processio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12585,7 +12590,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@510624 … ou:\"kneel\",shot:\"followP\",dur:13000,who:",
+   "where": "@513953 … ou:\"kneel\",shot:\"followP\",dur:13000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12600,7 +12605,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@511332 … y\",false)]}, repose:{la:\"Tantum ergo\",t:",
+   "where": "@514661 … y\",false)]}, repose:{la:\"Tantum ergo\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12615,7 +12620,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@511414 … you:\"kneel\",shot:\"repose\",dur:12000,who:",
+   "where": "@514743 … you:\"kneel\",shot:\"repose\",dur:12000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12630,7 +12635,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@512151 … el\")]}, after:{la:\"Post repositionem\",t:",
+   "where": "@515480 … el\")]}, after:{la:\"Post repositionem\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12645,7 +12650,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@512238 … ),you:\"kneel\",shot:\"wide\",dur:11000,who:",
+   "where": "@515567 … ),you:\"kneel\",shot:\"wide\",dur:11000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12660,7 +12665,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@513069 … ,0)]}, strip:{la:\"Denudatio altarium\",t:",
+   "where": "@516398 … ,0)]}, strip:{la:\"Denudatio altarium\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12675,7 +12680,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@513171 … ,you:\"kneel\",shot:\"altar\",dur:11000,who:",
+   "where": "@516500 … ,you:\"kneel\",shot:\"altar\",dur:11000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12690,7 +12695,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@513840 … ,\"altout\")]}}}, gf:{world:\"church\",name:",
+   "where": "@517169 … ,\"altout\")]}}}, gf:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12705,7 +12710,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@514378 … lse}, steps:{ prostr:{la:\"Prostratio\",t:",
+   "where": "@517707 … lse}, steps:{ prostr:{la:\"Prostratio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12720,7 +12725,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@514454 … ),you:\"kneel\",shot:\"wide\",dur:10000,who:",
+   "where": "@517783 … ),you:\"kneel\",shot:\"wide\",dur:10000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12735,7 +12740,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@515102 … nd\")]}, less:{la:\"Lectiones · Passio\",t:",
+   "where": "@518431 … nd\")]}, less:{la:\"Lectiones · Passio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12750,7 +12755,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@515199 … \"),you:\"stand\",shot:\"wide\",dur:8000,who:",
+   "where": "@518528 … \"),you:\"stand\",shot:\"wide\",dur:8000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12765,7 +12770,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@515646 … it une pause.\")+RP(\"hymn:vexilla_regis\",",
+   "where": "@518975 … it une pause.\")+RP(\"hymn:vexilla_regis\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12780,7 +12785,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@515872 … nd\")]}, orat:{la:\"Orationes solemnes\",t:",
+   "where": "@519201 … nd\")]}, orat:{la:\"Orationes solemnes\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12795,7 +12800,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@515957 … ),you:\"stand\",shot:\"wide\",dur:12000,who:",
+   "where": "@519286 … ),you:\"stand\",shot:\"wide\",dur:12000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12810,7 +12815,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@516652 … ])]}, unveil:{la:\"Ecce lignum Crucis\",t:",
+   "where": "@519981 … ])]}, unveil:{la:\"Ecce lignum Crucis\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12825,7 +12830,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@516756 … :\"genuflect\",shot:\"cross\",dur:15000,who:",
+   "where": "@520085 … :\"genuflect\",shot:\"cross\",dur:15000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12840,7 +12845,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@517940 … d\")]}, venerate:{la:\"Adoratio Crucis\",t:",
+   "where": "@521269 … d\")]}, venerate:{la:\"Adoratio Crucis\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12855,7 +12860,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@518041 … u:\"genuflect\",shot:\"rail\",dur:16000,who:",
+   "where": "@521370 … u:\"genuflect\",shot:\"rail\",dur:16000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12870,7 +12875,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@519091 … ),you:\"kneel\",shot:\"wide\",dur:12000,who:",
+   "where": "@522420 … ),you:\"kneel\",shot:\"wide\",dur:12000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12885,7 +12890,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@519609 … \",[[0,1.66]],0)]}, end:{la:\"Recessus\",t:",
+   "where": "@522938 … \",[[0,1.66]],0)]}, end:{la:\"Recessus\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12900,7 +12905,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@519692 … \"),you:\"kneel\",shot:\"wide\",dur:9000,who:",
+   "where": "@523021 … \"),you:\"kneel\",shot:\"wide\",dur:9000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12915,7 +12920,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@519924 …  du tombeau.\"), text:()=>RG(\"TEN-day-3\",",
+   "where": "@523253 …  du tombeau.\"), text:()=>RG(\"TEN-day-3\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12928,7 +12933,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@520087 … P\"],false)]}}}, ev:{world:\"church\",name:",
+   "where": "@523416 … P\"],false)]}}}, ev:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12943,7 +12948,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@521388 … ps:{ fire:{la:\"Benedictio novi ignis\",t:",
+   "where": "@524717 … ps:{ fire:{la:\"Benedictio novi ignis\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12956,7 +12961,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@521491 … \"),you:\"stand\",shot:\"fire\",dur:9000,who:",
+   "where": "@524820 … \"),you:\"stand\",shot:\"fire\",dur:9000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12971,7 +12976,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@522150 … ull)]}, candle:{la:\"Cereus paschalis\",t:",
+   "where": "@525479 … ull)]}, candle:{la:\"Cereus paschalis\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -12986,7 +12991,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@522230 … \"),you:\"stand\",shot:\"fire\",dur:9000,who:",
+   "where": "@525559 … \"),you:\"stand\",shot:\"fire\",dur:9000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13001,7 +13006,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@523015 … \",false)]}, lumen:{la:\"Lumen Christi\",t:",
+   "where": "@526344 … \",false)]}, lumen:{la:\"Lumen Christi\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13016,7 +13021,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@523091 … ou:\"stand\",shot:\"followP\",dur:24000,who:",
+   "where": "@526420 … ou:\"stand\",shot:\"followP\",dur:24000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13031,7 +13036,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@524288 … -1.2,2.6]],0)]}, exsul:{la:\"Exsultet\",t:",
+   "where": "@527617 … -1.2,2.6]],0)]}, exsul:{la:\"Exsultet\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13046,7 +13051,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@524356 … \"),you:\"stand\",shot:\"wide\",dur:9000,who:",
+   "where": "@527685 … \"),you:\"stand\",shot:\"wide\",dur:9000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13061,7 +13066,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@524789 … ok\")]}, water:{la:\"Benedictio fontis\",t:",
+   "where": "@528118 … ok\")]}, water:{la:\"Benedictio fontis\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13074,7 +13079,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@524884 … ),you:\"stand\",shot:\"font\",dur:13000,who:",
+   "where": "@528213 … ),you:\"stand\",shot:\"font\",dur:13000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13089,7 +13094,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@525735 … ]}, prom:{la:\"Renovatio promissionum\",t:",
+   "where": "@529064 … ]}, prom:{la:\"Renovatio promissionum\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13104,7 +13109,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@525853 … ),you:\"stand\",shot:\"wide\",dur:12000,who:",
+   "where": "@529182 … ),you:\"stand\",shot:\"wide\",dur:12000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13119,7 +13124,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@526823 … l)]}, gloria:{la:\"Gloria in excelsis\",t:",
+   "where": "@530152 … l)]}, gloria:{la:\"Gloria in excelsis\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13134,7 +13139,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@526920 … ),you:\"stand\",shot:\"altar\",dur:9000,who:",
+   "where": "@530249 … ),you:\"stand\",shot:\"altar\",dur:9000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13149,7 +13154,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@527575 … ]}}}, cc:{world:\"church\",full:true,name:",
+   "where": "@530904 … ]}}}, cc:{world:\"church\",full:true,name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13164,7 +13169,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@528074 …  steps:{ end:{la:\"Benedicamus Domino\",t:",
+   "where": "@531403 …  steps:{ end:{la:\"Benedicamus Domino\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13179,7 +13184,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@528185 … ),you:\"kneel\",shot:\"altar\",dur:8000,who:",
+   "where": "@531514 … ),you:\"kneel\",shot:\"altar\",dur:8000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13194,7 +13199,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@529047 … ow\",true)]}, pange:{la:\"Pange lingua\",t:",
+   "where": "@532376 … ow\",true)]}, pange:{la:\"Pange lingua\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13207,7 +13212,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@529118 … ),you:\"kneel\",shot:\"altar\",dur:9000,who:",
+   "where": "@532447 … ),you:\"kneel\",shot:\"altar\",dur:9000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13222,7 +13227,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@530081 … \",\"face\",\"P\")]}, proc:{la:\"Processio\",t:",
+   "where": "@533410 … \",\"face\",\"P\")]}, proc:{la:\"Processio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13235,7 +13240,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@530184 … ou:\"kneel\",shot:\"followP\",dur:28000,who:",
+   "where": "@533513 … ou:\"kneel\",shot:\"followP\",dur:28000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13250,7 +13255,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@531121 … \"),you:\"bow\",shot:\"altar\",dur:10000,who:",
+   "where": "@534450 … \"),you:\"bow\",shot:\"altar\",dur:10000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13265,7 +13270,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@531826 … e\",\"kneel\")]}, vr:{la:\"Panem de cælo\",t:",
+   "where": "@535155 … e\",\"kneel\")]}, vr:{la:\"Panem de cælo\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13280,7 +13285,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@531952 … altar\",dur:9000,silence:[3600,7600],who:",
+   "where": "@535281 … altar\",dur:9000,silence:[3600,7600],who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13295,7 +13300,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@532460 … 00,\"P\",0)]}}}, rog:{world:\"church\",name:",
+   "where": "@535789 … 00,\"P\",0)]}}}, rog:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13310,7 +13315,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@532867 … H}, steps:{ exs:{la:\"Exsurge, Domine\",t:",
+   "where": "@536196 … H}, steps:{ exs:{la:\"Exsurge, Domine\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13323,7 +13328,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@532943 … \"),you:\"stand\",shot:\"wide\",dur:6000,who:",
+   "where": "@536272 … \"),you:\"stand\",shot:\"wide\",dur:6000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13338,7 +13343,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@533540 … cmds:[]}, lit:{la:\"Litaniæ Sanctorum\",t:",
+   "where": "@536869 … cmds:[]}, lit:{la:\"Litaniæ Sanctorum\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13351,7 +13356,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@533626 … \"),you:\"kneel\",shot:\"wide\",dur:7000,who:",
+   "where": "@536955 … \"),you:\"kneel\",shot:\"wide\",dur:7000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13366,7 +13371,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@534146 … you:\"walk\",shot:\"followP\",dur:24000,who:",
+   "where": "@537475 … you:\"walk\",shot:\"followP\",dur:24000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13381,7 +13386,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@535002 … ,1.55)]}, suff:{la:\"Psalmus · preces\",t:",
+   "where": "@538331 … ,1.55)]}, suff:{la:\"Psalmus · preces\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13396,7 +13401,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@535086 … \"),you:\"stand\",shot:\"wide\",dur:7000,who:",
+   "where": "@538415 … \"),you:\"stand\",shot:\"wide\",dur:7000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13411,7 +13416,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@535483 … ,[[0,1.66]],0)]}, end:{la:\"Orationes\",t:",
+   "where": "@538812 … ,[[0,1.66]],0)]}, end:{la:\"Orationes\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13426,7 +13431,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@535571 … \"),you:\"stand\",shot:\"wide\",dur:6000,who:",
+   "where": "@538900 … \"),you:\"stand\",shot:\"wide\",dur:6000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13441,7 +13446,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@535861 … \"),cmds:[]}}}, req:{world:\"church\",name:",
+   "where": "@539190 … \"),cmds:[]}}}, req:{world:\"church\",name:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13456,7 +13461,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@536808 … { intres:{la:\"Non intres in iudicium\",t:",
+   "where": "@540137 … { intres:{la:\"Non intres in iudicium\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13471,7 +13476,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@536898 … \"),you:\"stand\",shot:\"cata\",dur:8000,who:",
+   "where": "@540227 … \"),you:\"stand\",shot:\"cata\",dur:8000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13486,7 +13491,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@537597 … k\")]}, libera:{la:\"Libera me, Domine\",t:",
+   "where": "@540926 … k\")]}, libera:{la:\"Libera me, Domine\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13499,7 +13504,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@537661 … \"),you:\"stand\",shot:\"cata\",dur:9000,who:",
+   "where": "@540990 … \"),you:\"stand\",shot:\"cata\",dur:9000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13514,7 +13519,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@538276 … )]}, circ:{la:\"Aspersio · incensatio\",t:",
+   "where": "@541605 … )]}, circ:{la:\"Aspersio · incensatio\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13529,7 +13534,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@538369 … ),you:\"stand\",shot:\"cata\",dur:18000,who:",
+   "where": "@541698 … ),you:\"stand\",shot:\"cata\",dur:18000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13544,7 +13549,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@538709 … ), text:()=>RP(\"foundations_our_father\",",
+   "where": "@542038 … ), text:()=>RP(\"foundations_our_father\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13559,7 +13564,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@539169 … \",null)]}, rest:{la:\"Requiem æternam\",t:",
+   "where": "@542498 … \",null)]}, rest:{la:\"Requiem æternam\",t:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13572,7 +13577,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@539245 … \"),you:\"stand\",shot:\"cata\",dur:8000,who:",
+   "where": "@542574 … \"),you:\"stand\",shot:\"cata\",dur:8000,who:",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -13587,7 +13592,7 @@
   },
   {
    "screen": "devotions.html · T()",
-   "where": "@539571 … s_eternal_rest\")+RP(\"dead_de_profundis\",",
+   "where": "@542900 … s_eternal_rest\")+RP(\"dead_de_profundis\",",
    "liturgical": false,
    "languages": {
     "en": true,
@@ -15776,9 +15781,9 @@
    "languages": {
     "la": false,
     "en": true,
-    "fr": "240/240 blocks · 0/60 titles"
+    "fr": "240/240 blocks · 60/60 titles"
    },
-   "note": "Missing French shown in English with a French notice",
+   "note": null,
    "owner": "data/learn/apologetics-canonical.v1.json · data/learn/formation-canonical-sourcefirst-batch4-2026-10-09.v1.json · data/learn/formation-canonical-sourcefirst-batch5-2026-10-09.v1.json · data/learn/formation-canonical-synthesis-batch1-2026-10-09.v1.json · data/learn/formation-canonical-synthesis-batch2-2026-10-09.v1.json · data/learn/formation-canonical-synthesis-batch3-2026-10-09.v1.json"
   },
   {
@@ -15788,9 +15793,9 @@
    "languages": {
     "la": false,
     "en": true,
-    "fr": "156/156 blocks · 0/81 titles"
+    "fr": "156/156 blocks · 81/81 titles"
    },
-   "note": "Missing French shown in English with a French notice",
+   "note": null,
    "owner": "data/learn/church-crisis-canonical.v1.json · data/learn/formation-canonical-sourcefirst-batch4-2026-10-09.v1.json · data/learn/formation-canonical-sourcefirst-batch5-2026-10-09.v1.json · data/learn/formation-canonical-synthesis-batch1-2026-10-09.v1.json · data/learn/formation-canonical-synthesis-batch2-2026-10-09.v1.json · data/learn/formation-canonical-synthesis-batch3-2026-10-09.v1.json"
   },
   {
@@ -15965,6 +15970,79 @@
    "screen": "atlas.html · venues",
    "where": "2,569 venue cards · schedule and rite lines from renderDirectoryVenueCard EN/FR; disclaimer EN only",
    "tag": "REPO_SOURCED_GUIDE",
+   "languages": {
+    "la": false,
+    "en": true,
+    "fr": true
+   }
+  },
+  {
+   "screen": "catena.html · Today/Mass drawer",
+   "where": "814 pericopes · 12692 Father fragments (Catena Aurea (Oxford, 1841–45), tr. John Henry Newman)",
+   "tag": "EN_FALLBACK_WITH_NOTICE",
+   "languages": {
+    "la": false,
+    "en": true,
+    "fr": false
+   },
+   "note": "Public-domain English only; French readers see a one-line notice. Interface labels EN/FR."
+  },
+  {
+   "screen": "guides.html · St Pius X",
+   "where": "34 questions · 68 answer segments (REVIEW_ONLY_UNAPPROVED_ADAPTED_DIALOGUE)",
+   "tag": "RESEARCH_STAGED",
+   "languages": {
+    "la": false,
+    "en": true,
+    "fr": true
+   },
+   "repoStatus": {
+    "en": "EDITORIAL_ADAPTATION",
+    "fr": "EDITORIAL_ADAPTATION"
+   },
+   "note": "Badged on screen: editorial adaptation, source review pending. Claim notes are English research summaries (lang=en). Haerent animo: no official Vatican EN/FR edition (warning shown)."
+  },
+  {
+   "screen": "guides.html · Monsieur le Chanoine",
+   "where": "150 records · 205 exchanges (RESEARCH_BRANCH_REVIEW_ONLY_NOT_DEPLOYABLE)",
+   "tag": "RESEARCH_STAGED",
+   "languages": {
+    "la": false,
+    "en": true,
+    "fr": true
+   },
+   "repoStatus": {
+    "en": "CSE_QA_VERBATIM_PROJECTION",
+    "fr": "CSE_QA_VERBATIM_PROJECTION"
+   },
+   "note": "Persona voice not approved (badged). Identity and editorial note are English-only repo strings (lang=en). 3 archived records not shown; redirects honoured."
+  },
+  {
+   "screen": "guides.html · The Sacristan",
+   "where": "232 glossary labels + 8 Mass lessons + 11 customs + 11 ceremonies (referrals only)",
+   "tag": "REPO_SOURCED_GUIDE",
+   "languages": {
+    "la": true,
+    "en": true,
+    "fr": true
+   },
+   "note": "Labels from the app's own corpora; no prose of his own."
+  },
+  {
+   "screen": "apostolate.html",
+   "where": "36 scenarios · 9 skills · 44 sources (src/apostolate on main)",
+   "tag": "REPO_SOURCED_GUIDE",
+   "languages": {
+    "la": false,
+    "en": true,
+    "fr": true
+   },
+   "note": "All scenario and skill text EN/FR in the repo corpora; step headings (understand, minimum…) are interface labels."
+  },
+  {
+   "screen": "catena.html · guides.html · apostolate.html",
+   "where": "interface labels",
+   "tag": "PROVISIONAL_UI_TRANSLATION",
    "languages": {
     "la": false,
     "en": true,

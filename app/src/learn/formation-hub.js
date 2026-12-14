@@ -14,8 +14,10 @@ const grid=list=>`<div class="lf-grid">${list.map(([r,en,fr])=>`<button class="l
 function render(){
   document.documentElement.lang=S.lang;
   $("#body").innerHTML=`<span class="eyb">${T("FORMATION","FORMATION")}</span><h1 class="lf-h">${T("Learn the Faith","Apprendre la foi")}</h1>
-  <p class="lf-intro">${T("Five tracks, each built from the repository’s own sources. Drafts are marked as drafts.","Cinq parcours, chacun tiré des sources du dépôt. Les brouillons sont signalés comme tels.")}</p>
+  <p class="lf-intro">${T("Six tracks, each built from the repository’s own sources. Drafts are marked as drafts.","Six parcours, chacun tiré des sources du dépôt. Les brouillons sont signalés comme tels.")}</p>
   <div class="lf-search"><button class="lf-link" data-go="glossary" style="flex:1"><b>${T("Glossary","Glossaire")}</b><small>${T("450 terms · 350 Latin words · 80 phrases","450 termes · 350 mots latins · 80 expressions")}</small></button></div>
+
+  ${mod("guides",{},"The Three Guides","Les trois guides","St Pius X · Monsieur le Chanoine · The Sacristan — every word from the sources","Saint Pie X · Monsieur le Chanoine · le Sacristain — chaque mot tiré des sources",T("REVIEW","RELECTURE"))}
 
   <section class="lf-track"><span class="eyb">${T("TRACK 1","PARCOURS 1")}</span><h2>${T("The Holy Mass & the ceremonies of the year","La sainte messe et les cérémonies de l’année")}</h2>
    ${study("massstudy","Understand the Mass","Comprendre la messe","Eight source-backed stages (Campion, O’Connell)","Huit étapes sourcées (Campion, O’Connell)")}
@@ -27,7 +29,8 @@ function render(){
    ${study("catechism","Catechism of St Pius X","Catéchisme de saint Pie X","55 guided lessons, each claim with its witness","55 leçons guidées, chaque affirmation avec son témoin")}
    ${study("apologetics","Apologetics","Apologétique","60 questions in four parts: answer, objection, response, tradition","60 questions en quatre parties : réponse, objection, réplique, tradition")}
    ${study("baq","Biblical & patristic answers","Réponses bibliques et patristiques","26 disputed questions with their documents","26 questions disputées avec leurs documents")}
-   ${study("crisis","Church crisis & controversies","Crise de l’Église et controverses","81 questions; 39 with text in the repository so far","81 questions ; 39 rédigées dans le dépôt à ce jour")}</section>
+   ${study("crisis","Church crisis & controversies","Crise de l’Église et controverses","81 questions; 39 with text in the repository so far","81 questions ; 39 rédigées dans le dépôt à ce jour")}
+   ${mod("catena",{},"The Fathers on the Gospels","Les Pères sur les Évangiles","Catena Aurea of St Thomas · 814 passages, verse by verse (English)","Catena Aurea de saint Thomas · 814 passages, verset par verset (en anglais)")}</section>
 
   <section class="lf-track"><span class="eyb">${T("TRACK 3","PARCOURS 3")}</span><h2>${T("The seven sacraments & Christian life","Les sept sacrements et la vie chrétienne")}</h2>
    ${grid(sac)}
@@ -44,9 +47,15 @@ function render(){
    ${study("customs","Customs library","Bibliothèque des coutumes","36 customs by season, with today, continuing, approaching and later","36 coutumes par saison : aujourd’hui, en cours, bientôt, plus tard")}
    ${study("saints","Saints & heroes","Saints et héros","The 1962 sanctoral month by month, with feasts, novenas and paintings","Le sanctoral de 1962 mois par mois, avec fêtes, neuvaines et peintures")}</section>
 
+  <section class="lf-track"><span class="eyb">${T("TRACK 6","PARCOURS 6")}</span><h2>${T("Apostolate","Apostolat")}</h2>
+   <p>${T("Help with clarity and charity: 36 situations and 9 practical skills, each with its primary sources.","Aider avec clarté et charité : 36 situations et 9 compétences pratiques, chacune avec ses sources primaires.")}</p>
+   ${mod("apostolate",{},"Apostolate","Apostolat","Answer, help, introduce the Faith, and practise","Répondre, aider, faire découvrir la foi et s’exercer")}
+   <div class="lf-grid"><button class="lf-chipb" data-go="apostolate" data-p='{"fam":"AQ"}'>${T("Answer a question","Répondre à une question")}</button><button class="lf-chipb" data-go="apostolate" data-p='{"fam":"HS"}'>${T("Help someone return or begin","Aider à revenir ou commencer")}</button><button class="lf-chipb" data-go="apostolate" data-p='{"fam":"FH"}'>${T("Family & home","Famille & foyer")}</button><button class="lf-chipb" data-go="apostolate" data-p='{"fam":"TF"}'>${T("Teach the Faith","Transmettre la foi")}</button><button class="lf-chipb" data-go="apostolate" data-p='{"fam":"DV"}'>${T("Introduce a devotion","Introduire une dévotion")}</button><button class="lf-chipb" data-go="apostolate" data-p='{"fam":"WC"}'>${T("Work & social","Travail & vie sociale")}</button></div>
+   ${mod("apostolate",{fam:"APF"},"Practical skills","Compétences pratiques","Listen, discern, explain, know your boundaries","Écouter, discerner, expliquer, connaître ses limites")}</section>
+
   <section class="lf-track"><button class="lf-mod" data-go="preferences"><span class="tx"><b>${T("Settings","Réglages")}</b><small>${T("Language, sacred art, Mass reader defaults, motion, offline packs, sources","Langue, art sacré, réglages de la messe, mouvement, packs hors ligne, sources")}</small></span><span class="ch">›</span></button></section>`;
 }
 document.addEventListener("click",e=>{const el=e.target.closest("[data-go]");if(!el)return;const p=el.dataset.p?JSON.parse(el.dataset.p):{};
-  if(window.AO&&AO.go)AO.go(el.dataset.go,{...p,lang:S.lang});else{const map={study:"study.html",latin:"latin.html",glossary:"glossary.html",preferences:"settings.html"};const u=map[el.dataset.go];if(u)location.href=u+"?"+new URLSearchParams({...p,lang:S.lang})}});
+  if(window.AO&&AO.go)AO.go(el.dataset.go,{...p,lang:S.lang});else{const map={study:"study.html",latin:"latin.html",glossary:"glossary.html",preferences:"settings.html",catena:"catena.html",guides:"guides.html",apostolate:"apostolate.html"};const u=map[el.dataset.go];if(u)location.href=u+"?"+new URLSearchParams({...p,lang:S.lang})}});
 if(window.AO){AO.on(m=>{if(m.type==="settings"){if(m.lc)document.documentElement.dataset.lc=m.lc;if(m.lang&&m.lang!==S.lang){S.lang=m.lang;render()}}});AO.chrome({tabbar:true,tab:"formation"});AO.ready({module:"formation"})}
 render();

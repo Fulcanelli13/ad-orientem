@@ -12,6 +12,7 @@ import {KYRIALE as KY} from "./kyriale.data.js";
 import {createOfflineChantEngraver} from "./reader-chant-engraver.js";
 import {MASS_EXTRAS as X} from "./mass-extras.data.js";
 import {CANON_PROPERS as CP} from "./canon-propers.data.js";
+import {gospelRefFromLatin, catenaCovers} from "../scripture/catena-coverage.js"; /* v1.3A */
 
 const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
 const FORM_OF={low:"LOW",cantata:"SUNG",sung:"SUNG",solemn:"SUNG",LOW:"LOW",SUNG:"SUNG"};
@@ -46,6 +47,9 @@ const SLOT_L={INTROIT:["Introit","Introït"],COLLECT_SET:["Collect","Collecte"],
   GOSPEL:["Gospel","Évangile"],OFFERTORY:["Offertory","Offertoire"],SECRET_SET:["Secret","Secrète"],PREFACE:["Preface","Préface"],COMMUNION:["Communion","Communion"],POSTCOMMUNION_SET:["Postcommunion","Postcommunion"]};
 
 /* ---------- day propers ---------- */
+/* v1.3A: the per-day files are read from monthly packs (tools/build_mass_packs.py); values are unchanged. */
+const PACKS=new Map();
+async function properFile(f){const m=f.slice(0,7);if(!PACKS.has(m))PACKS.set(m,fetch("src/mass/propers/pack-"+m+".json").then(r=>r.json()));return (await PACKS.get(m)).files[f]}
 async function loadDay(){
   INDEX=INDEX||await fetch("src/mass/propers/index.json").then(r=>r.json());
   const ds=INDEX.dates;
@@ -54,7 +58,7 @@ async function loadDay(){
   const e=ds.find(d=>d.date===S.date);
   if(e.status!=="READY"){P=null;return e}
   const k=S.fi!=null&&e.files[S.fi]?S.fi:e.defaultIndex;S.fi=k;
-  P=await fetch("src/mass/propers/"+e.files[k].file).then(r=>r.json());
+  P=await properFile(e.files[k].file);
   DAY=P;VOT=null;
   if(S.votive){const v=await votiveFor(S.votive);if(v&&v.ok){VOT=v;P={...v.data,rank:DAY.rank,commemorations:[],showGloria:v.gloria,showCredo:false,preface:null}}else{VOT=v;}}
   return e;
@@ -63,7 +67,8 @@ async function loadDay(){
    Catalogue, paths and the seasonal path rule are the repo's (ARCH-RUBRICAL-2.1); texts are built by
    tools/build_votive_data.mjs through the same reader pipeline as the days. */
 let DAY=null,VOT=null,VIDX=null;
-const loadVIdx=()=>VIDX?Promise.resolve(VIDX):fetch("src/mass/votives/index.json").then(r=>r.json()).then(j=>(VIDX=j));
+let VPACK=null;const loadVPack=()=>VPACK||(VPACK=fetch("src/mass/votives/pack.json").then(r=>r.json()));
+const loadVIdx=()=>VIDX?Promise.resolve(VIDX):loadVPack().then(j=>(VIDX=j.index));
 function votiveSeason(){const d=S.date,md=d.slice(5),m=+d.slice(5,7),t=Date.parse(d+"T00:00:00Z"),off=Math.round((t-easterOf(+d.slice(0,4)))/864e5),sp=String(DAY?.sourcePath||"");
   if(/Tempora\/Adv/.test(sp))return "advent";if(off>=0&&off<=55)return "paschal";if(md>="12-25"||m===1||md<="02-02")return "christmas";
   if(/Tempora\/(Quad|Sept|Sexa|Quinq)/.test(sp)||(m>=2&&m<=4))return "lent";return "ordinary"}
@@ -73,7 +78,7 @@ function votiveRule(id){const sat=new Date(S.date+"T12:00:00Z").getUTCDay()===6,
   if(id==="saturday_bvm"&&!sat)return {ok:false,why:T("Saturday Mass of Our Lady requires Saturday.","La Messe de Notre-Dame du samedi requiert un samedi.")};
   return {ok:true,gloria:id==="angels"||(id==="saturday_bvm"&&sat)}}
 async function votiveFor(id){const I=await loadVIdx();const v=I.votives.find(x=>x.id===id);if(!v)return null;
-  const f=v.files[votiveSeason()]||v.files.ordinary||Object.values(v.files)[0];const data=await fetch("src/mass/votives/"+f).then(r=>r.json());
+  const f=v.files[votiveSeason()]||v.files.ordinary||Object.values(v.files)[0];const data=(await loadVPack()).files[f];
   const cov=votiveCoverage(data),rule=votiveRule(id);
   return {id,v,data,cov,ok:rule.ok&&cov.en,why:rule.ok?(cov.en?null:T("The English text of this Mass is not in the sources yet.","Le texte anglais de cette messe n’est pas encore dans les sources.")):rule.why,gloria:!!rule.gloria}}
 
@@ -297,6 +302,9 @@ function unitHTML(u,pm,gm){
   const side=S.face==="side"&&la&&v;
   return h+`<div class="${cls}${side?" side":""}" data-cue="${esc(u.c)}">${tag}${side?`<div class="mr-face">${la}${v}</div>`:la+v}</div>`;
 }
+/* v1.3A · the day's Gospel → a verified Catena Aurea pericope (catena-coverage.js), else no button. */
+function catenaPassage(){const g=P?.slots?.GOSPEL;if(!g||!g.paras)return null;const ps=g.paras[S.form]||g.paras.LOW||Object.values(g.paras)[0]||[];
+  const p=gospelRefFromLatin(ps.slice(0,2).map(x=>x.la||"").join("\n"));return p&&catenaCovers(p)?p:null}
 function blockHTML(x,pm,gm,{head=true}={}){
   if(x.omitted&&!S.shown.has(x.b.id))return `<section class="mr-blk mr-omit"><h3 class="mr-bh"><s lang="la">${esc(x.b.title)}</s></h3><p class="mr-rub">${T("Not said today","Omis aujourd’hui")} · ${esc(P?.rank||"")}</p><button class="mr-link" data-a="showOmit" data-v="${x.b.id}">${T("Show it anyway","Afficher quand même")} ›</button></section>`;
   if(x.omitted)return `<section class="mr-omit-open"><p class="mr-note">${T("Not said today · shown on request","Omis aujourd’hui · affiché à la demande")} <button class="mr-link" data-a="hideOmit" data-v="${x.b.id}">${T("Hide","Masquer")}</button></p>${blockHTML({...x,omitted:false},pm,gm,{head})}</section>`;
@@ -308,7 +316,8 @@ function blockHTML(x,pm,gm,{head=true}={}){
   if(x.b.extra==="abs")h+=`<p class="mr-note">${T("Latin only: the repository gives no approved translation of the Absolution texts.","Latin seul : le dépôt ne donne aucune traduction approuvée des textes de l’absoute.")}</p>`;
   h+=chantChip(x.b.id)+properChip(x.b.slot);
   const sing=S.form==="SUNG"&&S.sing==="ordinary"&&ORD_BLOCK[x.b.id];
-  return `<section class="mr-blk${sing?" sing":""}">${sing?`<span class="mr-who">${T("SING WITH THE SCHOLA","CHANTEZ AVEC LA SCHOLA")}</span>`:""}${h}${x.units.map(u=>unitHTML(u,pm,gm)).join("")}</section>`;
+  const cat=x.b.slot==="GOSPEL"&&catenaPassage()?`<button class="mr-link mr-catena" data-a="catena"><i aria-hidden="true">✠</i> ${T("Fathers of the Church · Catena Aurea","Pères de l’Église · Catena Aurea")} ›</button>`:"";
+  return `<section class="mr-blk${sing?" sing":""}">${sing?`<span class="mr-who">${T("SING WITH THE SCHOLA","CHANTEZ AVEC LA SCHOLA")}</span>`:""}${h}${x.units.map(u=>unitHTML(u,pm,gm)).join("")}${cat}</section>`;
 }
 function dayHeader(){
   if(!P)return `<p class="mr-note warn">${T("No Mass Proper is available for this day from the source.","Aucun propre de la messe n’est disponible pour ce jour dans la source.")}</p>`;
@@ -514,6 +523,7 @@ document.addEventListener("click",async e=>{
   if(a==="votiveOn"){S.votive=v;closeSheet();await loadDay();S.i=0;return render()}
   if(a==="votiveOff"){S.votive=null;closeSheet();await loadDay();S.i=0;return render()}
   if(a==="showOmit"){S.shown.add(v);return render()}
+  if(a==="catena"){const p=catenaPassage();if(!p)return;const m=await import("../scripture/catena-ui.js");m.ensureCatenaCss();return m.openCatenaDrawer(p,{lang:S.lang,tabbar:false})}
   if(a==="hideOmit"){S.shown.delete(v);return render()}
   if(a==="sheetPanel")return sheetPanel();
   if(a==="votivePanel")return votivePanel();

@@ -74,6 +74,9 @@
     preferences:  r("settings.html", "settings", "module"),
     privacy:      r("privacy.html", "settings", "module"),                              // v1.2 privacy policy
     community:    r("community.html", "home", "module", null, { keepQuery: ["tab", "chapel"] }), // v1.3B My Chapel · Notices · Gatherings · Pray together
+    catena:       r("catena.html", "learn", "module", null, { keepQuery: ["g", "c", "p"] }),           // v1.3A Fathers of the Church · Catena Aurea reader
+    guides:       r("guides.html", "learn", "module", null, { keepQuery: ["guide", "q", "id"] }),      // v1.3A The Three Guides (St Pius X · Chanoine · Sacristan)
+    apostolate:   r("apostolate.html", "learn", "module", null, { keepQuery: ["id", "fam"] }),         // v1.3A Formation · Track 6 Apostolate
     baptism:      r("devotions.html", "learn", "module", { rite: "bap" }),
     confirmation: r("devotions.html", "learn", "module", { rite: "cfm" }),
     communion:    r("devotions.html", "learn", "module", { rite: "com" }),

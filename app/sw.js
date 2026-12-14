@@ -1,4 +1,4 @@
-/* Ad Orientem · v1.2 offline worker.
+/* Ad Orientem · v1.2 offline worker (v1.3A: + "catena" and "guides" packs; Catena chunks are also kept in their own verified cache).
    Core screens are cached when the app is installed; the other packs (Mass propers, Formation, Atlas, Sacred art)
    are added or removed from Settings, which writes them to the same Cache Storage. Nothing about the user is cached
    or sent: only the app's own files, same origin, GET. The pack list is offline-packs.json (tools/build_offline_packs.py). */
@@ -6,7 +6,7 @@
 const CORE = "ao-core-";
 const PACK = "ao-pack-";
 const MANIFEST = "offline-packs.json";
-const VERSION="v1.3B-integrated-1"; // rewritten by tools/build_offline_packs.py so every release re-installs the worker
+const VERSION="v1.3AB-integrated-1"; // rewritten by tools/build_offline_packs.py so every release re-installs the worker
 
 async function manifest() {
   const r = await fetch(MANIFEST, { cache: "no-store" });

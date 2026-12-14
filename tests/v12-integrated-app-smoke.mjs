@@ -7,7 +7,7 @@ const appDir = join(root, "app");
 
 // 1. Offline packs manifest: every listed file must exist on disk
 const packs = JSON.parse(readFileSync(join(appDir, "offline-packs.json"), "utf8"));
-assert.equal(packs.version, "v1.3B-integrated-1");
+assert.equal(packs.version, "v1.3AB-integrated-1");
 let missingPackFiles = [];
 for (const pk of packs.packs || []) {
   for (const rel of pk.files || []) {
@@ -44,16 +44,22 @@ const venueMedia = JSON.parse(readFileSync(join(root, "data/directory/approved-v
 assert.ok(placeMedia.items.length >= 481, "Expected >= 481 approved Sacred Place covers");
 assert.ok(venueMedia.items.length >= 149, "Expected >= 149 approved TLM venue covers");
 
-// 5. Privacy policy, manifest, service worker, Community v1.3B, and store assets present
+// 5. Privacy policy, manifest, service worker, Community v1.3B, Catena/Guides/Apostolate v1.3A present
 for (const rel of [
   "index.html", "privacy.html", "manifest.webmanifest", "sw.js", "offline-packs.json",
   "community.html", "src/community/community-ui.js", "src/community/community-service.js",
   "src/community/backbone/prayer-session.js", "src/community/backbone/noticeboard.js",
+  "catena.html", "src/scripture/catena-ui.js", "data/scripture/catena/chunks/manifest.v1.json",
+  "guides.html", "src/learn/guides-ui.js", "src/learn/data/guides-pius.json",
+  "src/learn/data/guides-chanoine.json", "src/learn/data/guides-sacristan.json",
+  "apostolate.html", "src/learn/apostolate-ui.js",
 ]) {
   assert.ok(existsSync(join(appDir, rel)), "Missing required app file: " + rel);
 }
 const routerSrc = readFileSync(join(appDir, "src/app/door-router.js"), "utf8");
-assert.ok(routerSrc.includes("community.html"), "door-router.js must register community route");
+for (const page of ["community.html", "catena.html", "guides.html", "apostolate.html"]) {
+  assert.ok(routerSrc.includes(page), "door-router.js must register " + page);
+}
 
 console.log("PASS v12-integrated-app-smoke:", {
   packVersion: packs.version,

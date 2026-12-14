@@ -1,6 +1,6 @@
 {
  "schema": "AO_ROUTE_AUDIT_V2",
- "generated": "2026-12-11",
+ "generated": "2026-12-14",
  "method": "Doors: each door clicked in headless Chromium inside the integrated shell at 390×844 (fresh shell → source screen → click → destination → shell Back → where Back lands). Screens: every screen and state loaded at 320×568 and 390×844 in EN and FR, checking 0 px horizontal overflow, interactive targets ≥44 px (::after hit areas honoured) and console/runtime errors. verified320/verified390 = every sweep row for the door's target screen at that width passed (EN and FR).",
  "fields": "sourceScreen · triggerSelector · door · kind · route · params · targetScreen · targetModule · backTarget · backOk · verified320 · verified390",
  "screens": [
@@ -16152,5 +16152,4444 @@
   "sweepPass": 328,
   "sweepScreens": 82,
   "sweepFail": []
+ },
+ "v13a": {
+  "generated": "2026-12-14",
+  "method": "Same procedure as the v1.2 doors, for the v1.3A screens and entrances (tools/route_audit_v13a.py), plus the Catena drawer doors driven in the shell at 320 and 390 (Today › Gospel and Missal › Gospel → drawer → close / Read full chapter → Back).",
+  "screens": [
+   {
+    "id": "home-gospel",
+    "label": "Home · Today · Gospel slide (Catena)",
+    "route": "today",
+    "params": {},
+    "origin": "home.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "heading": "St. Martin I | The Blessed Sacrament",
+    "doorsFound": 45,
+    "doorsTested": 8
+   },
+   {
+    "id": "missal-gospel",
+    "label": "Mass · Missal · Gospel card (Catena)",
+    "route": "missal",
+    "params": {
+     "date": "2026-11-12",
+     "form": "low"
+    },
+    "origin": "mass.html?mode=missal&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&form=low",
+    "heading": "Mass of the Faithful",
+    "doorsFound": 11,
+    "doorsTested": 6
+   },
+   {
+    "id": "formation-v13a",
+    "label": "Formation · v1.3A entrances",
+    "route": "formation",
+    "params": {},
+    "origin": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "heading": "The Holy Mass & the ceremonies of the year",
+    "doorsFound": 45,
+    "doorsTested": 40
+   },
+   {
+    "id": "catena",
+    "label": "Catena Aurea · reader",
+    "route": "catena",
+    "params": {},
+    "origin": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "heading": "Golden Chain",
+    "doorsFound": 5,
+    "doorsTested": 5
+   },
+   {
+    "id": "catena-chapter",
+    "label": "Catena Aurea · Luke 2",
+    "route": "catena",
+    "params": {
+     "g": "luke",
+     "c": "2"
+    },
+    "origin": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+    "heading": "Luke 2",
+    "doorsFound": 16,
+    "doorsTested": 14
+   },
+   {
+    "id": "guides",
+    "label": "The Three Guides",
+    "route": "guides",
+    "params": {},
+    "origin": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "heading": "The Three Guides",
+    "doorsFound": 4,
+    "doorsTested": 4
+   },
+   {
+    "id": "guides-pius",
+    "label": "Guides · St Pius X · exchange",
+    "route": "guides",
+    "params": {
+     "guide": "pius",
+     "id": "SPX.BENCH.ACERBO.T1"
+    },
+    "origin": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=pius&id=SPX.BENCH.ACERBO.T1",
+    "heading": "",
+    "doorsFound": 9,
+    "doorsTested": 9
+   },
+   {
+    "id": "guides-canon",
+    "label": "Guides · Chanoine · CSE006",
+    "route": "guides",
+    "params": {
+     "guide": "canon",
+     "id": "CSE006"
+    },
+    "origin": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=canon&id=CSE006",
+    "heading": "",
+    "doorsFound": 7,
+    "doorsTested": 7
+   },
+   {
+    "id": "guides-sacristan",
+    "label": "Guides · The Sacristan",
+    "route": "guides",
+    "params": {
+     "guide": "sacristan"
+    },
+    "origin": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+    "heading": "",
+    "doorsFound": 24,
+    "doorsTested": 21
+   },
+   {
+    "id": "apostolate",
+    "label": "Apostolate · Track 6",
+    "route": "apostolate",
+    "params": {},
+    "origin": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "heading": "Help with clarity and charity | Situations",
+    "doorsFound": 20,
+    "doorsTested": 10
+   },
+   {
+    "id": "apostolate-hs02",
+    "label": "Apostolate · HS02",
+    "route": "apostolate",
+    "params": {
+     "id": "HS02"
+    },
+    "origin": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=HS02",
+    "heading": "I haven’t been to Confession in years. What do I do?",
+    "doorsFound": 6,
+    "doorsTested": 6
+   },
+   {
+    "id": "apostolate-dv01",
+    "label": "Apostolate · DV01",
+    "route": "apostolate",
+    "params": {
+     "id": "DV01"
+    },
+    "origin": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=DV01",
+    "heading": "Bring someone to the traditional Mass for the first time",
+    "doorsFound": 9,
+    "doorsTested": 9
+   }
+  ],
+  "doors": [
+   {
+    "sourceScreen": "home-gospel",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"benediction\"]",
+    "door": "Pray",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "benediction",
+     "href": null,
+     "size": [
+      85,
+      39
+     ],
+     "hitArea": [
+      85,
+      44
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "benediction",
+    "params": {
+     "mode": "keep"
+    },
+    "targetModule": "devotions.html?rite=ben&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&mode=keep",
+    "targetHeading": "The ministers come in",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "today",
+     "module": "home.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "St. Martin I | The Blessed Sacrament"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "home-gospel",
+    "triggerSelector": "button[data-a=\"gospel\"]",
+    "door": "Read the Gospel",
+    "element": {
+     "tag": "button",
+     "data-a": "gospel",
+     "value": null,
+     "href": null,
+     "size": [
+      158,
+      39
+     ],
+     "hitArea": [
+      158,
+      44
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "today",
+    "params": {},
+    "targetModule": "home.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "St. Martin I | The Blessed Sacrament",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "today",
+     "module": "home.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "St. Martin I | The Blessed Sacrament"
+    },
+    "backOk": true,
+    "targetScreen": "home.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "home-gospel",
+    "triggerSelector": "button:nth-of-type(2)",
+    "door": "✠Fathers of the Church · Catena Aurea",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": null,
+     "href": null,
+     "size": [
+      258,
+      44
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "today",
+    "params": {},
+    "targetModule": "home.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "St. Martin I | The Blessed Sacrament",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "today",
+     "module": "home.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "St. Martin I | The Blessed Sacrament"
+    },
+    "backOk": true,
+    "targetScreen": "home.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "home-gospel",
+    "triggerSelector": "button[data-a=\"settings\"]",
+    "door": "Settings",
+    "element": {
+     "tag": "button",
+     "data-a": "settings",
+     "value": null,
+     "href": null,
+     "size": [
+      44,
+      44
+     ]
+    },
+    "kind": "NO_VISIBLE_CHANGE",
+    "route": "today",
+    "params": {},
+    "targetModule": "home.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "St. Martin I | The Blessed Sacrament",
+    "consoleErrors": [],
+    "targetScreen": "home.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "home-gospel",
+    "triggerSelector": "button[data-a=\"viewer\"]",
+    "door": "Inspect the painting",
+    "element": {
+     "tag": "button",
+     "data-a": "viewer",
+     "value": null,
+     "href": null,
+     "size": [
+      32,
+      32
+     ],
+     "hitArea": [
+      44,
+      44
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "today",
+    "params": {},
+    "targetModule": "home.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "St. Martin I | The Blessed Sacrament",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "today",
+     "module": "home.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "St. Martin I | The Blessed Sacrament"
+    },
+    "backOk": true,
+    "targetScreen": "home.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "home-gospel",
+    "triggerSelector": "button[data-a=\"slide\"][data-v=\"2\"]",
+    "door": "Gospel of the day",
+    "element": {
+     "tag": "button",
+     "data-a": "slide",
+     "value": "2",
+     "href": null,
+     "size": [
+      20,
+      6
+     ],
+     "hitArea": [
+      44,
+      44
+     ]
+    },
+    "kind": "SELECTION",
+    "route": "today",
+    "params": {},
+    "targetModule": "home.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "St. Martin I | The Blessed Sacrament",
+    "consoleErrors": [],
+    "targetScreen": "home.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "home-gospel",
+    "triggerSelector": "button[data-a=\"homeDay\"][data-v=\"2026-11-05\"]",
+    "door": "Previous week",
+    "element": {
+     "tag": "button",
+     "data-a": "homeDay",
+     "value": "2026-11-05",
+     "href": null,
+     "size": [
+      22,
+      20
+     ],
+     "hitArea": [
+      44,
+      44
+     ]
+    },
+    "kind": "SELECTION",
+    "route": "today",
+    "params": {},
+    "targetModule": "home.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Feria V after XXIII Sunday after Pentecost | The Blessed Sacrament",
+    "consoleErrors": [],
+    "targetScreen": "home.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "home-gospel",
+    "triggerSelector": "button[data-a=\"homeDay\"][data-v=\"2026-11-19\"]",
+    "door": "Next week",
+    "element": {
+     "tag": "button",
+     "data-a": "homeDay",
+     "value": "2026-11-19",
+     "href": null,
+     "size": [
+      22,
+      20
+     ],
+     "hitArea": [
+      44,
+      44
+     ]
+    },
+    "kind": "SELECTION",
+    "route": "today",
+    "params": {},
+    "targetModule": "home.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "St. Elizabeth of Hungary | The Blessed Sacrament",
+    "consoleErrors": [],
+    "targetScreen": "home.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "missal-gospel",
+    "triggerSelector": "#back",
+    "door": "Back",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": null,
+     "href": null,
+     "size": [
+      44,
+      44
+     ]
+    },
+    "kind": "BACK_AT_ROOT",
+    "route": "missal",
+    "params": {
+     "date": "2026-11-12",
+     "form": "low"
+    },
+    "targetModule": "mass.html?mode=missal&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&form=low",
+    "targetHeading": "Mass of the Faithful",
+    "consoleErrors": [],
+    "targetScreen": "mass.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "missal-gospel",
+    "triggerSelector": "#more",
+    "door": "Reading options",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": null,
+     "href": null,
+     "size": [
+      44,
+      44
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "missal",
+    "params": {
+     "date": "2026-11-12",
+     "form": "low"
+    },
+    "targetModule": "mass.html?mode=missal&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&form=low",
+    "targetHeading": "Mass of the Faithful | Reading options",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "missal",
+     "module": "mass.html?mode=missal&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&form=low",
+     "heading": "Mass of the Faithful | Reading options"
+    },
+    "backOk": true,
+    "targetScreen": "mass.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "missal-gospel",
+    "triggerSelector": "button[data-a=\"form\"][data-v=\"LOW\"]",
+    "door": "Low",
+    "element": {
+     "tag": "button",
+     "data-a": "form",
+     "value": "LOW",
+     "href": null,
+     "size": [
+      80,
+      44
+     ]
+    },
+    "kind": "SELECTION_NO_VISIBLE_CHANGE",
+    "route": "missal",
+    "params": {
+     "date": "2026-11-12",
+     "form": "low"
+    },
+    "targetModule": "mass.html?mode=missal&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&form=low",
+    "targetHeading": "Mass of the Faithful",
+    "consoleErrors": [],
+    "targetScreen": "mass.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "missal-gospel",
+    "triggerSelector": "button[data-a=\"form\"][data-v=\"SUNG\"]",
+    "door": "Sung",
+    "element": {
+     "tag": "button",
+     "data-a": "form",
+     "value": "SUNG",
+     "href": null,
+     "size": [
+      80,
+      44
+     ]
+    },
+    "kind": "SELECTION",
+    "route": "missal",
+    "params": {
+     "date": "2026-11-12",
+     "form": "low"
+    },
+    "targetModule": "mass.html?mode=missal&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&form=low",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "targetScreen": "mass.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "missal-gospel",
+    "triggerSelector": "button[data-a=\"mode\"][data-v=\"live\"]",
+    "door": "LIVE",
+    "element": {
+     "tag": "button",
+     "data-a": "mode",
+     "value": "live",
+     "href": null,
+     "size": [
+      80,
+      44
+     ]
+    },
+    "kind": "SELECTION",
+    "route": "missal",
+    "params": {
+     "date": "2026-11-12",
+     "form": "low"
+    },
+    "targetModule": "mass.html?mode=missal&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&form=low",
+    "targetHeading": "In nomine Patris",
+    "consoleErrors": [],
+    "targetScreen": "mass.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "missal-gospel",
+    "triggerSelector": "button[data-a=\"mode\"][data-v=\"missal\"]",
+    "door": "Missal",
+    "element": {
+     "tag": "button",
+     "data-a": "mode",
+     "value": "missal",
+     "href": null,
+     "size": [
+      80,
+      44
+     ]
+    },
+    "kind": "SELECTION_NO_VISIBLE_CHANGE",
+    "route": "missal",
+    "params": {
+     "date": "2026-11-12",
+     "form": "low"
+    },
+    "targetModule": "mass.html?mode=missal&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&form=low",
+    "targetHeading": "Mass of the Faithful",
+    "consoleErrors": [],
+    "targetScreen": "mass.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"glossary\"]",
+    "door": "Glossary450 terms · 350 Latin words · 80 phrases",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "glossary",
+     "href": null,
+     "size": [
+      332,
+      68
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "glossary",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "glossary.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "glossary.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"guides\"]",
+    "door": "The Three GuidesREVIEWSt Pius X · Monsieur le Chanoine · The Sacristan",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "guides",
+     "href": null,
+     "size": [
+      332,
+      82
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "guides",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "The Three Guides",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"study\"]",
+    "door": "Understand the MassEight source-backed stages (Campion, O’Connell)›",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "study",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "study",
+    "params": {
+     "c": "massstudy",
+     "lang": "en"
+    },
+    "targetModule": "study.html?c=massstudy&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "study.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"missal\"]",
+    "door": "The Mass, part by partThe whole Ordinary in the Missal reader, with po",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "missal",
+     "href": null,
+     "size": [
+      332,
+      82
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "missal",
+    "params": {
+     "form": "low",
+     "lang": "en"
+    },
+    "targetModule": "mass.html?mode=missal&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&form=low",
+    "targetHeading": "Mass of the Catechumens",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "mass.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"study\"]",
+    "door": "Serving Low MassThe server’s responses, Latin and translation›",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "study",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "study",
+    "params": {
+     "c": "tradlife",
+     "id": "LMR",
+     "lang": "en"
+    },
+    "targetModule": "study.html?c=tradlife&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=LMR",
+    "targetHeading": "Serving Low Mass · the responses",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "study.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"tenebrae\"]",
+    "door": "Tenebrae",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "tenebrae",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "tenebrae",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=ten&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Darkness",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"candlemas\"]",
+    "door": "Candlemas",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "candlemas",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "candlemas",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=cand&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "The blessing of candles",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"ashes\"]",
+    "door": "Ash Wednesday",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "ashes",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "ashes",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=ash&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "The blessing of the ashes",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"palms\"]",
+    "door": "Palm Sunday",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "palms",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "palms",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=palm&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "The blessing of palms",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"holythursday\"]",
+    "door": "Holy Thursday",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "holythursday",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "holythursday",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=hth&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "The translation of the Blessed Sacrament",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"goodfriday\"]",
+    "door": "Good Friday",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "goodfriday",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "goodfriday",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=gf&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "The prostration",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"vigil\"]",
+    "door": "Easter Vigil",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "vigil",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "vigil",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=ev&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "The blessing of the new fire",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"corpus\"]",
+    "door": "Corpus Christi",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "corpus",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "corpus",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=cc&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Mass ends for the procession",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"forty\"]",
+    "door": "Forty Hours",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "forty",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "forty",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=fh&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Arrive and recollect",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"rogations\"]",
+    "door": "Rogations",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "rogations",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "rogations",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=rog&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Exsurge, Domine",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"absolution\"]",
+    "door": "Absolution",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "absolution",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "absolution",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=req&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Non intres in iudicium",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"study\"]",
+    "door": "Catechism of St Pius XDRAFT55 guided lessons, each claim with its witn",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "study",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "study",
+    "params": {
+     "c": "catechism",
+     "lang": "en"
+    },
+    "targetModule": "study.html?c=catechism&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "study.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"study\"]",
+    "door": "ApologeticsDRAFT60 questions in four parts: answer, objection, respons",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "study",
+     "href": null,
+     "size": [
+      332,
+      82
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "study",
+    "params": {
+     "c": "apologetics",
+     "lang": "en"
+    },
+    "targetModule": "study.html?c=apologetics&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "study.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"study\"]",
+    "door": "Biblical & patristic answersDRAFT26 disputed questions with their docu",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "study",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "study",
+    "params": {
+     "c": "baq",
+     "lang": "en"
+    },
+    "targetModule": "study.html?c=baq&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "study.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"study\"]",
+    "door": "Church crisis & controversiesDRAFT81 questions; 39 with text in the re",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "study",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "study",
+    "params": {
+     "c": "crisis",
+     "lang": "en"
+    },
+    "targetModule": "study.html?c=crisis&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "study.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"catena\"]",
+    "door": "The Fathers on the GospelsCatena Aurea of St Thomas · 814 passages, ve",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "catena",
+     "href": null,
+     "size": [
+      332,
+      81
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "catena",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Golden Chain",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"baptism\"]",
+    "door": "Baptism",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "baptism",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "baptism",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=bap&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "At the church door",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"confirmation\"]",
+    "door": "Confirmation",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "confirmation",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "confirmation",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=cfm&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Before Confirmation",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"communion\"]",
+    "door": "Holy Eucharist",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "communion",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "communion",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=com&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Prepare for Holy Communion",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"confession\"]",
+    "door": "Penance",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "confession",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "confession",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=conf&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Before Confession",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"extreme\"]",
+    "door": "Extreme Unction",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "extreme",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "extreme",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=ext&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Prepare the room",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"orders\"]",
+    "door": "Holy Orders",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "orders",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "orders",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=ord&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "The calling of the ordinands",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"matrimony\"]",
+    "door": "Matrimony",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "matrimony",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "matrimony",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=mat&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Before the wedding",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"study\"]",
+    "door": "Traditional Catholic lifeServing at the altar and practices through th",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "study",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "study",
+    "params": {
+     "c": "tradlife",
+     "lang": "en"
+    },
+    "targetModule": "study.html?c=tradlife&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "study.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"study\"]",
+    "door": "The spiritual lifeDRAFT14 lessons with a practice each (Tanquerey, St ",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "study",
+     "href": null,
+     "size": [
+      332,
+      82
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "study",
+    "params": {
+     "c": "spiritual",
+     "lang": "en"
+    },
+    "targetModule": "study.html?c=spiritual&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "study.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"study\"]",
+    "door": "Moral & sexual ethics147 questions in 15 sections, with magisterial re",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "study",
+     "href": null,
+     "size": [
+      332,
+      62
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "study",
+    "params": {
+     "c": "ethics",
+     "lang": "en"
+    },
+    "targetModule": "study.html?c=ethics&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "study.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"latin\"]",
+    "door": "Latin for the Missal40 lessons in 8 stages · 350 core words · exercise",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "latin",
+     "href": null,
+     "size": [
+      332,
+      82
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "latin",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "latin.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Hear the Latin of the Church | The Ordinary",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "latin.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"latin\"]",
+    "door": "Word cardsThe 350 core words, lesson by lesson›",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "latin",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "latin",
+    "params": {
+     "v": "cards",
+     "lang": "en"
+    },
+    "targetModule": "latin.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&v=cards",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "latin.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"glossary\"]",
+    "door": "Liturgical phrases80 attested phrases with translations›",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "glossary",
+     "href": null,
+     "size": [
+      332,
+      62
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "glossary",
+    "params": {
+     "v": "phrases",
+     "lang": "en"
+    },
+    "targetModule": "glossary.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&v=phrases",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "glossary.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"study\"]",
+    "door": "Customs library36 customs by season, with today, continuing, approachi",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "study",
+     "href": null,
+     "size": [
+      332,
+      82
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "study",
+    "params": {
+     "c": "customs",
+     "lang": "en"
+    },
+    "targetModule": "study.html?c=customs&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "study.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"study\"]",
+    "door": "Saints & heroesThe 1962 sanctoral month by month, with feasts, novenas",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "study",
+     "href": null,
+     "size": [
+      332,
+      81
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "study",
+    "params": {
+     "c": "saints",
+     "lang": "en"
+    },
+    "targetModule": "study.html?c=saints&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "study.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"apostolate\"]",
+    "door": "ApostolateAnswer, help, introduce the Faith, and practise›",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "apostolate",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "apostolate",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Help with clarity and charity | Situations",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"apostolate\"]",
+    "door": "Answer a question",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "apostolate",
+     "href": null,
+     "size": [
+      162,
+      56
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "apostolate",
+    "params": {
+     "fam": "AQ",
+     "lang": "en"
+    },
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&fam=AQ",
+    "targetHeading": "Answer a question",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"apostolate\"]",
+    "door": "Help someone return or begin",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "apostolate",
+     "href": null,
+     "size": [
+      162,
+      56
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "apostolate",
+    "params": {
+     "fam": "HS",
+     "lang": "en"
+    },
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&fam=HS",
+    "targetHeading": "When someone wants to return or begin",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "formation-v13a",
+    "triggerSelector": "button[data-go=\"apostolate\"]",
+    "door": "Family & home",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "apostolate",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "apostolate",
+    "params": {
+     "fam": "FH",
+     "lang": "en"
+    },
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&fam=FH",
+    "targetHeading": "Family & home",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "formation",
+     "module": "learn.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Learn the Faith | The Holy Mass & the ceremonies of the year"
+    },
+    "backOk": true,
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena",
+    "triggerSelector": "#back",
+    "door": "Back",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": null,
+     "href": null,
+     "size": [
+      44,
+      44
+     ]
+    },
+    "kind": "BACK_AT_ROOT",
+    "route": "catena",
+    "params": {},
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Golden Chain",
+    "consoleErrors": [],
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena",
+    "triggerSelector": "button[data-v=\"matthew\"]",
+    "door": "Matthew28 chapters",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "matthew",
+     "href": null,
+     "size": [
+      162,
+      74
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {},
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Matthew",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Golden Chain"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena",
+    "triggerSelector": "button[data-v=\"mark\"]",
+    "door": "Mark16 chapters",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "mark",
+     "href": null,
+     "size": [
+      162,
+      74
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {},
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Mark",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Golden Chain"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena",
+    "triggerSelector": "button[data-v=\"luke\"]",
+    "door": "Luke24 chapters",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "luke",
+     "href": null,
+     "size": [
+      162,
+      74
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {},
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Luke",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Golden Chain"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena",
+    "triggerSelector": "button[data-v=\"john\"]",
+    "door": "John21 chapters",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "john",
+     "href": null,
+     "size": [
+      162,
+      74
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {},
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "John",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Golden Chain"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena-chapter",
+    "triggerSelector": "#back",
+    "door": "Back",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": null,
+     "href": null,
+     "size": [
+      44,
+      44
+     ]
+    },
+    "kind": "BACK_AT_ROOT",
+    "route": "catena",
+    "params": {
+     "g": "luke",
+     "c": "2"
+    },
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+    "targetHeading": "Luke 2",
+    "consoleErrors": [],
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena-chapter",
+    "triggerSelector": "button[data-v=\"catena.luke.2.1\"]",
+    "door": "Luke 2:1-5Bede · Ambrose · Greek Expositor · Chrysostom … — 16 excerpt",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "catena.luke.2.1",
+     "href": null,
+     "size": [
+      332,
+      80
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {
+     "g": "luke",
+     "c": "2"
+    },
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+     "heading": "Luke 2"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena-chapter",
+    "triggerSelector": "button[data-v=\"catena.luke.2.6\"]",
+    "door": "Luke 2:6-7Bede · Ambrose · Gregory · Jerome … — 16 excerpts›",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "catena.luke.2.6",
+     "href": null,
+     "size": [
+      332,
+      61
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {
+     "g": "luke",
+     "c": "2"
+    },
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+     "heading": "Luke 2"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena-chapter",
+    "triggerSelector": "button[data-v=\"catena.luke.2.8\"]",
+    "door": "Luke 2:8-12Bede · Greek Expositor · Ambrose · Chrysostom … — 11 excerp",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "catena.luke.2.8",
+     "href": null,
+     "size": [
+      332,
+      80
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {
+     "g": "luke",
+     "c": "2"
+    },
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+     "heading": "Luke 2"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena-chapter",
+    "triggerSelector": "button[data-v=\"catena.luke.2.13\"]",
+    "door": "Luke 2:13-14Bede · Chrysostom · Origen · Gregory … — 10 excerpts›",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "catena.luke.2.13",
+     "href": null,
+     "size": [
+      332,
+      61
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {
+     "g": "luke",
+     "c": "2"
+    },
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+     "heading": "Luke 2"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena-chapter",
+    "triggerSelector": "button[data-v=\"catena.luke.2.15\"]",
+    "door": "Luke 2:15-20Bede · Greek Expositor · Ambrose · Origen … — 18 excerpts›",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "catena.luke.2.15",
+     "href": null,
+     "size": [
+      332,
+      80
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {
+     "g": "luke",
+     "c": "2"
+    },
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+     "heading": "Luke 2"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena-chapter",
+    "triggerSelector": "button[data-v=\"catena.luke.2.21\"]",
+    "door": "Luke 2:21Bede · Epiphanius · Origen · Cyril of Alexandria … — 13 excer",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "catena.luke.2.21",
+     "href": null,
+     "size": [
+      332,
+      80
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {
+     "g": "luke",
+     "c": "2"
+    },
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+     "heading": "Luke 2"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena-chapter",
+    "triggerSelector": "button[data-v=\"catena.luke.2.22\"]",
+    "door": "Luke 2:22-25Bede · Ambrose · Gregory of Nyssa · Cyril of Alexandria … ",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "catena.luke.2.22",
+     "href": null,
+     "size": [
+      332,
+      80
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {
+     "g": "luke",
+     "c": "2"
+    },
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+     "heading": "Luke 2"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena-chapter",
+    "triggerSelector": "button[data-v=\"catena.luke.2.28\"]",
+    "door": "Luke 2:28-32Gregory of Nyssa · Origen · Greek Expositor · Theophylact ",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "catena.luke.2.28",
+     "href": null,
+     "size": [
+      332,
+      80
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {
+     "g": "luke",
+     "c": "2"
+    },
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+     "heading": "Luke 2"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena-chapter",
+    "triggerSelector": "button[data-v=\"catena.luke.2.33\"]",
+    "door": "Luke 2:33-35Origen · Gregory of Nyssa · Bede · Ambrose … — 28 excerpts",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "catena.luke.2.33",
+     "href": null,
+     "size": [
+      332,
+      80
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {
+     "g": "luke",
+     "c": "2"
+    },
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+     "heading": "Luke 2"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena-chapter",
+    "triggerSelector": "button[data-v=\"catena.luke.2.36\"]",
+    "door": "Luke 2:36-38Origen · Ambrose · Theophylact · Gregory of Nyssa … — 9 ex",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "catena.luke.2.36",
+     "href": null,
+     "size": [
+      332,
+      80
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {
+     "g": "luke",
+     "c": "2"
+    },
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+     "heading": "Luke 2"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena-chapter",
+    "triggerSelector": "button[data-v=\"catena.luke.2.39\"]",
+    "door": "Luke 2:39-41Bede · Theophylact · Augustine · Greek Expositor … — 12 ex",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "catena.luke.2.39",
+     "href": null,
+     "size": [
+      332,
+      80
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {
+     "g": "luke",
+     "c": "2"
+    },
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+     "heading": "Luke 2"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena-chapter",
+    "triggerSelector": "button[data-v=\"catena.luke.2.42\"]",
+    "door": "Luke 2:42-50Bede · Greek Expositor · Origen · Ambrose … — 29 excerpts›",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "catena.luke.2.42",
+     "href": null,
+     "size": [
+      332,
+      80
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {
+     "g": "luke",
+     "c": "2"
+    },
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+     "heading": "Luke 2"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "catena-chapter",
+    "triggerSelector": "button[data-v=\"catena.luke.2.51\"]",
+    "door": "Luke 2:51-52Greek Expositor · Origen · Bede · Gregory of Nyssa … — 14 ",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": "catena.luke.2.51",
+     "href": null,
+     "size": [
+      332,
+      79
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "catena",
+    "params": {
+     "g": "luke",
+     "c": "2"
+    },
+    "targetModule": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "catena",
+     "module": "catena.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&g=luke&c=2",
+     "heading": "Luke 2"
+    },
+    "backOk": true,
+    "targetScreen": "catena.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides",
+    "triggerSelector": "#back",
+    "door": "Back",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": null,
+     "href": null,
+     "size": [
+      44,
+      44
+     ]
+    },
+    "kind": "BACK_AT_ROOT",
+    "route": "guides",
+    "params": {},
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "The Three Guides",
+    "consoleErrors": [],
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides",
+    "triggerSelector": "button[data-a=\"guide\"][data-v=\"pius\"]",
+    "door": "Catechism & DoctrineSt Pius X34 exchanges adapted from three of his do",
+    "element": {
+     "tag": "button",
+     "data-a": "guide",
+     "value": "pius",
+     "href": null,
+     "size": [
+      332,
+      133
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "guides",
+    "params": {},
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "The Three Guides"
+    },
+    "backOk": true,
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides",
+    "triggerSelector": "button[data-a=\"guide\"][data-v=\"canon\"]",
+    "door": "Moral & Sexual EthicsMonsieur le Chanoine150 questions from the Format",
+    "element": {
+     "tag": "button",
+     "data-a": "guide",
+     "value": "canon",
+     "href": null,
+     "size": [
+      332,
+      133
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "guides",
+    "params": {},
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "The Three Guides"
+    },
+    "backOk": true,
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides",
+    "triggerSelector": "button[data-a=\"guide\"][data-v=\"sacristan\"]",
+    "door": "Liturgy, Mass & RubricsThe SacristanPoints you to the Missal, the cere",
+    "element": {
+     "tag": "button",
+     "data-a": "guide",
+     "value": "sacristan",
+     "href": null,
+     "size": [
+      332,
+      133
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "guides",
+    "params": {},
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "The Three Guides"
+    },
+    "backOk": true,
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-pius",
+    "triggerSelector": "#back",
+    "door": "Back",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": null,
+     "href": null,
+     "size": [
+      44,
+      44
+     ]
+    },
+    "kind": "BACK_AT_ROOT",
+    "route": "guides",
+    "params": {
+     "guide": "pius",
+     "id": "SPX.BENCH.ACERBO.T1"
+    },
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=pius&id=SPX.BENCH.ACERBO.T1",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-pius",
+    "triggerSelector": "button[data-a=\"claim\"][data-v=\"SPX.BENCH.ACERBO.T1.S1\"]",
+    "door": "Source for this sentence §1",
+    "element": {
+     "tag": "button",
+     "data-a": "claim",
+     "value": "SPX.BENCH.ACERBO.T1.S1",
+     "href": null,
+     "size": [
+      44,
+      44
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "guides",
+    "params": {
+     "guide": "pius",
+     "id": "SPX.BENCH.ACERBO.T1"
+    },
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=pius&id=SPX.BENCH.ACERBO.T1",
+    "targetHeading": "Acerbo nimis",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=pius&id=SPX.BENCH.ACERBO.T1",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-pius",
+    "triggerSelector": "button[data-a=\"claim\"][data-v=\"SPX.BENCH.ACERBO.T1.S2\"]",
+    "door": "Source for this sentence §1",
+    "element": {
+     "tag": "button",
+     "data-a": "claim",
+     "value": "SPX.BENCH.ACERBO.T1.S2",
+     "href": null,
+     "size": [
+      44,
+      44
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "guides",
+    "params": {
+     "guide": "pius",
+     "id": "SPX.BENCH.ACERBO.T1"
+    },
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=pius&id=SPX.BENCH.ACERBO.T1",
+    "targetHeading": "Acerbo nimis",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=pius&id=SPX.BENCH.ACERBO.T1",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-pius",
+    "triggerSelector": "button[data-a=\"turn\"][data-v=\"SPX.BENCH.ACERBO.T2\"]",
+    "door": "Surely that ignorance mostly concerned people without schooling?›",
+    "element": {
+     "tag": "button",
+     "data-a": "turn",
+     "value": "SPX.BENCH.ACERBO.T2",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "guides",
+    "params": {
+     "guide": "pius",
+     "id": "SPX.BENCH.ACERBO.T1"
+    },
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=pius&id=SPX.BENCH.ACERBO.T1",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=pius&id=SPX.BENCH.ACERBO.T1",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-pius",
+    "triggerSelector": "button[data-a=\"turn\"][data-v=\"SPX.BENCH.ACERBO.T5\"]",
+    "door": "But can a person know the faith and still lead a wicked life?›",
+    "element": {
+     "tag": "button",
+     "data-a": "turn",
+     "value": "SPX.BENCH.ACERBO.T5",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "guides",
+    "params": {
+     "guide": "pius",
+     "id": "SPX.BENCH.ACERBO.T1"
+    },
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=pius&id=SPX.BENCH.ACERBO.T1",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=pius&id=SPX.BENCH.ACERBO.T1",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-pius",
+    "triggerSelector": "button[data-a=\"turn\"][data-v=\"SPX.BENCH.ACERBO.T6\"]",
+    "door": "Who should be responsible for correcting such ignorance?›",
+    "element": {
+     "tag": "button",
+     "data-a": "turn",
+     "value": "SPX.BENCH.ACERBO.T6",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "guides",
+    "params": {
+     "guide": "pius",
+     "id": "SPX.BENCH.ACERBO.T1"
+    },
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=pius&id=SPX.BENCH.ACERBO.T1",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=pius&id=SPX.BENCH.ACERBO.T1",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-pius",
+    "triggerSelector": "a[href=\"https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_15041905_acerbo-nimis.html\"]",
+    "door": "Acerbo nimis · English · vatican.va ↗",
+    "element": {
+     "tag": "a",
+     "href": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_15041905_acerbo-nimis.html",
+     "size": [
+      208,
+      44
+     ]
+    },
+    "kind": "EXTERNAL_LINK",
+    "route": null,
+    "targetModule": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_15041905_acerbo-nimis.html",
+    "note": "Opens outside the app (new tab); not clicked by the audit.",
+    "consoleErrors": [],
+    "verified320": null,
+    "verified390": null
+   },
+   {
+    "sourceScreen": "guides-pius",
+    "triggerSelector": "a[href=\"https://www.vatican.va/content/pius-x/fr/encyclicals/documents/hf_p-x_enc_15041905_acerbo-nimis.html\"]",
+    "door": "Acerbo nimis · Français · vatican.va ↗",
+    "element": {
+     "tag": "a",
+     "href": "https://www.vatican.va/content/pius-x/fr/encyclicals/documents/hf_p-x_enc_15041905_acerbo-nimis.html",
+     "size": [
+      212,
+      44
+     ]
+    },
+    "kind": "EXTERNAL_LINK",
+    "route": null,
+    "targetModule": "https://www.vatican.va/content/pius-x/fr/encyclicals/documents/hf_p-x_enc_15041905_acerbo-nimis.html",
+    "note": "Opens outside the app (new tab); not clicked by the audit.",
+    "consoleErrors": [],
+    "verified320": null,
+    "verified390": null
+   },
+   {
+    "sourceScreen": "guides-pius",
+    "triggerSelector": "a[href=\"https://www.vatican.va/content/pius-x/la/encyclicals/documents/hf_p-x_enc_15041905_acerbo-nimis.html\"]",
+    "door": "Acerbo nimis · Latina · vatican.va ↗",
+    "element": {
+     "tag": "a",
+     "href": "https://www.vatican.va/content/pius-x/la/encyclicals/documents/hf_p-x_enc_15041905_acerbo-nimis.html",
+     "size": [
+      202,
+      44
+     ]
+    },
+    "kind": "EXTERNAL_LINK",
+    "route": null,
+    "targetModule": "https://www.vatican.va/content/pius-x/la/encyclicals/documents/hf_p-x_enc_15041905_acerbo-nimis.html",
+    "note": "Opens outside the app (new tab); not clicked by the audit.",
+    "consoleErrors": [],
+    "verified320": null,
+    "verified390": null
+   },
+   {
+    "sourceScreen": "guides-canon",
+    "triggerSelector": "#back",
+    "door": "Back",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": null,
+     "href": null,
+     "size": [
+      44,
+      44
+     ]
+    },
+    "kind": "BACK_AT_ROOT",
+    "route": "guides",
+    "params": {
+     "guide": "canon",
+     "id": "CSE006"
+    },
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=canon&id=CSE006",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-canon",
+    "triggerSelector": "button[data-a=\"step\"]",
+    "door": "Mill himself allows persuasion and moral education without coercion. B",
+    "element": {
+     "tag": "button",
+     "data-a": "step",
+     "value": null,
+     "href": null,
+     "size": [
+      332,
+      109
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "guides",
+    "params": {
+     "guide": "canon",
+     "id": "CSE006"
+    },
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=canon&id=CSE006",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=canon&id=CSE006",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-canon",
+    "triggerSelector": "a[href=\"https://www.newadvent.org/summa/2018.htm\"]",
+    "door": "St Thomas Aquinas · Summa Theologiae I-II q.18 ↗",
+    "element": {
+     "tag": "a",
+     "href": "https://www.newadvent.org/summa/2018.htm",
+     "size": [
+      300,
+      44
+     ]
+    },
+    "kind": "EXTERNAL_LINK",
+    "route": null,
+    "targetModule": "https://www.newadvent.org/summa/2018.htm",
+    "note": "Opens outside the app (new tab); not clicked by the audit.",
+    "consoleErrors": [],
+    "verified320": null,
+    "verified390": null
+   },
+   {
+    "sourceScreen": "guides-canon",
+    "triggerSelector": "a[href=\"https://www.newadvent.org/summa/2094.htm\"]",
+    "door": "St Thomas Aquinas · Summa Theologiae I-II q.94 ↗",
+    "element": {
+     "tag": "a",
+     "href": "https://www.newadvent.org/summa/2094.htm",
+     "size": [
+      300,
+      44
+     ]
+    },
+    "kind": "EXTERNAL_LINK",
+    "route": null,
+    "targetModule": "https://www.newadvent.org/summa/2094.htm",
+    "note": "Opens outside the app (new tab); not clicked by the audit.",
+    "consoleErrors": [],
+    "verified320": null,
+    "verified390": null
+   },
+   {
+    "sourceScreen": "guides-canon",
+    "triggerSelector": "a[href=\"https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_06081993_veritatis-splendor.html\"]",
+    "door": "John Paul II · Veritatis Splendor (1993) ↗",
+    "element": {
+     "tag": "a",
+     "href": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_06081993_veritatis-splendor.html",
+     "size": [
+      236,
+      44
+     ]
+    },
+    "kind": "EXTERNAL_LINK",
+    "route": null,
+    "targetModule": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_06081993_veritatis-splendor.html",
+    "note": "Opens outside the app (new tab); not clicked by the audit.",
+    "consoleErrors": [],
+    "verified320": null,
+    "verified390": null
+   },
+   {
+    "sourceScreen": "guides-canon",
+    "triggerSelector": "a[href=\"https://books.google.com/books?id=1Fb8CwAAQBAJ\"]",
+    "door": "Ronald Lawler, Joseph Boyle & William E. May · Catholic Sexual Ethics,",
+    "element": {
+     "tag": "a",
+     "href": "https://books.google.com/books?id=1Fb8CwAAQBAJ",
+     "size": [
+      332,
+      44
+     ]
+    },
+    "kind": "EXTERNAL_LINK",
+    "route": null,
+    "targetModule": "https://books.google.com/books?id=1Fb8CwAAQBAJ",
+    "note": "Opens outside the app (new tab); not clicked by the audit.",
+    "consoleErrors": [],
+    "verified320": null,
+    "verified390": null
+   },
+   {
+    "sourceScreen": "guides-canon",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"study\"]",
+    "door": "Open in FormationMoral & sexual ethics · the full answer with its sour",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "study",
+     "href": null,
+     "size": [
+      332,
+      57
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "study",
+    "params": {
+     "c": "ethics",
+     "id": "CSE006",
+     "lang": "en"
+    },
+    "targetModule": "study.html?c=ethics&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=CSE006",
+    "targetHeading": "If nobody is harmed, why is it wrong?",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=canon&id=CSE006",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "study.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "#back",
+    "door": "Back",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": null,
+     "href": null,
+     "size": [
+      44,
+      44
+     ]
+    },
+    "kind": "BACK_AT_ROOT",
+    "route": "guides",
+    "params": {
+     "guide": "sacristan"
+    },
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "form[data-a=\"search\"]",
+    "door": "search",
+    "element": {
+     "tag": "form",
+     "data-a": "search",
+     "value": null,
+     "href": null,
+     "size": [
+      332,
+      46
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "guides",
+    "params": {
+     "guide": "sacristan"
+    },
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[aria-label=\"Search\"]",
+    "door": "Search",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": null,
+     "href": null,
+     "size": [
+      44,
+      44
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "guides",
+    "params": {
+     "guide": "sacristan"
+    },
+    "targetModule": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "guides.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"study\"]",
+    "door": "Understand the MassEight source-backed stages›",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "study",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "study",
+    "params": {
+     "c": "massstudy",
+     "lang": "en"
+    },
+    "targetModule": "study.html?c=massstudy&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "study.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"missal\"]",
+    "door": "The Mass, part by partThe whole Ordinary in the Missal reader›",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "missal",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "missal",
+    "params": {
+     "form": "low",
+     "lang": "en"
+    },
+    "targetModule": "mass.html?mode=missal&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&form=low",
+    "targetHeading": "Mass of the Catechumens",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "mass.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"glossary\"]",
+    "door": "GlossaryTerms of the Mass, vestments and rubrics›",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "glossary",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "glossary",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "glossary.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "glossary.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"latin\"]",
+    "door": "Latin for the Missal40 lessons in 8 stages›",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "latin",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "latin",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "latin.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Hear the Latin of the Church | The Ordinary",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "latin.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"apostolate\"]",
+    "door": "Bringing someone to a first traditional MassApostolate · Introduce a d",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "apostolate",
+     "href": null,
+     "size": [
+      332,
+      85
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "apostolate",
+    "params": {
+     "id": "DV01",
+     "lang": "en"
+    },
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=DV01",
+    "targetHeading": "Bring someone to the traditional Mass for the first time",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"study\"]",
+    "door": "Serving Low MassThe server’s responses, Latin and translation›",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "study",
+     "href": null,
+     "size": [
+      332,
+      63
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "study",
+    "params": {
+     "c": "tradlife",
+     "id": "LMR",
+     "lang": "en"
+    },
+    "targetModule": "study.html?c=tradlife&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=LMR",
+    "targetHeading": "Serving Low Mass · the responses",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "study.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"prepare\"]",
+    "door": "Before Mass · preparation prayers›",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "prepare",
+     "href": null,
+     "size": [
+      332,
+      60
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "prepare",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "mass-prayers.html?kind=prepare&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Come, Holy Ghost",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "mass-prayers.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"tenebrae\"]",
+    "door": "Tenebrae",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "tenebrae",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "tenebrae",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=ten&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Darkness",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"candlemas\"]",
+    "door": "Candlemas",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "candlemas",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "candlemas",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=cand&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "The blessing of candles",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"ashes\"]",
+    "door": "Ash Wednesday",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "ashes",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "ashes",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=ash&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "The blessing of the ashes",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"palms\"]",
+    "door": "Palm Sunday",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "palms",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "palms",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=palm&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "The blessing of palms",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"holythursday\"]",
+    "door": "Holy Thursday",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "holythursday",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "holythursday",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=hth&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "The translation of the Blessed Sacrament",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"goodfriday\"]",
+    "door": "Good Friday",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "goodfriday",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "goodfriday",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=gf&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "The prostration",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"vigil\"]",
+    "door": "Easter Vigil",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "vigil",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "vigil",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=ev&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "The blessing of the new fire",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"corpus\"]",
+    "door": "Corpus Christi",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "corpus",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "corpus",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=cc&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Mass ends for the procession",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"forty\"]",
+    "door": "Forty Hours",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "forty",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "forty",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=fh&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Arrive and recollect",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"rogations\"]",
+    "door": "Rogations",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "rogations",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "rogations",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=rog&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Exsurge, Domine",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "guides-sacristan",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"absolution\"]",
+    "door": "Absolution",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "absolution",
+     "href": null,
+     "size": [
+      162,
+      48
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "absolution",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=req&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Non intres in iudicium",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "guides",
+     "module": "guides.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&guide=sacristan",
+     "heading": ""
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate",
+    "triggerSelector": "#back",
+    "door": "Back",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": null,
+     "href": null,
+     "size": [
+      44,
+      44
+     ]
+    },
+    "kind": "BACK_AT_ROOT",
+    "route": "apostolate",
+    "params": {},
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Help with clarity and charity | Situations",
+    "consoleErrors": [],
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate",
+    "triggerSelector": "button[data-a=\"mode\"][data-v=\"answer\"]",
+    "door": "Answer a questionConcise Catholic answers to common objections and que",
+    "element": {
+     "tag": "button",
+     "data-a": "mode",
+     "value": "answer",
+     "href": null,
+     "size": [
+      332,
+      82
+     ]
+    },
+    "kind": "SELECTION",
+    "route": "apostolate",
+    "params": {},
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Answer a question",
+    "consoleErrors": [],
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate",
+    "triggerSelector": "button[data-a=\"mode\"][data-v=\"help\"]",
+    "door": "Help someonePastoral, family and practical situations where the next s",
+    "element": {
+     "tag": "button",
+     "data-a": "mode",
+     "value": "help",
+     "href": null,
+     "size": [
+      332,
+      82
+     ]
+    },
+    "kind": "SELECTION",
+    "route": "apostolate",
+    "params": {},
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Help someone",
+    "consoleErrors": [],
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate",
+    "triggerSelector": "button[data-a=\"mode\"][data-v=\"introduce\"]",
+    "door": "Introduce the FaithTeach simply, invite respectfully and introduce som",
+    "element": {
+     "tag": "button",
+     "data-a": "mode",
+     "value": "introduce",
+     "href": null,
+     "size": [
+      332,
+      82
+     ]
+    },
+    "kind": "SELECTION",
+    "route": "apostolate",
+    "params": {},
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Introduce the Faith",
+    "consoleErrors": [],
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate",
+    "triggerSelector": "button[data-a=\"fam\"][data-v=\"AQ\"]",
+    "door": "Answer a questionAQ · 8",
+    "element": {
+     "tag": "button",
+     "data-a": "fam",
+     "value": "AQ",
+     "href": null,
+     "size": [
+      162,
+      95
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "apostolate",
+    "params": {},
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Answer a question",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "apostolate",
+     "module": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Help with clarity and charity | Situations"
+    },
+    "backOk": true,
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate",
+    "triggerSelector": "button[data-a=\"fam\"][data-v=\"HS\"]",
+    "door": "When someone wants to return or beginHS · 7",
+    "element": {
+     "tag": "button",
+     "data-a": "fam",
+     "value": "HS",
+     "href": null,
+     "size": [
+      162,
+      95
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "apostolate",
+    "params": {},
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "When someone wants to return or begin",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "apostolate",
+     "module": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Help with clarity and charity | Situations"
+    },
+    "backOk": true,
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate",
+    "triggerSelector": "button[data-a=\"fam\"][data-v=\"FH\"]",
+    "door": "Family & homeFH · 8",
+    "element": {
+     "tag": "button",
+     "data-a": "fam",
+     "value": "FH",
+     "href": null,
+     "size": [
+      162,
+      76
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "apostolate",
+    "params": {},
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Family & home",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "apostolate",
+     "module": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Help with clarity and charity | Situations"
+    },
+    "backOk": true,
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate",
+    "triggerSelector": "button[data-a=\"sc\"][data-v=\"APF01\"]",
+    "door": "Apostolic spiritSeek the other person’s good, not the satisfaction of ",
+    "element": {
+     "tag": "button",
+     "data-a": "sc",
+     "value": "APF01",
+     "href": null,
+     "size": [
+      332,
+      82
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "apostolate",
+    "params": {},
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Apostolic spirit",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "apostolate",
+     "module": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Help with clarity and charity | Situations"
+    },
+    "backOk": true,
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate",
+    "triggerSelector": "button[data-a=\"sc\"][data-v=\"APF02\"]",
+    "door": "Listen before answeringHear the question, the concern behind it and th",
+    "element": {
+     "tag": "button",
+     "data-a": "sc",
+     "value": "APF02",
+     "href": null,
+     "size": [
+      332,
+      82
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "apostolate",
+    "params": {},
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Listen before answering",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "apostolate",
+     "module": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Help with clarity and charity | Situations"
+    },
+    "backOk": true,
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate",
+    "triggerSelector": "button[data-a=\"sc\"][data-v=\"APF03\"]",
+    "door": "Discern the real needDecide whether the person needs doctrine, an answ",
+    "element": {
+     "tag": "button",
+     "data-a": "sc",
+     "value": "APF03",
+     "href": null,
+     "size": [
+      332,
+      82
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "apostolate",
+    "params": {},
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Discern the real need",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "apostolate",
+     "module": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "Help with clarity and charity | Situations"
+    },
+    "backOk": true,
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate-hs02",
+    "triggerSelector": "#back",
+    "door": "Back",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": null,
+     "href": null,
+     "size": [
+      44,
+      44
+     ]
+    },
+    "kind": "BACK_AT_ROOT",
+    "route": "apostolate",
+    "params": {
+     "id": "HS02"
+    },
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=HS02",
+    "targetHeading": "I haven’t been to Confession in years. What do I do?",
+    "consoleErrors": [],
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate-hs02",
+    "triggerSelector": "button[data-a=\"practise\"]",
+    "door": "Practise this situation ›",
+    "element": {
+     "tag": "button",
+     "data-a": "practise",
+     "value": null,
+     "href": null,
+     "size": [
+      332,
+      47
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "apostolate",
+    "params": {
+     "id": "HS02"
+    },
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=HS02",
+    "targetHeading": "I haven’t been to Confession in years. What do I do?",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "apostolate",
+     "module": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=HS02",
+     "heading": "I haven’t been to Confession in years. What do I do?"
+    },
+    "backOk": true,
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate-hs02",
+    "triggerSelector": "a[href=\"https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann959-997_en.html\"]",
+    "door": "Code of Canon Law (1983) ↗",
+    "element": {
+     "tag": "a",
+     "href": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann959-997_en.html",
+     "size": [
+      173,
+      44
+     ]
+    },
+    "kind": "EXTERNAL_LINK",
+    "route": null,
+    "targetModule": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann959-997_en.html",
+    "note": "Opens outside the app (new tab); not clicked by the audit.",
+    "consoleErrors": [],
+    "verified320": null,
+    "verified390": null
+   },
+   {
+    "sourceScreen": "apostolate-hs02",
+    "triggerSelector": "a[href=\"https://laportelatine.org/wp-content/uploads/2020/06/idx-catechisme-saint-pie-x.pdf\"]",
+    "door": "Catechism of St Pius X · French traditional witness ↗",
+    "element": {
+     "tag": "a",
+     "href": "https://laportelatine.org/wp-content/uploads/2020/06/idx-catechisme-saint-pie-x.pdf",
+     "size": [
+      305,
+      44
+     ]
+    },
+    "kind": "EXTERNAL_LINK",
+    "route": null,
+    "targetModule": "https://laportelatine.org/wp-content/uploads/2020/06/idx-catechisme-saint-pie-x.pdf",
+    "note": "Opens outside the app (new tab); not clicked by the audit.",
+    "consoleErrors": [],
+    "verified320": null,
+    "verified390": null
+   },
+   {
+    "sourceScreen": "apostolate-hs02",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"study\"]",
+    "door": "Open related FormationCatechism of St Pius X›",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "study",
+     "href": null,
+     "size": [
+      332,
+      57
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "study",
+    "params": {
+     "c": "catechism",
+     "lang": "en"
+    },
+    "targetModule": "study.html?c=catechism&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "apostolate",
+     "module": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=HS02",
+     "heading": "I haven’t been to Confession in years. What do I do?"
+    },
+    "backOk": true,
+    "targetScreen": "study.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate-hs02",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"confession\"]",
+    "door": "Open related prayerConfession›",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "confession",
+     "href": null,
+     "size": [
+      332,
+      57
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "confession",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "devotions.html?rite=conf&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Before Confession",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "apostolate",
+     "module": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=HS02",
+     "heading": "I haven’t been to Confession in years. What do I do?"
+    },
+    "backOk": true,
+    "targetScreen": "devotions.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate-dv01",
+    "triggerSelector": "#back",
+    "door": "Back",
+    "element": {
+     "tag": "button",
+     "data-a": null,
+     "value": null,
+     "href": null,
+     "size": [
+      44,
+      44
+     ]
+    },
+    "kind": "BACK_AT_ROOT",
+    "route": "apostolate",
+    "params": {
+     "id": "DV01"
+    },
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=DV01",
+    "targetHeading": "Bring someone to the traditional Mass for the first time",
+    "consoleErrors": [],
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate-dv01",
+    "triggerSelector": "button[data-a=\"practise\"]",
+    "door": "Practise this situation ›",
+    "element": {
+     "tag": "button",
+     "data-a": "practise",
+     "value": null,
+     "href": null,
+     "size": [
+      332,
+      47
+     ]
+    },
+    "kind": "IN_MODULE_VIEW",
+    "route": "apostolate",
+    "params": {
+     "id": "DV01"
+    },
+    "targetModule": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=DV01",
+    "targetHeading": "Bring someone to the traditional Mass for the first time",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "apostolate",
+     "module": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=DV01",
+     "heading": "Bring someone to the traditional Mass for the first time"
+    },
+    "backOk": true,
+    "targetScreen": "apostolate.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate-dv01",
+    "triggerSelector": "a[href=\"https://www.ewtn.com/catholicism/library/twentysecond-session-of-the-council-of-trent-1489\"]",
+    "door": "Council of Trent · Session XXII ↗",
+    "element": {
+     "tag": "a",
+     "href": "https://www.ewtn.com/catholicism/library/twentysecond-session-of-the-council-of-trent-1489",
+     "size": [
+      197,
+      44
+     ]
+    },
+    "kind": "EXTERNAL_LINK",
+    "route": null,
+    "targetModule": "https://www.ewtn.com/catholicism/library/twentysecond-session-of-the-council-of-trent-1489",
+    "note": "Opens outside the app (new tab); not clicked by the audit.",
+    "consoleErrors": [],
+    "verified320": null,
+    "verified390": null
+   },
+   {
+    "sourceScreen": "apostolate-dv01",
+    "triggerSelector": "a[href=\"https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_20111947_mediator-dei.html\"]",
+    "door": "Pius XII · Mediator Dei ↗",
+    "element": {
+     "tag": "a",
+     "href": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_20111947_mediator-dei.html",
+     "size": [
+      149,
+      44
+     ]
+    },
+    "kind": "EXTERNAL_LINK",
+    "route": null,
+    "targetModule": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_20111947_mediator-dei.html",
+    "note": "Opens outside the app (new tab); not clicked by the audit.",
+    "consoleErrors": [],
+    "verified320": null,
+    "verified390": null
+   },
+   {
+    "sourceScreen": "apostolate-dv01",
+    "triggerSelector": "a[href=\"https://archive.org/details/sp07mr62-editio-typica\"]",
+    "door": "Missale Romanum · Editio typica 1962 ↗",
+    "element": {
+     "tag": "a",
+     "href": "https://archive.org/details/sp07mr62-editio-typica",
+     "size": [
+      237,
+      44
+     ]
+    },
+    "kind": "EXTERNAL_LINK",
+    "route": null,
+    "targetModule": "https://archive.org/details/sp07mr62-editio-typica",
+    "note": "Opens outside the app (new tab); not clicked by the audit.",
+    "consoleErrors": [],
+    "verified320": null,
+    "verified390": null
+   },
+   {
+    "sourceScreen": "apostolate-dv01",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"atlas\"]",
+    "door": "Open ExploreExplore›",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "atlas",
+     "href": null,
+     "size": [
+      332,
+      57
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "atlas",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "atlas.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "apostolate",
+     "module": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=DV01",
+     "heading": "Bring someone to the traditional Mass for the first time"
+    },
+    "backOk": true,
+    "targetScreen": "atlas.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate-dv01",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"prepare\"]",
+    "door": "Open MassBefore Mass · preparation prayers›",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "prepare",
+     "href": null,
+     "size": [
+      332,
+      57
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "prepare",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "mass-prayers.html?kind=prepare&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "Come, Holy Ghost",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "apostolate",
+     "module": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=DV01",
+     "heading": "Bring someone to the traditional Mass for the first time"
+    },
+    "backOk": true,
+    "targetScreen": "mass-prayers.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate-dv01",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"missal\"]",
+    "door": "Open related FormationThe Missal›",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "missal",
+     "href": null,
+     "size": [
+      332,
+      57
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "missal",
+    "params": {
+     "form": "low",
+     "lang": "en"
+    },
+    "targetModule": "mass.html?mode=missal&lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&form=low",
+    "targetHeading": "Mass of the Catechumens",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "apostolate",
+     "module": "apostolate.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system&id=DV01",
+     "heading": "Bring someone to the traditional Mass for the first time"
+    },
+    "backOk": true,
+    "targetScreen": "mass.html",
+    "verified320": true,
+    "verified390": true
+   },
+   {
+    "sourceScreen": "apostolate-dv01",
+    "triggerSelector": "button[data-a=\"route\"][data-v=\"mass\"]",
+    "door": "Open MassHoly Mass›",
+    "element": {
+     "tag": "button",
+     "data-a": "route",
+     "value": "mass",
+     "href": null,
+     "size": [
+      332,
+      57
+     ]
+    },
+    "kind": "SHELL_ROUTE",
+    "route": "mass",
+    "params": {
+     "lang": "en"
+    },
+    "targetModule": "mass.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+    "targetHeading": "At the Foot of the Altar · Opening and Psalm 42",
+    "consoleErrors": [],
+    "backTarget": {
+     "route": "mass",
+     "module": "mass.html?lang=en&date=2026-11-12&lc=r&occ=n&art=full&motion=system",
+     "heading": "At the Foot of the Altar · Opening and Psalm 42"
+    },
+    "backOk": false,
+    "backNote": "In-shell leave guard: Back from the live Mass asks before leaving (by design).",
+    "targetScreen": "mass.html",
+    "verified320": true,
+    "verified390": true
+   }
+  ],
+  "drawerDoors": [
+   {
+    "sourceScreen": "home-gospel",
+    "triggerSelector": ".ct-entry → .ct-full",
+    "door": "Fathers of the Church · Catena Aurea → Read full chapter commentary",
+    "kind": "DRAWER_THEN_SHELL_ROUTE",
+    "w": 320,
+    "fragments": 51,
+    "route": "catena",
+    "params": {
+     "g": "matthew",
+     "c": 16,
+     "p": "catena.matthew.16.13",
+     "lang": "en"
+    },
+    "backTarget": "today",
+    "backOk": true,
+    "errors": []
+   },
+   {
+    "sourceScreen": "missal-gospel",
+    "triggerSelector": ".mr-catena → .ct-x / .ct-full",
+    "door": "Fathers of the Church · Catena Aurea (Missal Gospel card)",
+    "kind": "DRAWER_THEN_SHELL_ROUTE",
+    "w": 320,
+    "fragments": 51,
+    "closeOk": true,
+    "route": "catena",
+    "params": {
+     "g": "matthew",
+     "c": 16,
+     "p": "catena.matthew.16.13",
+     "lang": "en"
+    },
+    "backTarget": "missal",
+    "backOk": true,
+    "errors": []
+   },
+   {
+    "sourceScreen": "home-gospel",
+    "triggerSelector": ".ct-entry → .ct-full",
+    "door": "Fathers of the Church · Catena Aurea → Read full chapter commentary",
+    "kind": "DRAWER_THEN_SHELL_ROUTE",
+    "w": 390,
+    "fragments": 51,
+    "route": "catena",
+    "params": {
+     "g": "matthew",
+     "c": 16,
+     "p": "catena.matthew.16.13",
+     "lang": "en"
+    },
+    "backTarget": "today",
+    "backOk": true,
+    "errors": []
+   },
+   {
+    "sourceScreen": "missal-gospel",
+    "triggerSelector": ".mr-catena → .ct-x / .ct-full",
+    "door": "Fathers of the Church · Catena Aurea (Missal Gospel card)",
+    "kind": "DRAWER_THEN_SHELL_ROUTE",
+    "w": 390,
+    "fragments": 51,
+    "closeOk": true,
+    "route": "catena",
+    "params": {
+     "g": "matthew",
+     "c": 16,
+     "p": "catena.matthew.16.13",
+     "lang": "en"
+    },
+    "backTarget": "missal",
+    "backOk": true,
+    "errors": []
+   }
+  ],
+  "summary": {
+   "doors": 143,
+   "backChecked": 110,
+   "backOk": 109,
+   "backByDesign": [
+    "button[data-a=\"route\"][data-v=\"mass\"]"
+   ],
+   "consoleErrors": 0,
+   "sweepRows": 220,
+   "sweepPass": 220
+  }
  }
 }
