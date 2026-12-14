@@ -173,6 +173,10 @@ function nearby(id){const me=pinById.get(id);if(!me)return "";const R=6371,r=x=>
   const L=[...pinById.values()].filter(p=>p.id!==id&&typeof p.lat==="number").map(p=>[d(p),p]).sort((a,b)=>a[0]-b[0]).slice(0,3).filter(x=>x[0]<400);
   if(!L.length)return "";
   return `<section class="at-xd"><h3 class="ao-eyb">${T("NEARBY · AS THE CROW FLIES","À PROXIMITÉ · À VOL D’OISEAU")}</h3>${L.map(([km,p])=>`<button type="button" class="at-xdb" data-place="${esc(p.id)}"><b>${esc(p.n)}</b><small>${Math.round(km)} km</small></button>`).join("")}</section>`}
+let _cmPlaces=null;
+let _cmVenues=null;
+function communityVenues(){return _cmVenues||(_cmVenues=fetch("src/community/chapels.data.json").then(r=>r.json()).then(j=>new Map(Object.entries(j.chapels||{}).filter(([,c])=>c.venueId).map(([pid,c])=>[c.venueId,pid]))).catch(()=>new Map()))}
+function communityPlaces(){return _cmPlaces||(_cmPlaces=fetch("src/community/chapels.data.json").then(r=>r.json()).then(j=>new Set(Object.keys(j.chapels||{}))).catch(()=>new Set()))}
 async function openPlace(id,state="preview"){
   S.sel=id;S.state=state;const sh=(await loadSheets())[id];if(!sh)return;
   let html=state==="detail"?sh.detail:sh.preview;
@@ -186,6 +190,8 @@ async function openPlace(id,state="preview"){
     ${(x.n||[]).map(n=>`<button type="button" class="at-xdb" data-xnov="${esc(n.id)}"><b>${esc(T(n.en,n.fr))}</b><small>${T("Prayer Book · related by dedication","Livre de prières · lié par la dédicace")}</small></button>${n.d?`<button type="button" class="at-xdb" data-xday="${esc(n.d)}"><b>${T("Feast in the Calendar","Fête au calendrier")}</b><small>${esc(new Date(n.d+"T12:00:00Z").toLocaleDateString(S.lang==="fr"?"fr-FR":"en-GB",{day:"numeric",month:"long",timeZone:"UTC"}))}</small></button>`:""}`).join("")}</section>`;
     const k=html.lastIndexOf("</section>");html=k>=0?html.slice(0,k)+door+html.slice(k):html+door}
   {const near=nearby(id);if(near){const k=html.lastIndexOf("</section>");html=k>=0?html.slice(0,k)+near+html.slice(k):html+near}}
+  /* v1.3B · Community entrance: only chapels whose identity the community backbone resolves */
+  if((await communityPlaces()).has(id)){const cm=`<section class="at-xd"><h3 class="ao-eyb">${T("CHAPEL COMMUNITY","COMMUNAUTÉ DE LA CHAPELLE")}</h3><button type="button" class="at-xdb" data-xcomm="${esc(id)}"><b>${T("Chapel community ›","Communauté de la chapelle ›")}</b><small>${T("Notices, gatherings and shared prayer","Annonces, rencontres et prière commune")}</small></button></section>`;const k=html.lastIndexOf("</section>");html=k>=0?html.slice(0,k)+cm+html.slice(k):html+cm}
   const pm=MEDIA.places.get(id);
   if(pm&&!html.includes("aoExplorePlaceMedia")&&!/aoHeritagePlaceThumb[^>]*>\s*<img/.test(html))html=html.replace(/(<section[^>]*>)/,`$1<figure class="aoExplorePlaceMedia"><img src="${esc(pm.src||pm.asset_path)}" alt="${esc(S.lang==="fr"?pm.alt_fr||"":pm.alt_en||"")}"><figcaption>${esc(pm.credit)} · ${esc(pm.license)}${pm.source_url?` · <a href="${esc(pm.source_url)}" target="_blank" rel="noopener noreferrer">${T("source","source")}</a>`:""}</figcaption></figure>`);
   showSheet(state,html);refreshMarkers();
@@ -211,6 +217,7 @@ async function openVenue(id){
     :`<div class="at-vid" data-lane="${esc(v.lane||"")}">${ID[S.lang][v.id2[i]]||""}</div>`;
   const times=v.wk||v.dp,badge=times?["pub",T("SOURCE-PUBLISHED TIMES · NOT VERIFIED BY US","HORAIRES PUBLIÉS PAR LA SOURCE · NON VÉRIFIÉS PAR NOUS")]:v.ct?["ct",T("SITE CONTACT ONLY · NO TIMES","CONTACT DU LIEU SEULEMENT · SANS HORAIRES")]:["nv",T("MASS TIMES NOT VERIFIED","HORAIRES NON VÉRIFIÉS")];
   const chip=INST.find(x=>x[0]===v.ch);
+  const cmVenue=(await communityVenues()).get(v.id.replace(/^tlm:r49:/,""))||null; /* v1.3B Community entrance */
   const ev=[];
   if(v.wk)ev.push(`<div class="at-ev"><h4>${T("Weekly programme as published","Programme hebdomadaire tel que publié")}</h4><ul>${v.wk.e.map(x=>`<li><b>${esc(x.t||"")}</b> ${esc(fr?x.fr:x.en)}${(fr?x.xfr:x.xen)?` <small>${esc(fr?x.xfr:x.xen)}</small>`:""}</li>`).join("")}</ul>
     <p>${esc(v.wk.pub||"")} · ${T("checked","consulté le")} ${esc(v.wk.on||"")} · <a href="${esc(v.wk.url)}" target="_blank" rel="noopener noreferrer">${T("source","source")} ↗</a></p></div>`);
@@ -224,6 +231,7 @@ async function openVenue(id){
    ${v.rite[i]?`<p class="at-vrite">${esc(v.rite[i])}</p>`:""}
    ${ev.join("")}
    ${!times?`<p class="at-sched"><span class="bd">${esc(v.sched[i]||T("Mass times not verified","Horaires non vérifiés"))}</span></p>`:""}
+   ${cmVenue?`<section class="at-xd"><h3 class="ao-eyb">${T("CHAPEL COMMUNITY","COMMUNAUTÉ DE LA CHAPELLE")}</h3><button type="button" class="at-xdb" data-xcomm="${esc(cmVenue)}"><b>${T("Chapel community ›","Communauté de la chapelle ›")}</b><small>${T("Notices, gatherings and shared prayer","Annonces, rencontres et prière commune")}</small></button></section>`:""}
    ${v._d!=null&&S.near?`<p class="at-vd">${esc(T("About","Environ"))} ${v._d<10?v._d.toFixed(1):Math.round(v._d)} km ${esc(S.near.manual?T("from","de")+" "+S.near.manual:T("from you (as the crow flies)","de vous (à vol d’oiseau)"))}</p>`:""}
    <p class="at-vnote">${esc(v.approx?T("Approximate pin from the source or a geocoder: not the entrance.","Repère approximatif (source ou géocodeur) : pas l’entrée."):T("Pin at the listed site.","Repère au lieu indiqué."))}</p>
    <p class="at-vnote">${disc()}</p>
@@ -301,6 +309,7 @@ root.addEventListener("click",async e=>{
   if(t.dataset.z){const v=MAP.getView();MAP.setView({zoom:v.zoom+(+t.dataset.z)});return}
   if(t.dataset.cat!==undefined){S.cat=t.dataset.cat||null;S.sel=null;sheet.hidden=true;drawPanel();refreshMarkers();placeLegend();return}
   if(t.dataset.xnov){window.AO?AO.go("novena",{open:"item:novena:"+t.dataset.xnov}):toast(t.dataset.xnov);return}
+  if(t.dataset.xcomm){window.AO?AO.go("community",{chapel:t.dataset.xcomm,lang:S.lang}):toast(t.dataset.xcomm);return}
   if(t.dataset.xday){window.AO?AO.go("massdoor",{date:t.dataset.xday}):toast(t.dataset.xday);return}
   if(t.dataset.kind!==undefined){S.kind=t.dataset.kind||null;drawPanel();refreshMarkers();return}
   if(t.dataset.inst){S.inst.has(t.dataset.inst)?S.inst.delete(t.dataset.inst):S.inst.add(t.dataset.inst);drawPanel();drawList();refreshMarkers();return}

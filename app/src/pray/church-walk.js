@@ -166,7 +166,7 @@ const W={
  openMod:['Open','Ouvrir'],stageOf:['Stage','Étape'],sundays:['Prayed on the seven Sundays before 19 March: see the Seven Sundays of St Joseph.','Priée les sept dimanches avant le 19 mars : voir les sept dimanches de saint Joseph.'],
  backChurch:['Back to the church','Retour à l’église'],
  thisMonth:['This month','Ce mois-ci'],
- places:['Places','Lieux'],placesP:['Tap a place to open it at once, or Visit to walk there.','Touchez un lieu pour l’ouvrir aussitôt, ou « Y aller » pour vous y rendre.'],enter:['Enter','Entrer'],walk:['Walk','Marcher'],
+ places:['Places','Lieux'],ptg:['Pray together','Prier ensemble'],ptgP:['With your chapel, for a common intention','Avec votre chapelle, pour une intention commune'],placesP:['Tap a place to open it at once, or Visit to walk there.','Touchez un lieu pour l’ouvrir aussitôt, ou « Y aller » pour vous y rendre.'],enter:['Enter','Entrer'],walk:['Walk','Marcher'],
  hintT:['Walk the church','Parcourez l’église'],hint:['Drag to look, walk with the pad. Each altar opens its prayers; the lectern holds the whole book; the west door leads Home.','Faites glisser pour regarder, marchez avec la manette. Chaque autel ouvre ses prières ; le lutrin porte tout le livre ; le portail ramène à l’accueil.'],
  tabulaFull:['Tabula · the whole book','Table · tout le livre'],
 };
@@ -223,6 +223,7 @@ function pgTabula(){const d=new Date((Q.date||'2026-11-12')+'T12:00:00');const m
  <div class="c" style="margin-top:18px"><div class="eyb">${t('liber')}</div><h2 class="ttl">${t('bookT')}</h2></div>
  <p class="intro">${t('bookIntro')}</p>
  <button class="month" data-a="open" data-v="${m[1]}">${ic(m[2])}<span><small>${t('thisMonth')}</small>${T(m[0])}</span><em>›</em></button>
+ <button class="month" data-a="community">${ic('prayer')}<span><small>${t('ptgP')}</small>${t('ptg')}</span><em>›</em></button>
  <div class="orn"><b>${t('tabula').toUpperCase()}</b></div>
  <ul class="toc">${BOOK.map((c,ci)=>`<li><button class="ch" data-a="ch" data-v="${ci}">${ic(c.icon)}<span><small>${t('caput').toUpperCase()} ${c.n}</small><span>${esc(T(c.t))}</span></span><em>${count(c)}</em></button>
   <ul>${c.secs.map((s,si)=>`<li><button data-a="sec" data-v="${ci}:${si}">${esc(T(s.t))}<i>${s.items.length}</i></button></li>`).join('')}</ul></li>`).join('')}</ul>
@@ -339,6 +340,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  if(a==='toChurch'){setView('church');return}
  if(a==='open'&&LOC[v]){$('#sheet').classList.remove('on');enterLoc(v);return}
  if(a==='places'){openPlaces();return}
+ if(a==='community'){if(window.AO)AO.go('community',{tab:'prayer',lang:LG});return}
  if(a==='closeSheet'){$('#sheet').classList.remove('on');return}
  if(a==='glide'){$('#sheet').classList.remove('on');glideTo(v);return}
  if(a==='enter'){enterLoc(v);return}
@@ -443,7 +445,7 @@ function poseFor(k){const H=LOC[k];return {x:H.st[0],z:H.st[1],yaw:H.st[2],el:H.
 function glideTo(k){if(!PL)return;const to=poseFor(k);const d=Math.hypot(to.x-PL.x,to.z-PL.z);
  C.glide={from:{x:PL.x,z:PL.z,yaw:PL.yaw,el:PL.el},to,t0:performance.now(),dur:Math.max(350,Math.min(1000,d*70))};$('#hint3').classList.add('off')}
 function enterLoc(k){const H=LOC[k];if(!H)return;S.from=k;save();if(H.ch===-2){goHome();return}if(H.ch===-1){openLectern();return}openGallery(k)}
-function openPlaces(){$('#sheetIn').innerHTML=`<div class="grab"></div><h3>${t('places')}</h3><p>${t('placesP')}</p>`+ORDER.map(k=>{const H=LOC[k];const c=H.ch<0?null:BOOK[H.ch];const a=H.img&&REG[H.img];
+function openPlaces(){$('#sheetIn').innerHTML=`<div class="grab"></div><h3>${t('places')}</h3><p>${t('placesP')}</p><div class="pl-row"><button class="pl-main" data-a="community"><span class="pl-art ico">${ic('prayer')}</span><span>${t('ptg')} ›<em>${t('ptgP')}</em></span></button></div>`+ORDER.map(k=>{const H=LOC[k];const c=H.ch<0?null:BOOK[H.ch];const a=H.img&&REG[H.img];
   return `<div class="pl-row"><button class="pl-main" data-a="open" data-v="${k}">${a?`<span class="pl-art"><img src="${a[0]}" alt=""></span>`:`<span class="pl-art ico">${ic(k==='lectern'?'book':H.icon)}</span>`}<span>${esc(T(H.place))}<em>${H.ch===-2?t('exitD'):c?esc(T(H.sec!=null?c.secs[H.sec].t:c.t)):t('tabulaFull')}</em></span></button><button class="pl-go" data-a="glide" data-v="${k}">${t('visitV').toUpperCase()} ›</button></div>`}).join('');$('#sheet').classList.add('on')}
 function wireChurch(){if(C.wired)return;C.wired=true;const vp=$('#vp');
  let p0=null,moved=false;

@@ -1,0 +1,58 @@
+/* Ad Orientem · v1.3B · Community. Built on learn.css (the Settings / Formation layout) and ao.css.
+   Quiet ivory on night; the day's liturgical colour (html[data-lc]) is the only accent besides gold. */
+.cm .lf-ttl .eyb{display:block}
+.cm .lf-ttl b{display:block;font:500 21px/1.1 var(--ao-corm);color:var(--ao-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ao-line);padding:0 8px}
+.cm-tabs button{min-height:48px;padding:6px 2px 8px;font:500 15px/1.15 var(--ao-serif);color:var(--ao-mu);border-bottom:2px solid transparent;text-align:center;overflow-wrap:anywhere}
+.cm-tabs button[aria-selected=true]{color:var(--ao-ink);border-bottom-color:var(--lc,var(--ao-gold))}
+.cm-badge{display:inline-flex;align-items:center;gap:6px;margin:12px 0 4px;font:600 10.5px var(--ao-cap);letter-spacing:1.2px;color:#e9d6a8;border:1px solid rgba(201,173,120,.4);border-radius:999px;padding:4px 10px;background:rgba(201,173,120,.06)}
+.cm-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ao-gold)}
+.cm h2{font:500 26px/1.1 var(--ao-corm);margin:14px 0 4px;color:var(--ao-ink)}
+.cm h3{font:500 21px/1.15 var(--ao-corm);margin:2px 0 4px;color:var(--ao-ink)}
+.cm p{font:18px/1.45 var(--ao-serif);color:var(--ao-ink);margin:6px 0}
+.cm .cm-sub{font:italic 16px/1.4 var(--ao-serif);color:var(--ao-mu);margin:2px 0 6px}
+.cm .eyb{font:600 11px var(--ao-cap);letter-spacing:1.6px;color:var(--ao-gold);text-transform:uppercase}
+.cm-hero{border:1px solid var(--lc-line,rgba(201,173,120,.35));border-radius:18px;padding:16px;margin:12px 0;background:linear-gradient(180deg,var(--lc-soft,rgba(201,173,120,.06)),rgba(255,255,255,.015))}
+.cm-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 2px;font:16px/1.35 var(--ao-serif)}
+.cm-dl dt{color:var(--ao-mu2);font:600 10.5px/1.9 var(--ao-cap);letter-spacing:1.1px;text-transform:uppercase}
+.cm-dl dd{margin:0;color:var(--ao-ink);min-width:0;overflow-wrap:anywhere}
+.cm-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.cm-btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font:500 16px var(--ao-serif);color:var(--ao-ink);background:rgba(255,255,255,.03)}
+.cm-btn.gold{background:var(--ao-gold-grad);color:var(--ao-on-gold);border-color:transparent;font-weight:600}
+.cm-btn.quiet{border-color:transparent;background:none;color:var(--ao-gold);padding:0 6px}
+.cm-btn[disabled]{opacity:.45}
+.cm-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ao-gold);font:500 16px var(--ao-serif);padding:0 2px}
+.cm-card{border:1px solid var(--ao-line2);border-radius:16px;padding:14px;margin:10px 0;background:var(--ao-card)}
+.cm-card.held{opacity:.7}
+.cm-card .cm-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cm-tag{display:inline-block;font:600 9.5px var(--ao-cap);letter-spacing:1px;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--ao-mu2);white-space:nowrap}
+.cm .cm-meta{font:15px/1.4 var(--ao-serif);color:var(--ao-mu);margin:4px 0 0}
+.cm .cm-status{font:15px/1.4 var(--ao-serif);color:#e9d6a8;margin:8px 0 0}
+.cm .cm-status.warn{color:#e6b0a0}
+.cm-seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:3px;gap:2px;margin:12px 0 2px}
+.cm-seg button{min-height:44px;text-align:center;justify-content:center;border-radius:999px;font:500 15px var(--ao-serif);color:var(--ao-mu)}
+.cm-seg button[aria-pressed=true]{background:var(--lc-soft,rgba(201,173,120,.16));color:var(--ao-ink);box-shadow:inset 0 0 0 1px var(--lc-line,rgba(201,173,120,.4))}
+.cm-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.cm-chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font:15px var(--ao-serif);color:var(--ao-mu)}
+.cm-chip[aria-pressed=true]{border-color:var(--lc-line,rgba(201,173,120,.5));color:var(--ao-ink);background:var(--lc-soft,rgba(201,173,120,.1))}
+.cm-list{list-style:none;margin:6px 0;padding:0}
+.cm-list li{border-top:1px solid var(--ao-line);padding:12px 0}
+.cm-empty{text-align:center;padding:26px 6px}
+.cm-empty p{color:var(--ao-mu)}
+.cm-day{display:flex;gap:12px;align-items:flex-start}
+.cm-dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:9px;background:var(--lc,var(--ao-gold));box-shadow:0 0 0 4px var(--lc-soft,rgba(201,173,120,.12))}
+.cm-dot[data-c=w]{background:#e9dcb8}.cm-dot[data-c=g]{background:#4f9a6b}.cm-dot[data-c=v]{background:#8a63b3}.cm-dot[data-c=r]{background:#c4483a}.cm-dot[data-c=pv]{background:#d48ea4}.cm-dot[data-c=b]{background:#8d8d96}
+.cm-when{font:600 10.5px var(--ao-cap);letter-spacing:1.3px;color:var(--lc-ink,var(--ao-gold2));text-transform:uppercase}
+.cm-preview{margin:22px 0 6px;border-top:1px solid var(--ao-line);padding-top:12px}
+/* sheet (drawer) */
+.cm-sheet{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;justify-content:flex-end}
+.cm-sheet[hidden]{display:none}
+.cm-scrim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.cm-panel{position:relative;max-height:86%;overflow-y:auto;overscroll-behavior:contain;background:var(--ao-sheet);border-top:1px solid var(--ao-line2);border-radius:22px 22px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom))}
+.cm-panel::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.22);margin:0 auto 8px}
+.cm-panel h2{margin-top:6px}
+.cm-close{position:absolute;right:10px;top:8px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ao-mu)}
+@media (prefers-reduced-motion:no-preference){html:not([data-ao-motion=reduce]) .cm-panel{animation:cmUp .32s var(--ao-ease)}}
+@keyframes cmUp{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.cm .lf-note{font:italic 15px/1.4 var(--ao-serif);color:var(--ao-mu2)}
+.cm-card.on{border-color:var(--lc-line,rgba(201,173,120,.5))}

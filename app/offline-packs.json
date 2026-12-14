@@ -1,6 +1,6 @@
 {
   "schema": "AO_OFFLINE_PACKS_V1",
-  "version": "v1.2-integrated-2",
+  "version": "v1.3B-integrated-1",
   "packs": [
     {
       "id": "core",
@@ -147,9 +147,30 @@
         "src/settings/settings-ui.js",
         "study.html",
         "src/find/live-atlas-bridge.js",
-        "src/mass/live-schola-bridge.js"
+        "src/mass/live-schola-bridge.js",
+        "community.html",
+        "src/community/backbone/VENDOR.json",
+        "src/community/backbone/celebration-context.js",
+        "src/community/backbone/directory-classifications.retained.json",
+        "src/community/backbone/directory-registry-adapter.js",
+        "src/community/backbone/editorial-review.js",
+        "src/community/backbone/event-participation.js",
+        "src/community/backbone/identity-backbone.js",
+        "src/community/backbone/noticeboard.js",
+        "src/community/backbone/personal-context.js",
+        "src/community/backbone/prayer-session.js",
+        "src/community/backbone/retained-pilot.js",
+        "src/community/backbone/retained-pilot.json",
+        "src/community/backbone/review-gateway.js",
+        "src/community/chapels.data.json",
+        "src/community/community-service.js",
+        "src/community/community-ui.js",
+        "src/community/community.css",
+        "src/community/home-chapel.css",
+        "src/community/home-chapel.js",
+        "src/find/atlas.js"
       ],
-      "bytes": 5727011
+      "bytes": 5937014
     },
     {
       "id": "mass",

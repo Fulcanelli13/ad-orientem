@@ -73,6 +73,7 @@
     glossary:     r("glossary.html", "learn", "module"),
     preferences:  r("settings.html", "settings", "module"),
     privacy:      r("privacy.html", "settings", "module"),                              // v1.2 privacy policy
+    community:    r("community.html", "home", "module", null, { keepQuery: ["tab", "chapel"] }), // v1.3B My Chapel · Notices · Gatherings · Pray together
     baptism:      r("devotions.html", "learn", "module", { rite: "bap" }),
     confirmation: r("devotions.html", "learn", "module", { rite: "cfm" }),
     communion:    r("devotions.html", "learn", "module", { rite: "com" }),
