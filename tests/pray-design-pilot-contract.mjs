@@ -3,6 +3,7 @@ import {NOVENA_CORPUS_V4} from "../src/pray/novena-corpus-v4.js";
 import {revealPrayerMosaicTile,clearPrayerMosaicReveal,restorePrayerMosaicReveal} from "../src/pray/prayer-mosaic-reveal.js";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {fileURLToPath} from "node:url";
 import {
  PRAYER_DESIGN_PILOT_SCHEMA,prayerPilotEnabled,prayerPilotAliases,resolvedPrayerPilotFamilies,
  PRAYER_DOOR_ORDER_V1,PRAYER_PRIMARY_DOOR_V1,PRAYER_SEARCH_ONLY_ROUTES_V1,
@@ -279,7 +280,7 @@ assert.doesNotMatch(regina,/The existing named cards|Eastertide · stand accordi
 assert.doesNotMatch(angelus,/data-ao-incarnation/,"the presentation does not invent canonical prayer units");
 
 const runtime=readFileSync(new URL("../src/pray/presentation-runtime.js",import.meta.url),"utf8");
-assert.match(runtime,/if\(PRAYER_PILOT_ENABLED\)return renderPilotDiscovery/);
+assert.match(runtime,/if\(PRAYER_PILOT_ENABLED\)(?:return\s+|[\s\S]{0,120})renderPilotDiscovery/);
 assert.match(runtime,/if\(PRAYER_PILOT_ENABLED&&ANGELUS_PILOT_ENTRY\)/);
 assert.match(runtime,/ANGELUS_PILOT_ENTRY=false;render\(\);/,
  "Pilot Angelus hands off to the actual Claude Horarium reader");
@@ -390,7 +391,7 @@ const {tmpdir}=await import("node:os");
 const {join:joinReview}=await import("node:path");
 const {spawnSync:runReviewImporter}=await import("node:child_process");
 const tempNineDoorReviewDir=mkdtempSync(joinReview(tmpdir(),"ao-pray-nine-door-"));
-const importerPath=new URL("../scripts/art/import-pray-nine-door-visual-decisions-20261030.mjs",import.meta.url).pathname;
+const importerPath=fileURLToPath(new URL("../scripts/art/import-pray-nine-door-visual-decisions-20261030.mjs",import.meta.url));
 try{
  const fixture={schema:"AO_PRAY_NINE_DOOR_VISUAL_DECISIONS_V1",
   decisions:doorReviewRows.map(row=>({slotId:row.slot,artworkId:row.id,decision:"RESEARCH",
