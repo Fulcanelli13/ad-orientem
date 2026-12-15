@@ -45,6 +45,7 @@ const PART={"Mass of the Catechumens":["Mass of the Catechumens","Messe des cat�
   "Preparatory Rites":["Preparatory rites","Rites préparatoires"],"Canon":["The Canon","Le Canon"],"Communion Rite":["Communion rite","Rite de la communion"],"Conclusion":["Conclusion","Conclusion"],
   "Asperges":["Before the principal Sunday Mass","Avant la grand-messe du dimanche"],"After Low Mass":["After Low Mass","Après la messe basse"],"Absolution":["Absolution at the catafalque","Absoute au catafalque"],"After Mass":["After Mass","Après la messe"]};
 const partL=p=>PART[p]?T(...PART[p]):p;
+function properChantTitle(path){return path==="Tempora/Pasc0-0"?["Alleluia · Sequence","Alléluia · Séquence"]:path==="Tempora/Pasc1-0"||/^Sancti\/12-25m[123]$/.test(path||"")?["Alleluia","Alléluia"]:null}
 const SLOT_L={INTROIT:["Introit","Introït"],COLLECT_SET:["Collect","Collecte"],EPISTLE_OR_LESSON:["Epistle","Épître"],GRADUAL:["Gradual","Graduel"],ALLELUIA_TRACT_SEQUENCE:["Alleluia · Tract · Sequence","Alléluia · Trait · Séquence"],
   GOSPEL:["Gospel","Évangile"],OFFERTORY:["Offertory","Offertoire"],SECRET_SET:["Secret","Secrète"],PREFACE:["Preface","Préface"],COMMUNION:["Communion","Communion"],POSTCOMMUNION_SET:["Postcommunion","Postcommunion"]};
 
@@ -225,6 +226,7 @@ function buildSeq(){
       if(sermonIdx>=0){const k=CARDS.findIndex(c=>c.items.includes(sermonIdx-1));if(k>=0&&!CARDS[k].items.includes(sermonIdx))CARDS[k].items.push(sermonIdx)}}
     // Remove empty slices (e.g. second half of an omitted Last Gospel), without mutating Missal blocks.
     CARDS=CARDS.map(c=>({...c,items:c.items.filter(i=>liveBlockForCard(c,out[i])?.units.length)})).filter(c=>c.items.length);
+    const chantTitle=properChantTitle(P?.sourcePath);if(chantTitle){for(const c of CARDS)if(c.items.some(i=>out[i].b.slot==="ALLELUIA_TRACT_SEQUENCE"))c.title=(c.items.some(i=>out[i].b.slot==="GRADUAL")?T("Gradual · ","Graduel · "):"")+T(...chantTitle)}
     if(P?.isRequiem){for(const c of CARDS){if(c.items.some(i=>out[i].b.id==="AO.SM.B001"))c.title=T("At the Foot of the Altar","Au pied de l’autel");}const k=at.get("AO.SM.B090");const c=CARDS.find(c=>c.items.includes(k));if(c&&/Ite/.test(c.title))c.title=c.title.replace(/Ite,? missa est/,"Requiescant in pace")}
   }else{
     CARDS=[];let cur=null;
@@ -368,7 +370,7 @@ function blockHTML(x,pm,gm,{head=true}={}){
   let h="";
   const bp=pm.get(x.b.id);if(bp&&S.mode==="missal")h+=bp.map(p=>postureChip(p,{inline:true})).join("");
   const title=P?.isRequiem&&x.b.id==="AO.SM.B090"?O.requiem.dismissal["AO.SM.C0259"].lat.replace(/^℣\.\s*/,"").replace(/\.$/,""):x.b.title;
-  if(head&&!x.b.extra)h+=`<h3 class="mr-bh">${x.b.slot?esc(x.b.slot==="ALLELUIA_TRACT_SEQUENCE"&&/^Sancti\/12-25m[123]$/.test(P?.sourcePath||"")?T("Alleluia","Alléluia"):title===x.b.slot?T(...SLOT_L[x.b.slot]):title):`<span lang="la">${esc(title)}</span>`}</h3>`;
+  if(head&&!x.b.extra)h+=`<h3 class="mr-bh">${x.b.slot?esc(x.b.slot==="ALLELUIA_TRACT_SEQUENCE"&&properChantTitle(P?.sourcePath)?T(...properChantTitle(P.sourcePath)):title===x.b.slot?T(...SLOT_L[x.b.slot]):title):`<span lang="la">${esc(title)}</span>`}</h3>`;
   else if(head&&x.b.extra&&S.mode==="missal")h+=`<h3 class="mr-bh">${x.b.latinTitle?`<span lang="la">${esc(x.b.titleT)}</span>`:esc(x.b.titleT)}</h3>`;
   if(x.b.extra==="abs")h+=`<p class="mr-note">${T("Latin only: the repository gives no approved translation of the Absolution texts.","Latin seul : le dépôt ne donne aucune traduction approuvée des textes de l’absoute.")}</p>`;
   h+=chantChip(x.b.id)+properChip(x.b.slot);

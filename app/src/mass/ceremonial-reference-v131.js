@@ -43,7 +43,7 @@ export function referenceBells(cues,{form="LOW",solemn=false,incense=false,requi
   return cues.includes("AO.SM.C0053")?[{id:"HT-GLORIA-BELLS",cue:"AO.SM.C0053",label:i?"Cloches et clochettes au début du Gloria":"Church and altar bells at the Gloria",icon:null,instrument:"CHURCH_AND_ALTAR_BELLS",authority:"TRIDUUM_GLORIA_RUBRIC",expected:true,observed:false}]:[];
  }
  // Requiem local-practice profile and other distinct rites still require review.
- if(requiem||/Quad6-[456]|Pasc0|Pasc6-6/.test(sourcePath))return [];
+ if(requiem||/Quad6-[456]|Pasc6-6/.test(sourcePath))return [];
  const f=form==="LOW"?"LOW":solemn?"SOLEMN":"CANTATA";
  const authority=f==="CANTATA"?"SUPPORTED_TRANSIENT_PROJECTION":"CERTIFIED_MC_GRAPH";
  const b=CEREMONIAL_REFERENCE.bells.filter(b=>cues.includes(b.cue)&&(f==="CANTATA"||b.forms[f]==="CERTIFIED")).map(b=>({id:b.id,cue:b.cue,label:bellLabels[b.id][i],icon,instrument:"ALTAR_BELL",authority,expected:true,observed:false}));
