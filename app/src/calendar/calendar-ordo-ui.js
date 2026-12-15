@@ -966,8 +966,8 @@ const A={
  pickMv(v,el){prof().sel[el.dataset.k]=v;const y=$('#shb').scrollTop;render();$('#shb').scrollTop=y},
  module(v){const d=S.door[v==='before'?'before':'after'];if(window.AO&&AO.embedded)AO.go(v==='before'?'prepare':'thanksgiving',{depth:d==='full'?'full':'brief',lang:L});else toast(v)},
  bf(v,el){S.door[el.dataset.k==='before'?'before':'after']=v;keepScroll('#doorScroll',render)},
- begin(){if(!formularyReady(S.doorDate,S.door.which))return;const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:S.door.follow==='simple'?'simple':S.door.follow==='pace'?'missal':'live',date:S.doorDate||S.date,fi:S.door.which,lang:S.door.trans,ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0,asp:S.door.asp===false?0:1,ashes:S.doorDate==='2027-02-10'&&S.door.afterAshes===true&&!S.door.ashesRite?1:0,ashesRite:S.doorDate==='2027-02-10'&&S.door.ashesRite===true?1:0,palms:S.doorDate==='2027-03-21'&&S.door.afterPalms===true&&!S.door.palmsRite?1:0,palmsRite:S.doorDate==='2027-03-21'&&S.door.palmsRite===true?1:0,passionMinisters:S.doorDate==='2027-03-21'&&S.door.form!=='low'&&S.door.passionMinisters===true?1:0,shortPalm:S.doorDate==='2027-03-21'&&S.door.form==='low'&&!S.door.afterPalms&&!S.door.palmsRite&&S.door.shortPalm===true?1:0,th:S.door.after==='full'?'full':'brief'})},
- missal(){if(!formularyReady(S.doorDate,S.door.which))return;const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:'missal',date:S.doorDate||S.date,fi:S.door.which,lang:S.door.trans,asp:S.door.asp===false?0:1,ashes:S.doorDate==='2027-02-10'&&S.door.afterAshes===true&&!S.door.ashesRite?1:0,ashesRite:S.doorDate==='2027-02-10'&&S.door.ashesRite===true?1:0,palms:S.doorDate==='2027-03-21'&&S.door.afterPalms===true&&!S.door.palmsRite?1:0,palmsRite:S.doorDate==='2027-03-21'&&S.door.palmsRite===true?1:0,passionMinisters:S.doorDate==='2027-03-21'&&S.door.form!=='low'&&S.door.passionMinisters===true?1:0,shortPalm:S.doorDate==='2027-03-21'&&S.door.form==='low'&&!S.door.afterPalms&&!S.door.palmsRite&&S.door.shortPalm===true?1:0,ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0})},
+ begin(){if(!formularyReady(S.doorDate,S.door.which))return;const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:S.door.follow==='simple'?'simple':S.door.follow==='pace'?'missal':'live',date:S.doorDate||S.date,fi:S.door.which,lang:S.door.trans,returnDoor:S.fromCal?'calendar':'home',ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0,asp:S.door.asp===false?0:1,ashes:S.doorDate==='2027-02-10'&&S.door.afterAshes===true&&!S.door.ashesRite?1:0,ashesRite:S.doorDate==='2027-02-10'&&S.door.ashesRite===true?1:0,palms:S.doorDate==='2027-03-21'&&S.door.afterPalms===true&&!S.door.palmsRite?1:0,palmsRite:S.doorDate==='2027-03-21'&&S.door.palmsRite===true?1:0,passionMinisters:S.doorDate==='2027-03-21'&&S.door.form!=='low'&&S.door.passionMinisters===true?1:0,shortPalm:S.doorDate==='2027-03-21'&&S.door.form==='low'&&!S.door.afterPalms&&!S.door.palmsRite&&S.door.shortPalm===true?1:0,th:S.door.after==='full'?'full':'brief'})},
+ missal(){if(!formularyReady(S.doorDate,S.door.which))return;const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:'missal',date:S.doorDate||S.date,fi:S.door.which,lang:S.door.trans,returnDoor:S.fromCal?'calendar':'home',asp:S.door.asp===false?0:1,ashes:S.doorDate==='2027-02-10'&&S.door.afterAshes===true&&!S.door.ashesRite?1:0,ashesRite:S.doorDate==='2027-02-10'&&S.door.ashesRite===true?1:0,palms:S.doorDate==='2027-03-21'&&S.door.afterPalms===true&&!S.door.palmsRite?1:0,palmsRite:S.doorDate==='2027-03-21'&&S.door.palmsRite===true?1:0,passionMinisters:S.doorDate==='2027-03-21'&&S.door.form!=='low'&&S.door.passionMinisters===true?1:0,shortPalm:S.doorDate==='2027-03-21'&&S.door.form==='low'&&!S.door.afterPalms&&!S.door.palmsRite&&S.door.shortPalm===true?1:0,ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0})},
  toast(v){toast({votive:L==='fr'?'Choisir une messe votive…':'Choose a votive Mass…',newprof:L==='fr'?'Nouveau programme de schola':'New schola programme'}[v]||v)},
  ctab(v){S.ctab=v;if(v==='year')S.lyPeriod=null;render();$('#calScroll').scrollTop=0},
  selDay(v){if(!D.compact[v])return;S.sel=v;S.cmonth=v.slice(0,7);keepScroll('#calScroll',render)},
@@ -990,7 +990,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.in;if(k)prof()[k]
 $('#homeScroll').addEventListener('scroll',e=>{$('#hfade').classList.toggle('on',e.target.scrollTop>60)},{passive:true});
 // shell commands
 if(window.AO)AO.on(m=>{
- if(m.type==='settings'){if(m.lang&&m.lang!==L){L=m.lang;S.lang=m.lang;S.door.trans=m.lang}if(m.date&&D.compact[m.date]){S.date=m.date;S.doorDate=m.date;S.door.which=0;S.door.afterAshes=false;S.door.ashesRite=false;S.door.afterPalms=false;S.door.palmsRite=false;S.door.passionMinisters=false;S.door.shortPalm=false;S.sel=m.date;S.cmonth=m.date.slice(0,7);S.slide=0}if(m.hour)S.hour=m.hour;render()}
+ if(m.type==='settings'){if(m.lang&&m.lang!==L){L=m.lang;S.lang=m.lang;S.door.trans=m.lang}if(m.date&&D.compact[m.date]&&m.date!==S.date){S.date=m.date;S.doorDate=m.date;S.door.which=0;S.door.afterAshes=false;S.door.ashesRite=false;S.door.afterPalms=false;S.door.palmsRite=false;S.door.passionMinisters=false;S.door.shortPalm=false;S.sel=m.date;S.cmonth=m.date.slice(0,7);S.slide=0}if(m.hour)S.hour=m.hour;render()}
  if(m.type==='cmd'){S.sheetOpen=false;S.pop=false;
   if(m.cmd==='home'){S.screen='home'}else if(m.cmd==='door'){S.screen='door';S.doorDate=S.date;S.door.which=0;S.door.afterAshes=false;S.door.ashesRite=false;S.door.afterPalms=false;S.door.palmsRite=false;S.door.passionMinisters=false;S.door.shortPalm=false}else if(m.cmd==='schola'){S.screen='door';S.doorDate=S.date;S.door.which=0;S.door.afterAshes=false;S.door.ashesRite=false;S.door.afterPalms=false;S.door.palmsRite=false;S.door.passionMinisters=false;S.door.shortPalm=false;S.sheetOpen=true;S.sheetKind='schola'}
   else if(m.cmd==='cal'){S.screen='cal';S.ctab=m.v||'day';S.sel=S.date;S.cmonth=S.date.slice(0,7)}else if(m.cmd==='slide'){S.screen='home';S.slide=+m.v}
@@ -1000,6 +1000,21 @@ if(window.AO)AO.on(m=>{
 if(window.AO&&AO.params.date&&D.compact[AO.params.date]){S.date=S.doorDate=S.sel=AO.params.date}
 if(window.AO&&AO.params.lang)L=S.lang=AO.params.lang;
 render();
-if(window.AO&&AO.params.door){const dd=AO.params.date;A.openDoor(/^\d{4}-\d{2}-\d{2}$/.test(dd||'')?dd:undefined)}
+if(window.AO&&AO.params.door){
+ const q=AO.params,dd=q.date;A.openDoor(/^\d{4}-\d{2}-\d{2}$/.test(dd||'')?dd:undefined);
+ if(q.returnDoor==='calendar'||q.returnDoor==='home'){
+  S.fromCal=q.returnDoor==='calendar';S.sel=S.doorDate;S.cmonth=S.doorDate.slice(0,7);S.ctab='day';
+  if(['low','cantata','solemn'].includes(q.form))S.door.form=q.form;
+  if(['simple','live','missal'].includes(q.mode))S.door.follow=q.mode==='missal'?'pace':q.mode;
+  if(['en','fr'].includes(q.lang))S.door.trans=q.lang;
+  if(formularyReady(S.doorDate,+q.fi))S.door.which=+q.fi;
+  S.door.asp=q.asp!=='0';S.door.incense=q.incense==='1';
+  S.door.ashesRite=S.doorDate==='2027-02-10'&&q.ashesRite==='1';S.door.afterAshes=S.doorDate==='2027-02-10'&&q.ashes==='1'&&!S.door.ashesRite;
+  S.door.palmsRite=S.doorDate==='2027-03-21'&&q.palmsRite==='1';S.door.afterPalms=S.doorDate==='2027-03-21'&&q.palms==='1'&&!S.door.palmsRite;
+  S.door.passionMinisters=S.doorDate==='2027-03-21'&&S.door.form!=='low'&&q.passionMinisters==='1';
+  S.door.shortPalm=S.doorDate==='2027-03-21'&&S.door.form==='low'&&!S.door.palmsRite&&!S.door.afterPalms&&q.shortPalm==='1';
+  render();
+ }
+}
 if(window.AO)AO.ready({module:'home'});
 
