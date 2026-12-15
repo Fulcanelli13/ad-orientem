@@ -1,0 +1,481 @@
+{
+  "schema": "ao-v131-seasonal-source-intake-v1",
+  "status": "SOURCE_RESOLVED_REVIEW_NOT_RUNTIME",
+  "date": "2027-02-28",
+  "sourcePath": "Tempora/Quad3-0",
+  "sharedSourceEvidence": [
+    "reviews/v1.3.1/seasonal/2027-02-21-lent2-source.json"
+  ],
+  "sourceFiles": [
+    {
+      "url": "https://raw.githubusercontent.com/mmolenda/missalemeum/f43359b7a79a5a299158651eedf75cdaf0e43c94/backend/resources/divinum-officium-local/web/www/missa/Latin/Tempora/Quad3-0.txt",
+      "available": true,
+      "raw": "[Rule]\n@Tempora/Quad3-0\n\n[Introitus]\n@Tempora/Quad3-0:Introitus\n\n[Oratio]\n@Tempora/Quad3-0:Oratio\n\n[Lectio]\n@Tempora/Quad3-0:Lectio\n\n[Graduale]\n@Tempora/Quad3-0:Graduale\n\n[Evangelium]\n@Tempora/Quad3-0:Evangelium\n\n[Offertorium]\n@Tempora/Pent09-0\n\n[Secreta]\n@Tempora/Epi3-0\n\n[Communio]\n@Tempora/Quad3-0:Communio\n\n[Postcommunio]\n@Tempora/Quad3-0:Postcommunio\n\n"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/126a07f91ede04664108abb6fb20ace3f4de14b9/web/www/missa/Latin/Tempora/Quad3-0.txt",
+      "available": true,
+      "raw": "[Officium]\nDominica III in Quadragesima\n\n[Rank]\n;;I classis Semiduplex;;6.9\n\n[Rule]\nno Gloria\nCredo\nPrefatio=Quad\nSuffragium=Sanctorum;Vivis;;\n\n[Introitus]\n!Ps 24:15-16.\nv. Oculi mei semper ad Dóminum, quia ipse evéllet de láqueo pedes meos: réspice in me, et miserére mei, quóniam únicus et pauper sum ego.\n!Ps 24:1-2\nAd te, Dómine, levávi ánimam meam: Deus meus, in te confído, non erubéscam,\n&Gloria\nv. Oculi mei semper ad Dóminum, quia ipse evéllet de láqueo pedes meos: réspice in me, et miserére mei, quóniam únicus et pauper sum ego.\n\n[Oratio]\nQuǽsumus, omnípotens Deus, vota humílium réspice: atque, ad defensiónem nostram, déxteram tuæ majestátis exténde.\n$Per Dominum\n\n[Lectio]\nLéctio Epístolæ beáti Pauli Apóstoli ad Ephésios.\n!Ephes 5:1-9\nFratres: Estóte imitatóres Dei, sicut fílii caríssimi: et ambuláte in dilectióne, sicut et Christus diléxit nos, et trádidit semetípsum pro nobis oblatiónem, et hóstiam Deo in odórem suavitátis. Fornicátio autem et omnis immundítia aut avarítia nec nominétur in vobis, sicut decet sanctos: aut turpitúdo aut stultilóquium aut scurrílitas, quæ ad rem non pértinet: sed magis gratiárum áctio. Hoc enim scitóte intelligéntes, quod omnis fornicátor aut immúndus aut ávarus, quod est idolórum sérvitus, non habet hereditátem in regno Christi et Dei. Nemo vos sedúcat inánibus verbis: propter hæc enim venit ira Dei in fílios diffidéntiæ. Nolíte ergo éffici partícipes eórum. Erátis enim aliquándo ténebræ: nunc autem lux in Dómino. Ut fílii lucis ambuláte: fructus enim lucis est in omni bonitáte et justítia et veritáte.\n\n[Graduale]\n!Ps 9:20; 9:4\nExsúrge, Dómine, non præváleat homo: judicéntur gentes in conspéctu tuo.\nV. In converténdo inimícum meum retrórsum, infirmabúntur, et períbunt a facie tua.\n_\n!Tractus\n!Ps 122:1-3\nAd te levávi óculos meos, qui hábitas in cœlis.\nV. Ecce, sicut óculi servórum in mánibus dominórum suórum.\nV. Et sicut óculi ancíllæ in mánibus dóminæ suæ: ita óculi nostri ad Dóminum, Deum nostrum, donec misereátur nostri,\nV. Miserére nobis, Dómine, miserére nobis.\n\n[Evangelium]\nSequéntia ++ sancti Evangélii secúndum Lucam.\n!Luc 11:14-28\nIn illo témpore: Erat Jesus ejíciens dæmónium, et illud erat mutum. Et cum ejecísset dæmónium, locútus est mutus, et admirátæ sunt turbæ. Quidam autem ex eis dixérunt: In Beélzebub, príncipe dæmoniórum, éjicit dæmónia. Et álii tentántes, signum de cœlo quærébant ab eo. Ipse autem ut vidit cogitatiónes eórum, dixit eis: Omne regnum in seípsum divísum desolábitur, et domus supra domum cadet. Si autem et sátanas in seípsum divísus est, quómodo stabit regnum ejus? quia dícitis, in Beélzebub me ejícere dæmónia. Si autem ego in Beélzebub ejício dæmónia: fílii vestri in quo ejíciunt? Ideo ipsi júdices vestri erunt. Porro si in dígito Dei ejício dæmónia: profécto pervénit in vos regnum Dei. Cum fortis armátus custódit átrium suum, in pace sunt ea, quæ póssidet. Si autem fórtior eo supervéniens vícerit eum, univérsa arma ejus áuferet, in quibus confidébat, et spólia ejus distríbuet. Qui non est mecum, contra me est: et qui non cólligit mecum, dispérgit. Cum immúndus spíritus exíerit de hómine, ámbulat per loca inaquósa, quærens réquiem: et non invéniens, dicit: Revértar in domum meam, unde exívi. Et cum vénerit, invénit eam scopis mundátam, et ornátam. Tunc vadit, et assúmit septem álios spíritus secum nequióres se, et ingréssi hábitant ibi. Et fiunt novíssima hóminis illíus pejóra prióribus. Factum est autem, cum hæc díceret: extóllens vocem quædam múlier de turba, dixit illi: Beátus venter, qui te portávit, et úbera, quæ suxísti. At ille dixit: Quinímmo beáti, qui áudiunt verbum Dei, et custódiunt illud.\n\n[Offertorium]\n@Tempora/Pent09-0\n\n[Secreta]\n@Tempora/Epi3-0:Secreta\n\n[Communio]\n!Ps 83:4-5\nPasser invénit sibi domum, et turtur nidum, ubi repónat pullos suos: altária tua, Dómine virtútum, Rex meus, et Deus meus: beáti, qui hábitant in domo tua, in sǽculum sǽculi laudábunt te.\n\n[Postcommunio]\nA cunctis nos, quǽsumus, Dómine, reátibus et perículis propitiátus absólve: quos tanti mystérii tríbuis esse partícipes.\n$Per Dominum\n"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/126a07f91ede04664108abb6fb20ace3f4de14b9/web/www/missa/Latin/Tempora/Pent09-0.txt",
+      "available": true,
+      "raw": "[Officium]\nDominica IX Post Pentecosten\n\n[Rank]\n;;Semiduplex;;5\n\n[Rule]\nGloria\nCredo\nPrefatio=Trinitate\nSuffr=Sanctorum;Maria3,Ecclesiæ,Papa;;\n\n[Introitus]\n!Ps 53:6-7\nv. Ecce, Deus adjuvat me, et Dóminus suscéptor est ánimæ meæ: avérte mala inimícis meis, et in veritáte tua dispérde illos, protéctor meus, Dómine.\n!Ps 53:3\nDeus, in nómine tuo salvum me fac: et in virtúte tua libera me.\n&Gloria\nv. Ecce, Deus adjuvat me, et Dóminus suscéptor est ánimæ meæ: avérte mala inimícis meis, et in veritáte tua dispérde illos, protéctor meus, Dómine.\n\n[Oratio]\nPáteant aures misericórdiæ tuæ, Dómine, précibus supplicántium: et, ut peténtibus desideráta concédas; fac eos quæ tibi sunt plácita, postuláre.\n$Per Dominum\n\n[Lectio]\nLéctio Epístolæ beáti Pauli Apóstoli ad Corinthios\n!1 Cor 10:6-13\nFratres: Non simus concupiscéntes malórum, sicut et illi concupiérunt. Neque idolólatræ efficiámini, sicut quidam ex ipsis: quemádmodum scriptum est: Sedit pópulus manducáre et bíbere, et surrexérunt lúdere. Neque fornicémur, sicut quidam ex ipsis fornicáti sunt, et cecidérunt una die vigínti tria mília. Neque tentémus Christum, sicut quidam eórum tentavérunt, et a serpéntibus periérunt. Neque murmuravéritis, sicut quidam eórum murmuravérunt, et periérunt ab exterminatóre. Hæc autem ómnia in figúra contingébant illis: scripta sunt autem ad correptiónem nostram, in quos fines sæculórum devenérunt. Itaque qui se exístimat stare, vídeat ne cadat. Tentátio vos non apprehéndat, nisi humána: fidélis autem Deus est, qui non patiétur vos tentári supra id, quod potéstis, sed fáciet étiam cum tentatióne provéntum, ut póssitis sustinére.\n\n[Graduale]\n!Ps 8:2\nDómine, Dóminus noster, quam admirábile est nomen tuum in universa terra!\nV. Quóniam eleváta est magnificéntia tua super cœlos. \nAllelúja, allelúja.\n!Ps 58:2\nEripe me de inimícis meis, Deus meus: et ab insurgéntibus in me líbera me. Allelúja.\n\n[Evangelium]\nSequéntia ++ sancti Evangélii secúndum Lucam\n!Luc 19:41-47\nIn illo témpore: Cum appropinquáret Jesus Jerúsalem, videns civitátem, flevit super illam, dicens: Quia si cognovísses et tu, et quidem in hac die tua, quæ ad pacem tibi, nunc autem abscóndita sunt ab óculis tuis. Quia vénient dies in te: et circúmdabunt te inimíci tui vallo, et circúmdabunt te: et coangustábunt te úndique: et ad terram prostérnent te, et fílios tuos, qui in te sunt, et non relínquent in te lápidem super lápidem: eo quod non cognóveris tempus visitatiónis tuæ. Et ingréssus in templum, cœpit ejícere vendéntes in illo et eméntes, dicens illis: Scriptum est: Quia domus mea domus oratiónis est. Vos autem fecístis illam speluncam latrónum. Et erat docens cotídie in templo.\n\n[Offertorium]\n!Ps 18:9, 10, 11, 12\nJustítiæ Dómini rectæ, lætificántes corda, et judícia ejus dulcióra super mel et favum: nam et servus tuus custódit ea.\n\n[Secreta]\nConcéde nobis, quǽsumus, Dómine, hæc digne frequentáre mystéria: quia, quóties hujus hóstiæ commemorátio celebrátur, opus nostræ redemptiónis exercétur.\n$Per Dominum\n\n[Communio]\n!Joann 6:57\nQui mandúcat meam carnem et bibit meum sánguinem, in me manet et ego in eo, dicit Dóminus.\n\n[Postcommunio]\nTui nobis, quǽsumus, Dómine, commúnio sacraménti, et purificatiónem cónferat, et tríbuat unitátem.\n$Per Dominum\n"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/126a07f91ede04664108abb6fb20ace3f4de14b9/web/www/missa/Latin/Tempora/Epi3-0.txt",
+      "available": true,
+      "raw": "[Officium]\nDominica III Post Epiphaniam\n\n[Rank]\n;;Semiduplex;;5\n\n[Rule]\nGloria\nCredo\nPrefatio=Trinitate\n\n[Introitus]\n!Ps 96:7-8\nv. Adoráte Deum, omnes Angeli ejus: audívit, et lætáta est Sion: et exsultavérunt fíliæ Judæ.\n!Ps 96:1\nDóminus regnávit, exsúltet terra: læténtur ínsulæ multæ.\n&Gloria\nv. Adoráte Deum, omnes Angeli ejus: audívit, et lætáta est Sion: et exsultavérunt fíliæ Judæ.\n\n[Oratio]\nOmnípotens sempitérne Deus, infirmitatem nostram propítius réspice: atque, ad protegéndum nos, déxteram tuæ majestátis exténde.\n$Per Dominum\n\n[Lectio]\nLéctio Epístolæ beáti Pauli Apóstoli ad Romános.\n!Rom 12:16-21\nFratres: Nolíte esse prudéntes apud vosmetípsos: nulli malum pro malo reddéntes: providéntes bona non tantum coram Deo, sed étiam coram ómnibus homínibus. Si fíeri potest, quod ex vobis est, cum ómnibus homínibus pacem habéntes: Non vosmetípsos defendéntes, caríssimi, sed date locum iræ. Scriptum est enim: Mihi vindícta: ego retríbuam, dicit Dóminus. Sed si esuríerit inimícus tuus, ciba illum: si sitit, potum da illi: hoc enim fáciens, carbónes ignis cóngeres super caput ejus. Noli vinci a malo, sed vince in bono malum.\n\n[Graduale]\n!Ps 101:16-17\nTimébunt gentes nomen tuum, Dómine, et omnes reges terræ glóriam tuam.\nV. Quóniam ædificávit Dóminus Sion, et vidébitur in majestáte sua. Allelúja, allelúja.\n!Ps 96:1\nDóminus regnávit, exsúltet terra: læténtur ínsulæ multæ. Allelúja.\n\n[Evangelium]\nSequéntia ++ sancti Evangélii secúndum Matthǽum.\n!Matt 8:1-13\nIn illo témpore: Cum descendísset Jesus de monte, secútæ sunt eum turbæ multæ: et ecce, leprósus véniens adorábat eum, dicens: Dómine, si vis, potes me mundáre. Et exténdens Jesus manum, tétigit eum, dicens: Volo. Mundáre. Et conféstim mundáta est lepra ejus. Et ait illi Jesus: Vide, némini díxeris: sed vade, osténde te sacerdóti, et offer munus, quod præcépit Móyses, in testimónium illis. Cum autem introísset Caphárnaum, accéssit ad eum centúrio, rogans eum et dicens: Dómine, puer meus jacet in domo paralýticus, et male torquetur. Et ait illi Jesus: Ego véniam, et curábo eum. Et respóndens centúrio, ait: Dómine, non sum dignus, ut intres sub tectum meum: sed tantum dic verbo, et sanábitur puer meus. Nam et ego homo sum sub potestáte constitútus, habens sub me mílites, et dico huic: Vade, et vadit; et alii: Veni, et venit; et servo meo: Fac hoc, et facit. Audiens autem Jesus, mirátus est, et sequéntibus se dixit: Amen, dico vobis, non inveni tantam fidem in Israël. Dico autem vobis, quod multi ab Oriénte et Occidénte vénient, et recúmbent cum Abraham et Isaac et Jacob in regno cœlórum: fílii autem regni ejiciéntur in ténebras exterióres: ibi erit fletus et stridor déntium. Et dixit Jesus centurióni: Vade et, sicut credidísti, fiat tibi. Et sanátus est puer in illa hora.\n\n[Offertorium]\n!Ps 117:16; 117:17\nDéxtera Dómini fecit virtutem, déxtera Dómini exaltávit me: non móriar, sed vivam, et narrábo ópera Dómini.\n\n[Secreta]\nHæc hóstia, Dómine, quǽsumus, emúndet nostra delícta: et, ad sacrifícium celebrándum, subditórum tibi córpora mentésque sanctíficet.\n$Per Dominum\n\n[Communio]\n!Luc 4:22\nMirabántur omnes de his, quæ procedébant de ore Dei.\n\n[Postcommunio]\nQuos tantis, Dómine, largíris uti mystériis: quǽsumus; ut efféctibus nos eórum veráciter aptáre dignéris.\n$Per Dominum\n"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mmolenda/missalemeum/f43359b7a79a5a299158651eedf75cdaf0e43c94/backend/resources/divinum-officium-local/web/www/missa/English/Tempora/Quad3-0.txt",
+      "available": true,
+      "raw": ""
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/126a07f91ede04664108abb6fb20ace3f4de14b9/web/www/missa/English/Tempora/Quad3-0.txt",
+      "available": true,
+      "raw": "[Officium]\nDominica III in Quadragesima\n\n[Introitus]\n!Ps 24:15-16\nv. My eyes are ever toward the Lord, for He will free my feet from the snare. Look toward me, and have pity on me, for I am alone and afflicted.\n!Ps 24:1-2\nTo You I lift up my soul, O Lord. In You, O my God, I trust; let me not be put to shame.\n&Gloria\nv. My eyes are ever toward the Lord, for He will free my feet from the snare. Look toward me, and have pity on me, for I am alone and afflicted.\n\n[Oratio]\nWe beseech You, almighty God, hear the prayers of the humble and stretch forth the right hand of Your majesty to protect us.\n$Per Dominum\n\n[Lectio]\nLesson from the letter of St. Paul to the Ephesians\n!Eph 5:1-9\nBrethren: Be imitators of God, as very dear children and walk in love, as Christ also loved us and delivered Himself up for us an offering and a sacrifice to God to ascend in fragrant odor. But immorality and every uncleanness or covetousness, let it not even be named among you, as becomes saints; or obscenity or foolish talk or scurrility, which are out of place; but rather thanksgiving. For know this and understand, that no fornicator, or unclean person, or covetous one - for that is idolatry - has any inheritance in the kingdom of Christ and God. Let no one lead you astray with empty words; for because of these things the wrath of God comes upon the children of disobedience. Do not, then, become partakers with them. For you were once darkness, but now you are light in the Lord. Walk, then, as children of light, for the fruit of the light is in all goodness and justice and truth.\n\n[Graduale]\n!Ps 9:20, 4\nRise, O Lord, let not man prevail; let the nations be judged in Your presence.\nV. Because my enemies are turned back, overthrown and destroyed before You.\n_\n!Tractus\n!Ps 122:1-3\nTo You I lift up my eyes, Who are enthroned in heaven.\nV. Behold, as the eyes of servants are on the hands of their masters.\nV. As the eyes of a maid are on the hands of her mistress, so are our eyes on the Lord our God, till He have pity on us.\nV. Have pity on us, O Lord, have pity on us.\n\n[Evangelium]\nContinuation of the Holy Gospel according to Luke\n!Luke 11:14-28\nAt that time, Jesus was casting out a devil, and the same was dumb; and when He had cast out the devil, the dumb man spoke. And the crowds marveled. But some of them said, By Beelzebub, the prince of devils, He casts out devils. And others, to test Him, demanded from Him a sign from heaven. But He, seeing their thoughts, said to them: Every kingdom divided against itself is brought to desolation, and house will fall upon house. If, then, Satan also is divided against himself, how shall his kingdom stand? because you say that I cast out devils by Beelzebub. Now, if I cast out devils by Beelzebub, by whom do your children cast them out? Therefore they shall be your judges. But if I cast out devils by the finger of God, then the kingdom of God has come upon you. When the strong man, fully armed, guards his courtyard, his property is undisturbed. But if a stronger than he attacks and overcomes him, he will take away all his weapons that he relied upon, and will divide his spoils. He who is not with Me is against Me; and he who does not gather with Me scatters. When the unclean spirit has gone out of a man, he roams through waterless places in search of rest; and finding none, he says, ‘I will return to my house which I left.’ And when he has come to it, he finds the place swept. Then he goes and takes seven other spirits more evil than himself, and they enter in and dwell there; and the last state of that man becomes worse that the first. Now it came to pass as He was saying these things, that a certain woman from the crowd lifted up her voice and said to Him, Blessed is the womb that bore You, and the breasts that nursed You. But He said, Rather, blessed are they who hear the word of God and keep it.\n\n[Secreta]\nMay this offering, we beseech You, O Lord, cleanse us of our sins, and make holy the bodies and minds of Your servants for the celebration of the sacrificial rite.\n$Per Dominum\n\n[Communio]\n!Ps 83:4-5\nThe sparrow finds a home, and the swallow a nest in which she puts her young - Your altars, O Lord of Hosts, my King and my God! Happy they who dwell in Your house! continually they praise You.\n\n[Postcommunio]\nBe merciful, O Lord, we beseech You, and free from guilt and danger those whom You grant to share in this great sacrament.\n$Per Dominum\n"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/126a07f91ede04664108abb6fb20ace3f4de14b9/web/www/missa/English/Tempora/Pent09-0.txt",
+      "available": true,
+      "raw": "[Officium]\nDominica IX Post Pentecosten\n\n[Introitus]\n!Ps 53:6-7\nv. Behold, God is my helper, the Lord sustains my life. Turn back the evil upon my foes; in Your faithfulness destroy them, O Lord, my protector.\n!Ps 53:3\nO God, by Your name save me, and by Your might deliver me.\n&Gloria\nv. Behold, God is my helper, the Lord sustains my life. Turn back the evil upon my foes; in Your faithfulness destroy them, O Lord, my protector.\n\n[Oratio]\nMay Your merciful ears be open, O Lord, to the prayers of those who humbly entreat You; grant that they may ask for what pleases You so that You may fulfill their desires.\n$Per Dominum\n\n[Lectio]\nLesson from the first letter of St. Paul the Apostle to the Corinthians\n!1 Cor. 10:6-13\nBrethren: We should not lust after evil things even as they lusted. And do not become idolaters, even as some of them were, as it is written, The people sat down to eat and drink, and rose up to play. Neither let us commit fornication, even as some of them committed fornication, and there fell in one day twenty-three thousand. Neither let us tempt Christ, as some of them tempted, and perished by the serpents. Neither murmur, as some of them murmured, and perished at the hands of the destroyer. Now all these things happened to them as a type, and they were written for our correction, upon whom the final age of the world has come. Therefore let him who thinks he stands take heed lest he fall. May no temptation take hold of you but such as man is equal to. God is faithful and will not permit you to be tempted beyond your strength, but with the temptation will also give you a way out that you may be able to bear it.\n\n[Graduale]\n!Ps 8:2\nO Lord, our Lord, how glorious is Your name over all the earth!\nV. You have elevated Your Majesty above the heavens. \nAlleluia, alleluia. \n!Ps 58:2\nV. Rescue me from my enemies, O my God; from my adversaries defend me. Alleluia.\n\n[Evangelium]\nContinuation + of the Holy Gospel according to Luke\n!Luke 19:41-47\nAt that time, when Jesus drew near to Jerusalem and saw the city, He wept over it, saying, If you had known, in this your day, even you, the things that are for your peace! But now they are hidden from your eyes. For days will come upon you when your enemies will throw up a rampart about you, and surround you and shut you in on every side, and will dash you to the ground and your children within you, and will not leave in you one stone upon another, because you have not known the time of your visitation. And He entered the temple, and began to cast out those who were selling and buying in it, saying to them, It is written, ‘My house is a house of prayer,’ but you have made it a den of thieves. And He was teaching daily in the temple.\n\n[Offertorium]\n!Ps 18:9-12\nThe precepts of the Lord are right, rejoicing the heart, and His ordinances sweeter than syrup or honey from the comb; therefore Your servant is careful of them.\n\n[Secreta]\nGrant us, we beseech You, O Lord, to take part worthily and frequently in this sacramental action: for as often as this sacrifice of commemoration is offered, the work of our redemption is performed.\n$Per Dominum\n\n[Communio]\n!John 6:57\nHe who eats My Flesh, and drinks My Blood, abides in Me, and I in him, says the Lord.\n\n[Postcommunio]\nMay the partaking of Your sacrament, we beseech You, O Lord, cleanse us and unite us.\n$Per Dominum\n"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mmolenda/missalemeum/f43359b7a79a5a299158651eedf75cdaf0e43c94/backend/resources/divinum-officium-local/web/www/missa/Francais/Tempora/Quad3-0.txt",
+      "available": false,
+      "raw": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/126a07f91ede04664108abb6fb20ace3f4de14b9/web/www/missa/Francais/Tempora/Quad3-0.txt",
+      "available": true,
+      "raw": "[Officium]\nDominica III in Quadragesima\n\n[Introitus]\n!Ps 24:15-16.\nv. Mes yeux sont constamment tournés vers le Seigneur ; car c’est lui qui retirera mes pieds du filet : regardez-moi et ayez pitié de moi ; car je suis délaissé et pauvre.\n!Ps 24:1-2\nVers vous, Seigneur, j’ai élevé mon âme : mon Dieu, je mets ma confiance en vous ; que je n’aie pas à rougir.\n&Gloria\nv. Mes yeux sont constamment tournés vers le Seigneur ; car c’est lui qui retirera mes pieds du filet : regardez-moi et ayez pitié de moi ; car je suis délaissé et pauvre.\n\n[Oratio]\nNous vous en prions, Dieu tout-puissant, ayez égard aux vœux de nos cœurs humiliés, et pour nous défendre, étendez le bras de votre majesté.\n$Per Dominum\n\n[Lectio]\nLéctio Epístolæ beáti Pauli Apóstoli ad Ephésios.\n!Ephes 5:1-9\nMes frères : Soyez donc les imitateurs de Dieu comme des enfants bien-aimés, et marchez dans l’amour, comme le Christ, qui nous a aussi aimés, et qui s’est livré lui-même pour nous à Dieu, comme une oblation et un sacrifice d’agréable odeur. Que la fornication, et toute impureté, ou l’avarice ne soient pas même nommés parmi vous, comme il convient à des saints ; non plus que ce qui est déshonnête, les propos insensés, les paroles bouffonnes, toutes choses qui sont malséantes ; qu’on entende plutôt des actions de grâces. Car, sachez-le bien, aucun fornicateur, aucun impudique, aucun avare, ce qui est une idolâtrie, n’a d’héritage dans le royaume du Christ et de Dieu. Que personne ne vous séduise par de vains discours ; car c’est à cause de ces choses que la colère de Dieu vient sur les hommes rebelles. N’ayez donc aucune part avec eux. Car vous étiez autrefois ténèbres ; mais maintenant vous êtes lumière dans le Seigneur. Marchez comme des enfants de lumière ; car le fruit de la lumière consiste en toute sorte de bonté, de justice et de vérité.\n\n[Graduale]\n!Ps 9:20; 9:4\nLevez-vous, Seigneur ; que l’homme ne triomphe pas ; que les nations soient jugées devant votre face.\nV. Parce que vous avez fait retourner mon ennemi en arrière, ils vont être épuisés, et ils périront devant votre face.\n_\n!Tractus\n!Ps 122:1-3\nJ’ai levé les yeux vers vous, qui habitez dans les cieux.\nV. Comme les yeux des serviteurs sont fixés sur les mains de leurs maîtres.\nV. Et comme les yeux de la servante sont fixés sur les mains de sa maîtresse, ainsi nos yeux sont tournés vers le Seigneur, notre Dieu, jusqu’à ce qu’il ait pitié de nous.\nV. Ayez pitié de nous, Seigneur, ayez pitié de nous.\n\n[Evangelium]\nSequéntia ++ sancti Evangélii secúndum Lucam.\n!Luc 11:14-28\nEn ce temps-là, Jésus chassait un démon, et ce démon était muet. Et lorsqu’il eut chassé le démon, le muet parla, et les foules furent dans l’admiration. Mais quelques-uns d’entre eux dirent : C’est par Béelzébub, prince des démons, qu’il chasse les démons. Et d’autres, pour le tenter, lui demandaient un signe qui vînt du ciel. Mais lui, ayant vu leurs pensées, leur dit : Tout royaume divisé contre lui-même sera dévasté, et la maison tombera sur la maison. Si donc Satan est aussi divisé contre lui-même, comment son règne subsistera-t-il ? Car vous dites que c’est par Béelzébub que je chasse les démons. Or si c’est par Béelzébub que je chasse les démons, par qui vos fils les chassent-ils ? C’est pourquoi ils seront eux-mêmes vos juges. Mais si c’est par le doigt de Dieu que je chasse les démons, assurément le royaume de Dieu est arrivé jusqu’à vous. Lorsque l’homme fort, armé, garde sa maison, ce qu’il possède est en paix. Mais si un plus fort que lui survient et triomphe de lui, il emportera toutes ses armes, dans lesquelles il se confiait, et il distribuera ses dépouilles. Celui qui n’est point avec moi est contre moi, et celui qui ne recueille pas avec moi dissipe. Lorsque l’esprit impur est sorti d’un homme, il va par des lieux arides, cherchant du repos ; et n’en trouvant pas, il dit : Je retournerai dans ma maison, d’où je suis sorti. Et quand il arrive, il la trouve balayée et ornée. Alors il s’en va, et prend avec lui sept autres esprits, plus méchants que lui, et entrant dans cette maison, ils y habitent. Et le dernier état de cet homme devient pire que le premier. Or il arriva, tandis qu’il disait ces choses, qu’une femme, élevant la voix du milieu de la foule, lui dit : Heureux le sein qui vous a porté et les mamelles qui vous ont allaité. Mais il dit : Heureux plutôt ceux qui écoutent la parole de Dieu et qui la gardent.\n\n[Offertorium]\n!Ps 18:9, 10, 11, 12\n Les justices du Seigneur sont droites, elles réjouissent les cœurs et ses jugements sont plus doux que le miel, et qu’un rayon plein de miel ; aussi votre serviteur les observe.\n\n[Secreta]\nNous vous en supplions, Seigneur, que cette hostie nous délivre de nos fautes et qu’elle sanctifie les corps et les âmes de vos serviteurs pour la célébration de ce sacrifice.\n$Per Dominum\n\n[Communio]\n!Ps 83:4-5\nLe passereau se trouve une maison, et la tourterelle un nid pour y placer ses petits ; que je trouve vos autels, Seigneur des armées, mon roi et mon Dieu. Heureux ceux qui habitent dans votre maison ; ils vous loueront dans les siècles des siècles.\n\n[Postcommunio]\nNous vous supplions, Seigneur, de nous délivrer miséricordieusement de toute faute et de tout danger, nous que vous avez faits participants à un si grand mystère.\n$Per Dominum\n"
+    }
+  ],
+  "fullDayResolution": {
+    "status": "READY",
+    "day": {
+      "date": "2027-02-28",
+      "tempora": [
+        {
+          "rawId": "tempora:Quad3-0:1:v",
+          "id": "tempora:Quad3-0:1:v",
+          "flexibility": "tempora",
+          "name": "Quad3-0",
+          "rank": 1,
+          "colorCode": "v",
+          "colors": [
+            "v"
+          ],
+          "color": "Violet",
+          "path": "Tempora/Quad3-0",
+          "title": "III Sunday of Lent",
+          "priority": 19
+        }
+      ],
+      "celebration": [
+        {
+          "rawId": "tempora:Quad3-0:1:v",
+          "id": "tempora:Quad3-0:1:v",
+          "flexibility": "tempora",
+          "name": "Quad3-0",
+          "rank": 1,
+          "colorCode": "v",
+          "colors": [
+            "v"
+          ],
+          "color": "Violet",
+          "path": "Tempora/Quad3-0",
+          "title": "III Sunday of Lent",
+          "priority": 19
+        }
+      ],
+      "commemorations": [],
+      "displaced": [],
+      "main": {
+        "rawId": "tempora:Quad3-0:1:v",
+        "id": "tempora:Quad3-0:1:v",
+        "flexibility": "tempora",
+        "name": "Quad3-0",
+        "rank": 1,
+        "colorCode": "v",
+        "colors": [
+          "v"
+        ],
+        "color": "Violet",
+        "path": "Tempora/Quad3-0",
+        "title": "III Sunday of Lent",
+        "priority": 19
+      },
+      "massOptions": [
+        {
+          "id": "tempora:Quad3-0:1:v",
+          "path": "Tempora/Quad3-0",
+          "title": "III Sunday of Lent",
+          "rank": 1,
+          "color": "Violet",
+          "label": "III Sunday of Lent",
+          "index": 0
+        }
+      ],
+      "formularyIndex": 0,
+      "formularies": null,
+      "selectedMassOption": {
+        "id": "tempora:Quad3-0:1:v",
+        "path": "Tempora/Quad3-0",
+        "title": "III Sunday of Lent",
+        "rank": 1,
+        "color": "Violet",
+        "label": "III Sunday of Lent",
+        "index": 0
+      }
+    },
+    "proper": {
+      "name": "III Sunday of Lent",
+      "nameFr": "III Sunday of Lent",
+      "rank": "I class",
+      "color": "Violet",
+      "properId": "calendar:2027-02-28:Tempora/Quad3-0",
+      "sourcePath": "Tempora/Quad3-0",
+      "riteProfile": "ordinary_mass",
+      "introit": {
+        "lat": "Ps 24:15-16.\n℣. Oculi mei semper ad Dóminum, quia ipse evéllet de láqueo pedes meos: réspice in me, et miserére mei, quóniam únicus et pauper sum ego.\nPs 24:1-2\nAd te, Dómine, levávi ánimam meam: Deus meus, in te confído, non erubéscam,\nGlória Patri, et Fílio, et Spirítui Sancto. Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.\n℣. Oculi mei semper ad Dóminum, quia ipse evéllet de láqueo pedes meos: réspice in me, et miserére mei, quóniam únicus et pauper sum ego.",
+        "en": "Ps 24:15-16\n℣. My eyes are ever toward the Lord, for He will free my feet from the snare. Look toward me, and have pity on me, for I am alone and afflicted.\nPs 24:1-2\nTo You I lift up my soul, O Lord. In You, O my God, I trust; let me not be put to shame.\nGlory be to the Father, and to the Son, and to the Holy Ghost. As it was in the beginning, is now, and ever shall be, world without end. Amen.\n℣. My eyes are ever toward the Lord, for He will free my feet from the snare. Look toward me, and have pity on me, for I am alone and afflicted.",
+        "fr": "Ps 24:15-16.\n℣. Mes yeux sont constamment tournés vers le Seigneur ; car c’est lui qui retirera mes pieds du filet : regardez-moi et ayez pitié de moi ; car je suis délaissé et pauvre.\nPs 24:1-2\nVers vous, Seigneur, j’ai élevé mon âme : mon Dieu, je mets ma confiance en vous ; que je n’aie pas à rougir.\nGloire au Père, au Fils et au Saint-Esprit. Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.\n℣. Mes yeux sont constamment tournés vers le Seigneur ; car c’est lui qui retirera mes pieds du filet : regardez-moi et ayez pitié de moi ; car je suis délaissé et pauvre."
+      },
+      "collects": [
+        {
+          "lat": "Quǽsumus, omnípotens Deus, vota humílium réspice: atque, ad defensiónem nostram, déxteram tuæ majestátis exténde.\nPer Dóminum nostrum Iesum Christum, Fílium tuum: Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+          "en": "We beseech You, almighty God, hear the prayers of the humble and stretch forth the right hand of Your majesty to protect us.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen.",
+          "fr": "Nous vous en prions, Dieu tout-puissant, ayez égard aux vœux de nos cœurs humiliés, et pour nous défendre, étendez le bras de votre majesté.\nPar Notre-Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il."
+        }
+      ],
+      "epistle": {
+        "lat": "Léctio Epístolæ beáti Pauli Apóstoli ad Ephésios.\nEphes 5:1-9\nFratres: Estóte imitatóres Dei, sicut fílii caríssimi: et ambuláte in dilectióne, sicut et Christus diléxit nos, et trádidit semetípsum pro nobis oblatiónem, et hóstiam Deo in odórem suavitátis. Fornicátio autem et omnis immundítia aut avarítia nec nominétur in vobis, sicut decet sanctos: aut turpitúdo aut stultilóquium aut scurrílitas, quæ ad rem non pértinet: sed magis gratiárum áctio. Hoc enim scitóte intelligéntes, quod omnis fornicátor aut immúndus aut ávarus, quod est idolórum sérvitus, non habet hereditátem in regno Christi et Dei. Nemo vos sedúcat inánibus verbis: propter hæc enim venit ira Dei in fílios diffidéntiæ. Nolíte ergo éffici partícipes eórum. Erátis enim aliquándo ténebræ: nunc autem lux in Dómino. Ut fílii lucis ambuláte: fructus enim lucis est in omni bonitáte et justítia et veritáte.",
+        "en": "Lesson from the letter of St. Paul to the Ephesians\nEph 5:1-9\nBrethren: Be imitators of God, as very dear children and walk in love, as Christ also loved us and delivered Himself up for us an offering and a sacrifice to God to ascend in fragrant odor. But immorality and every uncleanness or covetousness, let it not even be named among you, as becomes saints; or obscenity or foolish talk or scurrility, which are out of place; but rather thanksgiving. For know this and understand, that no fornicator, or unclean person, or covetous one - for that is idolatry - has any inheritance in the kingdom of Christ and God. Let no one lead you astray with empty words; for because of these things the wrath of God comes upon the children of disobedience. Do not, then, become partakers with them. For you were once darkness, but now you are light in the Lord. Walk, then, as children of light, for the fruit of the light is in all goodness and justice and truth.",
+        "fr": "Léctio Epístolæ beáti Pauli Apóstoli ad Ephésios.\nEphes 5:1-9\nMes frères : Soyez donc les imitateurs de Dieu comme des enfants bien-aimés, et marchez dans l’amour, comme le Christ, qui nous a aussi aimés, et qui s’est livré lui-même pour nous à Dieu, comme une oblation et un sacrifice d’agréable odeur. Que la fornication, et toute impureté, ou l’avarice ne soient pas même nommés parmi vous, comme il convient à des saints ; non plus que ce qui est déshonnête, les propos insensés, les paroles bouffonnes, toutes choses qui sont malséantes ; qu’on entende plutôt des actions de grâces. Car, sachez-le bien, aucun fornicateur, aucun impudique, aucun avare, ce qui est une idolâtrie, n’a d’héritage dans le royaume du Christ et de Dieu. Que personne ne vous séduise par de vains discours ; car c’est à cause de ces choses que la colère de Dieu vient sur les hommes rebelles. N’ayez donc aucune part avec eux. Car vous étiez autrefois ténèbres ; mais maintenant vous êtes lumière dans le Seigneur. Marchez comme des enfants de lumière ; car le fruit de la lumière consiste en toute sorte de bonté, de justice et de vérité."
+      },
+      "gradual": {
+        "lat": "Ps 9:20; 9:4\nExsúrge, Dómine, non præváleat homo: judicéntur gentes in conspéctu tuo.\n℣. In converténdo inimícum meum retrórsum, infirmabúntur, et períbunt a facie tua.\n_\nTractus\nPs 122:1-3\nAd te levávi óculos meos, qui hábitas in cœlis.\n℣. Ecce, sicut óculi servórum in mánibus dominórum suórum.\n℣. Et sicut óculi ancíllæ in mánibus dóminæ suæ: ita óculi nostri ad Dóminum, Deum nostrum, donec misereátur nostri,\n℣. Miserére nobis, Dómine, miserére nobis.",
+        "en": "Ps 9:20, 4\nRise, O Lord, let not man prevail; let the nations be judged in Your presence.\n℣. Because my enemies are turned back, overthrown and destroyed before You.\n_\nTractus\nPs 122:1-3\nTo You I lift up my eyes, Who are enthroned in heaven.\n℣. Behold, as the eyes of servants are on the hands of their masters.\n℣. As the eyes of a maid are on the hands of her mistress, so are our eyes on the Lord our God, till He have pity on us.\n℣. Have pity on us, O Lord, have pity on us.",
+        "fr": "Ps 9:20; 9:4\nLevez-vous, Seigneur ; que l’homme ne triomphe pas ; que les nations soient jugées devant votre face.\n℣. Parce que vous avez fait retourner mon ennemi en arrière, ils vont être épuisés, et ils périront devant votre face.\n_\nTractus\nPs 122:1-3\nJ’ai levé les yeux vers vous, qui habitez dans les cieux.\n℣. Comme les yeux des serviteurs sont fixés sur les mains de leurs maîtres.\n℣. Et comme les yeux de la servante sont fixés sur les mains de sa maîtresse, ainsi nos yeux sont tournés vers le Seigneur, notre Dieu, jusqu’à ce qu’il ait pitié de nous.\n℣. Ayez pitié de nous, Seigneur, ayez pitié de nous."
+      },
+      "preGospelChants": [
+        {
+          "kind": "graduale",
+          "text": {
+            "lat": "Ps 9:20; 9:4\nExsúrge, Dómine, non præváleat homo: judicéntur gentes in conspéctu tuo.\n℣. In converténdo inimícum meum retrórsum, infirmabúntur, et períbunt a facie tua.\n_\nTractus\nPs 122:1-3\nAd te levávi óculos meos, qui hábitas in cœlis.\n℣. Ecce, sicut óculi servórum in mánibus dominórum suórum.\n℣. Et sicut óculi ancíllæ in mánibus dóminæ suæ: ita óculi nostri ad Dóminum, Deum nostrum, donec misereátur nostri,\n℣. Miserére nobis, Dómine, miserére nobis.",
+            "en": "Ps 9:20, 4\nRise, O Lord, let not man prevail; let the nations be judged in Your presence.\n℣. Because my enemies are turned back, overthrown and destroyed before You.\n_\nTractus\nPs 122:1-3\nTo You I lift up my eyes, Who are enthroned in heaven.\n℣. Behold, as the eyes of servants are on the hands of their masters.\n℣. As the eyes of a maid are on the hands of her mistress, so are our eyes on the Lord our God, till He have pity on us.\n℣. Have pity on us, O Lord, have pity on us.",
+            "fr": "Ps 9:20; 9:4\nLevez-vous, Seigneur ; que l’homme ne triomphe pas ; que les nations soient jugées devant votre face.\n℣. Parce que vous avez fait retourner mon ennemi en arrière, ils vont être épuisés, et ils périront devant votre face.\n_\nTractus\nPs 122:1-3\nJ’ai levé les yeux vers vous, qui habitez dans les cieux.\n℣. Comme les yeux des serviteurs sont fixés sur les mains de leurs maîtres.\n℣. Et comme les yeux de la servante sont fixés sur les mains de sa maîtresse, ainsi nos yeux sont tournés vers le Seigneur, notre Dieu, jusqu’à ce qu’il ait pitié de nous.\n℣. Ayez pitié de nous, Seigneur, ayez pitié de nous."
+          }
+        }
+      ],
+      "sequence": {
+        "lat": "",
+        "en": "",
+        "fr": ""
+      },
+      "gospel": {
+        "lat": "Sequéntia ✠ sancti Evangélii secúndum Lucam.\nLuc 11:14-28\nIn illo témpore: Erat Jesus ejíciens dæmónium, et illud erat mutum. Et cum ejecísset dæmónium, locútus est mutus, et admirátæ sunt turbæ. Quidam autem ex eis dixérunt: In Beélzebub, príncipe dæmoniórum, éjicit dæmónia. Et álii tentántes, signum de cœlo quærébant ab eo. Ipse autem ut vidit cogitatiónes eórum, dixit eis: Omne regnum in seípsum divísum desolábitur, et domus supra domum cadet. Si autem et sátanas in seípsum divísus est, quómodo stabit regnum ejus? quia dícitis, in Beélzebub me ejícere dæmónia. Si autem ego in Beélzebub ejício dæmónia: fílii vestri in quo ejíciunt? Ideo ipsi júdices vestri erunt. Porro si in dígito Dei ejício dæmónia: profécto pervénit in vos regnum Dei. Cum fortis armátus custódit átrium suum, in pace sunt ea, quæ póssidet. Si autem fórtior eo supervéniens vícerit eum, univérsa arma ejus áuferet, in quibus confidébat, et spólia ejus distríbuet. Qui non est mecum, contra me est: et qui non cólligit mecum, dispérgit. Cum immúndus spíritus exíerit de hómine, ámbulat per loca inaquósa, quærens réquiem: et non invéniens, dicit: Revértar in domum meam, unde exívi. Et cum vénerit, invénit eam scopis mundátam, et ornátam. Tunc vadit, et assúmit septem álios spíritus secum nequióres se, et ingréssi hábitant ibi. Et fiunt novíssima hóminis illíus pejóra prióribus. Factum est autem, cum hæc díceret: extóllens vocem quædam múlier de turba, dixit illi: Beátus venter, qui te portávit, et úbera, quæ suxísti. At ille dixit: Quinímmo beáti, qui áudiunt verbum Dei, et custódiunt illud.",
+        "en": "Continuation of the Holy Gospel according to Luke\nLuke 11:14-28\nAt that time, Jesus was casting out a devil, and the same was dumb; and when He had cast out the devil, the dumb man spoke. And the crowds marveled. But some of them said, By Beelzebub, the prince of devils, He casts out devils. And others, to test Him, demanded from Him a sign from heaven. But He, seeing their thoughts, said to them: Every kingdom divided against itself is brought to desolation, and house will fall upon house. If, then, Satan also is divided against himself, how shall his kingdom stand? because you say that I cast out devils by Beelzebub. Now, if I cast out devils by Beelzebub, by whom do your children cast them out? Therefore they shall be your judges. But if I cast out devils by the finger of God, then the kingdom of God has come upon you. When the strong man, fully armed, guards his courtyard, his property is undisturbed. But if a stronger than he attacks and overcomes him, he will take away all his weapons that he relied upon, and will divide his spoils. He who is not with Me is against Me; and he who does not gather with Me scatters. When the unclean spirit has gone out of a man, he roams through waterless places in search of rest; and finding none, he says, ‘I will return to my house which I left.’ And when he has come to it, he finds the place swept. Then he goes and takes seven other spirits more evil than himself, and they enter in and dwell there; and the last state of that man becomes worse that the first. Now it came to pass as He was saying these things, that a certain woman from the crowd lifted up her voice and said to Him, Blessed is the womb that bore You, and the breasts that nursed You. But He said, Rather, blessed are they who hear the word of God and keep it.",
+        "fr": "Sequéntia ✠ sancti Evangélii secúndum Lucam.\nLuc 11:14-28\nEn ce temps-là, Jésus chassait un démon, et ce démon était muet. Et lorsqu’il eut chassé le démon, le muet parla, et les foules furent dans l’admiration. Mais quelques-uns d’entre eux dirent : C’est par Béelzébub, prince des démons, qu’il chasse les démons. Et d’autres, pour le tenter, lui demandaient un signe qui vînt du ciel. Mais lui, ayant vu leurs pensées, leur dit : Tout royaume divisé contre lui-même sera dévasté, et la maison tombera sur la maison. Si donc Satan est aussi divisé contre lui-même, comment son règne subsistera-t-il ? Car vous dites que c’est par Béelzébub que je chasse les démons. Or si c’est par Béelzébub que je chasse les démons, par qui vos fils les chassent-ils ? C’est pourquoi ils seront eux-mêmes vos juges. Mais si c’est par le doigt de Dieu que je chasse les démons, assurément le royaume de Dieu est arrivé jusqu’à vous. Lorsque l’homme fort, armé, garde sa maison, ce qu’il possède est en paix. Mais si un plus fort que lui survient et triomphe de lui, il emportera toutes ses armes, dans lesquelles il se confiait, et il distribuera ses dépouilles. Celui qui n’est point avec moi est contre moi, et celui qui ne recueille pas avec moi dissipe. Lorsque l’esprit impur est sorti d’un homme, il va par des lieux arides, cherchant du repos ; et n’en trouvant pas, il dit : Je retournerai dans ma maison, d’où je suis sorti. Et quand il arrive, il la trouve balayée et ornée. Alors il s’en va, et prend avec lui sept autres esprits, plus méchants que lui, et entrant dans cette maison, ils y habitent. Et le dernier état de cet homme devient pire que le premier. Or il arriva, tandis qu’il disait ces choses, qu’une femme, élevant la voix du milieu de la foule, lui dit : Heureux le sein qui vous a porté et les mamelles qui vous ont allaité. Mais il dit : Heureux plutôt ceux qui écoutent la parole de Dieu et qui la gardent."
+      },
+      "offertory": {
+        "lat": "Ps 18:9, 10, 11, 12\nJustítiæ Dómini rectæ, lætificántes corda, et judícia ejus dulcióra super mel et favum: nam et servus tuus custódit ea.",
+        "en": "Ps 18:9-12\nThe precepts of the Lord are right, rejoicing the heart, and His ordinances sweeter than syrup or honey from the comb; therefore Your servant is careful of them.",
+        "fr": "Ps 18:9, 10, 11, 12\nLes justices du Seigneur sont droites, elles réjouissent les cœurs et ses jugements sont plus doux que le miel, et qu’un rayon plein de miel ; aussi votre serviteur les observe."
+      },
+      "secrets": [
+        {
+          "lat": "Hæc hóstia, Dómine, quǽsumus, emúndet nostra delícta: et, ad sacrifícium celebrándum, subditórum tibi córpora mentésque sanctíficet.\nPer Dóminum nostrum Iesum Christum, Fílium tuum: Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+          "en": "May this offering, we beseech You, O Lord, cleanse us of our sins, and make holy the bodies and minds of Your servants for the celebration of the sacrificial rite.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen.",
+          "fr": "Nous vous en supplions, Seigneur, que cette hostie nous délivre de nos fautes et qu’elle sanctifie les corps et les âmes de vos serviteurs pour la célébration de ce sacrifice.\nPar Notre-Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il."
+        }
+      ],
+      "preface": {
+        "la": "de Quadragesima\n℣. Vere dignum et justum est, æquum et salutáre, nos tibi semper et ubíque grátias ágere: Dómine, sancte Pater, omnípotens ætérne Deus: Qui corporáli ieiúnio vítia cómprimis, mentem élevas, virtútem largíris et prǽmia: per Christum Dóminum nostrum. Per quem majestátem tuam laudant Angeli, adórant Dominatiónes, tremunt Potestátes. Cæli cælorúmque Virtútes, ac beáta Séraphim, sócia exsultatióne concélebrant. Cum quibus et nostras voces, ut admítti iúbeas, deprecámur, súpplici confessióne dicéntes:",
+        "en": "Lent\n℣. It is truly meet and just, right and for our salvation, that we should at all times, and in all places, give thanks unto Thee, O holy Lord, Father almighty, everlasting God; Who by this bodily fast, dost curb our vices, dost lift up our minds and bestow on us strength and rewards; through Christ our Lord. Through whom the Angels praise Thy Majesty, the Dominations worship it, the Powers stand in awe. The Heavens and the heavenly hosts together with the blessed Seraphim in triumphant chorus unite to celebrate it. Together with these we entreat Thee that Thou mayest bid our voices also to be admitted while we say with lowly praise:",
+        "fr": "du Carême\n℣. Il est vraiment juste et nécessaire, c’est notre devoir et notre salut, de vous rendre grâces toujours et partout, Seigneur, Père saint, Dieu éternel et tout‑puissant. Par le jeûne corporel, vous réprimez les vices, vous élevez l’âme, vous donnez largement la vertu et ses récompenses, par le Christ notre Seigneur. C’est par lui que les Anges louent votre majesté, que les Dominations l’adorent, que les Puissances la révèrent, que les Cieux et les Vertus des cieux, ainsi que les bienheureux Séraphins, la célèbrent dans une même allégresse. À leurs chants nous vous supplions de laisser se joindre aussi nos voix, pour proclamer dans une humble louange…"
+      },
+      "communion": {
+        "lat": "Ps 83:4-5\nPasser invénit sibi domum, et turtur nidum, ubi repónat pullos suos: altária tua, Dómine virtútum, Rex meus, et Deus meus: beáti, qui hábitant in domo tua, in sǽculum sǽculi laudábunt te.",
+        "en": "Ps 83:4-5\nThe sparrow finds a home, and the swallow a nest in which she puts her young - Your altars, O Lord of Hosts, my King and my God! Happy they who dwell in Your house! continually they praise You.",
+        "fr": "Ps 83:4-5\nLe passereau se trouve une maison, et la tourterelle un nid pour y placer ses petits ; que je trouve vos autels, Seigneur des armées, mon roi et mon Dieu. Heureux ceux qui habitent dans votre maison ; ils vous loueront dans les siècles des siècles."
+      },
+      "postcommunions": [
+        {
+          "lat": "A cunctis nos, quǽsumus, Dómine, reátibus et perículis propitiátus absólve: quos tanti mystérii tríbuis esse partícipes.\nPer Dóminum nostrum Iesum Christum, Fílium tuum: Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+          "en": "Be merciful, O Lord, we beseech You, and free from guilt and danger those whom You grant to share in this great sacrament.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen.",
+          "fr": "Nous vous supplions, Seigneur, de nous délivrer miséricordieusement de toute faute et de tout danger, nous que vous avez faits participants à un si grand mystère.\nPar Notre-Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il."
+        }
+      ],
+      "preparatoryLessons": [],
+      "specialSections": [],
+      "showGloria": false,
+      "showCredo": true,
+      "sourceRules": "no Gloria\nCredo\nPrefatio=Quad\nSuffragium=Sanctorum;Vivis;;",
+      "sourceRevisions": {
+        "missaleMeum": "f43359b7a79a5a299158651eedf75cdaf0e43c94",
+        "divinumOfficium": "126a07f91ede04664108abb6fb20ace3f4de14b9"
+      },
+      "hasGloria": false,
+      "hasCredo": true,
+      "collect": {
+        "lat": "Quǽsumus, omnípotens Deus, vota humílium réspice: atque, ad defensiónem nostram, déxteram tuæ majestátis exténde.\nPer Dóminum nostrum Iesum Christum, Fílium tuum: Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+        "en": "We beseech You, almighty God, hear the prayers of the humble and stretch forth the right hand of Your majesty to protect us.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen.",
+        "fr": "Nous vous en prions, Dieu tout-puissant, ayez égard aux vœux de nos cœurs humiliés, et pour nous défendre, étendez le bras de votre majesté.\nPar Notre-Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il."
+      },
+      "secret": {
+        "lat": "Hæc hóstia, Dómine, quǽsumus, emúndet nostra delícta: et, ad sacrifícium celebrándum, subditórum tibi córpora mentésque sanctíficet.\nPer Dóminum nostrum Iesum Christum, Fílium tuum: Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+        "en": "May this offering, we beseech You, O Lord, cleanse us of our sins, and make holy the bodies and minds of Your servants for the celebration of the sacrificial rite.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen.",
+        "fr": "Nous vous en supplions, Seigneur, que cette hostie nous délivre de nos fautes et qu’elle sanctifie les corps et les âmes de vos serviteurs pour la célébration de ce sacrifice.\nPar Notre-Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il."
+      },
+      "postcommunion": {
+        "lat": "A cunctis nos, quǽsumus, Dómine, reátibus et perículis propitiátus absólve: quos tanti mystérii tríbuis esse partícipes.\nPer Dóminum nostrum Iesum Christum, Fílium tuum: Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+        "en": "Be merciful, O Lord, we beseech You, and free from guilt and danger those whom You grant to share in this great sacrament.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end. Amen.",
+        "fr": "Nous vous supplions, Seigneur, de nous délivrer miséricordieusement de toute faute et de tout danger, nous que vous avez faits participants à un si grand mystère.\nPar Notre-Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il."
+      },
+      "languageCoverage": {
+        "en": {
+          "expected": 9,
+          "available": 9,
+          "missing": [],
+          "complete": true
+        },
+        "fr": {
+          "expected": 9,
+          "available": 9,
+          "missing": [],
+          "complete": true
+        }
+      },
+      "calendarCommemorations": [],
+      "composedSourceIntegrity": {
+        "expectedLatinSections": 9,
+        "unresolved": [],
+        "clean": true
+      },
+      "inheritedProper": false,
+      "calendarDay": {
+        "date": "2027-02-28",
+        "tempora": [
+          {
+            "rawId": "tempora:Quad3-0:1:v",
+            "id": "tempora:Quad3-0:1:v",
+            "flexibility": "tempora",
+            "name": "Quad3-0",
+            "rank": 1,
+            "colorCode": "v",
+            "colors": [
+              "v"
+            ],
+            "color": "Violet",
+            "path": "Tempora/Quad3-0",
+            "title": "III Sunday of Lent",
+            "priority": 19
+          }
+        ],
+        "celebration": [
+          {
+            "rawId": "tempora:Quad3-0:1:v",
+            "id": "tempora:Quad3-0:1:v",
+            "flexibility": "tempora",
+            "name": "Quad3-0",
+            "rank": 1,
+            "colorCode": "v",
+            "colors": [
+              "v"
+            ],
+            "color": "Violet",
+            "path": "Tempora/Quad3-0",
+            "title": "III Sunday of Lent",
+            "priority": 19
+          }
+        ],
+        "commemorations": [],
+        "displaced": [],
+        "main": {
+          "rawId": "tempora:Quad3-0:1:v",
+          "id": "tempora:Quad3-0:1:v",
+          "flexibility": "tempora",
+          "name": "Quad3-0",
+          "rank": 1,
+          "colorCode": "v",
+          "colors": [
+            "v"
+          ],
+          "color": "Violet",
+          "path": "Tempora/Quad3-0",
+          "title": "III Sunday of Lent",
+          "priority": 19
+        },
+        "massOptions": [
+          {
+            "id": "tempora:Quad3-0:1:v",
+            "path": "Tempora/Quad3-0",
+            "title": "III Sunday of Lent",
+            "rank": 1,
+            "color": "Violet",
+            "label": "III Sunday of Lent",
+            "index": 0
+          }
+        ],
+        "formularyIndex": 0,
+        "formularies": null,
+        "selectedMassOption": {
+          "id": "tempora:Quad3-0:1:v",
+          "path": "Tempora/Quad3-0",
+          "title": "III Sunday of Lent",
+          "rank": 1,
+          "color": "Violet",
+          "label": "III Sunday of Lent",
+          "index": 0
+        }
+      },
+      "formularies": null,
+      "formularyIndex": 0,
+      "canonicalColor": "Violet",
+      "liturgicalColorPlan": {
+        "primary": "Violet",
+        "massColor": "Violet",
+        "label": "Violet",
+        "sequence": [],
+        "note": "",
+        "special": false,
+        "rubric": "1960 General Rubrics 117–132"
+      },
+      "vestmentsLabel": "Violet"
+    },
+    "diagnostic": {
+      "requestedFiles": [],
+      "cacheHits": [],
+      "referencesResolved": [
+        {
+          "from": "root:Tempora/Quad3-0:Rule",
+          "to": "upstream:Tempora/Quad3-0:Rule",
+          "substitution": null,
+          "printed1962Correction": null
+        },
+        {
+          "from": "root:Tempora/Quad3-0:Introitus",
+          "to": "upstream:Tempora/Quad3-0:Introitus",
+          "substitution": null,
+          "printed1962Correction": null
+        },
+        {
+          "from": "root:Tempora/Quad3-0:Oratio",
+          "to": "upstream:Tempora/Quad3-0:Oratio",
+          "substitution": null,
+          "printed1962Correction": null
+        },
+        {
+          "from": "root:Tempora/Quad3-0:Lectio",
+          "to": "upstream:Tempora/Quad3-0:Lectio",
+          "substitution": null,
+          "printed1962Correction": null
+        },
+        {
+          "from": "root:Tempora/Quad3-0:Graduale",
+          "to": "upstream:Tempora/Quad3-0:Graduale",
+          "substitution": null,
+          "printed1962Correction": null
+        },
+        {
+          "from": "root:Tempora/Quad3-0:Evangelium",
+          "to": "upstream:Tempora/Quad3-0:Evangelium",
+          "substitution": null,
+          "printed1962Correction": null
+        },
+        {
+          "from": "root:Tempora/Quad3-0:Offertorium",
+          "to": "upstream:Tempora/Pent09-0:Offertorium",
+          "substitution": null,
+          "printed1962Correction": null
+        },
+        {
+          "from": "root:Tempora/Quad3-0:Secreta",
+          "to": "upstream:Tempora/Epi3-0:Secreta",
+          "substitution": null,
+          "printed1962Correction": null
+        },
+        {
+          "from": "root:Tempora/Quad3-0:Communio",
+          "to": "upstream:Tempora/Quad3-0:Communio",
+          "substitution": null,
+          "printed1962Correction": null
+        },
+        {
+          "from": "root:Tempora/Quad3-0:Postcommunio",
+          "to": "upstream:Tempora/Quad3-0:Postcommunio",
+          "substitution": null,
+          "printed1962Correction": null
+        },
+        {
+          "from": "root:Tempora/Quad3-0:Rule",
+          "to": "upstream:Tempora/Quad3-0:Rule",
+          "substitution": null,
+          "printed1962Correction": null
+        },
+        {
+          "from": "root:Tempora/Quad3-0:Offertorium",
+          "to": "upstream:Tempora/Pent09-0:Offertorium",
+          "substitution": null,
+          "printed1962Correction": null
+        },
+        {
+          "from": "root:Tempora/Quad3-0:Rule",
+          "to": "upstream:Tempora/Quad3-0:Rule",
+          "substitution": null,
+          "printed1962Correction": null
+        }
+      ],
+      "languageGaps": [],
+      "structuralInheritances": [
+        {
+          "language": "en",
+          "path": "Tempora/Quad3-0",
+          "template": "https://raw.githubusercontent.com/mmolenda/missalemeum/f43359b7a79a5a299158651eedf75cdaf0e43c94/backend/resources/divinum-officium-local/web/www/missa/Latin/Tempora/Quad3-0.txt",
+          "sections": [
+            "Rule",
+            "Introitus",
+            "Oratio",
+            "Lectio",
+            "Graduale",
+            "Evangelium",
+            "Offertorium",
+            "Secreta",
+            "Communio",
+            "Postcommunio"
+          ]
+        },
+        {
+          "language": "fr",
+          "path": "Tempora/Quad3-0",
+          "template": "https://raw.githubusercontent.com/mmolenda/missalemeum/f43359b7a79a5a299158651eedf75cdaf0e43c94/backend/resources/divinum-officium-local/web/www/missa/Latin/Tempora/Quad3-0.txt",
+          "sections": [
+            "Rule",
+            "Introitus",
+            "Oratio",
+            "Lectio",
+            "Graduale",
+            "Evangelium",
+            "Offertorium",
+            "Secreta",
+            "Communio",
+            "Postcommunio"
+          ]
+        }
+      ],
+      "legacyCommonRecoveries": [],
+      "warnings": [
+        "Local en source empty for Tempora/Quad3-0; inherited normalized Latin reference structure and resolved it only against en sources.",
+        "Local fr source empty for Tempora/Quad3-0; inherited normalized Latin reference structure and resolved it only against fr sources."
+      ],
+      "errors": []
+    }
+  },
+  "holds": [
+    "Runtime projection and browser acceptance pending."
+  ]
+}
