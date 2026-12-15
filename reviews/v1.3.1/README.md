@@ -46,3 +46,7 @@ Easter Sunday and Low Sunday standalone and pack records reconciled. Easter Glor
 ## Batch 10B — pre-Lent recovered chant slots
 
 Septuagesima (24 January 2027) and Sexagesima (31 January 2027) were already indexed; previous report incorrectly marked Septuagesima missing. Separate Tracts from Gradual in all three languages and both forms, with exact source boundaries. St Raymond of Peñafort (23 January) Gloria restored per retained Ordo and RGMR 431a/BR 237c. Preserve standalone/pack parity. Move chant-title helper into existing sequence extraction boundary so older isolated suites can still execute. PASS 283 pre-Lent Proper reconciliation assertions; PASS 294 Easter Proper reconciliation assertions across 80 configurations. Quinquagesima, Lent, Passiontide new source packs and November/December flag reconciliation pending. Full browser/CI and offline regeneration pending. No publication.
+
+## Batch 10C-1 — November Ordinary corrections
+
+Restore Gloria for III-class feasts St Charles Borromeo (4 November) and St Josaphat (14 November) on retained Ordo evidence and BR 237c / RGMR 431a. Credo remains omitted. Both standalone and packed records updated, original parity verified before mutation. PASS 11 November Ordinary reconciliation assertions; no browser qualification. No publication.
