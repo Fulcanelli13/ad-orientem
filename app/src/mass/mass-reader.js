@@ -19,7 +19,7 @@ import {gospelRefFromLatin, catenaCovers} from "../scripture/catena-coverage.js"
 const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
 const FORM_OF={low:"LOW",cantata:"SUNG",sung:"SUNG",solemn:"SUNG",LOW:"LOW",SUNG:"SUNG"};
 const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form==="solemn",mode:Q.mode==="missal"?"missal":"live",
-  emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",afterPalms:Q.palms==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
+  emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",afterPalms:Q.palms==="1",passionMinisters:Q.passionMinisters==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
   view:"both",dialogue:false,rubrics:true,incense:Q.incense==="1",sing:"responses",face:"stacked",
   asp:Q.asp!=="0",leo:Q.leo!=="0",abs:Q.abs==="1",body:Q.body==="1",proc:Q.proc==="1",th:Q.th==="full"?"full":"brief",
   sch:null,pin:false,dock:Q.dock!=="0",dockH:null,size:"m",omit:"mark",serve:false,shown:new Set(),print:Q.print==="1",panel:Q.panel||null,votive:Q.votive||null,pr:{view:Q.view||"both",face:Q.face||"side",paper:["a5","book"].includes(Q.paper)?Q.paper:"a4"},
@@ -209,10 +209,10 @@ function buildSeq(){
         // At a solemn celebration the appointed Passion ministers seek a blessing;
         // do not assume there are three readers merely from Mass form.
         units=units.filter(u=>u.c!=="AO.SM.C0081");
-        if(S.form==="SUNG"&&S.solemn){
+        if(S.form==="SUNG"&&S.passionMinisters===true){
           const m=P.special.munda,la=m.lat.split("\n"),v=m[S.lang].split("\n").filter(l=>l!=="Sacerdos respondet:");
           if(la.length!==4||v.length!==4)throw Error("Passion preparation source shape");
-          units=[{c:"X.PALM.PREP.R",rub:T("If appointed ministers proclaim the Passion, they kneel before the altar without incense or candles and request the blessing. Otherwise the celebrant prepares as usual.","Si les ministres désignés proclament la Passion, ils s’agenouillent devant l’autel, sans encens ni cierges, et demandent la bénédiction. Sinon, le célébrant se prépare comme à l’ordinaire.")},...la.map((x,i)=>row("X.PALM.PREP."+i,x,v[i],"PRIEST_PRIVATE"))];
+          units=[{c:"X.PALM.PREP.R",rub:T("The appointed Passion ministers kneel before the altar without incense or candles and request the blessing.","Les ministres désignés pour proclamer la Passion s’agenouillent devant l’autel, sans encens ni cierges, et demandent la bénédiction.")},...la.map((x,i)=>row("X.PALM.PREP."+i,x,v[i],"PRIEST_PRIVATE"))];
         }
       }
       if(b.id==="AO.SM.B020"){
@@ -718,7 +718,7 @@ document.addEventListener("click",async e=>{
   if(a==="sheetPanel")return sheetPanel();
   if(a==="votivePanel")return votivePanel();
   if(a==="pr"){S.pr[el.dataset.k]=v;return sheetPanel()}
-  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??"",ember:S.emberShort?"short":"full",ashes:S.afterAshes?"1":"0",palms:S.afterPalms?"1":"0"};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
+  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??"",ember:S.emberShort?"short":"full",ashes:S.afterAshes?"1":"0",palms:S.afterPalms?"1":"0",passionMinisters:S.passionMinisters?"1":"0"};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
   if(a==="doPrint")return window.print();
   if(a==="exitPrint"){return window.AO&&AO.embedded?AO.back():(location.href="mass.html?"+new URLSearchParams({date:S.date,lang:S.lang}))}
   if(a==="schola"){closeSheet();return window.AO&&AO.go("scholalive",{})}
