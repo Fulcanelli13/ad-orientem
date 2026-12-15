@@ -120,15 +120,24 @@ function load(route,p={},dir='r'){if((DR.ROUTES[route]||{}).kind==='overlay'){op
 function go(route,p={},push=true){NAV.go(route,p,push)}
 function back(){if(S.modInner){post({type:'back'});return}NAV.back()}
 function post(m){const f=[...document.querySelectorAll('#frames iframe')].pop();if(f&&f.contentWindow)f.contentWindow.postMessage(Object.assign({ao:1},m),'*')}
-function settings(){post({type:'settings',lang:S.lang,date:S.date,hour:S.hour,lc:S.lc,occ:occ(),art:S.art,motion:S.motion})}
+function settings(initial=false){const p=initial?S.params:{};post({type:'settings',lang:p.lang||S.lang,date:p.date||S.date,hour:S.hour,lc:S.lc,occ:occ(),art:S.art,motion:S.motion})}
 window.addEventListener('message',e=>{const m=e.data;if(!m||!m.ao)return;
- if(m.type==='go')go(m.route,m.params||{});
+ const active=[...document.querySelectorAll('#frames iframe')].pop();
+ if(!active||e.source!==active.contentWindow)return;
+ if(m.type==='go'){
+  // Preserve the Mass entrance in the shell stack, rather than returning to an unrelated Home day.
+  if(m.route==='mass'&&['today','massdoor'].includes(S.route)&&m.params?.returnDoor){
+   const p=m.params;
+   NAV.params={...NAV.params,date:p.date,door:'1',returnDoor:p.returnDoor,fi:p.fi,form:p.form,mode:p.mode,lang:p.lang,asp:p.asp,incense:p.incense,ashes:p.ashes,ashesRite:p.ashesRite,palms:p.palms,palmsRite:p.palmsRite,passionMinisters:p.passionMinisters,shortPalm:p.shortPalm};
+  }
+  go(m.route,m.params||{});
+ }
  else if(m.type==='back')back();
  else if(m.type==='chrome'){if('inner' in m)S.modInner=!!m.inner;if('tabbar' in m)S.tabbar=!!m.tabbar;if(m.lc&&m.lc!==S.lc){S.lc=m.lc;document.documentElement.dataset.lc=S.lc;side()}if(m.screen){S.sub=m.screen;side()}renderTab()}
  else if(m.type==='toast')toast(m.text);
  else if(m.type==='pref'&&['lang','art','motion'].includes(m.k)){S[m.k]=m.v;savePref();applyPref();settings();if(m.k==='lang'){renderTab();side()}}
  else if(m.type==='guard')NAV.setGuard(m);
- else if(m.type==='ready'){settings()}
+ else if(m.type==='ready'){settings(true)}
 });
 function renderTab(){const t=W[S.lang];$('#tabbar').innerHTML=['today','pray','formation','explore'].map(k=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${ICO[k]}<span>${t[k]}</span></button>`).join('');$('#tabbar').classList.toggle('off',!S.tabbar);
  const cl=$('#clock');if(cl)cl.textContent=HOURS[S.hour]||nowHM()}
