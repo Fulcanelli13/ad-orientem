@@ -45,7 +45,6 @@ const PART={"Mass of the Catechumens":["Mass of the Catechumens","Messe des cat�
   "Preparatory Rites":["Preparatory rites","Rites préparatoires"],"Canon":["The Canon","Le Canon"],"Communion Rite":["Communion rite","Rite de la communion"],"Conclusion":["Conclusion","Conclusion"],
   "Asperges":["Before the principal Sunday Mass","Avant la grand-messe du dimanche"],"After Low Mass":["After Low Mass","Après la messe basse"],"Absolution":["Absolution at the catafalque","Absoute au catafalque"],"After Mass":["After Mass","Après la messe"]};
 const partL=p=>PART[p]?T(...PART[p]):p;
-function properChantTitle(path){return path==="Tempora/Pasc0-0"?["Alleluia · Sequence","Alléluia · Séquence"]:path==="Tempora/Pasc1-0"||/^Sancti\/12-25m[123]$/.test(path||"")?["Alleluia","Alléluia"]:null}
 const SLOT_L={INTROIT:["Introit","Introït"],COLLECT_SET:["Collect","Collecte"],EPISTLE_OR_LESSON:["Epistle","Épître"],GRADUAL:["Gradual","Graduel"],ALLELUIA_TRACT_SEQUENCE:["Alleluia · Tract · Sequence","Alléluia · Trait · Séquence"],
   GOSPEL:["Gospel","Évangile"],OFFERTORY:["Offertory","Offertoire"],SECRET_SET:["Secret","Secrète"],PREFACE:["Preface","Préface"],COMMUNION:["Communion","Communion"],POSTCOMMUNION_SET:["Postcommunion","Postcommunion"]};
 
@@ -164,6 +163,7 @@ function lastGospelOmitted(){
   return null;
 }
 // The curated LIVE cards own individual cues, not entire source blocks.
+function properChantTitle(path){return /^Tempora\/Quadp[12]-0$/.test(path||"")?["Tract","Trait"]:path==="Tempora/Pasc0-0"?["Alleluia · Sequence","Alléluia · Séquence"]:path==="Tempora/Pasc1-0"||/^Sancti\/12-25m[123]$/.test(path||"")?["Alleluia","Alléluia"]:null}
 const liveOwners=new Map();for(const c of LIVE_CARDS)for(const id of c.blocks)liveOwners.set(id,(liveOwners.get(id)||0)+1);
 function liveBlockForCard(card,x){
  if(card.n==null||!x||liveOwners.get(x.b.id)<=1||!liveOwners.has(x.b.id))return x;
