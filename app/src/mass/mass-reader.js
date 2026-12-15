@@ -43,6 +43,7 @@ const GTYPE={SIGN_OF_CROSS:["Sign of the Cross","Signe de croix"],HEAD_BOW:["Bow
   GOSPEL_CROSSES:["Small crosses: forehead, lips, breast","Petites croix : front, lèvres, poitrine"],GENUFLECT:["Genuflect","Génuflexion"],RISE:["Rise","Levez-vous"],PROFOUND_BOW:["Profound bow","Inclinaison profonde"]};
 const PART={"Mass of the Catechumens":["Mass of the Catechumens","Messe des catéchumènes"],"Mass of the Faithful":["Mass of the Faithful","Messe des fidèles"],
   "Preparatory Rites":["Preparatory rites","Rites préparatoires"],"Canon":["The Canon","Le Canon"],"Communion Rite":["Communion rite","Rite de la communion"],"Conclusion":["Conclusion","Conclusion"],
+  "Palm Sunday rites":["Palm Sunday rites","Rites des Rameaux"],
   "Asperges":["Before the principal Sunday Mass","Avant la grand-messe du dimanche"],"After Low Mass":["After Low Mass","Après la messe basse"],"Absolution":["Absolution at the catafalque","Absoute au catafalque"],"After Mass":["After Mass","Après la messe"]};
 const partL=p=>PART[p]?T(...PART[p]):p;
 const SLOT_L={INTROIT:["Introit","Introït"],COLLECT_SET:["Collect","Collecte"],EPISTLE_OR_LESSON:["Epistle","Épître"],GRADUAL:["Gradual","Graduel"],ALLELUIA_TRACT_SEQUENCE:["Alleluia · Tract · Sequence","Alléluia · Trait · Séquence"],
@@ -699,6 +700,12 @@ function sheetPanel(){
    <button class="mr-done" data-a="makeSheet">${T("Open the sheet to print or save as PDF","Ouvrir la feuille pour l’imprimer ou l’enregistrer en PDF")}</button>
    <button class="mr-link mr-cancel" data-a="close">${T("Cancel","Annuler")}</button>`:`<div class="mr-row"><p class="mr-note warn">${esc(pr.why)}</p></div><button class="mr-done" data-a="close">${T("Done","Terminé")}</button>`}`,{done:false});
 }
+function seasonalPrintBlock(x,path){
+  if(x.b.slot||x.b.emberProper)return true;
+  if(path==="Tempora/Quadp3-3")return ["X.ASH.TRACT","X.ASH.SUP"].includes(x.b.id);
+  if(path==="Tempora/Quad6-0r")return x.b.extra==="palm-rite"||/^X\.PALM\.(?:EP\.TAIL|PASSION\.\d+|DEATH|SHORT\.(?:DEATH|TAIL))$/.test(x.b.id)||["AO.SM.B094","AO.SM.B095"].includes(x.b.id);
+  return false;
+}
 function renderPrint(){
   buildSeq();document.documentElement.dataset.paper=S.pr.paper;let ps=document.getElementById("mrPage");if(!ps){ps=document.createElement("style");ps.id="mrPage";document.head.appendChild(ps)}ps.textContent=`@page{size:${S.pr.paper==="a4"?"A4":"A5"};margin:${S.pr.paper==="a4"?"16mm 15mm":S.pr.paper==="book"?"12mm 10mm 14mm":"12mm 11mm"}}${S.pr.paper==="book"?"@page{@bottom-center{content:counter(page);font:9pt serif}}":""}`;root.classList.add("print");$("#nav").innerHTML="";if(!dock.hidden)dock.hidden=true;
   const pr=printable(),body=$("#body");
@@ -706,11 +713,13 @@ function renderPrint(){
   $("#bar").innerHTML=`<div class="mr-printbar"><button class="mr-done" data-a="doPrint">${T("Print or save as PDF","Imprimer ou enregistrer en PDF")}</button><button class="mr-link" data-a="exitPrint">${T("Back to the Mass","Retour à la messe")}</button></div>`;
   if(!pr.ok){body.innerHTML=`<p class="mr-note warn">${esc(pr.why)}</p>`;return}
   const name=S.lang==="fr"&&P.nameFr&&P.nameFr!==P.name?P.nameFr:P.name;
-  const blocks=SEQ.filter(x=>x.b.slot||x.b.emberProper);
-  const col=(u)=>{const la=(S.view!=="vern"||!u.v)&&u.la?`<div lang="la"><p>${br(u.la)}</p></div>`:"";const v=S.view!=="la"&&u.v?`<div lang="${u.vLang}"><p>${br(u.v)}</p></div>`:"";return `<div class="ps-u${S.face==="side"&&la&&v?" side":""}">${la}${v}</div>`};
+  const blocks=SEQ.filter(x=>seasonalPrintBlock(x,P.sourcePath));
+  const seasonal=P.sourcePath==="Tempora/Quadp3-3"||P.sourcePath==="Tempora/Quad6-0r";
+  const col=(u)=>{if(u.head)return `<h3>${esc(u.head)}</h3>`;if(u.rub)return `<p class="mr-rub">${esc(u.rub)}</p>`;const role=u.passionRole?`<small>${u.passionRole==="J"?T("Christ","Le Christ"):u.passionRole==="C"?T("Narrator","Le narrateur"):T("Other voices","Autres voix")}</small>`:"";const la=(S.view!=="vern"||!u.v)&&u.la?`<div lang="la"><p>${br(u.la)}</p></div>`:"";const v=S.view!=="la"&&u.v?`<div lang="${u.vLang}"><p>${br(u.v)}</p></div>`:"";return `${role}<div class="ps-u${S.face==="side"&&la&&v?" side":""}">${la}${v}</div>`};
   body.innerHTML=`<article class="ps"><header><small>${esc(fmtDate(S.date))}</small><h1>${esc(name)}</h1><p>${esc(P.rank||"")} · ${esc(P.color||"")}</p>${P.commemorations?.length?`<p><i>${T("Commemorations","Commémoraisons")}: ${esc(P.commemorations.join("; "))}</i></p>`:""}</header>
-   ${blocks.map(x=>`<section><h2>${esc(x.b.emberProper?x.b.titleT:T(...SLOT_L[x.b.slot]))}</h2>${x.units.filter(u=>u.la||u.v).map(col).join("")}</section>`).join("")}
-   <footer><p>${esc(T(...PRINT_NOTE))}</p><p>Missale Romanum 1962 · ${esc(P.sourcePath||"")} · Ad Orientem</p></footer></article>`;
+   ${P.source?.reviewOnly?`<p class="mr-note warn">${T("Review candidate — textual and ceremonial approval pending.","Version de révision — validation textuelle et cérémonielle en attente.")}</p>`:""}
+   ${blocks.map(x=>`<section><h2>${esc(x.b.titleT|| (x.b.slot?(seasonal&&x.b.slot==="GOSPEL"&&x.b.title!==x.b.slot?x.b.title:T(...SLOT_L[x.b.slot])):x.b.title))}</h2>${x.units.filter(u=>u.la||u.v||seasonal&&(u.rub||u.head)).map(col).join("")}</section>`).join("")}
+   <footer><p>${esc(seasonal?T("Mass Proper with selected seasonal texts and notes; not the complete Ordinary or a full ceremonial manual.","Propre de la messe avec les textes et indications saisonniers sélectionnés ; ni l’Ordinaire intégral ni un cérémonial complet."):T(...PRINT_NOTE))}</p><p>Missale Romanum 1962 · ${esc(P.sourcePath||"")} · Ad Orientem</p></footer></article>`;
   body.scrollTop=0;
 }
 /* ---------- votive Mass panel ---------- */
