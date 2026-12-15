@@ -61,3 +61,15 @@ let shortChecks=0,shortConfigurations=0;for(const [form,solemn,incense] of [["LO
  }
 }
 console.log("PASS "+shortChecks+" short Gospel eligibility/sequence assertions across "+shortConfigurations+" configurations");
+
+// Exercise the real unitHTML formatter without pretending to run the browser.
+const renderRole=new Function("S","O","P","T","esc","br",slice("function unitHTML(","/* v1.3A")+";return unitHTML");
+let roleChecks=0;const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+for(const lang of ["en","fr"])for(const mode of ["live","missal"])for(const q of P.special.passion.passage)for(const row of q.roleRows){
+ const T=(en,fr)=>lang==="fr"?fr:en,html=renderRole({form:"SUNG",mode,lang,view:"both",face:"side",rubrics:true,sing:"responses"},O,P,T,esc,esc)({c:row.id,la:row.la,v:row[lang],vLang:lang,k:"PUBLIC_TEXT",passionRole:row.role},new Map(),new Map());
+ const expected=row.role==="J"?T("CHRIST","LE CHRIST"):row.role==="C"?T("NARRATOR","LE NARRATEUR"):T("OTHER VOICES","AUTRES VOIX");
+ ok(html.includes('class="mr-who s">'+expected+'</span>'),"role heading");roleChecks++;
+ ok(html.includes(esc(row.la))&&html.includes(esc(row[lang])),"paired reading");roleChecks++;
+ ok(!html.includes('class="mr-u resp')&&!html.includes('>ALL</span>')&&!html.includes('>TOUS</span>'),"no false congregation ownership");roleChecks++;
+}
+console.log("PASS "+roleChecks+" isolated role HTML assertions");
