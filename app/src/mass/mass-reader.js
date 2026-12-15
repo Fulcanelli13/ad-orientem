@@ -150,6 +150,17 @@ function lastGospelOmitted(){
   if(P?.isRequiem&&S.abs)return T("No Last Gospel: the Absolution follows this Mass of the dead (RGMR 510 e).","Pas de dernier Évangile : l’absoute suit cette messe des défunts (RGMR 510 e).");
   return null;
 }
+// The curated LIVE cards own individual cues, not entire source blocks.
+const liveOwners=new Map();for(const c of LIVE_CARDS)for(const id of c.blocks)liveOwners.set(id,(liveOwners.get(id)||0)+1);
+function liveBlockForCard(card,x){
+ if(card.n==null||!x||liveOwners.get(x.b.id)<=1||!liveOwners.has(x.b.id))return x;
+ // Omission messages and generated explanatory units are assigned to the first owner only.
+ const source=LIVE_CARDS[card.n],cues=new Set(source.p.map(p=>p.c));
+ const owners=LIVE_CARDS.filter(c=>c.blocks.includes(x.b.id));
+ const known=new Set(owners.flatMap(c=>c.p.map(p=>p.c)));
+ return {...x,units:x.units.filter(u=>cues.has(u.c)||(!known.has(u.c)&&source===owners[0]))};
+}
+function effectiveIncense(){return S.form==="SUNG"&&(S.solemn||S.incense)}
 function buildSeq(){
   const req=!!P?.isRequiem,omit=new Set(req?O.requiem.omit:[]);
   const out=[];
@@ -157,16 +168,18 @@ function buildSeq(){
     const omitted=(b.id==="AO.SM.B016"&&P&&!P.showGloria)||(b.id==="AO.SM.B027"&&P&&!P.showCredo);
     if(omitted&&!(S.mode==="missal"&&S.omit==="mark"&&!S.print))continue;
     if(b.id==="AO.SM.B096")continue; // optional sermon: shown as a rubric line in its place below
+    if((b.id==="AO.SM.B013"&&(!effectiveIncense()||req))||(b.id==="AO.SM.B036"&&!effectiveIncense())||(req&&b.id==="AO.SM.B092"))continue;
     let units;
     if(b.slot)units=injectDayPropers(b);
     else units=b.u.filter(u=>!omit.has(u.c)&&(u.la||u.en)).map(u=>{
       let la=u.la,v=S.lang==="fr"?u.fr:u.en,vLang=S.lang;
       if(req&&O.requiem.agnus[u.c]){la=O.requiem.agnus[u.c].lat;v=O.requiem.agnus[u.c][S.lang]}
+      if(req&&u.c==="AO.SM.C0124"){la="[ONLY THE CELEBRANT IS INCENSED AMONG THE PERSONS PRESENT]";v=T("[Only the celebrant is incensed among the persons present]","[Seul le célébrant est encensé parmi les personnes présentes]");}
       if(req&&O.requiem.dismissal[u.c]){la=O.requiem.dismissal[u.c].lat;v=O.requiem.dismissal[u.c][S.lang]}
       if(!la){return {c:u.c,rub:u.en,rubFb:S.lang==="fr"}}
       if(!v&&S.lang==="fr"&&u.en){v=u.en;vLang="en"}
       return {c:u.c,s:u.s,la,v,vLang,k:u.k}});
-    if(!units)continue;
+    if(!units||!units.length)continue;
     const cw=!req&&canonWindow();
     if(cw&&b.id==="AO.SM.B049"){const pc=CP.communicantes[cw.k];const at=units.findIndex(u=>u.c==="AO.SM.C0157");
       if(at>=0&&pc){units=units.filter(u=>u.c!=="AO.SM.C0157"&&u.c!=="AO.SM.C0158");units.splice(at,0,{c:"AO.SM.B049.N",rub:T("Proper Communicantes of the day (RGMR 501).","Communicantes propre du jour (RGMR 501).")},{c:"AO.SM.C0157.PROPER",k:"PRIEST_PRIVATE",la:pc.la,v:S.lang==="fr"?pc.fr:pc.en,vLang:S.lang,proper:true})}}
@@ -179,7 +192,7 @@ function buildSeq(){
     if(b.id==="AO.SM.B027"||(b.id==="AO.SM.B026"&&P&&!P.showCredo)){/* sermon place */}
   }
   // The pre-Gospel sequence precedes the ordinary greeting, not the Epistle alone.
-  const ember=EMBER_ADVENT.days[P?.sourcePath]&&!VOT?.ok?buildAdventEmber({sourcePath:P.sourcePath,collectUnits:out.find(x=>x.b.id==="AO.SM.B019")?.units,form:S.form,lang:S.lang,short:S.emberShort,solemn:S.solemn}):null;
+  const ember=EMBER_ADVENT.days[P?.sourcePath]&&!VOT?.ok?buildAdventEmber({sourcePath:P.sourcePath,collectUnits:out.find(x=>x.b.id==="AO.SM.B019")?.units,form:S.form,lang:S.lang,short:S.emberShort,solemn:S.solemn&&S.form==="SUNG"}):null;
   if(ember){const collect=out.find(x=>x.b.id==="AO.SM.B019");collect.units=ember.finalUnits;collect.b={...collect.b,title:ember.finalTitle};const at=out.findIndex(x=>x.b.id==="AO.SM.B017");if(at<0)throw Error("Ember greeting anchor missing");out.splice(at,0,...ember.prefix);}
   // the optional sermon, in its source position (after the Gospel / Credo)
   const sermon=O.forms[S.form].find(b=>b.id==="AO.SM.B096");
@@ -198,6 +211,8 @@ function buildSeq(){
 
     if(!out.find(x=>x.b.id==="AO.SM.B096")||true){const si=at.get("AO.SM.B026");const sermonIdx=out.findIndex(x=>x.b.id==="AO.SM.B096");
       if(sermonIdx>=0){const k=CARDS.findIndex(c=>c.items.includes(sermonIdx-1));if(k>=0&&!CARDS[k].items.includes(sermonIdx))CARDS[k].items.push(sermonIdx)}}
+    // Remove empty slices (e.g. second half of an omitted Last Gospel), without mutating Missal blocks.
+    CARDS=CARDS.map(c=>({...c,items:c.items.filter(i=>liveBlockForCard(c,out[i])?.units.length)})).filter(c=>c.items.length);
     if(P?.isRequiem){const k=at.get("AO.SM.B090");const c=CARDS.find(c=>c.items.includes(k));if(c&&/Ite/.test(c.title))c.title=c.title.replace(/Ite,? missa est/,"Requiescant in pace")}
   }else{
     CARDS=[];let cur=null;
@@ -206,11 +221,18 @@ function buildSeq(){
   if(S.i>=CARDS.length)S.i=CARDS.length-1;
 }
 
+// Preserve the current source cue on a form switch; if its exact cue is absent,
+// use the closest surviving ordinary block rather than returning to Mass entrance.
+function captureFormAnchor(){const c=CARDS[S.i];if(!c)return null;const old=S.formAnchor;if(old&&old.form===S.form&&old.card===S.i)return old.anchor;const blocks=c.items.map(i=>liveBlockForCard(c,SEQ[i]));return {cue:blocks.flatMap(b=>b.units).find(u=>u.la||u.v)?.c||null,block:blocks[0]?.b.id||null};}
+function findFormAnchor(a){if(!a)return 0;let i=CARDS.findIndex(c=>c.items.some(j=>liveBlockForCard(c,SEQ[j]).units.some(u=>u.c===a.cue)));if(i<0)i=CARDS.findIndex(c=>c.items.some(j=>SEQ[j].b.id===a.block));if(i<0&&/^AO\.SM\.B\d+$/.test(a.block||"")){const num=+a.block.slice(-3);i=CARDS.findIndex(c=>c.items.some(j=>/^AO\.SM\.B\d+$/.test(SEQ[j].b.id)&&+SEQ[j].b.id.slice(-3)>=num));}i=Math.max(0,i);S.formAnchor={anchor:a,form:S.form,card:i};return i;}
 /* ---------- postures and gestures (cue-anchored, from the repo) ---------- */
 function postureApplies(p){
   const c=p.cond||"";
   if(/^NEVER_/.test(c))return false;
-  if(/INCENSE/.test(c)&&!S.incense)return false;
+  if(/INCENSE/.test(c)&&!effectiveIncense())return false;
+  if(/PEOPLE_INCENSED/.test(c)&&P?.isRequiem)return false;
+  if(/BLESSING/.test(c)&&P?.isRequiem)return false;
+  if(/LAST_GOSPEL_PRESENT/.test(c)&&lastGospelOmitted())return false;
   if(/CREDO_APPOINTED/.test(c)&&P&&!P.showCredo)return false;
   if(/GLORIA_APPOINTED/.test(c)&&P&&!P.showGloria)return false;
   if(/SERMON_INCLUDED/.test(c))return false;
@@ -287,7 +309,7 @@ function unitHTML(u,pm,gm){
   let h="";
   const ps=pm.get(u.c);if(ps&&S.mode==="missal")h+=ps.map(p=>postureChip(p,{inline:true})).join("");
   const gs=gm.get(u.c);if(gs)h+=gs.map(gestureChip).join("");
-  const act=O.actions[S.form][u.c];
+  const act=P?.isRequiem&&u.c==="AO.SM.C0124"?null:O.actions[S.form][u.c];
   if(act&&S.rubrics&&S.mode==="missal")h+=`<p class="mr-act" lang="en">${esc(act)}</p>`;
   if(u.note)return h+(u.note?`<p class="mr-note${u.warn?" warn":""}">${esc(u.note)}</p>`:"");
   if(u.head)return h+`<h4 class="mr-sub">${esc(u.head)}</h4>`;
@@ -372,7 +394,7 @@ function render(){
     root.classList.remove("missal");
     const c=CARDS[S.i],pos=postureAtCard(S.i);
     body.innerHTML=(S.i===0?dayHeader():"")+`<div class="mr-card"><div class="mr-ch"><span class="eyb">${esc(partL(c.part))}</span><h2>${esc(c.title)}</h2>${pos?postureChip(pos):""}</div>
-      ${c.items.map((i,k)=>blockHTML(SEQ[i],pm,gm,{head:c.items.length>1||!!SEQ[i].b.slot})).join("")}</div>${S.i===CARDS.length-1?footer():""}`;
+      ${c.items.map((i,k)=>blockHTML(liveBlockForCard(c,SEQ[i]),pm,gm,{head:c.items.length>1||!!SEQ[i].b.slot})).join("")}</div>${S.i===CARDS.length-1?footer():""}`;
     $("#nav").innerHTML=`<button class="ao-icb" data-a="prev" ${S.i===0?"disabled":""} aria-label="${T("Previous","Précédent")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="mr-pg" data-a="jump" aria-label="${T("Go to a part of the Mass","Aller à une partie de la messe")}"><b>${S.i+1}</b> / ${CARDS.length}</button>
       <button class="ao-icb mr-next" data-a="next" ${S.i===CARDS.length-1?"disabled":""}>${T("NEXT","SUITE")}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>`;
@@ -515,18 +537,18 @@ document.addEventListener("click",async e=>{
   if(el.id==="more")return optionsSheet();
   const a=el.dataset.a,v=el.dataset.v;
   if(a==="close")return closeSheet();
-  if(a==="next"&&S.i<CARDS.length-1){S.i++;return render()}
-  if(a==="prev"&&S.i>0){S.i--;return render()}
+  if(a==="next"&&S.i<CARDS.length-1){S.formAnchor=null;S.i++;return render()}
+  if(a==="prev"&&S.i>0){S.formAnchor=null;S.i--;return render()}
   if(a==="jump")return jumpSheet();
-  if(a==="go"){const t=+v;if(S.form==="SUNG"&&S.dock&&S.mode==="live"){if(S.sch==null)S.sch=S.i;S.pin=S.sch!==t}S.i=t;closeSheet();if(S.mode==="missal"){S.mode="live"}return render()}
+  if(a==="go"){S.formAnchor=null;const t=+v;if(S.form==="SUNG"&&S.dock&&S.mode==="live"){if(S.sch==null)S.sch=S.i;S.pin=S.sch!==t}S.i=t;closeSheet();if(S.mode==="missal"){S.mode="live"}return render()}
   if(a==="rejoin"){if(!S.pin)return;S.pin=false;S.sch=S.i;return drawDock()}
   if(a==="dcol"){S.dockCol=!S.dockCol;return drawDock()}
   if(a==="folio")return window.AO&&AO.go(el.dataset.k,{depth:v,lang:S.lang});
   if(a==="opt1"){S[el.dataset.k]=v==="true";return render()}
-  if(a==="form"){S.form=v;S.i=0;return render()}
+  if(a==="form"){if(S.form===v)return;const anchor=captureFormAnchor();S.form=v;buildSeq();S.i=findFormAnchor(anchor);S.sch=null;S.pin=false;return render()}
   if(a==="mode"){S.mode=v;return render()}
-  if(a==="fi"){S.fi=+v;await loadDay();S.i=0;S.sch=null;S.pin=false;return render()}
-  if(a==="ember"&&P?.sourcePath==="Tempora/Adv3-6"){S.emberShort=v==="short";S.i=0;S.sch=null;S.pin=false;return render()}
+  if(a==="fi"){S.formAnchor=null;S.fi=+v;await loadDay();S.i=0;S.sch=null;S.pin=false;return render()}
+  if(a==="ember"&&P?.sourcePath==="Tempora/Adv3-6"){S.formAnchor=null;S.emberShort=v==="short";S.i=0;S.sch=null;S.pin=false;return render()}
   if(a==="opt"){const k=el.dataset.k;S[k]=v==="true"?true:v==="false"?false:v;savePrefs();const cur=CARDS[S.i]?.title;render();return optionsSheet()}
   if(a==="nota")return notaSheet(v);
   if(a==="votiveOn"){S.votive=v;closeSheet();await loadDay();S.i=0;return render()}
