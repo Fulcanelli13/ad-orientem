@@ -374,7 +374,7 @@ function switchReaderMode(mode,anchor){S.mode=normalizeReaderMode(mode);buildSeq
 // Preserve the current source cue on a form switch; if its exact cue is absent,
 // use the closest surviving ordinary block rather than returning to Mass entrance.
 function captureFormAnchor(){const c=CARDS[S.i];if(!c)return null;const old=S.formAnchor;if(old&&old.form===S.form&&old.card===S.i)return old.anchor;const blocks=c.items.map(i=>liveBlockForCard(c,SEQ[i]));return {cue:blocks.flatMap(b=>b.units).find(u=>u.la||u.v)?.c||null,block:blocks[0]?.b.id||null};}
-function findFormAnchor(a){if(!a)return 0;let i=CARDS.findIndex(c=>c.items.some(j=>liveBlockForCard(c,SEQ[j]).units.some(u=>u.c===a.cue)));if(i<0)i=CARDS.findIndex(c=>c.items.some(j=>SEQ[j].b.id===a.block));if(i<0&&/^AO\.SM\.B\d+$/.test(a.block||"")){const num=+a.block.slice(-3);i=CARDS.findIndex(c=>c.items.some(j=>/^AO\.SM\.B\d+$/.test(SEQ[j].b.id)&&+SEQ[j].b.id.slice(-3)>=num));}i=Math.max(0,i);S.formAnchor={anchor:a,form:S.form,card:i};return i;}
+function findFormAnchor(a){if(!a)return 0;let i=a.cue?CARDS.findIndex(c=>c.items.some(j=>!SEQ[j].omitted&&liveBlockForCard(c,SEQ[j]).units.some(u=>u.c===a.cue))):-1;if(i<0)i=CARDS.findIndex(c=>c.items.some(j=>SEQ[j].b.id===a.block));if(i<0&&/^AO\.SM\.B\d+$/.test(a.block||"")){const num=+a.block.slice(-3);i=CARDS.findIndex(c=>c.items.some(j=>/^AO\.SM\.B\d+$/.test(SEQ[j].b.id)&&+SEQ[j].b.id.slice(-3)>=num));}i=Math.max(0,i);S.formAnchor={anchor:a,form:S.form,card:i};return i;}
 /* ---------- postures and gestures (cue-anchored, from the repo) ---------- */
 function postureApplies(p){
   const c=p.cond||"";
@@ -630,7 +630,7 @@ function render(anchor=null){
   }
   drawDock();
   if(window.AO)AO.guard&&AO.guard(S.mode!=="missal"?{on:true,en:"You are following the Mass live. Leaving closes this view; you can open it again from the Mass door.",fr:"Vous suivez la messe en direct. Quitter ferme cette vue ; vous pourrez la rouvrir depuis la porte de la messe."}:{on:false});
-  try{sessionStorage.setItem("ao.mass.pos",JSON.stringify({date:S.date,form:S.form,i:S.i}))}catch(e){}
+  try{sessionStorage.setItem("ao.mass.pos",JSON.stringify({date:S.date,form:S.form,mode:S.mode,i:S.i}))}catch(e){}
 }
 /* ---------- Sung LIVE: the Schola pane (contract #2880: scholaCatchupPinned, REJOIN only when pinned, SOURCE · NOT HEARD) ---------- */
 const dock=$("#dock"),PROPER_SUNG=new Set(["INTROIT","GRADUAL","ALLELUIA_TRACT_SEQUENCE","OFFERTORY","COMMUNION"]);
@@ -782,7 +782,7 @@ document.addEventListener("click",async e=>{
   if(a==="dcol"){S.dockCol=!S.dockCol;return drawDock()}
   if(a==="folio")return window.AO&&AO.go(el.dataset.k,{depth:v,lang:S.lang});
   if(a==="opt1"){S[el.dataset.k]=v==="true";return render()}
-  if(a==="form"){if(S.form===v)return;const anchor=currentReaderAnchor();S.form=v;buildSeq();S.i=findFormAnchor(anchor);S.sch=null;S.pin=false;return render()}
+  if(a==="form"){if(S.form===v)return;const anchor=currentReaderAnchor();S.form=v;buildSeq();S.i=findFormAnchor(anchor);S.sch=null;S.pin=false;return render(anchor)}
   if(a==="mode"){if(S.mode===v||!["simple","live","missal"].includes(v))return;const anchor=currentReaderAnchor();switchReaderMode(v,anchor);return render(anchor)}
   if(a==="fi"){S.formAnchor=null;S.fi=+v;await loadDay();S.i=0;S.sch=null;S.pin=false;return render()}
   if(a==="ember"&&P?.sourcePath==="Tempora/Adv3-6"){S.formAnchor=null;S.emberShort=v==="short";S.i=0;S.sch=null;S.pin=false;return render()}
