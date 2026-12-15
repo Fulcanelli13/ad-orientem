@@ -84,7 +84,7 @@ if(stylesheet&&script){
  await released("assets/ao.css");
  await released("src/app/door-router.js");
  await released("offline-packs.json");
- for(const route of ["home.html","mass.html","atlas.html","pray.html","formation.html","catena.html","guides.html","community.html","legacy.html"]){
+ for(const route of ["home.html","mass.html","atlas.html","prayers.html","learn.html","catena.html","guides.html","community.html","legacy.html"]){
   await request(route);
  }
  ok("Published unified v1.3 root manifest, CSS, router, offline packs, and core module routes");
