@@ -1,6 +1,6 @@
 // Finalize the existing static Ad Orientem release for GitHub Pages.
 // This only edits build output; canonical source and approved media remain unchanged.
-import {readFile,writeFile,readdir,stat,lstat} from "node:fs/promises";
+import {readFile,writeFile,readdir,stat,lstat,access} from "node:fs/promises";
 import {resolve,join,dirname} from "node:path";
 import {fileURLToPath} from "node:url";
 import {execFileSync} from "node:child_process";
@@ -9,7 +9,7 @@ import {createReleaseProof,criticalReleasePaths,releaseCommitSha,releaseSha256,R
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const output=resolve(root,"dist/web-preview");
 const entry=join(output,"index.html");
-const manifest=join(output,"Ad-Orientem-v43.19.webmanifest");
+const manifest=await access(join(output,"manifest.webmanifest")).then(()=>join(output,"manifest.webmanifest"),()=>join(output,"Ad-Orientem-v43.19.webmanifest"));
 const serviceWorker=join(output,"sw.js");
 const forbiddenTop=new Set([".github","docs","tests","tools","research","review","reviews","legacy","node_modules","package.json","vercel.json",".git"]);
 const fail=message=>{throw Error("GITHUB_PAGES_RELEASE: "+message);};

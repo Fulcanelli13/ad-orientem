@@ -3,6 +3,7 @@
    are added or removed from Settings, which writes them to the same Cache Storage. Nothing about the user is cached
    or sent: only the app's own files, same origin, GET. The pack list is offline-packs.json (tools/build_offline_packs.py). */
 "use strict";
+const BASE = new URL(self.registration.scope);
 const CORE = "ao-core-";
 const PACK = "ao-pack-";
 const MANIFEST = "offline-packs.json";
@@ -29,7 +30,11 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
     const m = await manifest().catch(() => null);
-    if (m) for (const k of await caches.keys()) if (k.startsWith(CORE) && k !== CORE + m.version) await caches.delete(k);
+    for (const k of await caches.keys()) {
+      if (k.startsWith("ao-bootstrap-") || (m && k.startsWith(CORE) && k !== CORE + m.version)) {
+        await caches.delete(k);
+      }
+    }
     await self.clients.claim();
   })());
 });

@@ -4,7 +4,7 @@ import {fileURLToPath} from "node:url";
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const output=resolve(root,"dist/web-preview");
-const folders=["assets","data","src","app"];
+const folders=["assets","data","src"];
 const rootFiles=["index.html","sacred-music.html","sw.js","mass-bg.png","Ad-Orientem-v43.19.webmanifest"];
 const generated=/^ao-(?:boot|inline|packed)-[\w.-]+\.(?:css|js)$/;
 const disallowed=/^(?:\.|docs|tests|tools|research|legacy|review|reviews|node_modules)(?:\/|$)/;
@@ -73,6 +73,11 @@ for(const folder of folders){
  await access(join(root,folder));
  await cp(join(root,folder),join(output,folder),{recursive:true});
 }
+// Preserve legacy root app at /legacy.html and promote unified app/ to /
+await cp(join(root,"index.html"),join(output,"legacy.html"));
+await cp(join(root,"app"),output,{recursive:true,force:true});
+await mkdir(join(output,"app"),{recursive:true});
+await writeFile(join(output,"app","index.html"),'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><title>Ad Orientem</title><p>Redirecting to <a href="../">Ad Orientem</a>…</p>\n');
 for(const relativePath of excludedResearchPaths){
  await rm(join(output,relativePath),{recursive:true,force:true});
 }
@@ -89,11 +94,13 @@ for(const [relativePath,keepFiles] of Object.entries(retainedRuntimeResearch)){
  }
 }
 await writeFile(join(output,"robots.txt"),"User-agent: *\nDisallow: /\n");
-const html=await import("node:fs/promises").then(fs=>fs.readFile(join(output,"index.html"),"utf8"));
-const links=[...html.matchAll(/(?:src|href)=["'](\.\/[^"'?#]+)["']/g)].map(x=>x[1].slice(2));
+const html=await readFile(join(output,"index.html"),"utf8");
+const links=[...html.matchAll(/(?:src|href)=["']([^"'?#]+)["']/g)]
+ .map(x=>x[1])
+ .filter(h=>!h.startsWith("#")&&!/^[a-z]+:/i.test(h)&&!h.startsWith("//"))
+ .map(h=>h.startsWith("./")?h.slice(2):h);
 let missing=[];
 for(const href of new Set(links)){
- if(href.startsWith("#")||href.includes("://"))continue;
  try{await access(resolve(output,href));}
  catch{missing.push(href);}
 }
