@@ -10,6 +10,9 @@ const applicable=(c,incense)=>!c||c==="INCENSE_ENABLED"&&incense;
 export function referenceAt(cue,{form="LOW",solemn=false,incense=false,requiem=false,lang="en"}={}){
  const ix=lang==="fr"?1:0, tr=a=>a?.[ix]||null, low=form==="LOW",d=CEREMONIAL_REFERENCE,raw=low?d.low[cue]:d.sung[cue],vr=low?raw:d.voices[cue],ov=!low&&solemn?d.solemn[cue]:null;
  if(!raw&&!ov)return null;
+ // Conditional source landmarks cannot leak into an inactive form.
+ if((["AO.SM.C0040","AO.SM.C0041"].includes(cue)&&(low||!incense||requiem))||
+    (["AO.SM.C0120","AO.SM.C0121","AO.SM.C0122","AO.SM.C0123","AO.SM.C0124"].includes(cue)&&(low||!incense)))return null;
  const safe=raw&&(!low||applicable(raw.condition,incense));
  let station=safe?raw.station:null;
  if(!low&&raw&&/ASYNC|OBSERV|UNRESOLVED/.test(raw.station||""))station=null;
@@ -20,8 +23,9 @@ export function referenceAt(cue,{form="LOW",solemn=false,incense=false,requiem=f
  let v=ov?.voice||(vr&&applicable(vr.condition,incense)?vr.voice:null);
  const I=LOCKED_CEREMONIAL_ICONS;
  // Explicit owner adjudications: choir and ministers do not become the priest's voice.
- if(!low){if(solemn&&I.minister.includes(cue))v="LISTENS";else if(I.schola.includes(cue))v=null;else if(I.chant.includes(cue)||I.intonation.includes(cue))v="SUNG / CLEAR";}
+ if(!low){if(solemn&&I.minister.includes(cue))v="LISTENS";else if(I.schola.includes(cue)||I.intonation.includes(cue))v=null;else if(I.chant.includes(cue))v="SUNG / CLEAR";}
  if(I.voiceCueOverrides[cue]==="low")v="SECRET";
+ if(!low&&solemn&&cue==="AO.SM.C0259")v="LISTENS";
  const facing=ov?.facing||raw?.facing;
  const stationMeaning=I.stationMap[station+"|"+facing]||I.stationMap[station],voiceClass=Object.entries(I.voiceMap).find(([k,vs])=>Array.isArray(vs)&&vs.includes(v))?.[0];
  const voiceMeaning=voiceClass&&"priest.voice."+(low&&voiceClass==="chant"?"aloud":voiceClass);
@@ -29,16 +33,25 @@ export function referenceAt(cue,{form="LOW",solemn=false,incense=false,requiem=f
  return {cue,station:tr(stationLabels[station]),facing:station&&facing==="PEOPLE"?tr(["Facing the people","Face aux fidèles"]):null,voice:tr(voiceLabel(v)),actor:tr(actorLabels[ov?.actorOverride]),stationIcon:I.icons[stationMeaning]?.path||null,voiceIcon:I.icons[voiceMeaning]?.path||null,actionIcon:I.icons[actionMeaning]?.path||null,actionMeaning,expected:true,observed:false};
 }
 const bellLabels={"MC-SAN-020":["Sanctus bell","Clochette du Sanctus"],"MC-CAN-070":["Warning bell before Consecration","Clochette avant la consécration"],"MC-CNS-040":["Bell at the elevation of the Host","Clochette à l’élévation de l’Hostie"],"MC-CNS-110":["Bell at the elevation of the Chalice","Clochette à l’élévation du Calice"]};
-export function referenceBells(cues,{form="LOW",solemn=false,requiem=false,sourcePath="",lang="en"}={}){
- // Dedicated graph explicitly gates Cantata/Requiem; never infer from a Solemn graph.
- if(requiem||(!solemn&&form!=="LOW")||/Quad6-[456]|Pasc0|Pasc6-6/.test(sourcePath))return [];
- const f=form==="LOW"?"LOW":"SOLEMN",i=lang==="fr"?1:0;
- const b=CEREMONIAL_REFERENCE.bells.filter(b=>cues.includes(b.cue)&&b.forms[f]==="CERTIFIED").map(b=>({id:b.id,cue:b.cue,label:bellLabels[b.id][i],icon:LOCKED_CEREMONIAL_ICONS.icons["bell.altar_bells"].path,expected:true,observed:false}));
- // Ritus X.6: conditional warning only, not an assertion that communicants or a ring are present.
- if(cues.includes("AO.SM.C0225"))b.push({id:"RITUS-X6-COMMUNION-WARNING",cue:"AO.SM.C0225",label:i?"Clochette avant la communion des fidèles, s’il y a des communiants":"Warning bell before Communion of the faithful, if there are communicants",icon:LOCKED_CEREMONIAL_ICONS.icons["bell.altar_bells"].path,expected:true,observed:false,conditional:true});
+// Donor: 5293c3f / data/research/1962-cross-rite-bell-cue-inventory.v1.json.
+// Cantata is a source-supported reference projection, NOT a certified MC graph.
+export function referenceBells(cues,{form="LOW",solemn=false,incense=false,requiem=false,sourcePath="",lang="en",communicants=null}={}){
+ const i=lang==="fr"?1:0, icon=LOCKED_CEREMONIAL_ICONS.icons["bell.altar_bells"].path;
+ if(!["LOW","SUNG"].includes(form))return [];
+ // Authenticated donor Proper only; never infer a Triduum rite from a civil date.
+ if(sourcePath==="Tempora/Quad6-4r"&&!requiem){
+  return cues.includes("AO.SM.C0053")?[{id:"HT-GLORIA-BELLS",cue:"AO.SM.C0053",label:i?"Cloches et clochettes au début du Gloria":"Church and altar bells at the Gloria",icon:null,instrument:"CHURCH_AND_ALTAR_BELLS",authority:"TRIDUUM_GLORIA_RUBRIC",expected:true,observed:false}]:[];
+ }
+ // Requiem local-practice profile and other distinct rites still require review.
+ if(requiem||/Quad6-[456]|Pasc0|Pasc6-6/.test(sourcePath))return [];
+ const f=form==="LOW"?"LOW":solemn?"SOLEMN":"CANTATA";
+ const authority=f==="CANTATA"?"SUPPORTED_TRANSIENT_PROJECTION":"CERTIFIED_MC_GRAPH";
+ const b=CEREMONIAL_REFERENCE.bells.filter(b=>cues.includes(b.cue)&&(f==="CANTATA"||b.forms[f]==="CERTIFIED")).map(b=>({id:b.id,cue:b.cue,label:bellLabels[b.id][i],icon,instrument:"ALTAR_BELL",authority,expected:true,observed:false}));
+ // Unknown communicants: explicitly conditional reference. Known absence: suppress.
+ if(communicants!==false&&cues.includes("AO.SM.C0225"))b.push({id:"RITUS-X6-COMMUNION-WARNING",cue:"AO.SM.C0225",label:i?"Clochette avant la communion des fidèles, s’il y a des communiants":"Warning bell before Communion of the faithful, if there are communicants",icon,instrument:"ALTAR_BELL",authority:"RITUS_X6_REFERENCE_ONLY",expected:true,observed:false,conditional:true});
  return b;
 }
-export function referenceMinisterRoles(cues,{form="LOW",solemn=false,requiem=false,lang="en"}={}){
+export function referenceMinisterRoles(cues,{form="LOW",solemn=false,incense=true,requiem=false,lang="en",communicants=null}={}){
  if(form!=="SUNG"||!solemn)return [];
  const i=lang==="fr"?1:0, labels={
  "SMIN-001":["Thurifer presents incense; deacon assists","Le thuriféraire présente l’encens ; le diacre assiste"],
@@ -57,7 +70,25 @@ export function referenceMinisterRoles(cues,{form="LOW",solemn=false,requiem=fal
  "SMIN-008":["Deacon proclaims the Gospel","Le diacre proclame l’Évangile"],
  "SMIN-009":["Deacon and thurifer assist at the Offertory incensation","Le diacre et le thuriféraire assistent à l’encensement de l’offertoire"],
  "SMIN-013":["Pax passed to deacon and subdeacon","Paix transmise au diacre et au sous-diacre"],
+ "SMIN-014":["If the faithful receive Communion, the deacon assists with the Communion paten","Si les fidèles communient, le diacre assiste avec la patène de communion"],
+ "SMIN-015":["Subdeacon ministers wine and water for the ablutions","Le sous-diacre présente le vin et l’eau pour les ablutions"],
  "SMIN-016":["Deacon chants the dismissal","Le diacre chante le renvoi"]
  };
- return CEREMONIAL_REFERENCE.minister.filter(e=>labels[e.id]&&!(requiem&&["SMIN-001","SMIN-002","SMIN-004","SMIN-006","SMIN-013"].includes(e.id))&&(e.cue?cues.includes(e.cue):cues.some(c=>c===e.cueRange[0]))).map(e=>({id:e.id,label:labels[e.id][i],expected:true,observed:false}));
+ const ordinaryOnly=["SMIN-001","SMIN-002","SMIN-004","SMIN-006","SMIN-012","SMIN-013"];
+ const roles=CEREMONIAL_REFERENCE.minister.filter(e=>labels[e.id]&&!(requiem&&ordinaryOnly.includes(e.id))&&!(["SMIN-001","SMIN-002","SMIN-009"].includes(e.id)&&!incense)&&!(e.id==="SMIN-014"&&communicants===false)&&(e.cue?cues.includes(e.cue):cues.includes(e.cueRange[0]))).map(e=>({id:e.id,label:e.id==="SMIN-009"&&requiem?(i?"Après l’encensement des oblats, seul le célébrant est encensé":"After the incensation of the gifts, only the celebrant is incensed"):labels[e.id][i],expected:true,observed:false,...(e.id==="SMIN-014"?{conditional:true}:{})}));
+ // Retained Ritus VII.9, XIII.1 and VIII.8/XIII.2 donor. Near-cue labels are
+ // descriptive references, not proof of movement or independent event timing.
+ const extra=[
+ ["MR62.SOL.B02.017","AO.SM.C0112",true,"Deacon pours wine into the chalice","Le diacre verse le vin dans le calice"],
+ ["MR62.SOL.B02.068","AO.SM.C0112",true,requiem?"Subdeacon adds water without a blessing during Deus, qui humanae":"Subdeacon adds water during Deus, qui humanae",requiem?"Le sous-diacre verse l’eau sans bénédiction pendant Deus, qui humanae":"Le sous-diacre verse l’eau pendant Deus, qui humanae"],
+ ["MR62.SOL.B02.019","AO.SM.C0112",!requiem,"Celebrant blesses the water before mixing","Le célébrant bénit l’eau avant le mélange"],
+ ["MR62.SOL.B02.024","AO.SM.C0115",!requiem,"Subdeacon holds the paten beneath the humeral veil until the end of the Pater","Le sous-diacre tient la patène sous le voile huméral jusqu’à la fin du Pater"],
+ [requiem?"MR62.SOL.B02.047":"MR62.SOL.B02.045","AO.SM.C0174",incense,requiem?"Subdeacon incenses the elevated Host":"Thurifer incenses the elevated Host",requiem?"Le sous-diacre encense l’Hostie élevée":"Le thuriféraire encense l’Hostie élevée"],
+ [requiem?"MR62.SOL.B02.048":"MR62.SOL.B02.046","AO.SM.C0181",incense,requiem?"Subdeacon incenses the elevated Chalice":"Thurifer incenses the elevated Chalice",requiem?"Le sous-diacre encense le Calice élevé":"Le thuriféraire encense le Calice élevé"],
+ ["MR62.SOL.B02.044","AO.SM.C0181",true,"Deacon uncovers and covers the Chalice at the prescribed moments","Le diacre découvre et recouvre le Calice aux moments prescrits"],
+ ["MR62.SOL.B02.059","AO.SM.C0251",true,"Deacon returns the Missal to the Epistle side","Le diacre rapporte le Missel du côté de l’épître"],
+ ["MR62.SOL.B02.060","AO.SM.C0251",true,"Subdeacon attends to the chalice and corporal","Le sous-diacre s’occupe du calice et du corporal"]
+ ];
+ for(const [id,cue,enabled,en,fr] of extra)if(enabled&&cues.includes(cue))roles.push({id,cue,label:i?fr:en,authority:"SOURCE_CHECKED_NEAR_CUE_REFERENCE",expected:true,observed:false});
+ return roles;
 }
