@@ -19,7 +19,7 @@ import {gospelRefFromLatin, catenaCovers} from "../scripture/catena-coverage.js"
 const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
 const FORM_OF={low:"LOW",cantata:"SUNG",sung:"SUNG",solemn:"SUNG",LOW:"LOW",SUNG:"SUNG"};
 const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form==="solemn",mode:Q.mode==="missal"?"missal":"live",
-  emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",afterPalms:Q.palms==="1",palmsRite:Q.palmsRite==="1",passionMinisters:Q.passionMinisters==="1",shortPalm:Q.shortPalm==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
+  emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",ashesRite:Q.ashesRite==="1",afterPalms:Q.palms==="1",palmsRite:Q.palmsRite==="1",passionMinisters:Q.passionMinisters==="1",shortPalm:Q.shortPalm==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
   view:"both",dialogue:false,rubrics:true,incense:Q.incense==="1",sing:"responses",face:"stacked",
   asp:Q.asp!=="0",leo:Q.leo!=="0",abs:Q.abs==="1",body:Q.body==="1",proc:Q.proc==="1",th:Q.th==="full"?"full":"brief",
   sch:null,pin:false,dock:Q.dock!=="0",dockH:null,size:"m",omit:"mark",serve:false,shown:new Set(),print:Q.print==="1",panel:Q.panel||null,votive:Q.votive||null,pr:{view:Q.view||"both",face:Q.face||"side",paper:["a5","book"].includes(Q.paper)?Q.paper:"a4"},
@@ -182,7 +182,8 @@ function buildSeq(){
   const passion=!req&&!VOT?.ok&&passionSeason(P?.sourcePath);
   if(passion)for(const n of [4,5,6,7,8,9,10,11,12,13,126,127])omit.add("AO.SM.C"+String(n).padStart(4,"0"));
   const ash=!req&&!VOT?.ok&&P?.sourcePath==="Tempora/Quadp3-3"&&P.special?.superPopulum?.length===4&&P.special?.tractLast;
-  const afterAshes=!!ash&&S.afterAshes===true;
+  const includeAshes=!!ash&&S.ashesRite===true&&P.special.ashRite?.schema==="AO_ASH_RITE_REVIEW_V1";
+  const afterAshes=!!ash&&(S.afterAshes===true||includeAshes);
   const palm=!req&&!VOT?.ok&&P?.sourcePath==="Tempora/Quad6-0r"&&P.special?.schema==="PALM_MASS_REVIEW_V1"&&P.special?.passion?.passage?.length===7;
   const includePalms=!!palm&&S.palmsRite===true&&P.special.palmRite?.schema==="AO_PALM_RITE_REVIEW_V1";
   const afterPalms=!!palm&&(S.afterPalms===true||includePalms);
@@ -268,7 +269,7 @@ function buildSeq(){
   // The pre-Gospel sequence precedes the ordinary greeting, not the Epistle alone.
   const ember=EMBER_ADVENT.days[P?.sourcePath]&&!VOT?.ok?buildAdventEmber({sourcePath:P.sourcePath,collectUnits:out.find(x=>x.b.id==="AO.SM.B019")?.units,form:S.form,lang:S.lang,short:S.emberShort,solemn:S.solemn&&S.form==="SUNG"}):null;
   if(ember){const collect=out.find(x=>x.b.id==="AO.SM.B019");collect.units=ember.finalUnits;collect.b={...collect.b,title:ember.finalTitle};const at=out.findIndex(x=>x.b.id==="AO.SM.B017");if(at<0)throw Error("Ember greeting anchor missing");out.splice(at,0,...ember.prefix);}
-  // Ash Wednesday Mass-only handoff, not a replay of the preceding ashes rite.
+  // Ash Wednesday Mass handoff, separate from the optional preceding rite.
   // RGMR 424b, 506, 517–521. Keep altar kiss and applicable incensation.
   const ashBlocks=[];
   if(ash){
@@ -315,17 +316,18 @@ function buildSeq(){
   const sermon=O.forms[S.form].find(b=>b.id==="AO.SM.B096");
   if(sermon){const at=out.findIndex(x=>x.b.id===(shortPalm?"X.PALM.SHORT.TAIL":palm?"X.PALM.PASSION.6":"AO.SM.B026"));if(at>=0)out.splice(at+1,0,{b:sermon,units:[{c:"AO.SM.B096.SYN",rub:T("Sermon (optional).","Sermon (facultatif).")}]})}
   // A preceding rite is an explicit user choice, not inferred from the date.
-  const pre=includePalms?P.special.palmRite.cards.filter(c=>!(c.solemnOnly&&!(S.form==="SUNG"&&S.solemn))&&!(c.nonSolemnOnly&&S.form==="SUNG"&&S.solemn)).map(c=>{
+  const ritePayload=includeAshes?P.special.ashRite:includePalms?P.special.palmRite:null;
+  const pre=ritePayload?ritePayload.cards.filter(c=>!(c.solemnOnly&&!(S.form==="SUNG"&&S.solemn))&&!(c.nonSolemnOnly&&S.form==="SUNG"&&S.solemn)).map(c=>{
     const solemn=S.form==="SUNG"&&S.solemn;
     const units=c.units.map(u=>{
       if(u.kind==="RUBRIC")return {c:u.id,rub:u[S.lang]};
       if(u.kind==="HEADING")return {c:u.id,head:u.la};
-      const speaker=["GOSPEL_MINISTER","PROCESSION_MINISTER"].includes(u.speaker)?(solemn?"DEACON":"PRIEST"):u.speaker;
+      const speaker=u.speaker==="RITE_CHANT"?(S.form==="LOW"?"PRIEST":"SCHOLA"):["GOSPEL_MINISTER","PROCESSION_MINISTER"].includes(u.speaker)?(solemn?"DEACON":"PRIEST"):u.speaker;
       const k=u.kind==="PRIVATE"?"PRIEST_PRIVATE":u.kind==="RESPONSE"||u.kind==="REFRAIN"&&speaker==="ALL"?"USER_RESPONSE":speaker==="SCHOLA"?"SCHOLA_PUBLIC":speaker==="PRIEST"?"PRIEST_PUBLIC":"PUBLIC_TEXT";
       return {c:u.id,la:u.la,v:u[S.lang],vLang:S.lang,k,speaker,riteSpeaker:speaker};
     });
-    return {b:{id:c.id,extra:"palm-rite",section:c.id,part:"Palm Sunday rites",title:c.title[0],titleT:T(...c.title),posture:c.posture,rite:c},units};
-  }):!afterPalms&&aspEligible()&&S.asp?aspergesSeq():[];
+    return {b:{id:c.id,extra:includeAshes?"ash-rite":"palm-rite",section:c.id,part:includeAshes?T("Ash Wednesday rites","Rites du mercredi des Cendres"):"Palm Sunday rites",title:c.title[0],titleT:T(...c.title),posture:c.posture,rite:includeAshes&&S.form==="LOW"?{...c,schola:false}:c},units};
+  }):!afterPalms&&!afterAshes&&aspEligible()&&S.asp?aspergesSeq():[];
   const post=[...(S.form==="LOW"&&P&&!P.isRequiem&&S.leo?leonineSeq():[]),...(P?.isRequiem&&S.abs?absolutionSeq():[]),...afterSeq()];
   out.unshift(...pre);out.push(...post);
   SEQ=out;
@@ -525,7 +527,7 @@ function dayHeader(){
    ${P.commemorations?.length?`<p class="mr-note">${T("Commemoration","Commémoraison")} · ${esc(P.commemorations.map(c=>c==="St Anastasia, Martyr"?T(c,"Sainte Anastasie, martyre"):c).join(" · "))}</p>`:""}
    ${vt?`<p class="mr-note">${T("A just cause (necessity, benefit or devotion) is required; the choice is the celebrant’s (RG 387–389). Follow the Mass your church announces.","Une juste cause (nécessité, utilité ou dévotion) est requise ; le choix revient au célébrant (RG 387–389). Suivez la messe annoncée par votre église.")}${VOT.cov[S.lang]?"":" "+T("","Certaines pièces n’ont pas de traduction française dans la source : l’anglais est donné.")} <button class="mr-link" data-a="votiveOff">${T("Back to the Mass of the day ›","Revenir à la messe du jour ›")}</button></p>`:""}
    <div class="mr-chips">${chips.map(c=>`<i>${esc(c)}</i>`).join("")}</div>
-   ${P.source?.reviewOnly?`<p class="mr-note warn">${T("Stabilization review candidate · textual and ceremonial approval pending. Follow the rite actually celebrated.","Version de révision · validation textuelle et cérémonielle en attente. Suivez le rite effectivement célébré.")}</p>`:""}
+   ${(P.source?.reviewOnly||SEQ.some(x=>x.b.extra==="ash-rite"))?`<p class="mr-note warn">${T("Stabilization review candidate · textual and ceremonial approval pending. Follow the rite actually celebrated.","Version de révision · validation textuelle et cérémonielle en attente. Suivez le rite effectivement célébré.")}</p>`:""}
    ${e.files.length>1?`<div class="mr-seg mr-fm" role="group" aria-label="${T("Which Mass","Quelle messe")}">${e.files.map((f,k)=>`<button data-a="fi" data-v="${k}" class="${k===S.fi?"on":""}" aria-pressed="${k===S.fi}">${esc(/^2026-12-25$/.test(S.date)?T(["Midnight Mass","Mass at Dawn","Mass during the Day"][k],["Messe de minuit","Messe de l’aurore","Messe du jour"][k]):S.date==="2026-11-02"?T(["First Mass","Second Mass","Third Mass"][k],["Première messe","Deuxième messe","Troisième messe"][k]):f.label||String(k+1))}</button>`).join("")}</div>`:""}
    ${P.sourcePath==="Tempora/Adv3-6"?`<div class="mr-seg" role="group" aria-label="${T("Ember Saturday form","Forme du samedi des Quatre-Temps")}"><button data-a="ember" data-v="full" aria-pressed="${!S.emberShort}">${T("Full form","Forme longue")}</button><button data-a="ember" data-v="short" aria-pressed="${S.emberShort}">${T("Shorter form","Forme brève")}</button></div><p class="mr-note">${T("The full form is required at conventual and ordination Masses. Use the shorter form only when the celebrant uses it (RG 468).","La forme longue est requise aux messes conventuelles et d’ordination. Choisissez la forme brève seulement si le célébrant la suit (RG 468).")}</p>`:""}
    ${S.solemn?`<p class="mr-note">${T("Solemn Mass: selected ministerial reference cues are shown; the sung text remains shared.","Messe solennelle : certains repères des ministres sacrés sont affichés ; le texte chanté reste commun.")}</p>`:""}
@@ -702,7 +704,7 @@ function sheetPanel(){
 }
 function seasonalPrintBlock(x,path){
   if(x.b.slot||x.b.emberProper)return true;
-  if(path==="Tempora/Quadp3-3")return ["X.ASH.TRACT","X.ASH.SUP"].includes(x.b.id);
+  if(path==="Tempora/Quadp3-3")return x.b.extra==="ash-rite"||["X.ASH.TRACT","X.ASH.SUP"].includes(x.b.id);
   if(path==="Tempora/Quad6-0r")return x.b.extra==="palm-rite"||/^X\.PALM\.(?:EP\.TAIL|PASSION\.\d+|DEATH|SHORT\.(?:DEATH|TAIL))$/.test(x.b.id)||["AO.SM.B094","AO.SM.B095"].includes(x.b.id);
   return false;
 }
@@ -717,7 +719,7 @@ function renderPrint(){
   const seasonal=P.sourcePath==="Tempora/Quadp3-3"||P.sourcePath==="Tempora/Quad6-0r";
   const col=(u)=>{if(u.head)return `<h3>${esc(u.head)}</h3>`;if(u.rub)return `<p class="mr-rub">${esc(u.rub)}</p>`;const role=u.passionRole?`<small>${u.passionRole==="J"?T("Christ","Le Christ"):u.passionRole==="C"?T("Narrator","Le narrateur"):T("Other voices","Autres voix")}</small>`:"";const la=(S.view!=="vern"||!u.v)&&u.la?`<div lang="la"><p>${br(u.la)}</p></div>`:"";const v=S.view!=="la"&&u.v?`<div lang="${u.vLang}"><p>${br(u.v)}</p></div>`:"";return `${role}<div class="ps-u${S.face==="side"&&la&&v?" side":""}">${la}${v}</div>`};
   body.innerHTML=`<article class="ps"><header><small>${esc(fmtDate(S.date))}</small><h1>${esc(name)}</h1><p>${esc(P.rank||"")} · ${esc(P.color||"")}</p>${P.commemorations?.length?`<p><i>${T("Commemorations","Commémoraisons")}: ${esc(P.commemorations.join("; "))}</i></p>`:""}</header>
-   ${P.source?.reviewOnly?`<p class="mr-note warn">${T("Review candidate — textual and ceremonial approval pending.","Version de révision — validation textuelle et cérémonielle en attente.")}</p>`:""}
+   ${(P.source?.reviewOnly||SEQ.some(x=>x.b.extra==="ash-rite"))?`<p class="mr-note warn">${T("Review candidate — textual and ceremonial approval pending.","Version de révision — validation textuelle et cérémonielle en attente.")}</p>`:""}
    ${blocks.map(x=>`<section><h2>${esc(x.b.titleT|| (x.b.slot?(seasonal&&x.b.slot==="GOSPEL"&&x.b.title!==x.b.slot?x.b.title:T(...SLOT_L[x.b.slot])):x.b.title))}</h2>${x.units.filter(u=>u.la||u.v||seasonal&&(u.rub||u.head)).map(col).join("")}</section>`).join("")}
    <footer><p>${esc(seasonal?T("Mass Proper with selected seasonal texts and notes; not the complete Ordinary or a full ceremonial manual.","Propre de la messe avec les textes et indications saisonniers sélectionnés ; ni l’Ordinaire intégral ni un cérémonial complet."):T(...PRINT_NOTE))}</p><p>Missale Romanum 1962 · ${esc(P.sourcePath||"")} · Ad Orientem</p></footer></article>`;
   body.scrollTop=0;
@@ -766,7 +768,7 @@ document.addEventListener("click",async e=>{
   if(a==="sheetPanel")return sheetPanel();
   if(a==="votivePanel")return votivePanel();
   if(a==="pr"){S.pr[el.dataset.k]=v;return sheetPanel()}
-  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??"",ember:S.emberShort?"short":"full",ashes:S.afterAshes?"1":"0",palms:S.afterPalms?"1":"0",palmsRite:S.palmsRite?"1":"0",passionMinisters:S.passionMinisters?"1":"0",shortPalm:S.shortPalm&&S.form==="LOW"?"1":"0",form:S.form==="LOW"?"low":S.solemn?"solemn":"cantata"};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
+  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??"",ember:S.emberShort?"short":"full",ashes:S.afterAshes&&!S.ashesRite?"1":"0",ashesRite:S.ashesRite?"1":"0",palms:S.afterPalms?"1":"0",palmsRite:S.palmsRite?"1":"0",passionMinisters:S.passionMinisters?"1":"0",shortPalm:S.shortPalm&&S.form==="LOW"?"1":"0",form:S.form==="LOW"?"low":S.solemn?"solemn":"cantata"};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
   if(a==="doPrint")return window.print();
   if(a==="exitPrint"){return window.AO&&AO.embedded?AO.back():(location.href="mass.html?"+new URLSearchParams({date:S.date,lang:S.lang}))}
   if(a==="schola"){closeSheet();return window.AO&&AO.go("scholalive",{})}
