@@ -1,0 +1,40 @@
+name: v1.3.1 stabilization browser review
+on:
+  push:
+    branches:
+      - fix/v1.3.1-stabilization-20261215
+    paths:
+      - '.github/workflows/v131-stabilization-browser-review.yml'
+      - 'tests/v13-simple-browser.mjs'
+      - 'app/src/mass/mass-reader.js'
+      - 'app/src/mass/mass-reader.css'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v131-stabilization-browser-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser-review:
+    if: github.ref == 'refs/heads/fix/v1.3.1-stabilization-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Isolated source regression
+        run: node tests/v13-simple-mode-runtime.mjs
+      - name: Install repository-pinned browser harness
+        run: npm install --no-audit --no-fund --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - name: Exercise checked-out reader in Chromium
+        run: node tests/v13-simple-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v131-simple-browser-review
+          path: artifacts/v13-simple-browser/
+          if-no-files-found: warn
+          retention-days: 7
