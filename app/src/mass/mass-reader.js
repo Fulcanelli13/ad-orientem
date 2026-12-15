@@ -494,10 +494,10 @@ function unitHTML(u,pm,gm){
   const act=P?.isRequiem&&u.c==="AO.SM.C0124"?null:O.actions[S.form][u.c];
   if(act&&S.rubrics&&S.mode==="missal"&&!(u.la&&/^\[[^\]]+\]$/.test(u.la.trim())))h+=`<p class="mr-act" lang="en">${esc(act)}</p>`;
   if(u.note)return h+(u.note?`<p class="mr-note${u.warn?" warn":""}">${esc(u.note)}</p>`:"");
-  if(u.head)return h+`<h4 class="mr-sub">${esc(u.head)}</h4>`;
+  if(u.head)return h+`<h4 class="mr-sub" data-cue="${esc(u.c)}">${esc(u.head)}</h4>`;
   if(u.end)return h+endHTML();
-  if(!u.rub&&u.la&&/^\[[^\]]+\]$/.test(u.la.trim())){const t=u.v||u.la;return h+`<p class="mr-act" lang="${u.v?u.vLang||S.lang:"la"}">${esc(t.replace(/^\[|\]$/g,""))}</p>`}
-  if(u.rub){const fb=u.rubFb&&!u.missing;return h+`<p class="mr-rub${u.missing?" miss":""}"${fb?' lang="en"':""}>${esc(u.rub)}</p>`}
+  if(!u.rub&&u.la&&/^\[[^\]]+\]$/.test(u.la.trim())){const t=u.v||u.la;return h+`<p class="mr-act" data-cue="${esc(u.c)}" lang="${u.v?u.vLang||S.lang:"la"}">${esc(t.replace(/^\[|\]$/g,""))}</p>`}
+  if(u.rub){const fb=u.rubFb&&!u.missing;return h+`<p data-cue="${esc(u.c)}" class="mr-rub${u.missing?" miss":""}"${fb?' lang="en"':""}>${esc(u.rub)}</p>`}
   const serving=S.serve&&S.form==="LOW";
   const mine=serving&&(u.k==="MINISTER_RESPONSE"||/^M\.\s/.test(u.la||""));
   const resp=mine||(u.k==="USER_RESPONSE"&&!(S.form==="SUNG"&&S.sing==="listen"))||(u.k==="MINISTER_RESPONSE"&&S.dialogue&&O.responses.LOW.find(r=>r.cue===u.c&&r.dialogue));
