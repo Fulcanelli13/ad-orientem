@@ -163,7 +163,7 @@ function lastGospelOmitted(){
   return null;
 }
 // The curated LIVE cards own individual cues, not entire source blocks.
-function properChantTitle(path){return /^Tempora\/(?:Quadp[123]|Quad1)-0$/.test(path||"")?["Tract","Trait"]:path==="Tempora/Pasc0-0"?["Alleluia · Sequence","Alléluia · Séquence"]:path==="Tempora/Pasc1-0"||/^Sancti\/12-25m[123]$/.test(path||"")?["Alleluia","Alléluia"]:null}
+function properChantTitle(path){return /^Tempora\/(?:Quadp[123]|Quad[1-6])-0$/.test(path||"")?["Tract","Trait"]:path==="Tempora/Pasc0-0"?["Alleluia · Sequence","Alléluia · Séquence"]:path==="Tempora/Pasc1-0"||/^Sancti\/12-25m[123]$/.test(path||"")?["Alleluia","Alléluia"]:null}
 const liveOwners=new Map();for(const c of LIVE_CARDS)for(const id of c.blocks)liveOwners.set(id,(liveOwners.get(id)||0)+1);
 function liveBlockForCard(card,x){
  if(card.n==null||!x||liveOwners.get(x.b.id)<=1||!liveOwners.has(x.b.id))return x;
@@ -173,9 +173,13 @@ function liveBlockForCard(card,x){
  const known=new Set(owners.flatMap(c=>c.p.map(p=>p.c)));
  return {...x,units:x.units.filter(u=>cues.has(u.c)||(!known.has(u.c)&&source===owners[0]))};
 }
+// RGMR 425–426 and Ritus servandus VII: seasonal Masses, not every Mass on a Passiontide date.
+function passionSeason(path){return /^Tempora\/Quad(?:5-[0-6]|6-[0-3])$/.test(path||"")}
 function effectiveIncense(){return S.form==="SUNG"&&(S.solemn||S.incense)}
 function buildSeq(){
   const req=!!P?.isRequiem,omit=new Set(req?O.requiem.omit:[]);
+  const passion=!req&&!VOT?.ok&&passionSeason(P?.sourcePath);
+  if(passion)for(const n of [4,5,6,7,8,9,10,11,12,13,126,127])omit.add("AO.SM.C"+String(n).padStart(4,"0"));
   const out=[];
   for(const b of O.forms[S.form]){
     const omitted=(b.id==="AO.SM.B016"&&P&&!P.showGloria)||(b.id==="AO.SM.B027"&&P&&!P.showCredo);
@@ -193,6 +197,18 @@ function buildSeq(){
       if(!v&&S.lang==="fr"&&u.en){v=u.en;vLang="en"}
       return {c:u.c,s:u.s,la,v,vLang,k:u.k}});
     if(!units||!units.length)continue;
+    // A resolved seasonal Introit normally already omits the doxology.
+    // Only remove an explicitly complete, standalone doxology line from a legacy pack.
+    if(passion&&b.slot==="INTROIT")units=units.map(u=>{
+      if(!u.la||!u.v)return u;
+      const normalize=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+      const omitLine=(x,lang)=>x.split("\n").filter(line=>{
+        const n=normalize(line.trim());
+        const start=lang==="la"?/^gloria patri,/:lang==="fr"?/^gloire au pere,/:/^glory be to the father,/;
+        return !(start.test(n)&&/(?:amen|ainsi soit-il)\.?$/.test(n));
+      }).join("\n");
+      return {...u,la:omitLine(u.la,"la"),v:omitLine(u.v,u.vLang||S.lang)};
+    });
     const cw=!req&&canonWindow();
     if(cw&&b.id==="AO.SM.B049"){const pc=CP.communicantes[cw.k];const at=units.findIndex(u=>u.c==="AO.SM.C0157");
       if(at>=0&&pc){units=units.filter(u=>u.c!=="AO.SM.C0157"&&u.c!=="AO.SM.C0158");units.splice(at,0,{c:"AO.SM.B049.N",rub:T("Proper Communicantes of the day (RGMR 501).","Communicantes propre du jour (RGMR 501).")},{c:"AO.SM.C0157.PROPER",k:"PRIEST_PRIVATE",la:pc.la,v:S.lang==="fr"?pc.fr:pc.en,vLang:S.lang,proper:true})}}
@@ -227,7 +243,8 @@ function buildSeq(){
     // Remove empty slices (e.g. second half of an omitted Last Gospel), without mutating Missal blocks.
     CARDS=CARDS.map(c=>({...c,items:c.items.filter(i=>liveBlockForCard(c,out[i])?.units.length)})).filter(c=>c.items.length);
     const chantTitle=properChantTitle(P?.sourcePath);if(chantTitle){for(const c of CARDS)if(c.items.some(i=>out[i].b.slot==="ALLELUIA_TRACT_SEQUENCE"))c.title=(c.items.some(i=>out[i].b.slot==="GRADUAL")?T("Gradual · ","Graduel · "):"")+T(...chantTitle)}
-    if(P?.isRequiem){for(const c of CARDS){if(c.items.some(i=>out[i].b.id==="AO.SM.B001"))c.title=T("At the Foot of the Altar","Au pied de l’autel");}const k=at.get("AO.SM.B090");const c=CARDS.find(c=>c.items.includes(k));if(c&&/Ite/.test(c.title))c.title=c.title.replace(/Ite,? missa est/,"Requiescant in pace")}
+    if(passion||req){for(const c of CARDS){if(c.items.some(i=>out[i].b.id==="AO.SM.B001"))c.title=T("At the Foot of the Altar","Au pied de l’autel");}}
+    if(P?.isRequiem){const k=at.get("AO.SM.B090");const c=CARDS.find(c=>c.items.includes(k));if(c&&/Ite/.test(c.title))c.title=c.title.replace(/Ite,? missa est/,"Requiescant in pace")}
   }else{
     CARDS=[];let cur=null;
     out.forEach((x,i)=>{if(!cur||cur.section!==x.b.section||x.b.extra){cur={section:x.b.section,part:x.b.part,title:x.b.titleT||(x.b.slot?T(...SLOT_L[x.b.slot]):x.b.title),extra:x.b.extra,posture:x.b.posture,items:[]};CARDS.push(cur)}cur.items.push(i)});
