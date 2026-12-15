@@ -213,10 +213,10 @@ function buildSeq(){
       if(sermonIdx>=0){const k=CARDS.findIndex(c=>c.items.includes(sermonIdx-1));if(k>=0&&!CARDS[k].items.includes(sermonIdx))CARDS[k].items.push(sermonIdx)}}
     // Remove empty slices (e.g. second half of an omitted Last Gospel), without mutating Missal blocks.
     CARDS=CARDS.map(c=>({...c,items:c.items.filter(i=>liveBlockForCard(c,out[i])?.units.length)})).filter(c=>c.items.length);
-    if(P?.isRequiem){const k=at.get("AO.SM.B090");const c=CARDS.find(c=>c.items.includes(k));if(c&&/Ite/.test(c.title))c.title=c.title.replace(/Ite,? missa est/,"Requiescant in pace")}
+    if(P?.isRequiem){for(const c of CARDS){if(c.items.some(i=>out[i].b.id==="AO.SM.B001"))c.title=T("At the Foot of the Altar","Au pied de l’autel");}const k=at.get("AO.SM.B090");const c=CARDS.find(c=>c.items.includes(k));if(c&&/Ite/.test(c.title))c.title=c.title.replace(/Ite,? missa est/,"Requiescant in pace")}
   }else{
     CARDS=[];let cur=null;
-    out.forEach((x,i)=>{if(!cur||cur.section!==x.b.section||x.b.extra){cur={section:x.b.section,part:x.b.part,title:x.b.titleT||x.b.title,extra:x.b.extra,posture:x.b.posture,items:[]};CARDS.push(cur)}cur.items.push(i)});
+    out.forEach((x,i)=>{if(!cur||cur.section!==x.b.section||x.b.extra){cur={section:x.b.section,part:x.b.part,title:x.b.titleT||(x.b.slot?T(...SLOT_L[x.b.slot]):x.b.title),extra:x.b.extra,posture:x.b.posture,items:[]};CARDS.push(cur)}cur.items.push(i)});
   }
   if(S.i>=CARDS.length)S.i=CARDS.length-1;
 }
@@ -247,7 +247,24 @@ function postureMap(){
   }
   return m;
 }
-const gestMap=()=>{const m=new Map(),req=!!P?.isRequiem;for(const g of O.gestures[S.form]){if(req&&O.requiem.noBreastStrike.includes(g.cue)&&g.type==="BREAST_STRIKE")continue;(m.get(g.cue)||m.set(g.cue,[]).get(g.cue)).push(g)}return m};
+// Presentation-only corrections to retained gesture records; leave historical source data intact.
+function worshipGestures(form,req){
+ const out=[];const elevations=new Set(["AO.SM.C0173","AO.SM.C0174","AO.SM.C0179","AO.SM.C0181"]);
+ for(const g of O.gestures[form]){
+  if(elevations.has(g.cue))continue;
+  if(req&&O.requiem.noBreastStrike.includes(g.cue)&&g.type==="BREAST_STRIKE")continue;
+  if(req&&g.cue==="AO.SM.C0265")continue;
+  if(g.cue==="AO.SM.C0096"&&form==="SUNG"){out.push({...g,label:T("Follow the appointed kneeling or genuflection at the Incarnation.","Suivez la génuflexion ou l’agenouillement prescrit à l’Incarnation."),trigger:"Et incarnatus est"});continue}
+  if(g.cue==="AO.SM.C0246"){out.push({...g,trigger:"Iesu"});continue}
+  out.push(g);
+ }
+ for(const [cue,host] of [["AO.SM.C0174",true],["AO.SM.C0181",false]]){
+  const donor=O.gestures.LOW.find(g=>g.cue===cue);
+  out.push({...donor,cue,type:null,label:host?T("Remain kneeling; bow reverently, then look up at the Sacred Host.","Restez à genoux ; inclinez-vous avec révérence, puis regardez la sainte Hostie."):T("Remain kneeling; bow reverently, then look up at the Chalice.","Restez à genoux ; inclinez-vous avec révérence, puis regardez le Calice."),trigger:host?T("At the elevation of the Host","À l’élévation de l’Hostie"):T("At the elevation of the Chalice","À l’élévation du Calice"),triggerIsRubric:true});
+ }
+ return out;
+}
+const gestMap=()=>{const m=new Map();for(const g of worshipGestures(S.form,!!P?.isRequiem)){(m.get(g.cue)||m.set(g.cue,[]).get(g.cue)).push(g)}return m};
 function postureAtCard(n){
   // Posture events carry their own source order on the block scale (e.g. 1.1 = within block 1).
   // The posture in effect as a card begins is the latest applicable event up to its first block.
@@ -262,7 +279,7 @@ function postureAtCard(n){
 const postureChip=(p,{inline=false}={})=>{const l=POSTURE[p.posture];const ic=O.postureIcons[p.posture];
   return `<span class="mr-pos${local(p)?" loc":""}${inline?" il":""}" title="${esc(p.note||"")}">${ic?`<img src="${esc(ic)}" alt="" width="22" height="22">`:""}<b>${esc(l?T(...l):p.posture)}</b>${local(p)?`<small>${T("local custom","coutume locale")}</small>`:""}</span>`};
 const gestureChip=g=>{const l=g.type&&GTYPE[g.type]?T(...GTYPE[g.type]):g.label;
-  return `<div class="mr-g">${g.icon?`<img src="${esc(g.icon.src)}" alt="" width="24" height="24">`:`<i aria-hidden="true">✠</i>`}<span>${esc(l)}${g.trigger?` <em lang="la">· ${esc(g.trigger)}</em>`:""}</span></div>`};
+  return `<div class="mr-g">${g.icon?`<img src="${esc(g.icon.src)}" alt="" width="24" height="24">`:`<i aria-hidden="true">✠</i>`}<span>${esc(l)}${g.trigger?` <em${g.triggerIsRubric?"":' lang="la"'}>· ${esc(g.trigger)}</em>`:""}</span></div>`};
 
 /* ---------- Schola: the chosen Kyriale setting and its notation status (repo) ---------- */
 const ORD_BLOCK={"AO.SM.B015":"KYRIE","AO.SM.B016":"GLORIA","AO.SM.B027":"CREDO","AO.SM.B046":"SANCTUS_BENEDICTUS","AO.SM.B068":"AGNUS_DEI"};
@@ -310,11 +327,11 @@ function unitHTML(u,pm,gm){
   const ps=pm.get(u.c);if(ps&&S.mode==="missal")h+=ps.map(p=>postureChip(p,{inline:true})).join("");
   const gs=gm.get(u.c);if(gs)h+=gs.map(gestureChip).join("");
   const act=P?.isRequiem&&u.c==="AO.SM.C0124"?null:O.actions[S.form][u.c];
-  if(act&&S.rubrics&&S.mode==="missal")h+=`<p class="mr-act" lang="en">${esc(act)}</p>`;
+  if(act&&S.rubrics&&S.mode==="missal"&&!(u.la&&/^\[[^\]]+\]$/.test(u.la.trim())))h+=`<p class="mr-act" lang="en">${esc(act)}</p>`;
   if(u.note)return h+(u.note?`<p class="mr-note${u.warn?" warn":""}">${esc(u.note)}</p>`:"");
   if(u.head)return h+`<h4 class="mr-sub">${esc(u.head)}</h4>`;
   if(u.end)return h+endHTML();
-  if(!u.rub&&u.la&&/^\[[^\]]+\]$/.test(u.la.trim())){const t=S.lang==="fr"&&u.v?u.v:u.la;return h+`<p class="mr-act"${S.lang==="fr"&&u.v?"":' lang="en"'}>${esc(t.replace(/^\[|\]$/g,""))}</p>`}
+  if(!u.rub&&u.la&&/^\[[^\]]+\]$/.test(u.la.trim())){const t=u.v||u.la;return h+`<p class="mr-act" lang="${u.v?u.vLang||S.lang:"la"}">${esc(t.replace(/^\[|\]$/g,""))}</p>`}
   if(u.rub){const fb=u.rubFb&&!u.missing;return h+`<p class="mr-rub${u.missing?" miss":""}"${fb?' lang="en"':""}>${esc(u.rub)}</p>`}
   const serving=S.serve&&S.form==="LOW";
   const mine=serving&&(u.k==="MINISTER_RESPONSE"||/^M\.\s/.test(u.la||""));
@@ -410,8 +427,9 @@ let dEng=null,dKey=null;
 function dockModel(ci){
   const c=CARDS[ci];if(!c)return {units:[],scores:[]};
   const units=[],scores=[];
-  if(c.n!=null)for(const u of LIVE_CARDS[c.n].p)if(u.k==="SCHOLA_PUBLIC"&&u.la&&!u.ps)units.push(u.la);
-  for(const i of c.items){const x=SEQ[i];
+  // Use active, filtered cue slices rather than static Schola text from suppressed cards.
+  for(const i of c.items){const x=liveBlockForCard(c,SEQ[i]);
+    for(const u of x.units)if(u.k==="SCHOLA_PUBLIC"&&u.la)units.push(u.la);
     if(x.b.slot&&PROPER_SUNG.has(x.b.slot)){x.units.filter(u=>u.la).forEach(u=>units.push(u.la));properScores(x.b.slot).forEach((r,k)=>scores.push(PS_KEY(x.b.slot,k)))}
     if(x.b.sung)x.units.filter(u=>u.la&&u.k!=="PRIEST_PUBLIC").forEach(u=>units.push(u.la));
     const mv=ORD_BLOCK[x.b.id];if(mv&&!P?.isRequiem&&S.sel[mv]&&KY.research[mv+":"+S.sel[mv]])scores.push(mv+":"+S.sel[mv]);}
@@ -565,9 +583,9 @@ document.addEventListener("click",async e=>{
   if(a==="schola"){closeSheet();return window.AO&&AO.go("scholalive",{})}
   if(a==="rite"){closeSheet();return window.AO&&AO.go(v,{})}
 });
-document.addEventListener("keydown",e=>{if(S.mode!=="live"||sheet.classList.contains("on"))return;if(e.key==="ArrowRight"&&S.i<CARDS.length-1){S.i++;render()}if(e.key==="ArrowLeft"&&S.i>0){S.i--;render()}});
+document.addEventListener("keydown",e=>{if(S.mode!=="live"||sheet.classList.contains("on"))return;if(e.key==="ArrowRight"&&S.i<CARDS.length-1){S.formAnchor=null;S.i++;render()}if(e.key==="ArrowLeft"&&S.i>0){S.formAnchor=null;S.i--;render()}});
 let tx=null;$("#body").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
-$("#body").addEventListener("touchend",e=>{if(tx==null||S.mode!=="live")return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70){if(dx<0&&S.i<CARDS.length-1)S.i++;else if(dx>0&&S.i>0)S.i--;else return;render()}},{passive:true});
+$("#body").addEventListener("touchend",e=>{if(tx==null||S.mode!=="live")return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70){if(dx<0&&S.i<CARDS.length-1)S.i++;else if(dx>0&&S.i>0)S.i--;else return;S.formAnchor=null;render()}},{passive:true});
 if(window.AO){AO.chrome({tabbar:false,screen:"mass"});AO.on(m=>{if(m.type==="settings"&&m.lang&&m.lang!==S.lang){S.lang=m.lang;render()}if(m.type==="back"&&sheet.classList.contains("on"))closeSheet()});AO.ready&&AO.ready()}
 await Promise.all([loadDay(),loadPS()]);render();
 if(S.panel==="votive"&&!S.print)votivePanel();
