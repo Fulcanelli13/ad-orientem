@@ -489,7 +489,7 @@ function notaSheet(key){
 let fbShown=false;
 function unitHTML(u,pm,gm){
   let h="";
-  const ps=pm.get(u.c);if(ps&&S.mode==="missal")h+=ps.map(p=>postureChip(p,{inline:true})).join("");
+  const ps=pm.get(u.c);if(ps&&(S.mode==="missal"||S.mode==="simple"))h+=ps.map(p=>postureChip(p,{inline:true})).join("");
   const gs=gm.get(u.c);if(gs)h+=gs.map(gestureChip).join("");
   const act=P?.isRequiem&&u.c==="AO.SM.C0124"?null:O.actions[S.form][u.c];
   if(act&&S.rubrics&&S.mode==="missal"&&!(u.la&&/^\[[^\]]+\]$/.test(u.la.trim())))h+=`<p class="mr-act" lang="en">${esc(act)}</p>`;
@@ -518,19 +518,20 @@ function catenaPassage(){const g=P?.slots?.GOSPEL;if(!g||!g.paras)return null;co
 // Simple uses the same active card and source rows as LIVE.
 function simpleUnitHTML(u,pm,gm){
  const text=u.la||u.v||"";
- const required=u.k==="MINISTER_RESPONSE"||u.k==="USER_RESPONSE"||/^(?:℣\.\s*)?Or[eé]mus\b/i.test(u.la||"")||u.riteSpeaker==="ALL";
+ const required=u.k==="MINISTER_RESPONSE"||u.k==="USER_RESPONSE"||/^(?:℣\.\s*)?Or[eé]mus\b/i.test(u.la||"")||/(?:^|\n)\s*℟\./.test(u.la||"")||u.riteSpeaker==="ALL";
  if(required||u.note||u.head||u.end||u.rub||/^\[[^\]]+\]$/.test(text.trim())||!text||u.k!=="PRIEST_PRIVATE"&&Math.max(text.length,(u.v||"").length)<=180)return unitHTML(u,pm,gm);
- const incipit=text.replace(/\s+/g," ").trim();
+ const preferred=S.view==="vern"&&u.v?u.v:text;
+ const incipit=preferred.replace(/\s+/g," ").trim();
  const brief=incipit.length>86?incipit.slice(0,86).replace(/\s+\S*$/,"")+"…":incipit;
- const gs=(gm.get(u.c)||[]).map(gestureChip).join("");
+ const gs=(gm.get(u.c)||[]).map(gestureChip).join("")+(pm.get(u.c)||[]).map(p=>postureChip(p,{inline:true})).join("");
  const label=u.k==="PRIEST_PRIVATE"?T("Silent prayer","Prière silencieuse"):u.riteSpeaker==="SCHOLA"||u.k==="SCHOLA_PUBLIC"?T("Chant","Chant"):T("Prayer or reading","Prière ou lecture");
- return gs+`<details class="mr-simple-text"><summary><span class="eyb">${label}</span><span lang="${u.la?"la":u.vLang||S.lang}">${esc(brief)}</span><small>${T("Read full text","Lire le texte intégral")}</small></summary>${unitHTML(u,pm,new Map())}</details>`;
+ return gs+`<details class="mr-simple-text"><summary><span class="eyb">${label}</span><span lang="${preferred===u.v&&u.v?u.vLang||S.lang:u.la?"la":u.vLang||S.lang}">${esc(brief)}</span><small>${T("Read full text","Lire le texte intégral")}</small></summary>${unitHTML(u,new Map(),new Map())}</details>`;
 }
 function blockHTML(x,pm,gm,{head=true,simple=false}={}){
   if(x.omitted&&!S.shown.has(x.b.id))return `<section class="mr-blk mr-omit"><h3 class="mr-bh"><s lang="la">${esc(x.b.title)}</s></h3><p class="mr-rub">${T("Not said today","Omis aujourd’hui")} · ${esc(P?.rank||"")}</p><button class="mr-link" data-a="showOmit" data-v="${x.b.id}">${T("Show it anyway","Afficher quand même")} ›</button></section>`;
   if(x.omitted)return `<section class="mr-omit-open"><p class="mr-note">${T("Not said today · shown on request","Omis aujourd’hui · affiché à la demande")} <button class="mr-link" data-a="hideOmit" data-v="${x.b.id}">${T("Hide","Masquer")}</button></p>${blockHTML({...x,omitted:false},pm,gm,{head})}</section>`;
   let h="";
-  const bp=pm.get(x.b.id);if(bp&&S.mode==="missal")h+=bp.map(p=>postureChip(p,{inline:true})).join("");
+  const bp=pm.get(x.b.id);if(bp&&(S.mode==="missal"||simple))h+=bp.map(p=>postureChip(p,{inline:true})).join("");
   if(x.b.rite){
     const q=x.b.rite;
     if(q.optional||q.variable)h+=`<p class="mr-note">${q.optional?T("Optional according to the ceremony.","Facultatif selon le déroulement de la cérémonie."):T("Repeat or conclude according to the ceremony.","Répéter ou conclure selon le déroulement de la cérémonie.")}</p>`;
@@ -596,22 +597,29 @@ function ceremonialReferenceHTML(c){
  if(!rows&&!notices)return "";
  return `<aside class="mr-ref" aria-label="${T("Expected ceremonial reference","Repères cérémoniels attendus")}"><div class="mr-ref-cap">${T("EXPECTED · NOT OBSERVED","ATTENDU · NON OBSERVÉ")}</div>${rows?`<details><summary>${summaryIcons}<span>${esc(positions[0]||T("Ceremonial cues","Repères cérémoniels"))}</span></summary>${rows}</details>`:""}${notices}</aside>`;
 }
+// A programmatic Missal scroll may clamp near the end, or land on a shared block.
+// Preserve the precise entry anchor until the reader actually changes scroll position.
+let missalLanding=null;
 function currentReaderAnchor(){
  if(S.mode!=="missal")return captureFormAnchor();
  const body=$("#body"),top=body.getBoundingClientRect().top;
+ if(missalLanding&&missalLanding.date===S.date&&missalLanding.fi===S.fi&&missalLanding.form===S.form&&Math.abs(body.scrollTop-missalLanding.top)<2)return missalLanding.anchor;
  const block=[...body.querySelectorAll("[data-mass-block]")].find(el=>!el.dataset.omitted&&el.getBoundingClientRect().bottom>top+4);
  if(!block)return captureFormAnchor();
  const cue=[...block.querySelectorAll("[data-cue]")].find(el=>el.getBoundingClientRect().bottom>top+4);
  return {block:block.dataset.massBlock,cue:cue?.dataset.cue||null};
 }
 function restoreMissalAnchor(body,anchor){
+ missalLanding=null;
  if(!anchor)return;
  const blocks=[...body.querySelectorAll("[data-mass-block]")].filter(el=>!el.dataset.omitted);
  const block=blocks.find(el=>el.dataset.massBlock===anchor.block)||blocks.find(el=>[...el.querySelectorAll("[data-cue]")].some(c=>c.dataset.cue===anchor.cue));
  const target=block&&([...block.querySelectorAll("[data-cue]")].find(el=>el.dataset.cue===anchor.cue)||block);
- if(target)body.scrollTop+=target.getBoundingClientRect().top-body.getBoundingClientRect().top;
+ if(target){body.scrollTop+=target.getBoundingClientRect().top-body.getBoundingClientRect().top;missalLanding={date:S.date,fi:S.fi,form:S.form,top:body.scrollTop,anchor};}
 }
 function render(anchor=null){
+  // Preserve position for language/display-only redraws, not after selecting another formulary.
+  if(!anchor&&S.mode==="missal"&&P&&$("#body").dataset.massIdentity===JSON.stringify([S.date,S.fi,S.votive,S.form,S.ashesRite,S.palmsRite,S.emberShort]))anchor=currentReaderAnchor();
   document.documentElement.lang=S.lang;
   $("#back").setAttribute("aria-label",T("Back","Retour"));$("#more").setAttribute("aria-label",T("Reading options","Options de lecture"));
   $("#ttl").innerHTML=`<span class="eyb">MISSALE ROMANUM · 1962</span><b>${S.mode==="simple"?"Simple":S.mode==="live"?"LIVE":T("Missal","Missel")}</b>`;
@@ -629,12 +637,13 @@ function render(anchor=null){
   root.dataset.lc=S.mode!=="missal"&&CARDS[S.i]?.items.some(i=>SEQ[i]?.b.rite?.color==="Red")?"r":P?.isRequiem?"b":({White:"w",Red:"r",Green:"g",Violet:"v",Purple:"v",Rose:"p",Black:"b",Gold:"w"}[P?.color]||"");
   const pm=postureMap(),gm=gestMap();
   const body=$("#body");
+  body.dataset.massIdentity=JSON.stringify([S.date,S.fi,S.votive,S.form,S.ashesRite,S.palmsRite,S.emberShort]);
   if(S.mode==="missal"){
     let h=dayHeader(),lastPart=null;
     for(const x of SEQ){if(x.b.part!==lastPart){h+=`<h2 class="mr-part">${esc(partL(x.b.part))}</h2>`;lastPart=x.b.part}h+=`<div data-mass-block="${esc(x.b.id)}"${x.omitted?' data-omitted="1"':""}>${blockHTML(x,pm,gm)}</div>`}
     body.innerHTML=h+footer();$("#nav").innerHTML="";root.classList.add("missal");restoreMissalAnchor(body,anchor);
   }else{
-    root.classList.remove("missal");
+    root.classList.remove("missal");missalLanding=null;
     const c=CARDS[S.i],pos=postureAtCard(S.i);
     body.innerHTML=(S.i===0?dayHeader():"")+`<div class="mr-card"><div class="mr-ch"><span class="eyb">${esc(partL(c.part))}</span><h2>${esc(c.title)}</h2>${pos?postureChip(pos):""}</div>${ceremonialReferenceHTML(c)}
       ${c.items.map((i,k)=>blockHTML(liveBlockForCard(c,SEQ[i]),pm,gm,{head:c.items.length>1||!!SEQ[i].b.slot,simple:S.mode==="simple"})).join("")}</div>${S.i===CARDS.length-1?footer():""}`;
