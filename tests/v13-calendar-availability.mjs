@@ -23,7 +23,7 @@ for(const e of idx.dates){
  }
 }
 for(const date of ["2027-02-10","2027-03-21","2027-03-25","2027-03-26","2027-03-27","2027-03-29","2028-01-01"])ok(!cal.massReady(date)&&select(idx,date,0)===null,"no substitute "+date);
-for(const date of ["2027-02-07","2027-02-14","2027-02-21"])ok(cal.massReady(date)&&D.days[date]&&select(idx,date,0)?.file===date+".json","new date qualified "+date);
+for(const date of ["2027-02-07","2027-02-14","2027-02-21","2027-02-28","2027-03-07"])ok(cal.massReady(date)&&D.days[date]&&select(idx,date,0)?.file===date+".json","new date qualified "+date);
 for(const date of ["2027-03-28","2027-04-04"])ok(cal.massReady(date)&&!D.days[date],"packed date reachable despite compact-only snapshot");
 ok(cal.lc("rv").en==="Red / Violet"&&cal.lc("bv").en==="Black / Violet"&&cal.lc("vw").en==="Violet / White","combined colours");
 ok(cal.lc("pv").en==="Rose or Violet","optional rose");
@@ -32,7 +32,7 @@ ok(select(idx,"2026-12-25",0,{requiemOnly:true})===null,"no requiem substitution
 ok(select(idx,"2026-11-02",2,{requiemOnly:true})?.file==="2026-11-02-3.json","explicit requiem");
 for(const name of ["begin","missal"]){
  const line=ui.split("\n").find(x=>x.trim().startsWith(name+"(){"));
- for(const date of ["2026-12-25","2026-11-02","2027-03-28","2027-02-07","2027-02-14","2027-02-21","2027-02-10"])for(const i of [0,1,2,3])for(const lang of ["en","fr"]){
+ for(const date of ["2026-12-25","2026-11-02","2027-03-28","2027-02-07","2027-02-14","2027-02-21","2027-02-28","2027-03-07","2027-02-10"])for(const i of [0,1,2,3])for(const lang of ["en","fr"]){
   let result=null;const AO={go:(r,p)=>result={r,p}};
   const S={date,doorDate:date,door:{form:"cantata",which:i,trans:lang,incense:false,asp:false,after:"brief"}};
   new Function("S","ordinaryState","prof","window","AO","formularyReady","return ({"+line+"})["+JSON.stringify(name)+"]")(S,()=>({sel:{}}),()=>({}),{AO},AO,cal.formularyReady)();
