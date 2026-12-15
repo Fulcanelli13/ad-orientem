@@ -135,9 +135,11 @@
     return st;
   }
 
+  // Civil date, independent of the available liturgical data and UTC.
+  function localDate(d) { d = d || new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
   root.AODoorRouter = {
     SCHEMA: "AO_DOOR_ROUTER_V1",
     contract: { ribbon: RIBBON, surfaces: SURFACES, source: "src/app/contracts.js APP_RIBBON_SURFACES / APP_ROUTE_SURFACES" },
-    ROUTES: ROUTES, url: url, surfaceOf: surfaceOf, tabOf: tabOf, isRoot: isRoot, createStack: createStack
+    ROUTES: ROUTES, localDate: localDate, url: url, surfaceOf: surfaceOf, tabOf: tabOf, isRoot: isRoot, createStack: createStack
   };
 })(typeof self !== "undefined" ? self : globalThis);

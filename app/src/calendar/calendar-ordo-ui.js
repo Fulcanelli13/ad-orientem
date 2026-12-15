@@ -130,7 +130,8 @@ const GABC=(()=>{
 })();
 
 /* Ad Orientem · Home, Mass door & Calendar — prototype logic */
-const TODAY='2026-11-12';
+let TODAY=self.AODoorRouter.localDate();
+const refreshToday=()=>{TODAY=self.AODoorRouter.localDate();return TODAY};
 const $=s=>document.querySelector(s);
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -142,7 +143,7 @@ const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>
 const ROM=['','I','II','III','IV'];
 
 /* ---------------- state ---------------- */
-const S={screen:'home',date:TODAY,doorDate:TODAY,sel:TODAY,hour:'night',lang:'en',ctab:'day',cmonth:'2026-11',mview:'grid',lyKey:null,lyPeriod:null,
+const S={screen:'home',date:TODAY,doorDate:TODAY,sel:TODAY,hour:'night',lang:'en',ctab:'day',cmonth:TODAY.slice(0,7),mview:'grid',lyKey:null,lyPeriod:null,
  door:{form:'cantata',incense:true,asp:true,which:0,follow:'live',trans:'en',before:'none',after:'anima',alt:null},
  sheetMode:'whole',sheetOpen:false,pop:false,prof:'p1',
  profiles:[
@@ -488,8 +489,9 @@ function renderCal(){
  $('#tb2').innerHTML=tabbar(0);
 }
 function calDay(){
+ refreshToday();
  const id=S.sel,d=day(id),c=colOf(id),C=lc(c);
- let h=`<div class="dnav"><button data-a="selDay" data-v="${addD(id,-1)}">${ico.l}</button><div class="c"><small>${(L==='fr'?WD.fr:WD.en)[dow(id)].toUpperCase()}</small><b>${fmtLong(id).replace(/^\S+\s/,'')} ${id.slice(0,4)}</b></div><button data-a="selDay" data-v="${addD(id,1)}">${ico.r}</button></div>`;
+ let h=`<div class="dnav"><button data-a="selDay" data-v="${addD(id,-1)}" aria-label="${L==='fr'?'Jour précédent':'Previous day'}">${ico.l}</button><div class="c"><small>${(L==='fr'?WD.fr:WD.en)[dow(id)].toUpperCase()}</small><b>${fmtLong(id).replace(/^\S+\s/,'')} ${id.slice(0,4)}</b></div><button data-a="selDay" data-v="${addD(id,1)}" aria-label="${L==='fr'?'Jour suivant':'Next day'}">${ico.r}</button></div>`;
  h+=`<div class="daycard" style="--glow:${C.glow}">${ribbon(c,'ribbon',84)}<div class="dayhead">${d&&d.la?`<div class="la">${esc(d.la)}</div>`:''}<h1 style="font-size:31px">${esc(titleOf(id))}</h1>
  <div class="chips"><span class="chip">${rankLabel(rankOf(id)).toUpperCase()}</span><span class="chip"><i class="sw" style="background:${C.hex}"></i>${(L==='fr'?C.fr:C.en).toUpperCase()}</span></div>
  ${d&&d.t&&d.t!==d.en&&d.en!=='Feria'?`<div class="season">${t('ofSeason')} · ${esc(L==='fr'?frTemporal(d.t):d.t)}</div>`:''}</div></div>`;
@@ -508,7 +510,7 @@ function calMonth(){
  const [Y,M]=S.cmonth.split('-').map(Number);const first=`${Y}-${pad(M)}-01`;const nd=new Date(Y,M,0).getDate();
  const prev=M===1?`${Y-1}-12`:`${Y}-${pad(M-1)}`,next=M===12?`${Y+1}-01`:`${Y}-${pad(M+1)}`;
  const seas=[];for(let i=1;i<=nd;i++){const p=periodOf(`${Y}-${pad(M)}-${pad(i)}`);if(p&&!seas.find(s=>s.id===p.id))seas.push(Object.assign({from:i},p))}
- let h=`<div class="mhd"><button data-a="month" data-v="${prev}">${ico.l}</button><div><b>${cap1((L==='fr'?MO.fr:MO.en)[M-1])} ${Y}</b><small>${seas.map((s,i)=>i?`${pName(s)} ${L==='fr'?'dès le':'from'} ${s.from}`:pName(s)).join(' · ')}</small></div><button data-a="month" data-v="${next}">${ico.r}</button></div>
+ let h=`<div class="mhd"><button data-a="month" data-v="${prev}" aria-label="${L==='fr'?'Mois précédent':'Previous month'}">${ico.l}</button><div><b>${cap1((L==='fr'?MO.fr:MO.en)[M-1])} ${Y}</b><small>${seas.map((s,i)=>i?`${pName(s)} ${L==='fr'?'dès le':'from'} ${s.from}`:pName(s)).join(' · ')}</small></div><button data-a="month" data-v="${next}" aria-label="${L==='fr'?'Mois suivant':'Next month'}">${ico.r}</button></div>
  <div class="mseg"><div class="seg"><button class="${S.mview==='grid'?'on':''}" data-a="mview" data-v="grid">${t('grid')}</button><button class="${S.mview==='ordo'?'on':''}" data-a="mview" data-v="ordo">${t('ordo')}</button></div></div>`;
  if(S.mview==='grid'){
   h+=`<div class="grid">${(L==='fr'?['D','L','M','M','J','V','S']:['S','M','T','W','T','F','S']).map((w,i)=>`<div class="wd ${i===0?'sun':''}">${w}</div>`).join('')}`;
@@ -716,6 +718,7 @@ function credit(k){const r=REGF(k);return r?`${esc(r.t)} · ${esc(r.a)}`:''}
 
 /* =================== HOME =================== */
 function renderHome(){
+ refreshToday();
  const id=S.date,d=day(id)||{},c=colOf(id),C=lc(c);
  const ca=celebrationArt(id),ob=observance(id),ga=gospelArt(id),gos=d.gos||{};
  const lab=k=>k==='approved'?tx('approved'):k==='subject'?tx('subject'):tx('thematic');
@@ -742,7 +745,7 @@ function renderHome(){
  const mlabel=(mo.getMonth()===mo2.getMonth()?(L==='fr'?MO.fr:MO.en)[mo.getMonth()]:`${(L==='fr'?MO.fr:MO.en)[mo.getMonth()].slice(0,3)} – ${(L==='fr'?MO.fr:MO.en)[mo2.getMonth()].slice(0,3)}`)+' '+mo2.getFullYear();
  h+=`<div class="rib"><div class="wkbox"><div class="wkh"><button data-a="homeDay" data-v="${addD(id,-7)}" aria-label="Previous week">${ico.l}</button><span>${mlabel.toUpperCase()}</span><button data-a="homeDay" data-v="${addD(id,7)}" aria-label="Next week">${ico.r}</button></div><div class="wks">${w}</div></div>
  <button class="cdoor" data-a="openCal" aria-label="${tx('calDoor')}">${UIC('calendar')}<small>${tx('calDoor').toUpperCase()}</small></button></div>`;
- if(id!==TODAY)h+=`<div class="back2today"><button data-a="homeDay" data-v="${TODAY}">${t('backToday').toUpperCase()}</button></div>`;
+ if(id!==TODAY)h+=`<div class="back2today"><button data-a="homeToday">${t('backToday').toUpperCase()}</button></div>`;
  h+=`<div class="enterw"><button class="enter" data-a="openDoor"><span class="t"><b>${t('enter')}</b><small>${esc(summary(id).toUpperCase())}</small></span><span class="go">${ico.arr}</span></button></div>`;
  // pray now
  const pn=prayerNow(id),m=minutesNow();
@@ -794,7 +797,7 @@ function renderDoor(){
  h+=`<div class="daycard" style="--glow:var(--lc-glow);margin-top:-6px"><div class="dayhead"><div class="eyb" style="color:var(--mu)">${fmtLong(id).toUpperCase()}</div>${d.la?`<div class="la">${esc(d.la)}</div>`:''}<h1>${esc(titleOf(id))}</h1>
  <div class="chips"><span class="chip">${rankLabel(rankOf(id)).toUpperCase()}</span><span class="chip"><i class="sw" style="background:${C.hex}"></i>${(L==='fr'?C.fr:C.en).toUpperCase()}</span></div>
  ${d.t&&d.t!==d.en&&!/^Feria$/.test(d.en)?`<div class="season">${t('ofSeason')} · ${esc(L==='fr'?frTemporal(d.t):d.t)}</div>`:''}</div></div>
- <div style="margin:0 14px">${ordoBlock(id)}</div>`;
+ <div style="margin:0 14px">${S.door.which===0?ordoBlock(id):`<div class="ordo"><div class="ln"><span class="x">${L==='fr'?'Le formulaire choisi sera affiché intégralement dans le missel.':'The selected formulary will be shown in the reader.'}</span></div></div>`}</div>`;
  const opts=d.opts&&d.opts.length?d.opts:[titleOf(id)];
  if(opts.length>1){const xmas=/Nativity of Our Lord/.test(d.en||''),souls=/All Souls/.test(d.en||'');
   const nm=i=>xmas?[['Midnight Mass','Messe de minuit'],['Mass at Dawn','Messe de l’aurore'],['Mass during the Day','Messe du jour']][i][L==='fr'?1:0]:[['First Mass','Première messe'],['Second Mass','Deuxième messe'],['Third Mass','Troisième messe']][i][L==='fr'?1:0];
@@ -902,6 +905,7 @@ const A={
  openCalDay(){S.sheetOpen=false;S.ctab='day';A.openCal()},
  back(){S.screen=S.screen==='door'&&S.fromCal?'cal':'home';S.fromCal=false;S.pop=false;render()},
  homeDay(v){if(!D.compact[v])return;S.date=v;keepScroll('#homeScroll',render)},
+ homeToday(){const d=refreshToday();S.date=S.sel=S.doorDate=d;S.cmonth=d.slice(0,7);S.slide=0;render()},
  slide(v){const tr=$('#track');tr.scrollTo({left:+v*tr.clientWidth,behavior:'smooth'})},
  viewer(){openViewer(S._slides[S.slide].k)},settings(){window.AO&&AO.settings()},viewArt(v){openViewer(v)},
  closeViewer(){$('#viewer').classList.remove('on');setLC()},
@@ -930,13 +934,13 @@ const A={
  pickMv(v,el){prof().sel[el.dataset.k]=v;const y=$('#shb').scrollTop;render();$('#shb').scrollTop=y},
  module(v){const d=S.door[v==='before'?'before':'after'];if(window.AO&&AO.embedded)AO.go(v==='before'?'prepare':'thanksgiving',{depth:d==='full'?'full':'brief',lang:L});else toast(v)},
  bf(v,el){S.door[el.dataset.k==='before'?'before':'after']=v;keepScroll('#doorScroll',render)},
- begin(){const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:'live',date:S.doorDate||S.date,ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0,asp:S.door.asp===false?0:1,th:S.door.after==='full'?'full':'brief'})},
- missal(){const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:'missal',date:S.doorDate||S.date,ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0})},
+ begin(){const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:'live',date:S.doorDate||S.date,fi:S.door.which,ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0,asp:S.door.asp===false?0:1,th:S.door.after==='full'?'full':'brief'})},
+ missal(){const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:'missal',date:S.doorDate||S.date,fi:S.door.which,ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0})},
  toast(v){toast({votive:L==='fr'?'Choisir une messe votive…':'Choose a votive Mass…',newprof:L==='fr'?'Nouveau programme de schola':'New schola programme'}[v]||v)},
  ctab(v){S.ctab=v;if(v==='year')S.lyPeriod=null;render();$('#calScroll').scrollTop=0},
  selDay(v){if(!D.compact[v])return;S.sel=v;S.cmonth=v.slice(0,7);keepScroll('#calScroll',render)},
  selDayGo(v){if(!D.compact[v])return;S.sel=v;S.cmonth=v.slice(0,7);S.ctab='day';render();$('#calScroll').scrollTop=0},
- calToday(){S.sel=TODAY;S.cmonth=TODAY.slice(0,7);S.lyKey=null;S.lyPeriod=null;render()},
+ calToday(){const d=refreshToday();S.sel=S.date=S.doorDate=d;S.cmonth=d.slice(0,7);S.lyKey=null;S.lyPeriod=null;render()},
  month(v){if(!D.compact[v+'-01']&&!D.compact[v+'-28'])return;S.cmonth=v;render()},
  mview(v){S.mview=v;render()},filter(v){S.filter=v;keepScroll('#calScroll',render)},
  ly(v){if(!v)return;S.lyKey=v;S.lyPeriod=null;render()},

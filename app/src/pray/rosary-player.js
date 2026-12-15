@@ -208,6 +208,8 @@ const DAYS={en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Sat
 function chooseSet(k){if(!R.sets[k]||k===S.set)return;S.set=k;MYS=R.sets[k].ids;loadPos();buildSteps();buildLayers();buildStrand();save();startScreen(true)}
 function startScreen(on){
  $("#start").classList.toggle("off",!on);$("#ui").style.opacity=on?0:1;
+ $("#ui").inert=on;$("#start").inert=!on;
+ $("#sBack").setAttribute("aria-label",L("Back","Retour"));
  $("#sEyb").textContent=L("THE HOLY ROSARY","LE SAINT ROSAIRE");
  $("#sH").textContent=R.sets[S.set].title[S.lang];
  $("#sSets").innerHTML=Object.entries(R.sets).map(([k,v])=>`<button type="button" role="radio" aria-checked="${k===S.set}" class="${k===S.set?"on":""}" data-set="${k}">${esc(v.title[S.lang].replace(/^(Mystères|Mysteries)\s*/i,"").replace(/\s*Mysteries$/i,""))}</button>`).join("");
@@ -224,6 +226,7 @@ function startScreen(on){
 $("#sGo").onclick=()=>{startScreen(false);render()};
 $("#sSets").onclick=e=>{const b=e.target.closest("[data-set]");if(b)chooseSet(b.dataset.set)};
 $("#back").onclick=()=>{if(started)startScreen(true);else if(window.AO)AO.back()};
+$("#sBack").onclick=()=>{save();if(window.AO)AO.back();else history.back()};
 $("#lang").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;S.lang=b.dataset.l;$("#reader").innerHTML="";
  buildLayers();
  started?render(true):startScreen(true)};

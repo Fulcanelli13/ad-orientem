@@ -267,7 +267,7 @@ function drawPanel(){
    ${S.manual?`<form class="at-manual" id="manual"><label for="mq">${T("Location not shared. Enter a city or country:","Localisation non partagée. Indiquez une ville ou un pays :")}</label><div><input id="mq" type="search" autocomplete="off" placeholder="${esc(T("e.g. Lyon, Ireland","ex. Lyon, Irlande"))}"><button type="submit">${T("Go","Aller")}</button></div></form>`:""}
    <div class="at-row2">${regionSel()}</div>
    <div class="at-chips" role="group" aria-label="${T("Source-reported institute","Institut selon la source")}">${INST.map(([k,l])=>`<button data-inst="${k}" class="${S.inst.has(k)?"on":""}" aria-pressed="${S.inst.has(k)}">${esc(Array.isArray(l)?T(...l):l)}</button>`).join("")}</div>
-   <div class="at-count"><span>${n.toLocaleString(S.lang==="fr"?"fr-FR":"en-GB")} ${T("venues","lieux")}${S.near?" · "+T("nearest first","les plus proches d’abord"):""}</span><button data-list aria-pressed="${S.list}">${S.list?T("Map","Carte"):T("List","Liste")}</button></div>`;
+   <div class="at-count"><span>${n.toLocaleString(S.lang==="fr"?"fr-FR":"en-GB")} ${n===1?T("venue","lieu"):T("venues","lieux")}${S.near?" · "+T("nearest first","les plus proches d’abord"):""}</span><button data-list aria-pressed="${S.list}">${S.list?T("Map","Carte"):T("List","Liste")}</button></div>`;
 }
 function drawList(){
   const list=$("#vlist");if(S.lens!=="mass"||!S.list){list.hidden=true;return}
