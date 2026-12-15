@@ -7,6 +7,7 @@
    cue-anchored events, with its approved icons. Nothing here writes liturgical text. */
 import {MASS_ORDINARY as O} from "./mass-ordinary.data.js";
 import {buildAdventEmber, EMBER_ADVENT} from "./advent-ember-v131.js";
+import {referenceAt, referenceBells, referenceMinisterRoles} from "./ceremonial-reference-v131.js";
 import {LIVE_CARDS} from "./schola.data.js";
 import {CARD_TITLES_FR} from "./schola.titles-fr.js";
 import {KYRIALE as KY} from "./kyriale.data.js";
@@ -376,7 +377,7 @@ function dayHeader(){
    <div class="mr-chips">${chips.map(c=>`<i>${esc(c)}</i>`).join("")}</div>
    ${e.files.length>1?`<div class="mr-seg mr-fm" role="group" aria-label="${T("Which Mass","Quelle messe")}">${e.files.map((f,k)=>`<button data-a="fi" data-v="${k}" class="${k===S.fi?"on":""}" aria-pressed="${k===S.fi}">${esc(/^2026-12-25$/.test(S.date)?T(["Midnight Mass","Mass at Dawn","Mass during the Day"][k],["Messe de minuit","Messe de l’aurore","Messe du jour"][k]):S.date==="2026-11-02"?T(["First Mass","Second Mass","Third Mass"][k],["Première messe","Deuxième messe","Troisième messe"][k]):f.label||String(k+1))}</button>`).join("")}</div>`:""}
    ${P.sourcePath==="Tempora/Adv3-6"?`<div class="mr-seg" role="group" aria-label="${T("Ember Saturday form","Forme du samedi des Quatre-Temps")}"><button data-a="ember" data-v="full" aria-pressed="${!S.emberShort}">${T("Full form","Forme longue")}</button><button data-a="ember" data-v="short" aria-pressed="${S.emberShort}">${T("Shorter form","Forme brève")}</button></div><p class="mr-note">${T("The full form is required at conventual and ordination Masses. Use the shorter form only when the celebrant uses it (RG 468).","La forme longue est requise aux messes conventuelles et d’ordination. Choisissez la forme brève seulement si le célébrant la suit (RG 468).")}</p>`:""}
-   ${S.solemn?`<p class="mr-note">${T("Solemn Mass: the sacred ministers’ parts are not separated in this reader yet; the sung text is shared.","Messe solennelle : les parties des ministres sacrés ne sont pas encore distinguées ici ; le texte chanté est commun.")}</p>`:""}
+   ${S.solemn?`<p class="mr-note">${T("Solemn Mass: selected ministerial reference cues are shown; the sung text remains shared.","Messe solennelle : certains repères des ministres sacrés sont affichés ; le texte chanté reste commun.")}</p>`:""}
    ${S.serve&&S.form==="LOW"?`<div class="mr-serve"><span class="mr-svk">${T("Serving","Vous servez")}</span> · ${T("your responses are marked YOU · SERVER; the priest’s lines stay as cues.","vos réponses portent la mention VOUS · SERVANT ; les paroles du prêtre restent en repère.")}<button class="mr-link" data-a="jump">${T("Lost your place? Go to a part ›","Perdu le fil ? Aller à une partie ›")}</button></div>`:""}
    <button class="mr-link mr-prep" data-a="folio" data-k="prepare" data-v="brief">${T("Before Mass · preparation prayers","Avant la messe · prières de préparation")} ›</button>
    ${aspEligible()?`<p class="mr-note">${S.asp?T("Sunday: the Asperges comes first (cards before the Introit). Turn it off in Options if your church omits it.","Dimanche : l’Asperges vient d’abord (avant l’introït). Désactivez-le dans les options si votre église l’omet."):T("Sunday Asperges hidden (Options).","Asperges du dimanche masqué (options).")}</p>`:""}
@@ -391,6 +392,20 @@ function endHTML(){
    ${P?.isRequiem&&!S.abs?`<button class="mr-link" data-a="opt1" data-k="abs" data-v="true">${T("Add the Absolution at the catafalque","Ajouter l’absoute au catafalque")} ›</button>`:""}</div>`;
 }
 function fmtDate(iso){return new Date(iso+"T12:00:00Z").toLocaleDateString(S.lang==="fr"?"fr-FR":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).toUpperCase()}
+function ceremonialReferenceHTML(c){
+ const ctx={form:S.form,solemn:S.form==="SUNG"&&S.solemn,incense:effectiveIncense(),requiem:!!P?.isRequiem,sourcePath:P?.sourcePath||"",lang:S.lang};
+ const cues=c.items.flatMap(i=>{const x=liveBlockForCard(c,SEQ[i]);if(x.b.extra)return [];if(x.b.slot){return x.units.some(u=>u.la||u.v)?[x.b.u[0].c]:[]}return x.units.map(u=>u.c).filter(id=>/^AO\.SM\.C\d{4}$/.test(id))});
+ if(!cues.length)return "";
+ const states=cues.map(id=>referenceAt(id,ctx)).filter(Boolean),b=referenceBells(cues,ctx),roles=referenceMinisterRoles(cues,ctx);
+ const unique=a=>[...new Set(a.filter(Boolean))];
+ const positions=unique(states.map(s=>s.station?[s.station,s.facing].filter(Boolean).join(" · "):null)),voices=unique(states.map(s=>s.voice)),lines=[];
+ if(positions.length)lines.push([T("Celebrant · position","Célébrant · position"),positions.join(" → ")]);
+ if(voices.length)lines.push([T("Celebrant · voice","Célébrant · voix"),voices.join(" → ")]);
+ const rows=lines.map(([k,v])=>`<div class="mr-ref-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+ const notices=[...roles,...b].map(x=>`<p class="mr-ref-event">${esc(x.label)}</p>`).join("");
+ if(!rows&&!notices)return "";
+ return `<aside class="mr-ref" aria-label="${T("Expected ceremonial reference","Repères cérémoniels attendus")}"><div class="mr-ref-cap">${T("EXPECTED · NOT OBSERVED","ATTENDU · NON OBSERVÉ")}</div>${rows?`<details><summary>${esc(positions[0]||T("Ceremonial cues","Repères cérémoniels"))}</summary>${rows}</details>`:""}${notices}</aside>`;
+}
 function render(){
   document.documentElement.lang=S.lang;
   $("#back").setAttribute("aria-label",T("Back","Retour"));$("#more").setAttribute("aria-label",T("Reading options","Options de lecture"));
@@ -410,7 +425,7 @@ function render(){
   }else{
     root.classList.remove("missal");
     const c=CARDS[S.i],pos=postureAtCard(S.i);
-    body.innerHTML=(S.i===0?dayHeader():"")+`<div class="mr-card"><div class="mr-ch"><span class="eyb">${esc(partL(c.part))}</span><h2>${esc(c.title)}</h2>${pos?postureChip(pos):""}</div>
+    body.innerHTML=(S.i===0?dayHeader():"")+`<div class="mr-card"><div class="mr-ch"><span class="eyb">${esc(partL(c.part))}</span><h2>${esc(c.title)}</h2>${pos?postureChip(pos):""}</div>${ceremonialReferenceHTML(c)}
       ${c.items.map((i,k)=>blockHTML(liveBlockForCard(c,SEQ[i]),pm,gm,{head:c.items.length>1||!!SEQ[i].b.slot})).join("")}</div>${S.i===CARDS.length-1?footer():""}`;
     $("#nav").innerHTML=`<button class="ao-icb" data-a="prev" ${S.i===0?"disabled":""} aria-label="${T("Previous","Précédent")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="mr-pg" data-a="jump" aria-label="${T("Go to a part of the Mass","Aller à une partie de la messe")}"><b>${S.i+1}</b> / ${CARDS.length}</button>

@@ -180,3 +180,6 @@ span.mr-ib{width:44px;height:44px}
 .mr-voff{padding:10px 0;opacity:.72}
 .mr-vk{display:block;font-size:12px;letter-spacing:.14em;color:var(--ao-gold,#c9a45c);margin:2px 0}
 .mr-catena{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:16px}.mr-catena i{font-style:normal;color:var(--ao-gold)}
+
+/* Source reference, not live detection */
+.mr-ref{margin:0 0 14px;padding:9px 12px;border:1px solid rgba(191,166,115,.28);border-radius:10px;line-height:1.4;font-size:.85em}.mr-ref-cap{font-size:.72em;letter-spacing:.09em;opacity:.8;margin-bottom:4px}.mr-ref summary{cursor:pointer;font-weight:600}.mr-ref-row{display:grid;gap:2px;margin:6px 0}.mr-ref-row span{opacity:.78;font-size:.88em}.mr-ref-event{margin:5px 0;font-weight:600;overflow-wrap:anywhere}
