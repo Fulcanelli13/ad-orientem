@@ -68,3 +68,7 @@ Full original DayResolver evidence retained in reviews/v1.3.1/seasonal/2027-02-0
 ## Batch 10C-5 — Ash Wednesday source intake
 
 Original DayResolver executed for 10 February 2027 using prior pinned calendar witnesses and 6 additional fetches. Exact source Tempora/Quadp3-3; all resolved Latin/English/French coverage retained in reviews/v1.3.1/seasonal/2027-02-10-ash-wednesday-source.json. Review only; Ash blessing/imposition remains separate, Mass runtime not activated. No publication.
+
+## Batch 10C-6 — Lenten Sunday source intake
+
+Original DayResolver replay for 2027-02-14 (ready), 2027-02-21 (failed); 1 complete trilingual source candidate(s) retained with exact pinned evidence. 13 additional requests. Review-only, no runtime activation or public deployment.
