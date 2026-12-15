@@ -36,3 +36,5 @@ for(const [form,solemn,incense] of [["LOW",false,false],["SUNG",false,false],["S
  for(const slot of Object.keys(P.slots))ok(SEQ.some(x=>x.b.slot===slot),"present "+slot);
 }
 console.log("PASS "+n+" Ash Wednesday sequence assertions across "+configurations+" configurations");
+
+const packed=JSON.parse(read(base+"pack-2027-02.json")).files[P.date+".json"];if(JSON.stringify(P)!==JSON.stringify(packed))throw Error("Ash Wednesday pack parity");console.log("PASS Ash Wednesday pack parity");
