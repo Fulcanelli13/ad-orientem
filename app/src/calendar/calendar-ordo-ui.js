@@ -238,7 +238,18 @@ const LC={
  b:{hex:'#2c2c31',en:'Black',fr:'Noir',glow:'rgba(150,150,160,.1)',rib:['#050506','#3b3b41','#141417'],edge:'#6d6d74'},
  pv:{hex:'#d48ea4',en:'Rose',fr:'Rose',glow:'rgba(212,142,164,.2)',rib:['#7a3b50','#e7a9bc','#b0677f']}
 };
-const lc=c=>LC[c]||LC.g;
+// Snapshot codes for alternative or sequential colours; never fall back to green.
+LC.rv={...LC.v,en:"Red / Violet",fr:"Rouge / Violet",rib:[LC.r.hex,LC.r.hex,LC.v.hex],hex:LC.r.hex};
+LC.bv={...LC.b,en:"Black / Violet",fr:"Noir / Violet",rib:[LC.b.hex,LC.b.hex,LC.v.hex],edge:LC.v.hex};
+LC.vw={...LC.v,en:"Violet / White",fr:"Violet / Blanc",rib:[LC.v.hex,LC.v.hex,LC.w.hex],edge:LC.w.hex};
+LC.pv={...LC.pv,en:"Rose or Violet",fr:"Rose ou Violet"};
+const lc=c=>LC[c]||{hex:"#77747c",en:"Not verified",fr:"Non vérifiée",glow:"rgba(119,116,124,.12)",rib:["#444","#777","#555"]};
+// Generated from src/mass/propers/index.json; parity checked by v13-calendar-availability.
+const MASS_READY_COUNTS={"2026-10-25":1,"2026-10-26":1,"2026-10-27":1,"2026-10-28":1,"2026-10-29":1,"2026-10-30":1,"2026-10-31":1,"2026-11-01":1,"2026-11-02":3,"2026-11-03":1,"2026-11-04":1,"2026-11-05":1,"2026-11-06":1,"2026-11-07":1,"2026-11-08":1,"2026-11-09":1,"2026-11-10":1,"2026-11-11":1,"2026-11-12":1,"2026-11-13":1,"2026-11-14":1,"2026-11-15":1,"2026-11-16":1,"2026-11-17":1,"2026-11-18":1,"2026-11-19":1,"2026-11-20":1,"2026-11-21":1,"2026-11-22":1,"2026-11-23":1,"2026-11-24":1,"2026-11-25":1,"2026-11-26":1,"2026-11-27":1,"2026-11-28":1,"2026-11-29":1,"2026-11-30":1,"2026-12-01":1,"2026-12-02":1,"2026-12-03":1,"2026-12-04":1,"2026-12-05":1,"2026-12-06":1,"2026-12-07":1,"2026-12-08":1,"2026-12-09":1,"2026-12-10":1,"2026-12-11":1,"2026-12-12":1,"2026-12-13":1,"2026-12-14":1,"2026-12-15":1,"2026-12-16":1,"2026-12-17":1,"2026-12-18":1,"2026-12-19":1,"2026-12-20":1,"2026-12-21":1,"2026-12-22":1,"2026-12-23":1,"2026-12-24":1,"2026-12-25":3,"2026-12-26":1,"2026-12-27":1,"2026-12-28":1,"2026-12-29":1,"2026-12-30":1,"2026-12-31":1,"2027-01-01":1,"2027-01-02":1,"2027-01-03":1,"2027-01-04":1,"2027-01-05":1,"2027-01-06":1,"2027-01-07":1,"2027-01-08":1,"2027-01-09":1,"2027-01-10":1,"2027-01-11":1,"2027-01-12":1,"2027-01-13":1,"2027-01-14":1,"2027-01-15":1,"2027-01-16":1,"2027-01-17":1,"2027-01-18":1,"2027-01-19":1,"2027-01-20":1,"2027-01-21":1,"2027-01-22":1,"2027-01-23":1,"2027-01-24":1,"2027-01-25":1,"2027-01-26":1,"2027-01-27":1,"2027-01-28":1,"2027-01-29":1,"2027-01-30":1,"2027-01-31":1,"2027-03-28":1,"2027-04-04":1};
+function massReady(id){return Number.isInteger(MASS_READY_COUNTS[id])&&MASS_READY_COUNTS[id]>0}
+function formularyReady(id,i){return massReady(id)&&Number.isInteger(i)&&i>=0&&i<MASS_READY_COUNTS[id]}
+function massAvailabilityLabel(id){return massReady(id)?(L==='fr'?'Propre disponible':'Proper available'):(L==='fr'?'Propre indisponible pour cette date':'Proper unavailable for this date')}
+
 const PCOL={violet:'#5f4483',white:'#d8ceb3',green:'#2e6a48',red:'#9a3228'};
 const day=id=>D.days[id]||null;
 const cmp=id=>{const c=D.compact[id];return c?{en:c[0],r:c[1],c:c[2],cm:c[3]}:null};
@@ -269,7 +280,7 @@ function titleOf(id){
 }
 const rankOf=id=>(day(id)||cmp(id)||{}).r;
 const colOf=id=>(day(id)||cmp(id)||{}).c;
-const rankLabel=r=>L==='fr'?`${r===1?'Ire':ROM[r]+'e'} ${t('class')}`:`${ROM[r]} ${t('class')}`;
+const rankLabel=r=>!ROM[r]?(L==='fr'?'Classe non vérifiée':'Rank not verified'):L==='fr'?`${r===1?'Ire':ROM[r]+'e'} ${t('class')}`:`${ROM[r]} ${t('class')}`;
 const commOf=c=>L==='fr'?(c.fr&&!/^(Dominica|Feria|Sabbato)/.test(c.fr)?normFr(c.fr):frTemporal(c.en)):c.en;
 function yearOf(id){for(const k in D.years){const y=D.years[k];if(id>=y.start&&id<=y.end)return y}return null}
 function periodOf(id){const y=yearOf(id);return y?y.periods.find(p=>id>=p.start&&id<=p.end):null}
@@ -366,6 +377,7 @@ function formularyPreview(id,index){
  return `<div class="ordo"><div class="ln"><b>${esc(p.title[ix])}</b></div><div class="g3"><div><div class="k">${t('gloria')}</div><div class="v">${v(p.g)}</div></div><div><div class="k">${t('credo')}</div><div class="v">${v(p.cr)}</div></div><div><div class="k">${t('preface')}</div><div class="v">${L==='fr'?(p.requiem?'Défunts':'Nativité'):(p.requiem?'Requiem':'Nativity')}</div></div></div><div class="ln"><span class="k">${t('introitK')}</span><span class="x"><i>${esc(p.intr[L])}</i></span></div>${p.comm?`<div class="ln"><span class="k">${t('commK')}</span><span class="x">${esc(p.comm[ix])}</span></div>`:''}<div class="ln"><span class="k">${t('readK')}</span><span class="x"><em>${t('epistle')}</em> ${esc(p.ep[ix])}<br><em>${t('gospel')}</em> ${esc(p.go[ix])}</span></div></div>`;
 }
 function summary(id){
+ if(!massReady(id))return massAvailabilityLabel(id);
  const f=S.door.form;const selected=selectedFormulary(id,S.door.which);const parts=[...(selected?[selected.title[L==='fr'?1:0]]:[]),t('formShort')[f]];
  if(f!=='low'){
   if(isRequiem(id))parts.push(prof().faure?'Fauré · Requiem':'Missa pro defunctis');
@@ -504,7 +516,7 @@ function calDay(){
  <div class="chips"><span class="chip">${rankLabel(rankOf(id)).toUpperCase()}</span><span class="chip"><i class="sw" style="background:${C.hex}"></i>${(L==='fr'?C.fr:C.en).toUpperCase()}</span></div>
  ${d&&d.t&&d.t!==d.en&&d.en!=='Feria'?`<div class="season">${t('ofSeason')} · ${esc(L==='fr'?frTemporal(d.t):d.t)}</div>`:''}</div></div>`;
  h+=`<div style="margin:0 14px">${ordoBlock(id)}</div>`;
- if(d)h+=`<div style="margin:12px 14px 0"><button class="btn ghost" data-a="openDoor" data-v="${id}">${t('openMass')} →</button></div>`;
+ h+=`<div style="margin:12px 14px 0">${massReady(id)?`<button class="btn ghost" data-a="openDoor" data-v="${id}">${t('openMass')} →</button>`:`<p class="note">${massAvailabilityLabel(id)}</p>`}</div>`;
  const p=periodOf(id),y=yearOf(id);
  if(p){const a=diff(p.start,id)+1;const nx=y.periods[y.periods.indexOf(p)+1];const left=diff(id,p.end);const col=PCOL[p.color];
   const nxName=nx?pName(nx):(L==='fr'?'l’Avent':'Advent');
@@ -530,7 +542,7 @@ function calMonth(){
   const id=S.sel.slice(0,7)===S.cmonth?S.sel:first,d=day(id),c=colOf(id);
   h+=`<div class="selday"><span class="bar" style="background:${lc(c).hex}"></span><div><div class="eyb">${fmtLong(id).toUpperCase()}</div><h3>${esc(titleOf(id))}</h3>${d&&d.la?`<div class="la">${esc(d.la)}</div>`:''}
   <p>${rankLabel(rankOf(id))} · ${L==='fr'?lc(c).fr:lc(c).en}${d&&d.comm&&d.comm.length?` · ${t('comm')} ${esc(d.comm.map(commOf).join(', '))}`:''}${d?` · ${t('gloria')} ${d.g?'✓':'—'} · ${t('credo')} ${d.cr?'✓':'—'}`:''}</p>
-  <div class="acts"><button data-a="ctab" data-v="day">${t('openDay')}</button>${d?`<button data-a="openDoor" data-v="${id}">${t('mass')} →</button>`:''}</div></div></div>`;
+  <div class="acts"><button data-a="ctab" data-v="day">${t('openDay')}</button>${massReady(id)?`<button data-a="openDoor" data-v="${id}">${t('mass')} →</button>`:`<small>${massAvailabilityLabel(id)}</small>`}</div></div></div>`;
  }else{
   h+=`<div class="ordolist">`;let last=null;
   for(let i=1;i<=nd;i++){const id=`${Y}-${pad(M)}-${pad(i)}`,c=cmp(id)||{},d=day(id),p=periodOf(id);
@@ -720,7 +732,7 @@ const ico2={info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
  refresh:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>',
  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg>',
  altar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3v5M9.5 5.5h5M5 21V11h14v10M3 21h18M8 11V9h8v2"/></svg>'};
-function setLC(){const c=colOf(S.screen==='cal'?S.sel:S.screen==='door'?S.doorDate:S.date)||'g';document.documentElement.dataset.lc=c;
+function setLC(){const raw=colOf(S.screen==='cal'?S.sel:S.screen==='door'?S.doorDate:S.date);const c=({rv:'r',bv:'b',vw:'v'}[raw]||raw||'');document.documentElement.dataset.lc=c;
  if(window.AO)AO.chrome({tabbar:S.screen!=='door'&&!S.sheetOpen,lc:c,tab:'today',screen:S.screen})}
 function credit(k){const r=REGF(k);return r?`${esc(r.t)} · ${esc(r.a)}`:''}
 
@@ -805,7 +817,8 @@ function renderDoor(){
  h+=`<div class="daycard" style="--glow:var(--lc-glow);margin-top:-6px"><div class="dayhead"><div class="eyb" style="color:var(--mu)">${fmtLong(id).toUpperCase()}</div>${d.la?`<div class="la">${esc(d.la)}</div>`:''}<h1>${esc(titleOf(id))}</h1>
  <div class="chips"><span class="chip">${rankLabel(rankOf(id)).toUpperCase()}</span><span class="chip"><i class="sw" style="background:${C.hex}"></i>${(L==='fr'?C.fr:C.en).toUpperCase()}</span></div>
  ${d.t&&d.t!==d.en&&!/^Feria$/.test(d.en)?`<div class="season">${t('ofSeason')} · ${esc(L==='fr'?frTemporal(d.t):d.t)}</div>`:''}</div></div>
- <div style="margin:0 14px">${formularyPreview(id,S.door.which)}</div>`;
+ <div style="margin:0 14px">${massReady(id)?formularyPreview(id,S.door.which):`<p class="note">${massAvailabilityLabel(id)}</p>`}</div>`;
+ if(!massReady(id)){$('#doorScroll').innerHTML=h;$('#dock').innerHTML=`<p class="note">${massAvailabilityLabel(id)}</p>`;return;}
  const opts=d.opts&&d.opts.length?d.opts:[titleOf(id)];
  if(opts.length>1){const xmas=/Nativity of Our Lord/.test(d.en||''),souls=/All Souls/.test(d.en||'');
   const nm=i=>xmas?[['Midnight Mass','Messe de minuit'],['Mass at Dawn','Messe de l’aurore'],['Mass during the Day','Messe du jour']][i][L==='fr'?1:0]:[['First Mass','Première messe'],['Second Mass','Deuxième messe'],['Third Mass','Troisième messe']][i][L==='fr'?1:0];
@@ -923,7 +936,7 @@ const A={
  custom(){},
  dyk(){S.dyk++;const b=$('#dykb');b.style.opacity=0;setTimeout(()=>keepScroll('#homeScroll',render),250)},
  swap(v,el){const sw=el.classList.contains('swap')?el:el.querySelector('.swap');if(sw)sw.classList.toggle('v')},
- which(v){S.door.which=+v;keepScroll('#doorScroll',render)},
+ which(v){if(!formularyReady(S.doorDate,+v))return;S.door.which=+v;keepScroll('#doorScroll',render)},
  form(v){S.door.form=v;keepScroll('#doorScroll',render)},
  tg(v){S.door[v]=!S.door[v];render()},
  set(v,el){S.door[el.dataset.k]=v;render()},
@@ -942,8 +955,8 @@ const A={
  pickMv(v,el){prof().sel[el.dataset.k]=v;const y=$('#shb').scrollTop;render();$('#shb').scrollTop=y},
  module(v){const d=S.door[v==='before'?'before':'after'];if(window.AO&&AO.embedded)AO.go(v==='before'?'prepare':'thanksgiving',{depth:d==='full'?'full':'brief',lang:L});else toast(v)},
  bf(v,el){S.door[el.dataset.k==='before'?'before':'after']=v;keepScroll('#doorScroll',render)},
- begin(){const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:'live',date:S.doorDate||S.date,fi:S.door.which,ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0,asp:S.door.asp===false?0:1,th:S.door.after==='full'?'full':'brief'})},
- missal(){const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:'missal',date:S.doorDate||S.date,fi:S.door.which,ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0})},
+ begin(){if(!formularyReady(S.doorDate,S.door.which))return;const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:'live',date:S.doorDate||S.date,fi:S.door.which,lang:S.door.trans,ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0,asp:S.door.asp===false?0:1,th:S.door.after==='full'?'full':'brief'})},
+ missal(){if(!formularyReady(S.doorDate,S.door.which))return;const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:'missal',date:S.doorDate||S.date,fi:S.door.which,lang:S.door.trans,asp:S.door.asp===false?0:1,ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0})},
  toast(v){toast({votive:L==='fr'?'Choisir une messe votive…':'Choose a votive Mass…',newprof:L==='fr'?'Nouveau programme de schola':'New schola programme'}[v]||v)},
  ctab(v){S.ctab=v;if(v==='year')S.lyPeriod=null;render();$('#calScroll').scrollTop=0},
  selDay(v){if(!D.compact[v])return;S.sel=v;S.cmonth=v.slice(0,7);keepScroll('#calScroll',render)},
@@ -966,9 +979,9 @@ document.addEventListener('input',e=>{const k=e.target.dataset.in;if(k)prof()[k]
 $('#homeScroll').addEventListener('scroll',e=>{$('#hfade').classList.toggle('on',e.target.scrollTop>60)},{passive:true});
 // shell commands
 if(window.AO)AO.on(m=>{
- if(m.type==='settings'){if(m.lang&&m.lang!==L){L=m.lang;S.lang=m.lang;S.door.trans=m.lang}if(m.date&&D.compact[m.date]){S.date=m.date;S.doorDate=m.date;S.sel=m.date;S.cmonth=m.date.slice(0,7);S.slide=0}if(m.hour)S.hour=m.hour;render()}
+ if(m.type==='settings'){if(m.lang&&m.lang!==L){L=m.lang;S.lang=m.lang;S.door.trans=m.lang}if(m.date&&D.compact[m.date]){S.date=m.date;S.doorDate=m.date;S.door.which=0;S.sel=m.date;S.cmonth=m.date.slice(0,7);S.slide=0}if(m.hour)S.hour=m.hour;render()}
  if(m.type==='cmd'){S.sheetOpen=false;S.pop=false;
-  if(m.cmd==='home'){S.screen='home'}else if(m.cmd==='door'){S.screen='door';S.doorDate=S.date}else if(m.cmd==='schola'){S.screen='door';S.doorDate=S.date;S.sheetOpen=true;S.sheetKind='schola'}
+  if(m.cmd==='home'){S.screen='home'}else if(m.cmd==='door'){S.screen='door';S.doorDate=S.date;S.door.which=0}else if(m.cmd==='schola'){S.screen='door';S.doorDate=S.date;S.door.which=0;S.sheetOpen=true;S.sheetKind='schola'}
   else if(m.cmd==='cal'){S.screen='cal';S.ctab=m.v||'day';S.sel=S.date;S.cmonth=S.date.slice(0,7)}else if(m.cmd==='slide'){S.screen='home';S.slide=+m.v}
   render();for(const s of ['#homeScroll','#doorScroll','#calScroll']){const e=$(s);if(e)e.scrollTop=0}}
  if(m.type==='back'){if(S.sheetOpen)A.closeSheet();else if(S.screen!=='home')A.back()}
@@ -976,6 +989,6 @@ if(window.AO)AO.on(m=>{
 if(window.AO&&AO.params.date&&D.compact[AO.params.date]){S.date=S.doorDate=S.sel=AO.params.date}
 if(window.AO&&AO.params.lang)L=S.lang=AO.params.lang;
 render();
-if(window.AO&&AO.params.door){const dd=AO.params.date;A.openDoor(dd&&(D.days[dd]||D.compact[dd])?dd:undefined)}
+if(window.AO&&AO.params.door){const dd=AO.params.date;A.openDoor(/^\d{4}-\d{2}-\d{2}$/.test(dd||'')?dd:undefined)}
 if(window.AO)AO.ready({module:'home'});
 

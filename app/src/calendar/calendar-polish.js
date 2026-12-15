@@ -96,10 +96,10 @@
    const fl=G?[["Gloria",G.gloria],["Credo",G.credo]].filter(([,f])=>f.status!=="WITHHELD").map(([n,f])=>`<div><dt>${n}</dt><dd>${f.status==="SOURCE_CONFLICT"?X("conflict"):f.value?X("said"):X("omit")}</dd></div>`).join(""):"";
    list+=`<details class="aoOrdoE ${dow(id)===0?"sun":""} ${id===TODAY?"today":""} ${dim?"dim":""}" data-cal-ordo-date="${id}">
     <summary class="orow"><span class="d"><b>${i}</b><small>${wdShort(id)}</small></span><span class="bar" style="background:${lc(c.c).hex}"></span><span><span class="t">${esc(titleOf(id))}${c.r&&c.r<=3?`<em>${ROM[c.r]}</em>`:""}</span><div class="s">${esc(meta)}${d&&d.comm&&d.comm.length?`<br><i>${t("comm")} ${esc(d.comm.map(commOf).join(", "))}</i>`:""}</div></span><span class="chev" aria-hidden="true">›</span></summary>
-    <div class="aoOrdoBody">${d?`<p><strong>${X("massDay")}</strong> · ${d.intr&&d.intr.la?X("prop"):X("noProp")}</p>`:""}
+    <div class="aoOrdoBody"><p><strong>${X("massDay")}</strong> · ${massReady(id)?X("prop"):X("noProp")}</p>
      ${d&&d.comm&&d.comm.length?`<div class="aoOrdoComm"><small>${X("comm")}</small><ul>${d.comm.map(c=>`<li>${esc(commOf(c))}</li>`).join("")}</ul></div>`:""}
      ${fl?`<dl class="aoOrdoFacts">${fl}</dl>`:""}${G?basis(G):""}
-     <div class="acts"><button data-a="selDayGo" data-v="${id}">${X("open")} →</button>${d?`<button data-a="openDoor" data-v="${id}">${X("mass")} →</button>`:""}</div></div></details>`;
+     <div class="acts"><button data-a="selDayGo" data-v="${id}">${X("open")} →</button>${massReady(id)?`<button data-a="openDoor" data-v="${id}">${X("mass")} →</button>`:`<small>${massAvailabilityLabel(id)}</small>`}</div></div></details>`;
   }
   list+=`</div>`;
   return h.replace(/<div class="ordolist">[\s\S]*<\/div><div style="height:40px"><\/div>/,list+'<div style="height:40px"></div>');

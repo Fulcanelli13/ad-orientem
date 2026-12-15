@@ -52,18 +52,29 @@ const SLOT_L={INTROIT:["Introit","Introït"],COLLECT_SET:["Collect","Collecte"],
 /* v1.3A: the per-day files are read from monthly packs (tools/build_mass_packs.py); values are unchanged. */
 const PACKS=new Map();
 async function properFile(f){const m=f.slice(0,7);if(!PACKS.has(m))PACKS.set(m,fetch("src/mass/propers/pack-"+m+".json").then(r=>r.json()));return (await PACKS.get(m)).files[f]}
+// Exact selection; missing dates must not silently become a different Mass.
+function civilDate(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function selectMassEntry(index,date,fi,{requiemOnly=false}={}){
+ const e=index.dates.find(x=>x.date===date);
+ if(!e||e.status!=="READY"||requiemOnly&&!e.requiem)return null;
+ const k=fi==null?e.defaultIndex:fi;
+ return Number.isInteger(k)&&e.files[k]?{entry:e,index:k,file:e.files[k].file}:null;
+}
 async function loadDay(){
-  INDEX=INDEX||await fetch("src/mass/propers/index.json").then(r=>r.json());
-  const ds=INDEX.dates;
-  if(Q.req==="1"&&!S.reqDone){S.reqDone=1;const r=ds.filter(d=>d.requiem);const cur=ds.find(d=>d.date===S.date);if(r.length&&!(cur&&cur.requiem))S.date=(r.find(d=>d.date>=(S.date||""))||r[r.length-1]).date}
-  if(!S.date||!ds.find(d=>d.date===S.date)){const want=S.date;S.date=(ds.find(d=>d.date>=(want||""))||ds[ds.length-1]).date;S.outOfRange=!!want&&want!==S.date?want:null}
-  const e=ds.find(d=>d.date===S.date);
-  if(e.status!=="READY"){P=null;return e}
-  const k=S.fi!=null&&e.files[S.fi]?S.fi:e.defaultIndex;S.fi=k;
-  P=await properFile(e.files[k].file);
-  DAY=P;VOT=null;
-  if(S.votive){const v=await votiveFor(S.votive);if(v&&v.ok){VOT=v;P={...v.data,rank:DAY.rank,commemorations:[],showGloria:v.gloria,showCredo:false,preface:null}}else{VOT=v;}}
-  return e;
+ INDEX=INDEX||await fetch("src/mass/propers/index.json").then(r=>r.json());
+ const ds=INDEX.dates;P=null;DAY=null;VOT=null;S.unavailable=null;
+ if(!S.date){
+  if(Q.req==="1"){const today=civilDate(),r=ds.filter(d=>d.requiem&&d.status==="READY");S.date=(r.find(d=>d.date>=today)||r[r.length-1])?.date||today}
+  else S.date=civilDate();
+ }
+ const choice=selectMassEntry(INDEX,S.date,S.fi,{requiemOnly:Q.req==="1"});
+ if(!choice){S.unavailable="DATE_OR_FORMULARY_UNAVAILABLE";return null}
+ const {entry:e,index:k,file}=choice;S.fi=k;
+ try{P=await properFile(file)}catch(err){P=null}
+ if(!P||P.date!==S.date){P=null;S.unavailable="PACK_UNAVAILABLE";return null}
+ DAY=P;
+ if(S.votive){const v=await votiveFor(S.votive);if(v&&v.ok){VOT=v;P={...v.data,rank:DAY.rank,commemorations:[],showGloria:v.gloria,showCredo:false,preface:null}}else{VOT=v;}}
+ return e;
 }
 /* ---------- v1.2: votive Masses (IV class, RG 387–389) ----------
    Catalogue, paths and the seasonal path rule are the repo's (ARCH-RUBRICAL-2.1); texts are built by
@@ -417,6 +428,12 @@ function render(){
   $("#bar").innerHTML=`<div class="mr-seg" role="group" aria-label="${T("Form","Forme")}"><button data-a="form" data-v="LOW" class="${S.form==="LOW"?"on":""}" aria-pressed="${S.form==="LOW"}">${T("Low","Basse")}</button><button data-a="form" data-v="SUNG" class="${S.form==="SUNG"?"on":""}" aria-pressed="${S.form==="SUNG"}">${T("Sung","Chantée")}</button></div>
    <div class="mr-seg" role="group" aria-label="${T("Reading","Lecture")}"><button data-a="mode" data-v="live" class="${S.mode==="live"?"on":""}" aria-pressed="${S.mode==="live"}">LIVE</button><button data-a="mode" data-v="missal" class="${S.mode==="missal"?"on":""}" aria-pressed="${S.mode==="missal"}">${T("Missal","Missel")}</button></div>`;
   root.dataset.size=S.size;
+  if(!P){
+   SEQ=[];CARDS=[];S.i=0;root.dataset.lc="";$("#bar").innerHTML="";$("#nav").innerHTML="";$("#dock").hidden=true;$("#more").hidden=true;
+   $("#body").innerHTML=`<div class="mr-day"><small>${esc(fmtDate(S.date))}</small><b>${T("Mass Proper unavailable","Propre de la messe indisponible")}</b><p class="mr-note warn">${T("The selected date or formulary is not available. No other Mass has been substituted.","La date ou le formulaire sélectionné n’est pas disponible. Aucune autre messe n’a été substituée.")}</p></div>`;
+   if(window.AO)AO.guard&&AO.guard({on:false});return;
+  }
+  $("#more").hidden=false;
   if(S.print)return renderPrint();
   buildSeq();
   root.dataset.lc=P?.isRequiem?"b":({White:"w",Red:"r",Green:"g",Violet:"v",Purple:"v",Rose:"p",Black:"b",Gold:"w"}[P?.color]||"");
@@ -602,11 +619,11 @@ document.addEventListener("click",async e=>{
   if(a==="schola"){closeSheet();return window.AO&&AO.go("scholalive",{})}
   if(a==="rite"){closeSheet();return window.AO&&AO.go(v,{})}
 });
-document.addEventListener("keydown",e=>{if(S.mode!=="live"||sheet.classList.contains("on"))return;if(e.key==="ArrowRight"&&S.i<CARDS.length-1){S.formAnchor=null;S.i++;render()}if(e.key==="ArrowLeft"&&S.i>0){S.formAnchor=null;S.i--;render()}});
+document.addEventListener("keydown",e=>{if(!P||S.mode!=="live"||sheet.classList.contains("on"))return;if(e.key==="ArrowRight"&&S.i<CARDS.length-1){S.formAnchor=null;S.i++;render()}if(e.key==="ArrowLeft"&&S.i>0){S.formAnchor=null;S.i--;render()}});
 let tx=null;$("#body").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 $("#body").addEventListener("touchend",e=>{if(tx==null||S.mode!=="live")return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70){if(dx<0&&S.i<CARDS.length-1)S.i++;else if(dx>0&&S.i>0)S.i--;else return;S.formAnchor=null;render()}},{passive:true});
 if(window.AO){AO.chrome({tabbar:false,screen:"mass"});AO.on(m=>{if(m.type==="settings"&&m.lang&&m.lang!==S.lang){S.lang=m.lang;render()}if(m.type==="back"&&sheet.classList.contains("on"))closeSheet()});AO.ready&&AO.ready()}
 await Promise.all([loadDay(),loadPS()]);render();
-if(S.panel==="votive"&&!S.print)votivePanel();
+if(P&&S.panel==="votive"&&!S.print)votivePanel();
 addEventListener("resize",()=>{if(!dock.hidden)drawDock()});
 window.__mass={S,get SEQ(){return SEQ},get CARDS(){return CARDS},get P(){return P}};
