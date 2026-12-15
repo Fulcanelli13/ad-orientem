@@ -34,7 +34,8 @@
   if(perAnnum)gloria=ok(false,"BR_238_C_AND_RGMR_432_A",BREVIARY_RULES_URL);
   if(!violet&&!black&&(christmasOctave||paschalOrPentecostOctave))gloria=ok(true,"BR_237_D_AND_RGMR_431_A",BREVIARY_RULES_URL);
   if((holyThursday||easterVigil)&&!violet&&!black)gloria=ok(true,"RGMR_431_C");
-  if(holyThursday||easterVigil)credo=ok(false,"RGMR_476_A");
+  if(id.slice(5)==="12-24"&&d.en==="Vigil of Christmas"&&!sunday)credo=ok(false,"RGMR_475_476");
+  else if(holyThursday||easterVigil)credo=ok(false,"RGMR_476_A");
   else if(christmasOctave||paschalOrPentecostOctave)credo=ok(true,"RGMR_475_D");
   else if(sunday)credo=ok(true,"RGMR_475_A");
   else if(perAnnum)credo=ok(false,"RGMR_475_476");

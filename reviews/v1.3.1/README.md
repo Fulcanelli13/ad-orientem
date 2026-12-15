@@ -50,3 +50,7 @@ Septuagesima (24 January 2027) and Sexagesima (31 January 2027) were already ind
 ## Batch 10C-1 — November Ordinary corrections
 
 Restore Gloria for III-class feasts St Charles Borromeo (4 November) and St Josaphat (14 November) on retained Ordo evidence and BR 237c / RGMR 431a. Credo remains omitted. Both standalone and packed records updated, original parity verified before mutation. PASS 11 November Ordinary reconciliation assertions; no browser qualification. No publication.
+
+## Batch 10C-2 — Christmas octave Ordinary corrections
+
+Holy Innocents and 29–31 December now carry Gloria and Credo per retained Ordo evidence, BR 237d and RGMR 431a/475d. Christmas Vigil (Thursday 24 December 2026) remains without Gloria/Credo; correct reader Ordo metadata and Calendar rule for weekday Vigil without applying it to a Sunday. Standalone and pack parity verified. Detailed home-calendar snapshot still contains old Vigil Credo flag; will be corrected separately (Calendar rule may signal a conflict until then). PASS 19 Christmas octave Ordinary assertions; not browser-tested. No publication.
