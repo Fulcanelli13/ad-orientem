@@ -373,8 +373,23 @@ function normalizeReaderMode(mode){return ["simple","live","missal"].includes(mo
 function switchReaderMode(mode,anchor){S.mode=normalizeReaderMode(mode);buildSeq();S.i=findFormAnchor(anchor);S.sch=null;S.pin=false;return anchor;}
 // Preserve the current source cue on a form switch; if its exact cue is absent,
 // use the closest surviving ordinary block rather than returning to Mass entrance.
-function captureFormAnchor(){const c=CARDS[S.i];if(!c)return null;const old=S.formAnchor;if(old&&old.form===S.form&&old.card===S.i)return old.anchor;const blocks=c.items.map(i=>liveBlockForCard(c,SEQ[i]));return {cue:blocks.flatMap(b=>b.units).find(u=>u.la||u.v)?.c||null,block:blocks[0]?.b.id||null};}
-function findFormAnchor(a){if(!a)return 0;let i=a.cue?CARDS.findIndex(c=>c.items.some(j=>!SEQ[j].omitted&&liveBlockForCard(c,SEQ[j]).units.some(u=>u.c===a.cue))):-1;if(i<0)i=CARDS.findIndex(c=>c.items.some(j=>SEQ[j].b.id===a.block));if(i<0&&/^AO\.SM\.B\d+$/.test(a.block||"")){const num=+a.block.slice(-3);i=CARDS.findIndex(c=>c.items.some(j=>/^AO\.SM\.B\d+$/.test(SEQ[j].b.id)&&+SEQ[j].b.id.slice(-3)>=num));}i=Math.max(0,i);S.formAnchor={anchor:a,form:S.form,card:i};return i;}
+function readerCardKey(c){return c.items.map(i=>{const b=liveBlockForCard(c,SEQ[i]);return b.b.id+":"+b.units.map(u=>u.c||u.id||"").join(",")}).join("|")}
+function captureFormAnchor(){
+ const c=CARDS[S.i];if(!c)return null;
+ const old=S.formAnchor;if(old&&old.form===S.form&&old.card===S.i)return old.anchor;
+ const blocks=c.items.map(i=>liveBlockForCard(c,SEQ[i]));
+ const owner=blocks.find(b=>b.units.some(u=>u.c&&(u.la||u.v)))||blocks.find(b=>b.units.some(u=>u.c))||blocks[0];
+ const unit=owner?.units.find(u=>u.c&&(u.la||u.v))||owner?.units.find(u=>u.c);
+ return {cue:unit?.c||null,block:owner?.b.id||null,cardKey:readerCardKey(c),form:S.form};
+}
+function findFormAnchor(a){
+ if(!a)return 0;
+ let i=a.form===S.form&&a.cardKey?CARDS.findIndex(c=>readerCardKey(c)===a.cardKey):-1;
+ if(i<0&&a.cue)i=CARDS.findIndex(c=>c.items.some(j=>!SEQ[j].omitted&&liveBlockForCard(c,SEQ[j]).units.some(u=>u.c===a.cue)));
+ if(i<0)i=CARDS.findIndex(c=>c.items.some(j=>!SEQ[j].omitted&&SEQ[j].b.id===a.block));
+ if(i<0&&/^AO\.SM\.B\d+$/.test(a.block||"")){const num=+a.block.slice(-3);i=CARDS.findIndex(c=>c.items.some(j=>!SEQ[j].omitted&&/^AO\.SM\.B\d+$/.test(SEQ[j].b.id)&&+SEQ[j].b.id.slice(-3)>=num));}
+ i=Math.max(0,i);S.formAnchor={anchor:a,form:S.form,card:i};return i;
+}
 /* ---------- postures and gestures (cue-anchored, from the repo) ---------- */
 function postureApplies(p){
   const c=p.cond||"";
