@@ -1,0 +1,712 @@
+{
+  "schema": "AO_ASH_RITE_REVIEW_V1",
+  "status": "REVIEW_ONLY",
+  "date": "2027-02-10",
+  "sourcePath": "Tempora/Quadp3-3",
+  "source": "reviews/v1.3.1/seasonal/2027-02-10-ash-wednesday-source.json",
+  "sourceLineIndex": "zero-based Prelude lines including heading; source file indices la=1,en=3,fr=5",
+  "rubricWitness": [
+    "https://1962ordo.today/day/ash-wednesday-2-2/",
+    "https://isidore.co/divinum/www/horas/Help/Rubrics/Missal1960%20rubrics.html"
+  ],
+  "cards": [
+    {
+      "id": "X.ASH.RITE.OPEN",
+      "title": [
+        "Exaudi nos",
+        "Exaudi nos"
+      ],
+      "stage": "BLESSING",
+      "posture": "STAND",
+      "color": "Violet",
+      "units": [
+        {
+          "kind": "RUBRIC",
+          "en": "The celebrant wears a violet cope, ascends and kisses the altar. The ashes are placed at the Epistle side.",
+          "fr": "Le célébrant porte une chape violette, monte à l’autel et le baise. Les cendres sont placées du côté de l’Épître.",
+          "source": "1962 Ordo",
+          "id": "X.ASH.RITE.OPEN.01"
+        },
+        {
+          "kind": "TEXT",
+          "speaker": "RITE_CHANT",
+          "la": "Exáudi nos, Dómine, quóniam benígna est misericórdia tua: secúndum multitúdinem miseratiónum tuárum réspice nos, Dómine.",
+          "en": "Hear me, O Lord, for thy mercy is kind; look upon me according to the multitude of thy tender mercies, O Lord.",
+          "fr": "Exaucez-moi, Seigneur, car Votre miséricorde est toute suave; regardez- moi selon l'abondance de Vos bontés.",
+          "source": {
+            "la": 4,
+            "en": 4,
+            "fr": 4
+          },
+          "id": "X.ASH.RITE.OPEN.02"
+        },
+        {
+          "kind": "TEXT",
+          "speaker": "RITE_CHANT",
+          "la": "Salvum me fac, Deus: quóniam intravérunt aquæ usque ad ánimam meam.",
+          "en": "Save me, O God: for the waters are come in even unto my soul.",
+          "fr": "Sauvez-moi, ô Dieu, car les eaux sont entrées jusqu'à mon âme.",
+          "source": {
+            "la": 6,
+            "en": 6,
+            "fr": 6
+          },
+          "id": "X.ASH.RITE.OPEN.03"
+        },
+        {
+          "kind": "TEXT",
+          "speaker": "RITE_CHANT",
+          "la": "Glória Patri, et Fílio, et Spirítui Sancto. Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.",
+          "en": "Glory be to the Father, and to the Son, and to the Holy Ghost. As it was in the beginning, is now, and ever shall be, world without end. Amen.",
+          "fr": "Gloire au Père, et au Fils, et au Saint-Esprit. Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.",
+          "source": "data/presentation/reader-asperges.v1.json: ORDINARY.gloria",
+          "id": "X.ASH.RITE.OPEN.04"
+        },
+        {
+          "kind": "TEXT",
+          "speaker": "RITE_CHANT",
+          "la": "Exáudi nos, Dómine, quóniam benígna est misericórdia tua: secúndum multitúdinem miseratiónum tuárum réspice nos, Dómine.",
+          "en": "Hear me, O Lord, for thy mercy is kind; look upon me according to the multitude of thy tender mercies, O Lord.",
+          "fr": "Exaucez-moi, Seigneur, car Votre miséricorde est toute suave; regardez- moi selon l'abondance de Vos bontés.",
+          "source": {
+            "la": 8,
+            "en": 8,
+            "fr": 8
+          },
+          "id": "X.ASH.RITE.OPEN.05"
+        }
+      ],
+      "station": [
+        "Epistle side · facing the altar",
+        "Côté de l’Épître · face à l’autel"
+      ],
+      "schola": true
+    },
+    {
+      "id": "X.ASH.RITE.OR1",
+      "title": [
+        "Blessing prayer 1",
+        "Prière de bénédiction 1"
+      ],
+      "stage": "BLESSING",
+      "posture": "STAND",
+      "color": "Violet",
+      "units": [
+        {
+          "kind": "RUBRIC",
+          "en": "With hands joined, the priest faces the altar for the greeting and prayers.",
+          "fr": "Les mains jointes, le prêtre reste tourné vers l’autel pour la salutation et les prières.",
+          "source": 11,
+          "id": "X.ASH.RITE.OR1.01"
+        },
+        {
+          "kind": "VERSICLE",
+          "speaker": "PRIEST",
+          "la": "℣. Dóminus vobíscum.",
+          "en": "℣. The Lord be with you.",
+          "fr": "℣. Le Seigneur soit avec vous.",
+          "source": {
+            "la": 12,
+            "en": 11,
+            "fr": 12
+          },
+          "id": "X.ASH.RITE.OR1.02"
+        },
+        {
+          "kind": "RESPONSE",
+          "speaker": "ALL",
+          "la": "℟. Et cum spíritu tuo.",
+          "en": "℟. And with your spirit.",
+          "fr": "℟. Et avec votre esprit.",
+          "source": {
+            "la": 13,
+            "en": 12,
+            "fr": 13
+          },
+          "id": "X.ASH.RITE.OR1.03"
+        },
+        {
+          "kind": "VERSICLE",
+          "speaker": "PRIEST",
+          "la": "℣. Orémus.",
+          "en": "℣. Let us pray.",
+          "fr": "℣. Prions.",
+          "source": {
+            "la": 14,
+            "en": 13,
+            "fr": 14
+          },
+          "id": "X.ASH.RITE.OR1.04"
+        },
+        {
+          "kind": "TEXT",
+          "speaker": "PRIEST",
+          "la": "Omnípotens sempitérne Deus, parce pæniténtibus, propitiáre supplicántibus: et míttere dignéris sanctum Angelum tuum de coelis, qui bene + dícat et sanctí + ficet hos cíneres, ut sint remédium salúbre ómnibus nomen sanctum tuum humilíter implorántibus, ac semetípsos pro consciéntia delictórum suórum accusántibus, ante conspéctum divínæ cleméntiæ tuæ facínora sua deplorántibus, vel sereníssimam pietátem tuam supplíciter obnixéque flagitántibus: et præsta per invocatiónem sanctíssimi nóminis tui; ut, quicúmque per eos aspérsi fúerint, pro redemptióne peccatórum suórum, córporis sanitátem et ánimæ tutélam percípiant. Per Christum, Dóminum nostrum.",
+          "en": "Almighty, everlasting God, spare those who are repentant, be merciful to those who pray to You, and graciously send Your holy angel from heaven to bless + and hallow + these ashes, that they may be a wholesome remedy for all who humbly implore Your holy Name; who accuse themselves by acknowledging their sins, who weep for their evil deeds in the sight of Your divine mercy; who humbly and earnestly seek Your fatherly love. Grant to us who call upon Your holy Name, that all who are sprinkled with these ashes for the forgiveness of their sins, may receive health for their bodies and salvation for their souls. Through Christ our Lord.",
+          "fr": "Dieu tout-puissant et éternel, pardonnez à ceux qui font pénitence, montrez-vous propice à ceux qui vous supplient ; et daignez envoyer du ciel votre saint Ange afin qu’il bé + nisse et sanctifie ces cendres, en sorte qu’elles soient un remède salutaire pour tous ceux qui implorent humblement votre saint nom et qui, parce qu’ils ont conscience de leurs fautes, s’accusent eux-mêmes, déplorant en présence de votre divine clémence leurs actes coupables ou sollicitant avec insistance et supplications votre très douce miséricorde. Faites qu’en raison de l’invocation de votre très saint nom, tous ceux sur qui ces cendres auront été répandues pour la rémission de leurs péchés, reçoivent la santé du corps et obtiennent pour leur âme votre protection. Par le Christ, notre Seigneur.",
+          "source": {
+            "la": 15,
+            "en": 14,
+            "fr": 15,
+            "conclusion": {
+              "fr": 33,
+              "rule": "1962 short conclusion as Latin/English"
+            }
+          },
+          "id": "X.ASH.RITE.OR1.05"
+        },
+        {
+          "kind": "RESPONSE",
+          "speaker": "ALL",
+          "la": "℟. Amen.",
+          "en": "℟. Amen.",
+          "fr": "℟. Amen.",
+          "source": {
+            "la": 16,
+            "fr": 16,
+            "rule": "Each short conclusion has Amen; English missing responses restored."
+          },
+          "id": "X.ASH.RITE.OR1.06"
+        }
+      ],
+      "station": [
+        "Epistle side · facing the altar",
+        "Côté de l’Épître · face à l’autel"
+      ]
+    },
+    {
+      "id": "X.ASH.RITE.OR2",
+      "title": [
+        "Blessing prayer 2",
+        "Prière de bénédiction 2"
+      ],
+      "stage": "BLESSING",
+      "posture": "STAND",
+      "color": "Violet",
+      "units": [
+        {
+          "kind": "VERSICLE",
+          "speaker": "PRIEST",
+          "la": "℣. Orémus.",
+          "en": "℣. Let us pray.",
+          "fr": "℣. Prions.",
+          "source": {
+            "la": 14,
+            "en": 13,
+            "fr": 14
+          },
+          "id": "X.ASH.RITE.OR2.01"
+        },
+        {
+          "kind": "TEXT",
+          "speaker": "PRIEST",
+          "la": "Deus, qui non mortem, sed pæniténtiam desíderas peccatórum: fragilitátem condiciónis humánæ benigníssime réspice; et hos cíneres, quos, causa proferéndæ humilitátis atque promeréndæ véniæ, capítibus nostris impóni decérnimus, bene + dícere pro tua pietáte dignáre: ut, qui nos cínerem esse, et ob pravitátis nostræ deméritum in púlverem reversúros cognóscimus; peccatórum ómnium véniam, et præmia pæniténtibus repromíssa, misericórditer cónsequi mereámur. Per Christum, Dóminum nostrum.",
+          "en": "O God, You Who desire not the death but the repentance of sinners, look graciously upon the weakness of our human nature, and in Your fatherly love mercifully bless + these ashes which are to be placed upon our heads as a sign of humility and a pledge of Your forgiveness. We know that we are but ashes, and because of our wickedness must return to dust. May we obtain from Your mercy the pardon of all our sins and the rewards promised to those who repent. Through Christ our Lord.",
+          "fr": "Ô Dieu, qui ne voulez pas la mort des pécheurs mais leur pénitence, considérez avec la plus grande bonté la fragilité de la nature humaine ; et daignez, selon votre miséricorde, bénir ces cendres que nous avons résolu de déposer sur nos têtes comme une marque d’humiliation et pour obtenir le pardon, afin que, reconnaissant que nous ne sommes que poussière et que, à cause de nos iniquités, nous retournerons en poussière, nous méritions d’obtenir de votre miséricorde la rémission de tous nos péchés et les récompenses promises à ceux qui auront fait pénitence. Par le Christ, notre Seigneur.",
+          "source": {
+            "la": 20,
+            "en": 18,
+            "fr": 20,
+            "editorial": "Restore explicit return to dust from Latin and English.",
+            "conclusion": {
+              "fr": 33,
+              "rule": "1962 short conclusion as Latin/English"
+            }
+          },
+          "id": "X.ASH.RITE.OR2.02"
+        },
+        {
+          "kind": "RESPONSE",
+          "speaker": "ALL",
+          "la": "℟. Amen.",
+          "en": "℟. Amen.",
+          "fr": "℟. Amen.",
+          "source": {
+            "la": 16,
+            "fr": 16,
+            "rule": "Each short conclusion has Amen; English missing responses restored."
+          },
+          "id": "X.ASH.RITE.OR2.03"
+        }
+      ],
+      "station": [
+        "Epistle side · facing the altar",
+        "Côté de l’Épître · face à l’autel"
+      ]
+    },
+    {
+      "id": "X.ASH.RITE.OR3",
+      "title": [
+        "Blessing prayer 3",
+        "Prière de bénédiction 3"
+      ],
+      "stage": "BLESSING",
+      "posture": "STAND",
+      "color": "Violet",
+      "units": [
+        {
+          "kind": "VERSICLE",
+          "speaker": "PRIEST",
+          "la": "℣. Orémus.",
+          "en": "℣. Let us pray.",
+          "fr": "℣. Prions.",
+          "source": {
+            "la": 14,
+            "en": 13,
+            "fr": 14
+          },
+          "id": "X.ASH.RITE.OR3.01"
+        },
+        {
+          "kind": "TEXT",
+          "speaker": "PRIEST",
+          "la": "Deus, qui humiliatióne flécteris, et satisfactióne placáris: aurem tuæ pietátis inclína précibus nostris; et capítibus servórum tuórum, horum cínerum aspersióne contáctis, effúnde propítius grátiam tuæ benedictiónis: ut eos et spíritu compunctiónis répleas et, quæ juste postuláverint, efficáciter tríbuas; et concéssa perpétuo stabilíta et intácta manére decérnas. Per Christum, Dóminum nostrum.",
+          "en": "O God, You Who are moved by our acts of humility and appeased by our works of penance, turn Your ear lovingly to our prayers, and by the ashes sprinkled upon the heads of Your servants mercifully pour forth upon them the grace of Your blessing, fill them with the spirit of repentance and truly grant what they ask for in the right way; and may whatever You grant remain fixed and unchanged always. Through Christ our Lord.",
+          "fr": "Ô Dieu, qui vous laissez fléchir par l’humiliation et apaiser par la réparation, inclinez favorablement votre oreille à nos prières, et répandez la grâce de votre bénédiction sur vos serviteurs dont les têtes auront été touchées par l’aspersion de ces cendres, en sorte que vous les remplissiez de l’esprit de componction, et que vous leur accordiez l’effet de ce qu’ils auront justement demandé et qu’ils conservent perpétuellement stable et intact ce qu’ils ont reçu de votre main. Par le Christ, notre Seigneur.",
+          "source": {
+            "la": 25,
+            "en": 22,
+            "fr": 25,
+            "editorial": "Correct isolated French typo.",
+            "conclusion": {
+              "fr": 33,
+              "rule": "1962 short conclusion as Latin/English"
+            }
+          },
+          "id": "X.ASH.RITE.OR3.02"
+        },
+        {
+          "kind": "RESPONSE",
+          "speaker": "ALL",
+          "la": "℟. Amen.",
+          "en": "℟. Amen.",
+          "fr": "℟. Amen.",
+          "source": {
+            "la": 16,
+            "fr": 16,
+            "rule": "Each short conclusion has Amen; English missing responses restored."
+          },
+          "id": "X.ASH.RITE.OR3.03"
+        }
+      ],
+      "station": [
+        "Epistle side · facing the altar",
+        "Côté de l’Épître · face à l’autel"
+      ]
+    },
+    {
+      "id": "X.ASH.RITE.OR4",
+      "title": [
+        "Blessing prayer 4",
+        "Prière de bénédiction 4"
+      ],
+      "stage": "BLESSING",
+      "posture": "STAND",
+      "color": "Violet",
+      "units": [
+        {
+          "kind": "VERSICLE",
+          "speaker": "PRIEST",
+          "la": "℣. Orémus.",
+          "en": "℣. Let us pray.",
+          "fr": "℣. Prions.",
+          "source": {
+            "la": 14,
+            "en": 13,
+            "fr": 14
+          },
+          "id": "X.ASH.RITE.OR4.01"
+        },
+        {
+          "kind": "TEXT",
+          "speaker": "PRIEST",
+          "la": "Omnípotens sempitérne Deus, qui Ninivítis, in cínere et cilício pæniténtibus, indulgéntiæ tuæ remédia præstitísti: concéde propítius; ut sic eos imitémur hábitu, quaténus véniæ prosequámur obténtu. Per Christum, Dóminum nostrum.",
+          "en": "Almighty, everlasting God, Who bestowed upon the people of Niniveh, who repented in sackcloth and ashes, Your merciful remedies, graciously grant that we may so imitate their outward behavior as inwardly to obtain Your forgiveness. Through Christ our Lord.",
+          "fr": "Dieu tout-puissant et éternel, qui avez en votre indulgence porté remède aux maux des Ninivites faisant pénitence sous la cendre et le cilice ; accordez-nous avec bonté de les imiter de telle manière en leur conversion, que nous parvenions à obtenir votre pardon. Par le Christ, notre Seigneur.",
+          "source": {
+            "la": 30,
+            "en": 26,
+            "fr": 30,
+            "conclusion": {
+              "la": 33,
+              "en": 29,
+              "fr": 33
+            }
+          },
+          "id": "X.ASH.RITE.OR4.02"
+        },
+        {
+          "kind": "RESPONSE",
+          "speaker": "ALL",
+          "la": "℟. Amen.",
+          "en": "℟. Amen.",
+          "fr": "℟. Amen.",
+          "source": {
+            "la": 16,
+            "fr": 16,
+            "rule": "Each short conclusion has Amen; English missing responses restored."
+          },
+          "id": "X.ASH.RITE.OR4.03"
+        }
+      ],
+      "station": [
+        "Epistle side · facing the altar",
+        "Côté de l’Épître · face à l’autel"
+      ]
+    },
+    {
+      "id": "X.ASH.RITE.SPRINKLE",
+      "title": [
+        "Sprinkling of the ashes",
+        "Aspersion des cendres"
+      ],
+      "stage": "BLESSING",
+      "posture": "STAND",
+      "color": "Violet",
+      "units": [
+        {
+          "kind": "RUBRIC",
+          "en": "The celebrant imposes incense, then sprinkles the ashes three times, quietly saying the complete antiphon without its psalm.",
+          "fr": "Le célébrant impose l’encens, puis asperge trois fois les cendres en disant à voix basse l’antienne entière sans son psaume.",
+          "source": 37,
+          "id": "X.ASH.RITE.SPRINKLE.01"
+        },
+        {
+          "kind": "PRIVATE",
+          "speaker": "PRIEST",
+          "la": "Asperges me, Dómine, hyssópo, et mundábor: lavábis me, et super nivem dealbábor.",
+          "en": "Thou shalt sprinkle me, O Lord, with hyssop, and I shall be cleansed; Thou shalt wash me, and I shall be made whiter than snow.",
+          "fr": "Aspergez-moi, Seigneur, avec l’hysope, et je serai purifié ; lavez-moi, et je deviendrai plus blanc que la neige.",
+          "source": "data/presentation/reader-asperges.v1.json: ORDINARY.antiphon",
+          "id": "X.ASH.RITE.SPRINKLE.02"
+        }
+      ],
+      "station": [
+        "Epistle side · facing the altar",
+        "Côté de l’Épître · face à l’autel"
+      ],
+      "voice": [
+        "Quiet",
+        "À voix basse"
+      ]
+    },
+    {
+      "id": "X.ASH.RITE.INCENSE",
+      "title": [
+        "Incensation of the ashes",
+        "Encensement des cendres"
+      ],
+      "stage": "BLESSING",
+      "posture": "STAND",
+      "color": "Violet",
+      "units": [
+        {
+          "kind": "RUBRIC",
+          "en": "He incenses the ashes three times without saying anything. This belongs to the blessing even when Mass itself has no incense.",
+          "fr": "Il encense trois fois les cendres sans rien dire. Ce geste appartient à la bénédiction même si la Messe est célébrée sans encens.",
+          "source": 37,
+          "id": "X.ASH.RITE.INCENSE.01"
+        }
+      ],
+      "station": [
+        "Epistle side · facing the altar",
+        "Côté de l’Épître · face à l’autel"
+      ],
+      "voice": [
+        "Silent",
+        "Silence"
+      ]
+    },
+    {
+      "id": "X.ASH.RITE.CELEBRANT",
+      "title": [
+        "The celebrant receives ashes",
+        "Le célébrant reçoit les cendres"
+      ],
+      "stage": "DISTRIBUTION",
+      "posture": null,
+      "color": "Violet",
+      "units": [
+        {
+          "kind": "RUBRIC",
+          "en": "If another priest is present, he imposes ashes on the standing celebrant. Otherwise the celebrant kneels and imposes ashes on himself silently.",
+          "fr": "Si un autre prêtre est présent, il impose les cendres au célébrant debout. Sinon, le célébrant s’agenouille et s’impose lui-même les cendres en silence.",
+          "source": 37,
+          "id": "X.ASH.RITE.CELEBRANT.01"
+        }
+      ],
+      "variable": true
+    },
+    {
+      "id": "X.ASH.RITE.RECIPIENT",
+      "title": [
+        "Receiving ashes",
+        "Imposition des cendres"
+      ],
+      "stage": "DISTRIBUTION",
+      "posture": null,
+      "color": "Violet",
+      "units": [
+        {
+          "kind": "RUBRIC",
+          "en": "The clergy and ministers receive ashes, then the faithful individually. When it is your turn, approach, kneel to receive the ashes, rise and return. The formula is said by the priest, not repeated by the recipient.",
+          "fr": "Le clergé et les ministres reçoivent les cendres, puis les fidèles individuellement. À votre tour, avancez, agenouillez-vous pour recevoir les cendres, relevez-vous et retournez à votre place. Le prêtre dit la formule ; le fidèle ne la répète pas.",
+          "source": [
+            54,
+            59
+          ],
+          "id": "X.ASH.RITE.RECIPIENT.01"
+        },
+        {
+          "kind": "TEXT",
+          "speaker": "PRIEST",
+          "la": "Memento, homo, quia pulvis es, et in púlverem revertéris.",
+          "en": "Remember, man, that you are dust and into dust you shall return.",
+          "fr": "Souviens-toi, ô homme, que tu es poussière et que tu retourneras en poussière.",
+          "source": {
+            "la": 56,
+            "en": 53,
+            "fr": 57
+          },
+          "id": "X.ASH.RITE.RECIPIENT.02"
+        }
+      ],
+      "variable": true,
+      "recipientStates": [
+        "APPROACH",
+        "KNEEL_RECEIVE",
+        "RISE_RETURN"
+      ],
+      "station": [
+        "Distribution · altar rail",
+        "Distribution · banc de communion"
+      ]
+    },
+    {
+      "id": "X.ASH.RITE.CHANT1",
+      "title": [
+        "Immutemur habitu",
+        "Immutemur habitu"
+      ],
+      "stage": "DISTRIBUTION",
+      "posture": null,
+      "color": "Violet",
+      "units": [
+        {
+          "kind": "TEXT",
+          "speaker": "RITE_CHANT",
+          "la": "Immutémur habitu, in cínere et cilício: jejunémus, et plorémus ante Dóminum: quia multum miséricors est dimíttere peccáta nostra Deus noster.",
+          "en": "Let us change our garment for ashes and sackcloth: let us fast and lament before the Lord: for our God is plenteous in mercy to forgive sins.",
+          "fr": "Devenons d’autres hommes, couvrons-nous de cendre et du cilice : jeûnons et pleurons devant le Seigneur ; car notre Dieu tout miséricordieux est prêt à nous remettre nos péchés.",
+          "source": {
+            "la": 40,
+            "en": 36,
+            "fr": 41
+          },
+          "id": "X.ASH.RITE.CHANT1.01"
+        }
+      ],
+      "variable": true,
+      "schola": true,
+      "concurrentWith": "X.ASH.RITE.RECIPIENT"
+    },
+    {
+      "id": "X.ASH.RITE.CHANT2",
+      "title": [
+        "Inter vestibulum",
+        "Inter vestibulum"
+      ],
+      "stage": "DISTRIBUTION",
+      "posture": null,
+      "color": "Violet",
+      "units": [
+        {
+          "kind": "TEXT",
+          "speaker": "RITE_CHANT",
+          "la": "Inter vestíbulum et altáre plorábunt sacerdótes minístri Dómini, et dicent: Parce, Dómine, parce pópulo tuo: et ne claudas ora canéntium te, Dómine.",
+          "en": "Between the porch and the altar the priests the Lord's ministers shall weep, and shall say: Spare, O Lord, spare thy people: and shut not the mouths of them that sing to thee, O Lord.",
+          "fr": "Que les prêtres, ministres du Seigneur, pleurent entre le vestibule et l’autel, et qu’ils disent : Épargnez, Seigneur ! épargnez votre peuple, et ne fermez pas la bouche de ceux qui chantent vos louanges, ô Seigneur.",
+          "source": {
+            "la": 45,
+            "en": 41,
+            "fr": 46
+          },
+          "id": "X.ASH.RITE.CHANT2.01"
+        }
+      ],
+      "variable": true,
+      "schola": true,
+      "concurrentWith": "X.ASH.RITE.RECIPIENT"
+    },
+    {
+      "id": "X.ASH.RITE.RESP",
+      "title": [
+        "Emendemus in melius",
+        "Emendemus in melius"
+      ],
+      "stage": "DISTRIBUTION",
+      "posture": null,
+      "color": "Violet",
+      "units": [
+        {
+          "kind": "TEXT",
+          "speaker": "RITE_CHANT",
+          "la": "Emendémus in mélius, quæ ignoránter peccávimus: ne, subito præoccupáti die mortis, quærámus spátium pæniténtiæ, et inveníre non possímus. Atténde, Dómine, et miserére: quia peccávimus tibi.",
+          "en": "Let us amend for the better in those things in which we have sinned through ignorance: lest suddenly overtaken by the day of death, we seek space for penance, and are not able to find it. Hear O Lord, and have mercy: for we have sinned against thee.",
+          "fr": "Supprimons par nos progrès dans le bien les fautes dont nous nous sommes rendus coupables par ignorance, de crainte que surpris soudainement le jour de la mort, nous ne cherchions le temps de faire pénitence et ne puissions le trouver. Prêtez attention, Seigneur, et ayez pitié, parce que nous avons péché contre vous.",
+          "source": {
+            "la": 50,
+            "en": 46,
+            "fr": 51
+          },
+          "id": "X.ASH.RITE.RESP.01"
+        },
+        {
+          "kind": "TEXT",
+          "speaker": "RITE_CHANT",
+          "la": "Adjuva nos, Deus, salutáris noster: et propter honórem nóminis tui, Dómine, líbera nos. Atténde, Dómine, et miserére: quia peccávimus tibi.",
+          "en": "Help us, O God, our saviour: and for the honour of thy name, O Lord, deliver us. Hear O Lord, and have mercy: for we have sinned against thee.",
+          "fr": "Aidez-nous, ô Dieu, qui êtes notre Sauveur ; et délivrez-nous, Seigneur ! pour la gloire de votre nom. Prêtez attention, Seigneur, et ayez pitié, parce que nous avons péché contre vous.",
+          "source": {
+            "la": 52,
+            "en": 48,
+            "fr": 53,
+            "editorial": "English source conflates Ps 78:9 with Mass Tract and duplicates deliver us. Minimal editorial translation of Latin, corroborated by French."
+          },
+          "id": "X.ASH.RITE.RESP.02"
+        },
+        {
+          "kind": "TEXT",
+          "speaker": "RITE_CHANT",
+          "la": "Glória Patri, et Fílio, et Spirítui Sancto. Atténde, Dómine, et miserére: quia peccávimus tibi.",
+          "en": "Glory be to the Father, and to the Son, * and to the Holy Ghost. Hear O Lord, and have mercy: for we have sinned against thee",
+          "fr": "Gloire au Père, au Fils et au Saint Esprit. Prêtez attention, Seigneur, et ayez pitié, parce que nous avons péché contre vous.",
+          "source": {
+            "la": 53,
+            "en": 49,
+            "fr": 54
+          },
+          "id": "X.ASH.RITE.RESP.03"
+        }
+      ],
+      "variable": true,
+      "schola": true,
+      "concurrentWith": "X.ASH.RITE.RECIPIENT"
+    },
+    {
+      "id": "X.ASH.RITE.END",
+      "title": [
+        "Concluding prayer",
+        "Prière finale"
+      ],
+      "stage": "CONCLUSION",
+      "posture": "STAND",
+      "color": "Violet",
+      "units": [
+        {
+          "kind": "RUBRIC",
+          "en": "After the imposition is complete, the celebrant washes his hands and returns to the altar.",
+          "fr": "Lorsque l’imposition est terminée, le célébrant se lave les mains et revient à l’autel.",
+          "source": "1962 Ordo",
+          "id": "X.ASH.RITE.END.01"
+        },
+        {
+          "kind": "VERSICLE",
+          "speaker": "PRIEST",
+          "la": "℣. Dóminus vobíscum.",
+          "en": "℣. The Lord be with you.",
+          "fr": "℣. Le Seigneur soit avec vous.",
+          "source": {
+            "la": 12,
+            "en": 11,
+            "fr": 12
+          },
+          "id": "X.ASH.RITE.END.02"
+        },
+        {
+          "kind": "RESPONSE",
+          "speaker": "ALL",
+          "la": "℟. Et cum spíritu tuo.",
+          "en": "℟. And with your spirit.",
+          "fr": "℟. Et avec votre esprit.",
+          "source": {
+            "la": 13,
+            "en": 12,
+            "fr": 13
+          },
+          "id": "X.ASH.RITE.END.03"
+        },
+        {
+          "kind": "VERSICLE",
+          "speaker": "PRIEST",
+          "la": "℣. Orémus.",
+          "en": "℣. Let us pray.",
+          "fr": "℣. Prions.",
+          "source": {
+            "la": 14,
+            "en": 13,
+            "fr": 14
+          },
+          "id": "X.ASH.RITE.END.04"
+        },
+        {
+          "kind": "TEXT",
+          "speaker": "PRIEST",
+          "la": "Concéde nobis, Dómine, præsídia milítiæ christiánæ sanctis inchoáre jejúniis: ut, contra spiritáles nequítias pugnatúri, continéntiæ muniámur auxíliis. Per Christum, Dóminum nostrum.",
+          "en": "Grant us, O Lord, to take up our duty as soldiers of Christ by holy fasting that we, who are going to struggle with the evil spirits, may be protected by the help of self-restraint. Through Christ our Lord.",
+          "fr": "Accordez-nous, Seigneur, d’entrer par de saints jeûnes dans les rangs de la milice chrétienne, de sorte qu’ayant à lutter contre les esprits mauvais, nous soyons munis des secours que procure l’abstinence. Par le Christ, notre Seigneur.",
+          "source": {
+            "la": 63,
+            "en": 59,
+            "fr": 64
+          },
+          "id": "X.ASH.RITE.END.05"
+        },
+        {
+          "kind": "RESPONSE",
+          "speaker": "ALL",
+          "la": "℟. Amen.",
+          "en": "℟. Amen.",
+          "fr": "℟. Amen.",
+          "source": {
+            "la": 16,
+            "fr": 16,
+            "rule": "Each short conclusion has Amen; English missing responses restored."
+          },
+          "id": "X.ASH.RITE.END.06"
+        }
+      ],
+      "station": [
+        "Epistle side · facing the altar",
+        "Côté de l’Épître · face à l’autel"
+      ]
+    },
+    {
+      "id": "X.ASH.RITE.HANDOFF",
+      "title": [
+        "The Mass follows",
+        "La Messe suit"
+      ],
+      "stage": "HANDOFF",
+      "posture": null,
+      "color": "Violet",
+      "units": [
+        {
+          "kind": "RUBRIC",
+          "en": "The celebrant changes from violet cope to violet chasuble. The Mass follows without the introductory prayers after the blessing and imposition.",
+          "fr": "Le célébrant quitte la chape violette et revêt la chasuble violette. Après la bénédiction et l’imposition des cendres, la Messe suit sans les prières initiales.",
+          "source": "RGMR 424b; 1962 Ordo",
+          "id": "X.ASH.RITE.HANDOFF.01"
+        }
+      ],
+      "handoff": "AFTER_ASHES"
+    }
+  ],
+  "notes": [
+    "One rite only; Missale Meum Benedictio cinerum is an alternate witness, not a second rite.",
+    "The four prayers use short conclusions. French prayers 1–3 restored with source prayer 4 formula; English missing Amens restored. French second prayer explicit return to dust restored; French third prayer typo corrected; English responsory verse editorial reconciliation retained.",
+    "Distribution chants overlap actual imposition. Recipient state is personal, not a global congregational posture. No automatic timing or assertion that all are kneeling.",
+    "Low Mass uses recited rite chant text; the sung forms use Schola labels; exact celebrant/choir duplication and local timing remain to qualify.",
+    "Independent textual and ceremonial review and source-rights clearance pending."
+  ]
+}
