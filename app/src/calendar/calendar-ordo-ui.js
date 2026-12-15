@@ -144,7 +144,7 @@ const ROM=['','I','II','III','IV'];
 
 /* ---------------- state ---------------- */
 const S={screen:'home',date:TODAY,doorDate:TODAY,sel:TODAY,hour:'night',lang:'en',ctab:'day',cmonth:TODAY.slice(0,7),mview:'grid',lyKey:null,lyPeriod:null,
- door:{form:'cantata',incense:true,asp:true,which:0,follow:'live',trans:'en',before:'none',after:'anima',alt:null},
+ door:{form:'cantata',incense:true,asp:true,afterAshes:false,which:0,follow:'live',trans:'en',before:'none',after:'anima',alt:null},
  sheetMode:'whole',sheetOpen:false,pop:false,prof:'p1',
  profiles:[
   {id:'p1',name:'My parish schola',parish:'Sunday & feast-day Mass',sel:{KYRIE:'MASS_08',GLORIA:'MASS_08',SANCTUS_BENEDICTUS:'MASS_08',AGNUS_DEI:'MASS_08'},credo:'CREDO_03',asp:'I',propers:'greg',sanctus:'greg',organIn:true,organOut:true,offMotet:'Ave verum corpus',comMotet:'',faure:false,libera:true},
@@ -410,6 +410,7 @@ function renderDoor(){
  const F=S.door.form;
  h+=`<div class="dsec"><div class="eyb">${t('formK').toUpperCase()}</div><div class="forms">${[['low','low','lowL'],['cantata','sung','sungL'],['solemn','solemn','solemnL']].map(([k,ic,ll])=>`<button class="form ${F===k?'on':''}" data-a="form" data-v="${k}"><span class="sil" style="-webkit-mask-image:url(${ICN[ic]});mask-image:url(${ICN[ic]})"></span><b>${t(ic==='sung'?'sung':ic)}</b><small>${t(ll)}</small></button>`).join('')}</div>
  <div class="box">${F!=='low'?`<button class="tgl" data-a="tg" data-v="incense"><span class="tx"><b>${t('incense')}</b><small>${t('incenseS')}</small></span><span class="sw2 ${S.door.incense||F==='solemn'?'on':''}"></span></button>`:''}
+ ${id==='2027-02-10'?`<button class="tgl" data-a="tg" data-v="afterAshes"><span class="tx"><b>${L==='fr'?'Messe après les cendres':'Mass after ashes'}</b><small>${L==='fr'?'Activez seulement si la bénédiction et l’imposition viennent d’avoir lieu. Le rite des cendres n’est pas inclus.':'Enable only when blessing and imposition have just taken place. The ashes rite itself is not included.'}</small></span><span class="sw2 ${S.door.afterAshes?'on':''}"></span></button>`:''}
  ${isSunday(id)?`<button class="tgl" data-a="tg" data-v="asp"><span class="tx"><b>${t('asperges')}</b><small>${t('aspergesS')}</small></span><span class="sw2 ${S.door.asp?'on':''}"></span></button>`:''}
  ${F==='low'&&!isSunday(id)?`<div class="tgl"><span class="tx"><small>${L==='fr'?'Ni encens ni aspersion à la messe basse un jour de semaine.':'No incense or Asperges at a weekday Low Mass.'}</small></span></div>`:''}</div></div>`;
  // schola
@@ -850,6 +851,7 @@ function renderReadSheet(){
  <div class="shb"><div class="box" style="margin-top:0"><div class="frow"><div class="k">${t('follow')}</div>${seg('follow',[['live',t('live')],['pace',t('pace')]])}</div>
  <div class="frow"><div class="k">${t('trans')}</div>${seg('trans',[['en','English'],['fr','Français']])}</div>
  ${F!=='low'?`<button class="tgl" data-a="tg" data-v="incense"><span class="tx"><b>${t('incense')}</b><small>${t('incenseS')}</small></span><span class="sw2 ${S.door.incense||F==='solemn'?'on':''}"></span></button>`:''}
+ ${S.doorDate==='2027-02-10'?`<button class="tgl" data-a="tg" data-v="afterAshes"><span class="tx"><b>${L==='fr'?'Messe après les cendres':'Mass after ashes'}</b><small>${L==='fr'?'Activez seulement si la bénédiction et l’imposition viennent d’avoir lieu. Le rite des cendres n’est pas inclus.':'Enable only when blessing and imposition have just taken place. The ashes rite itself is not included.'}</small></span><span class="sw2 ${S.door.afterAshes?'on':''}"></span></button>`:''}
  ${isSunday(S.doorDate)?`<button class="tgl" data-a="tg" data-v="asp"><span class="tx"><b>${t('asperges')}</b><small>${t('aspergesS')}</small></span><span class="sw2 ${S.door.asp?'on':''}"></span></button>`:''}</div></div>
  <div class="shf"><button class="btn" data-a="closeSheet">${t('done')}</button></div>`;
 }
@@ -921,7 +923,7 @@ function openViewer(k){const r=REGF(k);if(!r)return;const v=$('#viewer');
 const A={
  noop(){},
  route(v){if(v==='door')return A.openDoor();const [r,o]=v.split('|');if(window.AO&&AO.embedded){if(r==='rosary')AO.go('rosary');else AO.go(r,o?{open:o}:{mode:'keep'})}else toast(v)},
- openDoor(v){S.doorDate=v||S.date;S.door.which=0;S.screen='door';S.pop=false;render();$('#doorScroll').scrollTop=0},
+ openDoor(v){S.doorDate=v||S.date;S.door.which=0;S.door.afterAshes=false;S.screen='door';S.pop=false;render();$('#doorScroll').scrollTop=0},
  openCal(v){S.screen='cal';S.sel=S.date;S.cmonth=S.date.slice(0,7);if(v)S.ctab=v;render();$('#calScroll').scrollTop=0},
  openCalDay(){S.sheetOpen=false;S.ctab='day';A.openCal()},
  back(){S.screen=S.screen==='door'&&S.fromCal?'cal':'home';S.fromCal=false;S.pop=false;render()},
@@ -955,8 +957,8 @@ const A={
  pickMv(v,el){prof().sel[el.dataset.k]=v;const y=$('#shb').scrollTop;render();$('#shb').scrollTop=y},
  module(v){const d=S.door[v==='before'?'before':'after'];if(window.AO&&AO.embedded)AO.go(v==='before'?'prepare':'thanksgiving',{depth:d==='full'?'full':'brief',lang:L});else toast(v)},
  bf(v,el){S.door[el.dataset.k==='before'?'before':'after']=v;keepScroll('#doorScroll',render)},
- begin(){if(!formularyReady(S.doorDate,S.door.which))return;const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:'live',date:S.doorDate||S.date,fi:S.door.which,lang:S.door.trans,ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0,asp:S.door.asp===false?0:1,th:S.door.after==='full'?'full':'brief'})},
- missal(){if(!formularyReady(S.doorDate,S.door.which))return;const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:'missal',date:S.doorDate||S.date,fi:S.door.which,lang:S.door.trans,asp:S.door.asp===false?0:1,ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0})},
+ begin(){if(!formularyReady(S.doorDate,S.door.which))return;const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:'live',date:S.doorDate||S.date,fi:S.door.which,lang:S.door.trans,ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0,asp:S.door.asp===false?0:1,ashes:S.doorDate==='2027-02-10'&&S.door.afterAshes===true?1:0,th:S.door.after==='full'?'full':'brief'})},
+ missal(){if(!formularyReady(S.doorDate,S.door.which))return;const o=ordinaryState(S.doorDate),p=prof();window.AO&&AO.go('mass',{form:S.door.form,mode:'missal',date:S.doorDate||S.date,fi:S.door.which,lang:S.door.trans,asp:S.door.asp===false?0:1,ashes:S.doorDate==='2027-02-10'&&S.door.afterAshes===true?1:0,ky:o.sel.KYRIE||'',gl:o.sel.GLORIA||'',sa:o.sel.SANCTUS_BENEDICTUS||'',ag:o.sel.AGNUS_DEI||'',cr:p.credo||'',incense:(S.door.incense||S.door.form==='solemn')?1:0})},
  toast(v){toast({votive:L==='fr'?'Choisir une messe votive…':'Choose a votive Mass…',newprof:L==='fr'?'Nouveau programme de schola':'New schola programme'}[v]||v)},
  ctab(v){S.ctab=v;if(v==='year')S.lyPeriod=null;render();$('#calScroll').scrollTop=0},
  selDay(v){if(!D.compact[v])return;S.sel=v;S.cmonth=v.slice(0,7);keepScroll('#calScroll',render)},
@@ -979,9 +981,9 @@ document.addEventListener('input',e=>{const k=e.target.dataset.in;if(k)prof()[k]
 $('#homeScroll').addEventListener('scroll',e=>{$('#hfade').classList.toggle('on',e.target.scrollTop>60)},{passive:true});
 // shell commands
 if(window.AO)AO.on(m=>{
- if(m.type==='settings'){if(m.lang&&m.lang!==L){L=m.lang;S.lang=m.lang;S.door.trans=m.lang}if(m.date&&D.compact[m.date]){S.date=m.date;S.doorDate=m.date;S.door.which=0;S.sel=m.date;S.cmonth=m.date.slice(0,7);S.slide=0}if(m.hour)S.hour=m.hour;render()}
+ if(m.type==='settings'){if(m.lang&&m.lang!==L){L=m.lang;S.lang=m.lang;S.door.trans=m.lang}if(m.date&&D.compact[m.date]){S.date=m.date;S.doorDate=m.date;S.door.which=0;S.door.afterAshes=false;S.sel=m.date;S.cmonth=m.date.slice(0,7);S.slide=0}if(m.hour)S.hour=m.hour;render()}
  if(m.type==='cmd'){S.sheetOpen=false;S.pop=false;
-  if(m.cmd==='home'){S.screen='home'}else if(m.cmd==='door'){S.screen='door';S.doorDate=S.date;S.door.which=0}else if(m.cmd==='schola'){S.screen='door';S.doorDate=S.date;S.door.which=0;S.sheetOpen=true;S.sheetKind='schola'}
+  if(m.cmd==='home'){S.screen='home'}else if(m.cmd==='door'){S.screen='door';S.doorDate=S.date;S.door.which=0;S.door.afterAshes=false}else if(m.cmd==='schola'){S.screen='door';S.doorDate=S.date;S.door.which=0;S.door.afterAshes=false;S.sheetOpen=true;S.sheetKind='schola'}
   else if(m.cmd==='cal'){S.screen='cal';S.ctab=m.v||'day';S.sel=S.date;S.cmonth=S.date.slice(0,7)}else if(m.cmd==='slide'){S.screen='home';S.slide=+m.v}
   render();for(const s of ['#homeScroll','#doorScroll','#calScroll']){const e=$(s);if(e)e.scrollTop=0}}
  if(m.type==='back'){if(S.sheetOpen)A.closeSheet();else if(S.screen!=='home')A.back()}
