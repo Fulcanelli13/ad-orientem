@@ -18,7 +18,7 @@ import {gospelRefFromLatin, catenaCovers} from "../scripture/catena-coverage.js"
 
 const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
 const FORM_OF={low:"LOW",cantata:"SUNG",sung:"SUNG",solemn:"SUNG",LOW:"LOW",SUNG:"SUNG"};
-const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form==="solemn",mode:Q.mode==="missal"?"missal":"live",
+const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form==="solemn",mode:normalizeReaderMode(Q.mode),
   emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",ashesRite:Q.ashesRite==="1",afterPalms:Q.palms==="1",palmsRite:Q.palmsRite==="1",passionMinisters:Q.passionMinisters==="1",shortPalm:Q.shortPalm==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
   view:"both",dialogue:false,rubrics:true,incense:Q.incense==="1",sing:"responses",face:"stacked",
   asp:Q.asp!=="0",leo:Q.leo!=="0",abs:Q.abs==="1",body:Q.body==="1",proc:Q.proc==="1",th:Q.th==="full"?"full":"brief",
@@ -26,7 +26,7 @@ const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form
   sel:{KYRIE:Q.ky||null,GLORIA:Q.gl||null,SANCTUS_BENEDICTUS:Q.sa||null,AGNUS_DEI:Q.ag||null,CREDO:Q.cr||null}};
 /* Settings → Mass reader defaults (src/settings/settings-ui.js · localStorage ao.mass.defaults); URL params win. */
 try{const d=JSON.parse(localStorage.getItem("ao.mass.defaults")||"{}");
-  if(!Q.mode&&d.mode)S.mode=d.mode==="missal"?"missal":"live";if(!Q.form&&d.form)S.form=d.form==="LOW"?"LOW":"SUNG";
+  if(!Q.mode&&d.mode)S.mode=normalizeReaderMode(d.mode);if(!Q.form&&d.form)S.form=d.form==="LOW"?"LOW":"SUNG";
   if(d.view)S.view=d.view;if(!Q.dock&&typeof d.dock==="boolean")S.dock=d.dock}catch(e){}
 try{Object.assign(S,JSON.parse(sessionStorage.getItem("ao.mass.prefs")||"{}"),{lang:S.lang})}catch(e){}
 const savePrefs=()=>{try{sessionStorage.setItem("ao.mass.prefs",JSON.stringify({view:S.view,dialogue:S.dialogue,rubrics:S.rubrics,sing:S.sing,face:S.face,dock:S.dock,size:S.size,omit:S.omit,serve:S.serve}))}catch(e){}};
@@ -369,6 +369,8 @@ function buildSeq(){
   if(S.i>=CARDS.length)S.i=CARDS.length-1;
 }
 
+function normalizeReaderMode(mode){return ["simple","live","missal"].includes(mode)?mode:"live"}
+function switchReaderMode(mode,anchor){S.mode=normalizeReaderMode(mode);buildSeq();S.i=findFormAnchor(anchor);S.sch=null;S.pin=false;return anchor;}
 // Preserve the current source cue on a form switch; if its exact cue is absent,
 // use the closest surviving ordinary block rather than returning to Mass entrance.
 function captureFormAnchor(){const c=CARDS[S.i];if(!c)return null;const old=S.formAnchor;if(old&&old.form===S.form&&old.card===S.i)return old.anchor;const blocks=c.items.map(i=>liveBlockForCard(c,SEQ[i]));return {cue:blocks.flatMap(b=>b.units).find(u=>u.la||u.v)?.c||null,block:blocks[0]?.b.id||null};}
@@ -498,7 +500,18 @@ function unitHTML(u,pm,gm){
 /* v1.3A · the day's Gospel → a verified Catena Aurea pericope (catena-coverage.js), else no button. */
 function catenaPassage(){const g=P?.slots?.GOSPEL;if(!g||!g.paras)return null;const ps=g.paras[S.form]||g.paras.LOW||Object.values(g.paras)[0]||[];
   const p=gospelRefFromLatin(ps.slice(0,2).map(x=>x.la||"").join("\n"));return p&&catenaCovers(p)?p:null}
-function blockHTML(x,pm,gm,{head=true}={}){
+// Simple uses the same active card and source rows as LIVE.
+function simpleUnitHTML(u,pm,gm){
+ const text=u.la||u.v||"";
+ const required=u.k==="MINISTER_RESPONSE"||u.k==="USER_RESPONSE"||/^(?:℣\.\s*)?Or[eé]mus\b/i.test(u.la||"")||u.riteSpeaker==="ALL";
+ if(required||u.note||u.head||u.end||u.rub||/^\[[^\]]+\]$/.test(text.trim())||!text||u.k!=="PRIEST_PRIVATE"&&Math.max(text.length,(u.v||"").length)<=180)return unitHTML(u,pm,gm);
+ const incipit=text.replace(/\s+/g," ").trim();
+ const brief=incipit.length>86?incipit.slice(0,86).replace(/\s+\S*$/,"")+"…":incipit;
+ const gs=(gm.get(u.c)||[]).map(gestureChip).join("");
+ const label=u.k==="PRIEST_PRIVATE"?T("Silent prayer","Prière silencieuse"):u.riteSpeaker==="SCHOLA"||u.k==="SCHOLA_PUBLIC"?T("Chant","Chant"):T("Prayer or reading","Prière ou lecture");
+ return gs+`<details class="mr-simple-text"><summary><span class="eyb">${label}</span><span lang="${u.la?"la":u.vLang||S.lang}">${esc(brief)}</span><small>${T("Read full text","Lire le texte intégral")}</small></summary>${unitHTML(u,pm,new Map())}</details>`;
+}
+function blockHTML(x,pm,gm,{head=true,simple=false}={}){
   if(x.omitted&&!S.shown.has(x.b.id))return `<section class="mr-blk mr-omit"><h3 class="mr-bh"><s lang="la">${esc(x.b.title)}</s></h3><p class="mr-rub">${T("Not said today","Omis aujourd’hui")} · ${esc(P?.rank||"")}</p><button class="mr-link" data-a="showOmit" data-v="${x.b.id}">${T("Show it anyway","Afficher quand même")} ›</button></section>`;
   if(x.omitted)return `<section class="mr-omit-open"><p class="mr-note">${T("Not said today · shown on request","Omis aujourd’hui · affiché à la demande")} <button class="mr-link" data-a="hideOmit" data-v="${x.b.id}">${T("Hide","Masquer")}</button></p>${blockHTML({...x,omitted:false},pm,gm,{head})}</section>`;
   let h="";
@@ -512,10 +525,10 @@ function blockHTML(x,pm,gm,{head=true}={}){
   if(head&&!x.b.extra)h+=`<h3 class="mr-bh">${x.b.slot?esc(x.b.slot==="ALLELUIA_TRACT_SEQUENCE"&&properChantTitle(P?.sourcePath)?T(...properChantTitle(P.sourcePath)):title===x.b.slot?T(...SLOT_L[x.b.slot]):title):`<span lang="la">${esc(title)}</span>`}</h3>`;
   else if(head&&x.b.extra&&S.mode==="missal")h+=`<h3 class="mr-bh">${x.b.latinTitle?`<span lang="la">${esc(x.b.titleT)}</span>`:esc(x.b.titleT)}</h3>`;
   if(x.b.extra==="abs")h+=`<p class="mr-note">${T("Latin only: the repository gives no approved translation of the Absolution texts.","Latin seul : le dépôt ne donne aucune traduction approuvée des textes de l’absoute.")}</p>`;
-  h+=chantChip(x.b.id)+properChip(x.b.slot);
+  if(!simple)h+=chantChip(x.b.id)+properChip(x.b.slot);
   const sing=S.form==="SUNG"&&S.sing==="ordinary"&&ORD_BLOCK[x.b.id];
   const cat=x.b.slot==="GOSPEL"&&catenaPassage()?`<button class="mr-link mr-catena" data-a="catena"><i aria-hidden="true">✠</i> ${T("Fathers of the Church · Catena Aurea","Pères de l’Église · Catena Aurea")} ›</button>`:"";
-  return `<section class="mr-blk${sing?" sing":""}">${sing?`<span class="mr-who">${T("SING WITH THE SCHOLA","CHANTEZ AVEC LA SCHOLA")}</span>`:""}${h}${x.units.map(u=>unitHTML(u,pm,gm)).join("")}${cat}</section>`;
+  return `<section class="mr-blk${sing?" sing":""}">${sing?`<span class="mr-who">${T("SING WITH THE SCHOLA","CHANTEZ AVEC LA SCHOLA")}</span>`:""}${h}${x.units.map(u=>simple?simpleUnitHTML(u,pm,gm):unitHTML(u,pm,gm)).join("")}${simple?"":cat}</section>`;
 }
 function dayHeader(){
   if(!P)return `<p class="mr-note warn">${T("No Mass Proper is available for this day from the source.","Aucun propre de la messe n’est disponible pour ce jour dans la source.")}</p>`;
@@ -568,13 +581,28 @@ function ceremonialReferenceHTML(c){
  if(!rows&&!notices)return "";
  return `<aside class="mr-ref" aria-label="${T("Expected ceremonial reference","Repères cérémoniels attendus")}"><div class="mr-ref-cap">${T("EXPECTED · NOT OBSERVED","ATTENDU · NON OBSERVÉ")}</div>${rows?`<details><summary>${summaryIcons}<span>${esc(positions[0]||T("Ceremonial cues","Repères cérémoniels"))}</span></summary>${rows}</details>`:""}${notices}</aside>`;
 }
-function render(){
+function currentReaderAnchor(){
+ if(S.mode!=="missal")return captureFormAnchor();
+ const body=$("#body"),top=body.getBoundingClientRect().top;
+ const block=[...body.querySelectorAll("[data-mass-block]")].find(el=>!el.dataset.omitted&&el.getBoundingClientRect().bottom>top+4);
+ if(!block)return captureFormAnchor();
+ const cue=[...block.querySelectorAll("[data-cue]")].find(el=>el.getBoundingClientRect().bottom>top+4);
+ return {block:block.dataset.massBlock,cue:cue?.dataset.cue||null};
+}
+function restoreMissalAnchor(body,anchor){
+ if(!anchor)return;
+ const blocks=[...body.querySelectorAll("[data-mass-block]")].filter(el=>!el.dataset.omitted);
+ const block=blocks.find(el=>el.dataset.massBlock===anchor.block)||blocks.find(el=>[...el.querySelectorAll("[data-cue]")].some(c=>c.dataset.cue===anchor.cue));
+ const target=block&&([...block.querySelectorAll("[data-cue]")].find(el=>el.dataset.cue===anchor.cue)||block);
+ if(target)body.scrollTop+=target.getBoundingClientRect().top-body.getBoundingClientRect().top;
+}
+function render(anchor=null){
   document.documentElement.lang=S.lang;
   $("#back").setAttribute("aria-label",T("Back","Retour"));$("#more").setAttribute("aria-label",T("Reading options","Options de lecture"));
-  $("#ttl").innerHTML=`<span class="eyb">MISSALE ROMANUM · 1962</span><b>${S.mode==="live"?"LIVE":T("Missal","Missel")}</b>`;
+  $("#ttl").innerHTML=`<span class="eyb">MISSALE ROMANUM · 1962</span><b>${S.mode==="simple"?"Simple":S.mode==="live"?"LIVE":T("Missal","Missel")}</b>`;
   $("#bar").innerHTML=`<div class="mr-seg" role="group" aria-label="${T("Form","Forme")}"><button data-a="form" data-v="LOW" class="${S.form==="LOW"?"on":""}" aria-pressed="${S.form==="LOW"}">${T("Low","Basse")}</button><button data-a="form" data-v="SUNG" class="${S.form==="SUNG"?"on":""}" aria-pressed="${S.form==="SUNG"}">${T("Sung","Chantée")}</button></div>
-   <div class="mr-seg" role="group" aria-label="${T("Reading","Lecture")}"><button data-a="mode" data-v="live" class="${S.mode==="live"?"on":""}" aria-pressed="${S.mode==="live"}">LIVE</button><button data-a="mode" data-v="missal" class="${S.mode==="missal"?"on":""}" aria-pressed="${S.mode==="missal"}">${T("Missal","Missel")}</button></div>`;
-  root.dataset.size=S.size;
+   <div class="mr-seg" role="group" aria-label="${T("Reading","Lecture")}"><button data-a="mode" data-v="simple" class="${S.mode==="simple"?"on":""}" aria-pressed="${S.mode==="simple"}">Simple</button><button data-a="mode" data-v="live" class="${S.mode==="live"?"on":""}" aria-pressed="${S.mode==="live"}">LIVE</button><button data-a="mode" data-v="missal" class="${S.mode==="missal"?"on":""}" aria-pressed="${S.mode==="missal"}">${T("Missal","Missel")}</button></div>`;
+  root.dataset.size=S.size;root.dataset.mode=S.mode;
   if(!P){
    SEQ=[];CARDS=[];S.i=0;root.dataset.lc="";$("#bar").innerHTML="";$("#nav").innerHTML="";$("#dock").hidden=true;$("#more").hidden=true;
    $("#body").innerHTML=`<div class="mr-day"><small>${esc(fmtDate(S.date))}</small><b>${T("Mass Proper unavailable","Propre de la messe indisponible")}</b><p class="mr-note warn">${T("The selected date or formulary is not available. No other Mass has been substituted.","La date ou le formulaire sélectionné n’est pas disponible. Aucune autre messe n’a été substituée.")}</p></div>`;
@@ -583,25 +611,25 @@ function render(){
   $("#more").hidden=false;
   if(S.print)return renderPrint();
   buildSeq();
-  root.dataset.lc=S.mode==="live"&&CARDS[S.i]?.items.some(i=>SEQ[i]?.b.rite?.color==="Red")?"r":P?.isRequiem?"b":({White:"w",Red:"r",Green:"g",Violet:"v",Purple:"v",Rose:"p",Black:"b",Gold:"w"}[P?.color]||"");
+  root.dataset.lc=S.mode!=="missal"&&CARDS[S.i]?.items.some(i=>SEQ[i]?.b.rite?.color==="Red")?"r":P?.isRequiem?"b":({White:"w",Red:"r",Green:"g",Violet:"v",Purple:"v",Rose:"p",Black:"b",Gold:"w"}[P?.color]||"");
   const pm=postureMap(),gm=gestMap();
   const body=$("#body");
   if(S.mode==="missal"){
     let h=dayHeader(),lastPart=null;
-    for(const x of SEQ){if(x.b.part!==lastPart){h+=`<h2 class="mr-part">${esc(partL(x.b.part))}</h2>`;lastPart=x.b.part}h+=blockHTML(x,pm,gm)}
-    body.innerHTML=h+footer();$("#nav").innerHTML="";root.classList.add("missal");
+    for(const x of SEQ){if(x.b.part!==lastPart){h+=`<h2 class="mr-part">${esc(partL(x.b.part))}</h2>`;lastPart=x.b.part}h+=`<div data-mass-block="${esc(x.b.id)}"${x.omitted?' data-omitted="1"':""}>${blockHTML(x,pm,gm)}</div>`}
+    body.innerHTML=h+footer();$("#nav").innerHTML="";root.classList.add("missal");restoreMissalAnchor(body,anchor);
   }else{
     root.classList.remove("missal");
     const c=CARDS[S.i],pos=postureAtCard(S.i);
     body.innerHTML=(S.i===0?dayHeader():"")+`<div class="mr-card"><div class="mr-ch"><span class="eyb">${esc(partL(c.part))}</span><h2>${esc(c.title)}</h2>${pos?postureChip(pos):""}</div>${ceremonialReferenceHTML(c)}
-      ${c.items.map((i,k)=>blockHTML(liveBlockForCard(c,SEQ[i]),pm,gm,{head:c.items.length>1||!!SEQ[i].b.slot})).join("")}</div>${S.i===CARDS.length-1?footer():""}`;
+      ${c.items.map((i,k)=>blockHTML(liveBlockForCard(c,SEQ[i]),pm,gm,{head:c.items.length>1||!!SEQ[i].b.slot,simple:S.mode==="simple"})).join("")}</div>${S.i===CARDS.length-1?footer():""}`;
     $("#nav").innerHTML=`<button class="ao-icb" data-a="prev" ${S.i===0?"disabled":""} aria-label="${T("Previous","Précédent")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="mr-pg" data-a="jump" aria-label="${T("Go to a part of the Mass","Aller à une partie de la messe")}"><b>${S.i+1}</b> / ${CARDS.length}</button>
+      <button class="mr-pg" data-a="jump" aria-label="${T("Go to a part of the Mass","Aller à une partie de la messe")}">${S.mode==="simple"?`<span class="mr-simple-progress" role="progressbar" aria-label="${T("Mass progress","Progression de la messe")}" aria-valuemin="0" aria-valuemax="${CARDS.length}" aria-valuenow="${S.i+1}"><i style="width:${100*(S.i+1)/CARDS.length}%"></i></span>`:`<b>${S.i+1}</b> / ${CARDS.length}`}</button>
       <button class="ao-icb mr-next" data-a="next" ${S.i===CARDS.length-1?"disabled":""}>${T("NEXT","SUITE")}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>`;
     body.scrollTop=0;
   }
   drawDock();
-  if(window.AO)AO.guard&&AO.guard(S.mode==="live"?{on:true,en:"You are following the Mass live. Leaving closes this view; you can open it again from the Mass door.",fr:"Vous suivez la messe en direct. Quitter ferme cette vue ; vous pourrez la rouvrir depuis la porte de la messe."}:{on:false});
+  if(window.AO)AO.guard&&AO.guard(S.mode!=="missal"?{on:true,en:"You are following the Mass live. Leaving closes this view; you can open it again from the Mass door.",fr:"Vous suivez la messe en direct. Quitter ferme cette vue ; vous pourrez la rouvrir depuis la porte de la messe."}:{on:false});
   try{sessionStorage.setItem("ao.mass.pos",JSON.stringify({date:S.date,form:S.form,i:S.i}))}catch(e){}
 }
 /* ---------- Sung LIVE: the Schola pane (contract #2880: scholaCatchupPinned, REJOIN only when pinned, SOURCE · NOT HEARD) ---------- */
@@ -754,8 +782,8 @@ document.addEventListener("click",async e=>{
   if(a==="dcol"){S.dockCol=!S.dockCol;return drawDock()}
   if(a==="folio")return window.AO&&AO.go(el.dataset.k,{depth:v,lang:S.lang});
   if(a==="opt1"){S[el.dataset.k]=v==="true";return render()}
-  if(a==="form"){if(S.form===v)return;const anchor=captureFormAnchor();S.form=v;buildSeq();S.i=findFormAnchor(anchor);S.sch=null;S.pin=false;return render()}
-  if(a==="mode"){S.mode=v;return render()}
+  if(a==="form"){if(S.form===v)return;const anchor=currentReaderAnchor();S.form=v;buildSeq();S.i=findFormAnchor(anchor);S.sch=null;S.pin=false;return render()}
+  if(a==="mode"){if(S.mode===v||!["simple","live","missal"].includes(v))return;const anchor=currentReaderAnchor();switchReaderMode(v,anchor);return render(anchor)}
   if(a==="fi"){S.formAnchor=null;S.fi=+v;await loadDay();S.i=0;S.sch=null;S.pin=false;return render()}
   if(a==="ember"&&P?.sourcePath==="Tempora/Adv3-6"){S.formAnchor=null;S.emberShort=v==="short";S.i=0;S.sch=null;S.pin=false;return render()}
   if(a==="opt"){const k=el.dataset.k;S[k]=v==="true"?true:v==="false"?false:v;savePrefs();const cur=CARDS[S.i]?.title;render();return optionsSheet()}
@@ -774,9 +802,9 @@ document.addEventListener("click",async e=>{
   if(a==="schola"){closeSheet();return window.AO&&AO.go("scholalive",{})}
   if(a==="rite"){closeSheet();return window.AO&&AO.go(v,{})}
 });
-document.addEventListener("keydown",e=>{if(!P||S.mode!=="live"||sheet.classList.contains("on"))return;if(e.key==="ArrowRight"&&S.i<CARDS.length-1){S.formAnchor=null;S.i++;render()}if(e.key==="ArrowLeft"&&S.i>0){S.formAnchor=null;S.i--;render()}});
+document.addEventListener("keydown",e=>{if(!P||S.mode==="missal"||sheet.classList.contains("on"))return;if(e.key==="ArrowRight"&&S.i<CARDS.length-1){S.formAnchor=null;S.i++;render()}if(e.key==="ArrowLeft"&&S.i>0){S.formAnchor=null;S.i--;render()}});
 let tx=null;$("#body").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
-$("#body").addEventListener("touchend",e=>{if(tx==null||S.mode!=="live")return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70){if(dx<0&&S.i<CARDS.length-1)S.i++;else if(dx>0&&S.i>0)S.i--;else return;S.formAnchor=null;render()}},{passive:true});
+$("#body").addEventListener("touchend",e=>{if(tx==null||S.mode==="missal")return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70){if(dx<0&&S.i<CARDS.length-1)S.i++;else if(dx>0&&S.i>0)S.i--;else return;S.formAnchor=null;render()}},{passive:true});
 if(window.AO){AO.chrome({tabbar:false,screen:"mass"});AO.on(m=>{if(m.type==="settings"&&m.lang&&m.lang!==S.lang){S.lang=m.lang;render()}if(m.type==="back"&&sheet.classList.contains("on"))closeSheet()});AO.ready&&AO.ready()}
 await Promise.all([loadDay(),loadPS()]);render();
 if(P&&S.panel==="votive"&&!S.print)votivePanel();
