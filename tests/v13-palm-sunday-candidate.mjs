@@ -7,7 +7,9 @@ const slice=(a,b)=>reader.slice(reader.indexOf(a),reader.indexOf(b,reader.indexO
 const X=new Function(read("app/src/mass/mass-extras.data.js").replace(/^export /gm,"")+";return MASS_EXTRAS")();
 const run=new Function("O","LIVE_CARDS","CARD_TITLES_FR","EMBER_ADVENT","buildAdventEmber","P","S","X",slice("const SLOT_L=","/* ---------- day propers")+slice("function injectDayPropers(block){","/* ---------- rites")+slice("const KIND=","function leonineSeq")+slice("// The curated LIVE cards own individual cues","/* ---------- postures")+'\nfunction T(a,b){return S.lang==="fr"?b:a}\nlet VOT=null,SEQ=[],CARDS=[];\nconst canonWindow=()=>null,lastGospelOmitted=()=>null,aspEligible=()=>S.form==="SUNG",leonineSeq=()=>[],absolutionSeq=()=>[],afterSeq=()=>[];\nbuildSeq();return {SEQ,CARDS};');
 let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
-const P=JSON.parse(read("reviews/v1.3.1/seasonal/2027-03-21-palm-mass-candidate.json"));
+const P=JSON.parse(read(base+"2027-03-21.json"));
+const review=JSON.parse(read("reviews/v1.3.1/seasonal/2027-03-21-palm-mass-candidate.json")),packed=JSON.parse(read(base+"pack-2027-03.json")).files[P.date+".json"];
+ok(JSON.stringify(P)===JSON.stringify(review)&&JSON.stringify(P)===JSON.stringify(packed),"review/standalone/pack parity");ok(P.source.reviewOnly===true,"review-only guard");
 let configurations=0;
 for(const [form,solemn,incense] of [["LOW",false,false],["SUNG",false,false],["SUNG",false,true],["SUNG",true,true]])for(const lang of ["en","fr"])for(const mode of ["live","missal"])for(const afterPalms of [false,true])for(const passionMinisters of (form==="SUNG"?[false,true]:[false])){
  const {SEQ,CARDS}=run(O,LIVE_CARDS,CARD_TITLES_FR,EMBER_ADVENT,buildAdventEmber,P,{form,solemn,incense,mode,lang,omit:"hide",afterPalms,passionMinisters,date:P.date,asp:true,i:0},X);configurations++;
