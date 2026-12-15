@@ -1,0 +1,40 @@
+name: v1.3.1 full shell acceptance
+on:
+  push:
+    branches:
+      - fix/v1.3.1-stabilization-20261215
+    paths:
+      - '.github/workflows/v131-shell-acceptance.yml'
+      - 'tests/v13-shell-browser.mjs'
+      - 'app/index.html'
+      - 'app/src/calendar/calendar-ordo-ui.js'
+      - 'app/src/app/door-router.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v131-shell-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  shell-review:
+    if: github.ref == 'refs/heads/fix/v1.3.1-stabilization-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Source sequence and entrance regression
+        run: node tests/v13-simple-mode-runtime.mjs
+      - run: npm install --no-audit --no-fund --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - name: Native Calendar, Mass entrance and return navigation
+        run: node tests/v13-shell-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v131-shell-browser-review
+          path: artifacts/v13-shell-browser/
+          if-no-files-found: warn
+          retention-days: 7
