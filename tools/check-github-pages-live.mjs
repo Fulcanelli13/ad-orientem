@@ -60,13 +60,12 @@ ok("Exact deployed source SHA, workflow run and critical asset digest map");
 
 assert.match(index,/<title>Ad Orientem<\/title>/);
 assert.match(index,/<meta name="robots" content="noindex,nofollow,noarchive">/);
-assert.match(index,/<link rel="manifest" href="Ad-Orientem-v43\.19\.webmanifest">/);
 assert.ok(!/<base\s+[^>]*href=["']\//i.test(index));
+assert.ok(!/(?:src|href)=["']\/(?!\/)/i.test(index),"Root-absolute asset links break Pages subpath");
 ok("HTML entrypoint and crawler policy");
 
-const pwa=JSON.parse((await released("Ad-Orientem-v43.19.webmanifest")).toString("utf8"));
-assert.deepEqual([pwa.start_url,pwa.scope,pwa.id],["./","./","./"]);
-ok("Subpath-relative PWA manifest");
+const legacyPwa=JSON.parse((await released("Ad-Orientem-v43.19.webmanifest")).toString("utf8"));
+assert.deepEqual([legacyPwa.start_url,legacyPwa.scope,legacyPwa.id],["./","./","./"]);
 
 const sw=(await released("sw.js")).toString("utf8");
 assert.ok(sw.includes("new URL(self.registration.scope)"));
@@ -74,9 +73,22 @@ ok("Service worker under Pages project scope");
 
 const stylesheet=[...index.matchAll(/(?:href|src)=["']\.\/(ao-(?:inline|boot|packed)-[^"']+\.css)["']/g)][0]?.[1];
 const script=[...index.matchAll(/(?:href|src)=["']\.\/(ao-(?:inline|boot|packed)-[^"']+\.js)["']/g)][0]?.[1];
-if(!stylesheet||!script)throw Error("Missing content-addressed CSS or JavaScript entrypoint");
-await released(stylesheet);await released(script);
-ok("Published CSS and JS exact-byte digests");
+if(stylesheet&&script){
+ assert.match(index,/<link rel="manifest" href="Ad-Orientem-v43\.19\.webmanifest">/);
+ await released(stylesheet);await released(script);
+ ok("Published CSS and JS exact-byte digests");
+}else{
+ assert.match(index,/<link[^>]+rel="manifest"[^>]+href="manifest\.webmanifest"/);
+ const pwa=JSON.parse((await released("manifest.webmanifest")).toString("utf8"));
+ assert.deepEqual([pwa.start_url,pwa.scope,pwa.id],["./","./","./"]);
+ await released("assets/ao.css");
+ await released("src/app/door-router.js");
+ await released("offline-packs.json");
+ for(const route of ["home.html","mass.html","atlas.html","pray.html","formation.html","catena.html","guides.html","community.html","legacy.html"]){
+  await request(route);
+ }
+ ok("Published unified v1.3 root manifest, CSS, router, offline packs, and core module routes");
+}
 
 
 // Discovery is loaded after the Home shell, so inspect its own live assets.

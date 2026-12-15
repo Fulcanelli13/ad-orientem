@@ -5,15 +5,18 @@
 (async function mountLiveAtlasMedia(){
   if(!window.AO_ATLAS?.registerAtlasMedia)return;
   const load=url=>fetch(url).then(r=>r.ok?r.json():null).catch(()=>null);
-  const [pm,vm]=await Promise.all([
-    load("../data/geography/approved-place-media.v1.json"),
-    load("../data/directory/approved-venue-media.v1.json"),
-  ]);
+  let prefix="";
+  let pm=await load("data/geography/approved-place-media.v1.json");
+  if(!pm){
+    prefix="../";
+    pm=await load(prefix+"data/geography/approved-place-media.v1.json");
+  }
+  const vm=await load(prefix+"data/directory/approved-venue-media.v1.json");
   const places={},venues={};
   for(const item of pm?.items||[]){
     if(item?.status!=="APPROVED"||!item.place_id||!item.asset_path)continue;
     places[item.place_id]={
-      src:"../"+item.asset_path.replace(/^\.?\//,""),
+      src:prefix+item.asset_path.replace(/^\.?\//,""),
       credit:item.credit||item.author||item.attribution||"Wikimedia Commons",
       license:item.license||"CC-BY-SA",
       license_url:item.license_url||null,
@@ -25,7 +28,7 @@
   for(const item of vm?.items||[]){
     if(item?.status!=="APPROVED"||!item.venue_id||!item.asset_path)continue;
     venues[item.venue_id]={
-      src:"../"+item.asset_path.replace(/^\.?\//,""),
+      src:prefix+item.asset_path.replace(/^\.?\//,""),
       credit:item.credit||item.author||item.attribution||"Wikimedia Commons",
       license:item.license||"CC-BY-SA",
       license_url:item.license_url||null,

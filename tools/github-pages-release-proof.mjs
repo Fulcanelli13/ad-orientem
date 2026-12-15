@@ -111,8 +111,11 @@ export function criticalReleasePaths(indexHtml){
  assert.equal(typeof indexHtml,"string","Release entrypoint HTML is required");
  const css=[...indexHtml.matchAll(/(?:href|src)=["']\.\/(ao-(?:inline|boot|packed)-[a-zA-Z0-9_.-]+\.css)["']/g)][0]?.[1];
  const js=[...indexHtml.matchAll(/(?:href|src)=["']\.\/(ao-(?:inline|boot|packed)-[a-zA-Z0-9_.-]+\.js)["']/g)][0]?.[1];
- assert.ok(css&&js,"Release entrypoint must name an approved CSS and JavaScript bundle");
- return [...FIXED_CRITICAL_PATHS,css,js].sort();
+ if(css&&js)return [...FIXED_CRITICAL_PATHS,css,js].sort();
+ const v13Css=/href=["'](?:\.\/)?assets\/ao\.css["']/.test(indexHtml);
+ const v13Js=/src=["'](?:\.\/)?src\/app\/door-router\.js["']/.test(indexHtml);
+ assert.ok(v13Css&&v13Js,"Release entrypoint must name an approved CSS and JavaScript bundle");
+ return [...FIXED_CRITICAL_PATHS,"manifest.webmanifest","assets/ao.css","src/app/door-router.js","offline-packs.json"].sort();
 }
 function validateHashes(hashes,indexHtml){
  assert.ok(hashes&&typeof hashes==="object"&&!Array.isArray(hashes),"Release proof needs an asset digest map");

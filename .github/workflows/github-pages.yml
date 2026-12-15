@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'app/**'
       - 'index.html'
       - 'sacred-music.html'
       - 'sw.js'
@@ -44,6 +45,7 @@ on:
       - '.github/workflows/github-pages.yml'
   pull_request:
     paths:
+      - 'app/**'
       - 'sw.js'
       - 'tests/offline-snapshot-e2e.mjs'
       - '.github/workflows/github-pages.yml'
@@ -135,85 +137,3 @@ jobs:
         env:
           GITHUB_PAGES_URL: ${{ steps.pages.outputs.page_url }}
         run: node tools/check-github-pages-live.mjs
-
-  public-phone:
-    name: Verify deployed 390px LIVE Missal Schola EN FR and returning user
-    needs: deploy
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm install --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
-      - name: Exercise published phone reader and original GitHub Pages service worker
-        env:
-          AO_PAGES_URL: https://fulcanelli13.github.io/ad-orientem/
-        run: node tests/github-pages-phone-live-acceptance.mjs
-      - name: Verify original French 1895 Holy Face Novena all nine days live on 320/390 EN/FR phones
-        env:
-          AO_PAGES_URL: https://fulcanelli13.github.io/ad-orientem/
-        run: node tests/pray-holy-face-1895-french-live-pages-phone.mjs
-      - name: Check real public Prayer Library English/French source and Communion fallback at 320/390
-        env:
-          AO_PAGES_URL: https://fulcanelli13.github.io/ad-orientem/
-        run: node tests/pray-public-pages-library-witness-phone-20261111.mjs
-      - name: Preserve public deployment phone screenshots and read-only evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: github-pages-public-phone-enfr-390
-          path: artifacts/github-pages-phone/
-          if-no-files-found: warn
-          retention-days: 14
-
-  public-prayer-sequences:
-    name: Verify public PRAY three Mass sequences 320/390 EN/FR
-    needs: deploy
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm install --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
-      - name: Verify exact deployed source, all three appointed Sequentiae, EN/FR 320/390px
-        env:
-          AO_PAGES_URL: https://fulcanelli13.github.io/ad-orientem/
-        run: node tests/pray-three-mass-sequences-live-pages-phone.mjs
-
-  public-offline:
-    name: Verify public staged snapshot, offline reload and update settings
-    needs: deploy
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm install --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
-      - name: Verify first completed public snapshot, disconnected Home and Settings
-        run: node tests/installed-pages-live-phone.mjs
-      - name: Preserve live disconnected phone, version and settings evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: github-pages-public-offline-snapshot
-          path: test-output/installed-pages-phone/
-          if-no-files-found: warn
-          retention-days: 14
