@@ -22,8 +22,8 @@ for(const e of idx.dates){
   ok(select(idx,e.date,i)===null,"invalid reader index");
  }
 }
-for(const date of ["2027-03-21","2027-03-25","2027-03-26","2027-03-27","2027-03-29","2028-01-01"])ok(!cal.massReady(date)&&select(idx,date,0)===null,"no substitute "+date);
-for(const date of ["2027-02-10","2027-02-07","2027-02-14","2027-02-21","2027-02-28","2027-03-07","2027-03-14"])ok(cal.massReady(date)&&D.days[date]&&select(idx,date,0)?.file===date+".json","new date qualified "+date);
+for(const date of ["2027-03-25","2027-03-26","2027-03-27","2027-03-29","2028-01-01"])ok(!cal.massReady(date)&&select(idx,date,0)===null,"no substitute "+date);
+for(const date of ["2027-02-10","2027-02-07","2027-02-14","2027-02-21","2027-02-28","2027-03-07","2027-03-14","2027-03-21"])ok(cal.massReady(date)&&D.days[date]&&select(idx,date,0)?.file===date+".json","new date qualified "+date);
 for(const date of ["2027-03-28","2027-04-04"])ok(cal.massReady(date)&&!D.days[date],"packed date reachable despite compact-only snapshot");
 ok(cal.lc("rv").en==="Red / Violet"&&cal.lc("bv").en==="Black / Violet"&&cal.lc("vw").en==="Violet / White","combined colours");
 ok(cal.lc("pv").en==="Rose or Violet","optional rose");
@@ -32,7 +32,7 @@ ok(select(idx,"2026-12-25",0,{requiemOnly:true})===null,"no requiem substitution
 ok(select(idx,"2026-11-02",2,{requiemOnly:true})?.file==="2026-11-02-3.json","explicit requiem");
 for(const name of ["begin","missal"]){
  const line=ui.split("\n").find(x=>x.trim().startsWith(name+"(){"));
- for(const date of ["2026-12-25","2026-11-02","2027-03-28","2027-02-07","2027-02-14","2027-02-21","2027-02-28","2027-03-07","2027-03-14","2027-02-10"])for(const i of [0,1,2,3])for(const lang of ["en","fr"]){
+ for(const date of ["2026-12-25","2026-11-02","2027-03-28","2027-02-07","2027-02-14","2027-02-21","2027-02-28","2027-03-07","2027-03-14","2027-02-10","2027-03-21"])for(const i of [0,1,2,3])for(const lang of ["en","fr"]){
   let result=null;const AO={go:(r,p)=>result={r,p}};
   const S={date,doorDate:date,door:{form:"cantata",which:i,trans:lang,incense:false,asp:false,after:"brief"}};
   new Function("S","ordinaryState","prof","window","AO","formularyReady","return ({"+line+"})["+JSON.stringify(name)+"]")(S,()=>({sel:{}}),()=>({}),{AO},AO,cal.formularyReady)();
@@ -63,3 +63,13 @@ for(const name of ["begin","missal"])for(const afterPalms of [false,true])for(co
  if(!available){if(result)throw Error("short Gospel gate");}else if(result?.p.shortPalm!==(date==="2027-03-21"&&form==="low"&&!afterPalms&&shortPalm?1:0))throw Error("short Gospel parameters");
  shortDoorChecks++;
 }console.log("PASS "+shortDoorChecks+" alternate Gospel entrance checks (availability simulated)");
+
+let riteDoor=0;
+for(const name of ["begin","missal"])for(const palmsRite of [false,true])for(const afterPalms of [false,true])for(const shortPalm of [false,true])for(const form of ["low","cantata","solemn"])for(const date of ["2027-03-21","2027-03-14","2027-03-25"]){
+ const line=ui.split("\n").find(x=>x.trim().startsWith(name+"(){"));let result=null;const AO={go:(r,p)=>result={r,p}},S={date,doorDate:date,door:{form,which:0,trans:"en",incense:true,asp:true,palmsRite,afterPalms,shortPalm,after:"brief"}};
+ new Function("S","ordinaryState","prof","window","AO","formularyReady","return ({"+line+"})["+JSON.stringify(name)+"]")(S,()=>({sel:{}}),()=>({}),{AO},AO,cal.formularyReady)();
+ if(!cal.formularyReady(date,0)){if(result)throw Error("rite gate");}
+ else if(result?.p.palmsRite!==(date==="2027-03-21"&&palmsRite?1:0)||result?.p.palms!==(date==="2027-03-21"&&!palmsRite&&afterPalms?1:0)||result?.p.shortPalm!==(date==="2027-03-21"&&form==="low"&&!palmsRite&&!afterPalms&&shortPalm?1:0))throw Error("rite parameters");
+ riteDoor++;
+}console.log("PASS "+riteDoor+" actual calendar Palm rite handoff checks");
+ok(idx.dates.find(x=>x.date==="2027-03-21")?.reviewOnly===true&&D.days["2027-03-21"].reviewOnly===true,"review flag");
