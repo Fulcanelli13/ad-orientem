@@ -23,16 +23,16 @@ for(const P of days)for(const [form,solemn,incense] of [["LOW",false,false],["SU
 }
 console.log("PASS "+n+" shared sequence and mode transfer assertions across "+configs+" configurations and "+transfers+" round trips; "+days.length+" formularies");
 const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const simpleHTML=new Function("S","T","esc","unitHTML","gestureChip",slice("function simpleUnitHTML","function blockHTML")+";return simpleUnitHTML");
+const simpleHTML=new Function("S","T","esc","unitHTML","gestureChip","postureChip",slice("function simpleUnitHTML","function blockHTML")+";return simpleUnitHTML");
 let renderChecks=0;
 for(const lang of ["en","fr"]){
- const T=(a,b)=>lang==="fr"?b:a,render=simpleHTML({lang},T,esc,u=>'<p>'+esc(u.la)+'</p>',g=>'<i>'+esc(g.label)+'</i>');
+ const T=(a,b)=>lang==="fr"?b:a,render=simpleHTML({lang},T,esc,u=>'<p>'+esc(u.la)+'</p>',g=>'<i>'+esc(g.label)+'</i>',p=>'<b>'+esc(p.posture)+'</b>');
  const long="A very long source prayer ".repeat(20);
- for(const u of [{c:"1",k:"PRIEST_PRIVATE",la:long},{c:"2",k:"PUBLIC_TEXT",la:long},{c:"3",k:"USER_RESPONSE",la:"Amen."},{c:"4",k:"PRIEST_PUBLIC",la:"℣. Orémus."},{c:"5",rub:"Kneel."}]){
-  const html=render(u,new Map(),new Map([["1",[{label:"Bow"}]]]));
+ for(const u of [{c:"1",k:"PRIEST_PRIVATE",la:long},{c:"2",k:"PUBLIC_TEXT",la:long},{c:"3",k:"USER_RESPONSE",la:"Amen."},{c:"4",k:"PRIEST_PUBLIC",la:"℣. Orémus."},{c:"5",rub:"Kneel."},{c:"6",k:"PUBLIC_TEXT",la:long+"\n℟. Amen."}]){
+  const html=render(u,new Map([["1",[{posture:"KNEEL"}]]]),new Map([["1",[{label:"Bow"}]]]));
   if(u.c==="1"||u.c==="2"){if(!html.includes("<details")||!html.includes(long))throw Error("full source text disclosure");}
   else if(html.includes("<details"))throw Error("essential cue hidden");
-  if(u.c==="1"&&!html.startsWith("<i>Bow</i>"))throw Error("gesture outside disclosure");
+  if(u.c==="1"&&!html.startsWith("<i>Bow</i><b>KNEEL</b>"))throw Error("gesture outside disclosure");
   renderChecks++;
  }
 }
