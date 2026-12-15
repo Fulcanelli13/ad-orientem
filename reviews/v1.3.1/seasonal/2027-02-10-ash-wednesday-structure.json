@@ -1,0 +1,92 @@
+{
+  "schema": "ao-v131-ash-wednesday-structural-review-v1",
+  "status": "REVIEW_ONLY_NOT_RUNTIME",
+  "date": "2027-02-10",
+  "sourcePath": "Tempora/Quadp3-3",
+  "sourceEvidence": "reviews/v1.3.1/seasonal/2027-02-10-ash-wednesday-source.json",
+  "rubrics": [
+    "https://ordo.fsspx.org/en/missal/rubricae/missalis",
+    "https://1962ordo.today/day/ash-wednesday/"
+  ],
+  "flags": {
+    "showGloria": false,
+    "showCredo": false,
+    "preface": "de Quadragesima",
+    "commemorations": []
+  },
+  "entryCases": [
+    {
+      "id": "standalone-mass",
+      "omitFootPrayers": false
+    },
+    {
+      "id": "mass-after-blessing-and-imposition",
+      "omitFootPrayers": true,
+      "omitOrdinaryCues": "AO.SM.C0001–AO.SM.C0039",
+      "retainInitialIncensationIfApplicable": true,
+      "retainAltarKiss": true
+    }
+  ],
+  "chant": {
+    "lat": {
+      "gradual": "Ps 56:2; 56:4\nMiserére mei, Deus, miserére mei: quóniam in te confídit ánima mea.\n℣. Misit de coelo, et liberávit me, dedit in oppróbrium conculcántes me.",
+      "tract": "Ps 102:10\nDómine, non secúndum peccáta nostra, quæ fécimus nos: neque secúndum iniquitátes nostras retríbuas nobis.\nPs 78:8-9\nDómine, ne memíneris iniquitátum nostrarum antiquarum: cito antícipent nos misericórdiæ tuæ, quia páuperes facti sumus nimis.\n℣. Adjuva nos, Deus, salutáris noster: et propter glóriam nóminis tui, Dómine, libera nos: et propítius esto peccátis nostris, propter nomen tuum."
+    },
+    "en": {
+      "gradual": "Ps 56:2, 4\nHave pity on me, O God; have pity on me, for in You I take refuge.\n℣. He has sent from heaven and saved me; He has made those a reproach who trample upon me.",
+      "tract": "Ps 102:10\nO Lord, deal with us not according to our sins, nor requite us according to our crimes.\nPs 78:8-9\nO Lord, remember not against us the iniquities of the past; may Your compassion quickly come to us, for we are brought very low.\n℣. Help us, O God, our Saviour, because of the glory of Your Name, O Lord; deliver us and pardon our sins for Your Name’s sake."
+    },
+    "fr": {
+      "gradual": "Ps 56:2; 56:4\nAyez pitié de moi, ô Dieu ! ayez pitié de moi, car mon âme a confiance en vous.\n℣. Il a envoyé du ciel son secours et il m’a délivré ; il a couvert d’opprobre ceux qui me foulaient aux pieds.",
+      "tract": "Ps 102:10\nSeigneur, ne nous traitez pas selon nos péchés, et ne nous punissez pas selon nos iniquités.\nPs 78:8-9\nSeigneur, ne vous souvenez plus de nos anciennes iniquités ; que vos miséricordes viennent en hâte au-devant de nous, car nous sommes réduits à la dernière misère.\n℣. Aidez-nous, ô Dieu notre Sauveur, et pour la gloire de votre nom, Seigneur, délivrez-nous et pardonnez-nous nos péchés, à cause de votre nom."
+    },
+    "rubric": {
+      "trigger": "Dómine, ne memíneris",
+      "sourceLatin": "Hic genuflectitur",
+      "sourceEnglish": "kneel",
+      "note": "Exact posture range and celebrant/schola timing to qualify before projection."
+    }
+  },
+  "superPopulum": {
+    "placement": "after Postcommunion Amen and before final greeting/dismissal",
+    "units": [
+      {
+        "kind": "VERSICLE",
+        "speaker": "PRIEST",
+        "lat": "℣. Orémus.",
+        "en": "℣. Let us pray.",
+        "fr": "℣. Prions."
+      },
+      {
+        "kind": "INVITATION",
+        "speakerByForm": {
+          "solemn": "DEACON",
+          "low": "PRIEST",
+          "cantata": "PRIEST"
+        },
+        "lat": "℣. Humiliáte cápita vestra Deo.",
+        "en": "℣. Bow your heads to God.",
+        "fr": "℣. Humiliez vos têtes devant Dieu."
+      },
+      {
+        "kind": "TEXT",
+        "speaker": "PRIEST",
+        "lat": "Inclinántes se, Dómine, majestáti tuæ, propitiátus inténde: ut, qui divíno múnere sunt refécti, coeléstibus semper nutriántur auxíliis.\nPer Dóminum nostrum Iesum Christum, Fílium tuum: Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.",
+        "en": "Look graciously O Lord, upon those who bow down before Your divine majesty, that they, being fed by Your holy gift, may always be nourished by help from heaven.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end.",
+        "fr": "Jetez un regard favorable, ô Seigneur, sur ceux qui s’inclinent devant votre majesté, afin que ceux qui ont été nourris de vos dons divins soient toujours soutenus par les secours célestes.\nPar Notre-Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles."
+      },
+      {
+        "kind": "RESPONSE",
+        "lat": "℟. Amen.",
+        "en": "℟. Amen.",
+        "fr": "℟. Amen."
+      }
+    ]
+  },
+  "holds": [
+    "Separate ashes rite from Mass; explicit handoff required. No assumption based on date alone.",
+    "Do not convert source Prelude and Benedictio cinerum into duplicate rites; compare texts and resolve editorial differences.",
+    "Super populum needs dedicated source anchors, LIVE ownership, Missal/print rendering and gesture verification.",
+    "Do not activate date until special Mass sequence is qualified."
+  ]
+}
