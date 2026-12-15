@@ -41,7 +41,7 @@
             "group": null,
             "speaker": null,
             "la": "Ps 21:20 et 22.\n℣. Dómine, ne longe fácias auxílium tuum a me, ad defensiónem meam áspice: líbera me de ore leónis, et a córnibus unicórnium humilitátem meam.\nPs 21:2\nDeus, Deus meus, réspice in me: quare me dereliquísti? longe a salúte mea verba delictórum meórum.\n℣. Dómine, ne longe fácias auxílium tuum a me, ad defensiónem meam áspice: líbera me de ore leónis, et a córnibus unicórnium humilitátem meam.",
-            "en": "Ps 21:20, 22\n℣. O Lord, be not far from me; O my help, hasten to aid me. Save me from the lion's mouth; form the horns of the wild bulls, my wretched life.\nPs 21:2\nMy God, my God, look upon me, why have You forsaken me? Far from my salvation are the words of my sins.\n℣. O Lord, be not far from me; O my help, hasten to aid me. Save me from the lion's mouth; form the horns of the wild bulls, my wretched life.",
+            "en": "Ps 21:20, 22\n℣. O Lord, be not far from me; O my help, hasten to aid me. Save me from the lion's mouth; from the horns of the wild bulls, my wretched life.\nPs 21:2\nMy God, my God, look upon me, why have You forsaken me? Far from my salvation are the words of my sins.\n℣. O Lord, be not far from me; O my help, hasten to aid me. Save me from the lion's mouth; from the horns of the wild bulls, my wretched life.",
             "fr": "Ps 21:20 et 22.\n℣. Seigneur, n’éloignez pas de moi votre secours : soyez attentif à me défendre ; délivrez-moi de la gueule du lion et des cornes des buffles, car je suis bien faible et humilié.\nPs 21:2\nÔ Dieu, mon Dieu, tournez vers moi votre regard ; pourquoi m’avez-vous abandonné ? La voix de mes péchés éloigne de moi le salut.\n℣. Seigneur, n’éloignez pas de moi votre secours : soyez attentif à me défendre ; délivrez-moi de la gueule du lion et des cornes des buffles, car je suis bien faible et humilié."
           }
         ],
@@ -52,7 +52,7 @@
             "group": null,
             "speaker": null,
             "la": "Ps 21:20 et 22.\n℣. Dómine, ne longe fácias auxílium tuum a me, ad defensiónem meam áspice: líbera me de ore leónis, et a córnibus unicórnium humilitátem meam.\nPs 21:2\nDeus, Deus meus, réspice in me: quare me dereliquísti? longe a salúte mea verba delictórum meórum.\n℣. Dómine, ne longe fácias auxílium tuum a me, ad defensiónem meam áspice: líbera me de ore leónis, et a córnibus unicórnium humilitátem meam.",
-            "en": "Ps 21:20, 22\n℣. O Lord, be not far from me; O my help, hasten to aid me. Save me from the lion's mouth; form the horns of the wild bulls, my wretched life.\nPs 21:2\nMy God, my God, look upon me, why have You forsaken me? Far from my salvation are the words of my sins.\n℣. O Lord, be not far from me; O my help, hasten to aid me. Save me from the lion's mouth; form the horns of the wild bulls, my wretched life.",
+            "en": "Ps 21:20, 22\n℣. O Lord, be not far from me; O my help, hasten to aid me. Save me from the lion's mouth; from the horns of the wild bulls, my wretched life.\nPs 21:2\nMy God, my God, look upon me, why have You forsaken me? Far from my salvation are the words of my sins.\n℣. O Lord, be not far from me; O my help, hasten to aid me. Save me from the lion's mouth; from the horns of the wild bulls, my wretched life.",
             "fr": "Ps 21:20 et 22.\n℣. Seigneur, n’éloignez pas de moi votre secours : soyez attentif à me défendre ; délivrez-moi de la gueule du lion et des cornes des buffles, car je suis bien faible et humilié.\nPs 21:2\nÔ Dieu, mon Dieu, tournez vers moi votre regard ; pourquoi m’avez-vous abandonné ? La voix de mes péchés éloigne de moi le salut.\n℣. Seigneur, n’éloignez pas de moi votre secours : soyez attentif à me défendre ; délivrez-moi de la gueule du lion et des cornes des buffles, car je suis bien faible et humilié."
           }
         ]
@@ -484,10 +484,23 @@
         "before": "crucifié I",
         "after": "crucifié !",
         "note": "Punctuation/transcription repair in source review."
+      },
+      {
+        "field": "Last Gospel and procession Gospel Latin",
+        "before": "tecérunt",
+        "after": "fecérunt",
+        "note": "Reconciled Mt 21:7 against ICRSP 1962 rite Latin witness (https://icrspfrance.fr/textes-liturgiques.php?article=a0593_ancien)."
+      },
+      {
+        "field": "Introit English",
+        "before": "form the horns",
+        "after": "from the horns",
+        "note": "Obvious transposed letters; Latin a córnibus."
       }
     ],
     "structureEvidence": "reviews/v1.3.1/seasonal/2027-03-21-palm-passion-structure.json",
-    "reviewOnly": true
+    "reviewOnly": true,
+    "activation": "STABILIZATION_BRANCH_REVIEW_ONLY"
   },
   "special": {
     "schema": "PALM_MASS_REVIEW_V1",
@@ -1314,7 +1327,7 @@
         "heading": "Sequéntia ✠ sancti Evangélii secúndum Matthǽum.",
         "response": "℟. Glória tibi, Dómine.",
         "reference": "Matt 21:1-9",
-        "text": "In illo témpore: Cum appropinquásset Jesus Jerosólymis, et venísset Béthphage ad montem Olivéti: tunc misit duos discípulos suos, dicens eis: Ite in castéllum, quod contra vos est, et statim inveniétis ásinam alligátam et pullum cum ea: sólvite et addúcite mihi: et si quis vobis áliquid díxerit, dícite, quia Dóminus his opus habet, et conféstim dimíttet eos. Hoc autem totum factum est, ut adimplerétur, quod dictum est per Prophétam, dicéntem: Dícite fíliæ Sion: Ecce, Rex tuus venit tibi mansuétus, sedens super ásinam et pullum, fílium subjugális. Eúntes autem discípuli, fecérunt, sicut præcépit illis Jesus. Et adduxérunt ásinam et pullum: et imposuérunt super eos vestiménta sua, et eum désuper sedére tecérunt. Plúrima autem turba stravérunt vestiménta sua in via: álii autem cædébant ramos de arbóribus, et sternébant in via: turbæ autem, quæ præcedébant et quæ sequebántur, clamábant, dicéntes: Hosánna fílio David: benedíctus, qui venit in nómine Dómini."
+        "text": "In illo témpore: Cum appropinquásset Jesus Jerosólymis, et venísset Béthphage ad montem Olivéti: tunc misit duos discípulos suos, dicens eis: Ite in castéllum, quod contra vos est, et statim inveniétis ásinam alligátam et pullum cum ea: sólvite et addúcite mihi: et si quis vobis áliquid díxerit, dícite, quia Dóminus his opus habet, et conféstim dimíttet eos. Hoc autem totum factum est, ut adimplerétur, quod dictum est per Prophétam, dicéntem: Dícite fíliæ Sion: Ecce, Rex tuus venit tibi mansuétus, sedens super ásinam et pullum, fílium subjugális. Eúntes autem discípuli, fecérunt, sicut præcépit illis Jesus. Et adduxérunt ásinam et pullum: et imposuérunt super eos vestiménta sua, et eum désuper sedére fecérunt. Plúrima autem turba stravérunt vestiménta sua in via: álii autem cædébant ramos de arbóribus, et sternébant in via: turbæ autem, quæ præcedébant et quæ sequebántur, clamábant, dicéntes: Hosánna fílio David: benedíctus, qui venit in nómine Dómini."
       },
       "en": {
         "heading": "Continuation ✠ of the holy Gospel according to Matthew.",
@@ -1348,7 +1361,8 @@
     },
     "holds": [
       "Independent editorial approval, source rights and actual browser acceptance outstanding.",
-      "Rite chant options are manually navigated; distribution early-close/repeat timing, local posture and icon/Schola rendering require qualification."
+      "Rite chant options are manually navigated; distribution early-close/repeat timing, local posture and icon/Schola rendering require qualification.",
+      "Review activation permitted on stabilization branch only; no public release until independently approved."
     ],
     "shortGospel": {
       "reference": "Mt 27:45–52",
@@ -2136,7 +2150,7 @@
             {
               "kind": "TEXT",
               "speaker": "GOSPEL_MINISTER",
-              "la": "In illo témpore: Cum appropinquásset Jesus Jerosólymis, et venísset Béthphage ad montem Olivéti: tunc misit duos discípulos suos, dicens eis: Ite in castéllum, quod contra vos est, et statim inveniétis ásinam alligátam et pullum cum ea: sólvite et addúcite mihi: et si quis vobis áliquid díxerit, dícite, quia Dóminus his opus habet, et conféstim dimíttet eos. Hoc autem totum factum est, ut adimplerétur, quod dictum est per Prophétam, dicéntem: Dícite fíliæ Sion: Ecce, Rex tuus venit tibi mansuétus, sedens super ásinam et pullum, fílium subjugális. Eúntes autem discípuli, fecérunt, sicut præcépit illis Jesus. Et adduxérunt ásinam et pullum: et imposuérunt super eos vestiménta sua, et eum désuper sedére tecérunt. Plúrima autem turba stravérunt vestiménta sua in via: álii autem cædébant ramos de arbóribus, et sternébant in via: turbæ autem, quæ præcedébant et quæ sequebántur, clamábant, dicéntes: Hosánna fílio David: benedíctus, qui venit in nómine Dómini.",
+              "la": "In illo témpore: Cum appropinquásset Jesus Jerosólymis, et venísset Béthphage ad montem Olivéti: tunc misit duos discípulos suos, dicens eis: Ite in castéllum, quod contra vos est, et statim inveniétis ásinam alligátam et pullum cum ea: sólvite et addúcite mihi: et si quis vobis áliquid díxerit, dícite, quia Dóminus his opus habet, et conféstim dimíttet eos. Hoc autem totum factum est, ut adimplerétur, quod dictum est per Prophétam, dicéntem: Dícite fíliæ Sion: Ecce, Rex tuus venit tibi mansuétus, sedens super ásinam et pullum, fílium subjugális. Eúntes autem discípuli, fecérunt, sicut præcépit illis Jesus. Et adduxérunt ásinam et pullum: et imposuérunt super eos vestiménta sua, et eum désuper sedére fecérunt. Plúrima autem turba stravérunt vestiménta sua in via: álii autem cædébant ramos de arbóribus, et sternébant in via: turbæ autem, quæ præcedébant et quæ sequebántur, clamábant, dicéntes: Hosánna fílio David: benedíctus, qui venit in nómine Dómini.",
               "en": "At that time, when Jesus drew nigh to Jerusalem, and was come to Bethphage, unto Mount Olivet, then He sent two disciples, saying to them: Go ye into the village that is over against you, and immediately you shall find an ass tied, and a colt with her: loose them and bring them to Me.  And if any man shall say anything to you, say ye, that the Lord hath need of them: and forthwith he will let them go.  Now all this was done that it might be fulfilled which was spoken by the prophet, saying: Tell ye the daughter of Sion: Behold thy King cometh to thee, meek, and sitting upon an ass, and a colt the foal of her that is used to the yoke.  And the disciples going, did as Jesus commanded them.  And they brought the ass and the colt, and laid their garments upon them, and made him sit thereon.  And a very great multitude spread their garments in the way: and others cut boughs from the trees, and strewed them in the way, and the multitudes that went before and that followed, cried, saying: Hosanna to the Son of David: Blessed is He that cometh in the name of the Lord.",
               "fr": "En ce temps-là, comme il approchait de Jérusalem, et qu’il était arrivé à Bethphagé, au mont des Oliviers, Jésus envoya deux de ses disciples, en leur disant : « Allez au village qui est devant vous et vous trouverez aussitôt une ânesse attachée et un ânon avec elle ; détachez-les et amenez-les-moi. Si on vous dit quelque chose, vous direz : Le Seigneur en a besoin, et aussitôt on les laissera aller. » Or, cela se faisait afin que s’accomplît ce qui avait été dit par le Prophète : Dites à la fille de Sion : Voici que ton roi vient à toi plein de douceur et monté sur un âne et sur un ânon, le petit de celui qui porte le joug. Les disciples allèrent et firent comme Jésus leur avait ordonné. Ils amenèrent l’ânesse et l’ânon, mirent sur eux leurs manteaux et l’y firent monter. Beaucoup de gens de la foule étendirent leurs vêtements sur le chemin ; d’autres coupèrent des branches d’arbres et en jonchèrent la route. Les foules qui précédaient Jésus et celles qui le suivaient criaient : « Hosanna au Fils de David ! Béni soit celui qui vient au nom du Seigneur ! »",
               "source": {
