@@ -102,3 +102,19 @@ for(const [form,solemn,incense] of [["LOW",false,false],["SUNG",false,false],["S
  for(const id of ["DIST23","DIST46","PS147"]){const x=pre.find(x=>x.b.id==="X.PALM.RITE."+id);check(x.units.some(u=>u.la?.startsWith("Glória Patri")),"rite doxology "+id);}
 }
 console.log("PASS "+riteChecks+" Palm rite and handoff assertions across "+riteConfigs+" configurations");
+
+const printSelect=new Function(slice("function seasonalPrintBlock","function renderPrint")+";return seasonalPrintBlock")();
+let printChecks=0;
+for(const [form,solemn,incense] of [["LOW",false,false],["SUNG",true,true]])for(const lang of ["en","fr"])for(const palmsRite of [false,true])for(const shortPalm of [false,true]){
+ const {SEQ}=run(O,LIVE_CARDS,CARD_TITLES_FR,EMBER_ADVENT,buildAdventEmber,P,{form,solemn,incense,mode:"missal",lang,omit:"hide",palmsRite,shortPalm,date:P.date,asp:false,i:0},X);
+ const blocks=SEQ.filter(x=>printSelect(x,P.sourcePath)),has=id=>blocks.some(x=>x.b.id===id),check=(v,m)=>{if(!v)throw Error(m);printChecks++};
+ const isShort=form==="LOW"&&!palmsRite&&shortPalm;
+ check(has("X.PALM.EP.TAIL"),"print full epistle");
+ check(has("X.PALM.PASSION.6")===!isShort&&has("X.PALM.SHORT.TAIL")===isShort,"print whole selected Gospel");
+ check(has("X.PALM.DEATH")===!isShort&&has("X.PALM.SHORT.DEATH")===isShort,"print pause");
+ check(has("X.PALM.RITE.TRANSITION")===palmsRite,"selected rite print");
+ check(has("AO.SM.B095")===!palmsRite,"proper Last Gospel print");
+ check(!has("AO.SM.B027")&&!has("AO.SM.B049"),"not full Ordinary");
+}
+for(const id of ["X.ASH.TRACT","X.ASH.SUP"]){ok(printSelect({b:{id}},"Tempora/Quadp3-3"),"Ash special print text");printChecks++;}
+console.log("PASS "+printChecks+" seasonal print selection assertions (not rendered PDF)");
