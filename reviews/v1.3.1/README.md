@@ -54,3 +54,7 @@ Restore Gloria for III-class feasts St Charles Borromeo (4 November) and St Josa
 ## Batch 10C-2 — Christmas octave Ordinary corrections
 
 Holy Innocents and 29–31 December now carry Gloria and Credo per retained Ordo evidence, BR 237d and RGMR 431a/475d. Christmas Vigil (Thursday 24 December 2026) remains without Gloria/Credo; correct reader Ordo metadata and Calendar rule for weekday Vigil without applying it to a Sunday. Standalone and pack parity verified. Detailed home-calendar snapshot still contains old Vigil Credo flag; will be corrected separately (Calendar rule may signal a conflict until then). PASS 19 Christmas octave Ordinary assertions; not browser-tested. No publication.
+
+## Batch 10C-3 — Quinquagesima pinned source recovery
+
+Executed the original packed ProperResolver module 8 from ao-boot-74ea99bfe3a49436.js against exact pinned Missale Meum/Divinum Officium roots, using same-language structural inheritance and resolved Epi3-0 Secret reference. All nine main sections recovered in Latin, English and French; Trinity Preface borrowed from the matched Sexagesima Proper. 58 source checks passed. Full DayResolver not executed; compact calendar identifies 2027-02-07 as II-class violet Quinquagesima, no commemoration marker. Retained raw source evidence, diagnostics and resolved Proper in reviews/v1.3.1/seasonal/2027-02-07-quinquagesima-source.json. Review candidate, not runtime activation yet. No publication.
