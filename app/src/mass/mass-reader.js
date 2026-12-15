@@ -19,7 +19,7 @@ import {gospelRefFromLatin, catenaCovers} from "../scripture/catena-coverage.js"
 const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
 const FORM_OF={low:"LOW",cantata:"SUNG",sung:"SUNG",solemn:"SUNG",LOW:"LOW",SUNG:"SUNG"};
 const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form==="solemn",mode:Q.mode==="missal"?"missal":"live",
-  emberShort:Q.ember==="short",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
+  emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
   view:"both",dialogue:false,rubrics:true,incense:Q.incense==="1",sing:"responses",face:"stacked",
   asp:Q.asp!=="0",leo:Q.leo!=="0",abs:Q.abs==="1",body:Q.body==="1",proc:Q.proc==="1",th:Q.th==="full"?"full":"brief",
   sch:null,pin:false,dock:Q.dock!=="0",dockH:null,size:"m",omit:"mark",serve:false,shown:new Set(),print:Q.print==="1",panel:Q.panel||null,votive:Q.votive||null,pr:{view:Q.view||"both",face:Q.face||"side",paper:["a5","book"].includes(Q.paper)?Q.paper:"a4"},
@@ -163,7 +163,7 @@ function lastGospelOmitted(){
   return null;
 }
 // The curated LIVE cards own individual cues, not entire source blocks.
-function properChantTitle(path){return /^Tempora\/(?:Quadp[123]|Quad[1-6])-0$/.test(path||"")?["Tract","Trait"]:path==="Tempora/Pasc0-0"?["Alleluia · Sequence","Alléluia · Séquence"]:path==="Tempora/Pasc1-0"||/^Sancti\/12-25m[123]$/.test(path||"")?["Alleluia","Alléluia"]:null}
+function properChantTitle(path){return path==="Tempora/Quadp3-3"||/^Tempora\/(?:Quadp[123]|Quad[1-6])-0$/.test(path||"")?["Tract","Trait"]:path==="Tempora/Pasc0-0"?["Alleluia · Sequence","Alléluia · Séquence"]:path==="Tempora/Pasc1-0"||/^Sancti\/12-25m[123]$/.test(path||"")?["Alleluia","Alléluia"]:null}
 const liveOwners=new Map();for(const c of LIVE_CARDS)for(const id of c.blocks)liveOwners.set(id,(liveOwners.get(id)||0)+1);
 function liveBlockForCard(card,x){
  if(card.n==null||!x||liveOwners.get(x.b.id)<=1||!liveOwners.has(x.b.id))return x;
@@ -174,12 +174,15 @@ function liveBlockForCard(card,x){
  return {...x,units:x.units.filter(u=>cues.has(u.c)||(!known.has(u.c)&&source===owners[0]))};
 }
 // RGMR 425–426 and Ritus servandus VII: seasonal Masses, not every Mass on a Passiontide date.
-function passionSeason(path){return /^Tempora\/Quad(?:5-[0-6]|6-[0-3])$/.test(path||"")}
+function passionSeason(path){return /^Tempora\/Quad(?:5-[0-6]|6-[0-3]|6-0r)$/.test(path||"")}
 function effectiveIncense(){return S.form==="SUNG"&&(S.solemn||S.incense)}
 function buildSeq(){
   const req=!!P?.isRequiem,omit=new Set(req?O.requiem.omit:[]);
   const passion=!req&&!VOT?.ok&&passionSeason(P?.sourcePath);
   if(passion)for(const n of [4,5,6,7,8,9,10,11,12,13,126,127])omit.add("AO.SM.C"+String(n).padStart(4,"0"));
+  const ash=!req&&!VOT?.ok&&P?.sourcePath==="Tempora/Quadp3-3"&&P.special?.superPopulum?.length===4&&P.special?.tractLast;
+  const afterAshes=!!ash&&S.afterAshes===true;
+  if(afterAshes)for(let n=1;n<=39;n++)omit.add("AO.SM.C"+String(n).padStart(4,"0"));
   const out=[];
   for(const b of O.forms[S.form]){
     const omitted=(b.id==="AO.SM.B016"&&P&&!P.showGloria)||(b.id==="AO.SM.B027"&&P&&!P.showCredo);
@@ -223,6 +226,28 @@ function buildSeq(){
   // The pre-Gospel sequence precedes the ordinary greeting, not the Epistle alone.
   const ember=EMBER_ADVENT.days[P?.sourcePath]&&!VOT?.ok?buildAdventEmber({sourcePath:P.sourcePath,collectUnits:out.find(x=>x.b.id==="AO.SM.B019")?.units,form:S.form,lang:S.lang,short:S.emberShort,solemn:S.solemn&&S.form==="SUNG"}):null;
   if(ember){const collect=out.find(x=>x.b.id==="AO.SM.B019");collect.units=ember.finalUnits;collect.b={...collect.b,title:ember.finalTitle};const at=out.findIndex(x=>x.b.id==="AO.SM.B017");if(at<0)throw Error("Ember greeting anchor missing");out.splice(at,0,...ember.prefix);}
+  // Ash Wednesday Mass-only handoff, not a replay of the preceding ashes rite.
+  // RGMR 424b, 506, 517–521. Keep altar kiss and applicable incensation.
+  const ashBlocks=[];
+  if(ash){
+    const insert=(id,before,title,part,posture,units,latinTitle=false)=>{
+      const at=out.findIndex(x=>x.b.id===before);
+      if(at<0)throw Error("Ash Wednesday anchor missing: "+before);
+      const entry={b:{id,extra:"ash",section:id,part,title:title[0],titleT:T(...title),posture,latinTitle},units};
+      out.splice(at,0,entry);ashBlocks.push(entry);
+    };
+    if(afterAshes)insert("X.ASH.ENTRY",effectiveIncense()?"AO.SM.B013":"AO.SM.B014",["Mass after the ashes","Messe après les cendres"],"Ascent and Altar Preparation",null,
+      [{c:"X.ASH.ENTRY.R",rub:T("The celebrant ascends and kisses the altar. The prayers at its foot, Aufer a nobis and Oramus te are omitted (RGMR 424b).","Le célébrant monte à l’autel et le baise. Les prières au bas de l’autel, Aufer a nobis et Oramus te sont omises (RGMR 424b).")}]);
+    const v=P.special.tractLast;
+    insert("X.ASH.TRACT","AO.SM.B023",["Tract · Adjuva nos","Trait · Adjuva nos"],"Epistle and Chants before the Gospel","KNEEL",
+      [{c:"X.ASH.TRACT.R",rub:S.form==="SUNG"?T("At the following verse, the celebrant and ministers genuflect as it is sung; kneel according to the ceremonial and local practice.","Au verset suivant, le célébrant et les ministres font la génuflexion pendant le chant ; agenouillez-vous selon le cérémonial et l’usage local."):T("The celebrant genuflects at the following verse.","Le célébrant fait la génuflexion au verset suivant.")},{c:"X.ASH.TRACT.V",la:v.la,v:v[S.lang],vLang:S.lang,k:"PUBLIC_TEXT",proper:"ALLELUIA_TRACT_SEQUENCE"}]);
+    const units=P.special.superPopulum.flatMap(u=>{
+      const speaker=u.speakerByForm?(S.form==="SUNG"&&S.solemn?"DEACON":"PRIEST"):u.speaker;
+      const row={c:u.id,la:u.la,v:u[S.lang],vLang:S.lang,speaker,k:u.kind==="RESPONSE"?(S.form==="LOW"?"MINISTER_RESPONSE":"USER_RESPONSE"):speaker==="PRIEST"?"PRIEST_PUBLIC":"PUBLIC_TEXT",proper:"SUPER_POPULUM"};
+      return u.kind==="INVITATION"?[row,{c:u.id+".R",rub:T("Bow your head.","Inclinez la tête.")}]:[row];
+    });
+    insert("X.ASH.SUP","AO.SM.B089",["Oratio super populum","Prière sur le peuple"],"Postcommunion","KNEEL",units,true);
+  }
   // the optional sermon, in its source position (after the Gospel / Credo)
   const sermon=O.forms[S.form].find(b=>b.id==="AO.SM.B096");
   if(sermon){const at=out.findIndex(x=>x.b.id==="AO.SM.B026");if(at>=0)out.splice(at+1,0,{b:sermon,units:[{c:"AO.SM.B096.SYN",rub:T("Sermon (optional).","Sermon (facultatif).")}]})}
@@ -240,6 +265,15 @@ function buildSeq(){
 
     if(!out.find(x=>x.b.id==="AO.SM.B096")||true){const si=at.get("AO.SM.B026");const sermonIdx=out.findIndex(x=>x.b.id==="AO.SM.B096");
       if(sermonIdx>=0){const k=CARDS.findIndex(c=>c.items.includes(sermonIdx-1));if(k>=0&&!CARDS[k].items.includes(sermonIdx))CARDS[k].items.push(sermonIdx)}}
+    // Custom Ash Wednesday blocks receive one ordered LIVE card each.
+    for(const x of ashBlocks){
+      const i=at.get(x.b.id),k=CARDS.findIndex(c=>c.items.some(j=>j>i));
+      if(k<0)CARDS.push(...xc(i,[x]));
+      else {const c=CARDS[k],split=c.items.findIndex(j=>j>i);
+        if(split>0)CARDS.splice(k,1,{...c,items:c.items.slice(0,split)},...xc(i,[x]),{...c,items:c.items.slice(split)});
+        else CARDS.splice(k,0,...xc(i,[x]));
+      }
+    }
     // Remove empty slices (e.g. second half of an omitted Last Gospel), without mutating Missal blocks.
     CARDS=CARDS.map(c=>({...c,items:c.items.filter(i=>liveBlockForCard(c,out[i])?.units.length)})).filter(c=>c.items.length);
     const chantTitle=properChantTitle(P?.sourcePath);if(chantTitle){for(const c of CARDS)if(c.items.some(i=>out[i].b.slot==="ALLELUIA_TRACT_SEQUENCE"))c.title=(c.items.some(i=>out[i].b.slot==="GRADUAL")?T("Gradual · ","Graduel · "):"")+T(...chantTitle)}
@@ -247,7 +281,7 @@ function buildSeq(){
     if(P?.isRequiem){const k=at.get("AO.SM.B090");const c=CARDS.find(c=>c.items.includes(k));if(c&&/Ite/.test(c.title))c.title=c.title.replace(/Ite,? missa est/,"Requiescant in pace")}
   }else{
     CARDS=[];let cur=null;
-    out.forEach((x,i)=>{if(!cur||cur.section!==x.b.section||x.b.extra){cur={section:x.b.section,part:x.b.part,title:x.b.titleT||(x.b.slot?T(...SLOT_L[x.b.slot]):x.b.title),extra:x.b.extra,posture:x.b.posture,items:[]};CARDS.push(cur)}cur.items.push(i)});
+    out.forEach((x,i)=>{if(!cur||cur.extra||cur.section!==x.b.section||x.b.extra){cur={section:x.b.section,part:x.b.part,title:x.b.titleT||(x.b.slot?T(...SLOT_L[x.b.slot]):x.b.title),extra:x.b.extra,posture:x.b.posture,items:[]};CARDS.push(cur)}cur.items.push(i)});
   }
   if(S.i>=CARDS.length)S.i=CARDS.length-1;
 }
@@ -372,7 +406,7 @@ function unitHTML(u,pm,gm){
   const quiet=u.k==="PRIEST_PRIVATE";
   const cls=["mr-u",resp?"resp":"",srv?"srv":"",quiet?"quiet":"",u.proper?"prop":"",cue?"cue":""].join(" ");
   const pr=u.k==="PRIEST_PUBLIC";
-  const tag=pr?`<span class="mr-who s">${T("THE PRIEST","LE PRÊTRE")}</span>`:mine?`<span class="mr-who">${T("YOU · SERVER","VOUS · SERVANT")}</span>`:resp?`<span class="mr-who">${S.form==="LOW"&&!u.laOnly?T("YOU","VOUS"):T("ALL","TOUS")}</span>`:srv?`<span class="mr-who s">${T("SERVER","SERVANT")}</span>`:quiet?`<span class="mr-who q">${T("QUIETLY","À VOIX BASSE")}</span>`:"";
+  const tag=u.speaker==="DEACON"?`<span class="mr-who s">${T("THE DEACON","LE DIACRE")}</span>`:pr?`<span class="mr-who s">${T("THE PRIEST","LE PRÊTRE")}</span>`:mine?`<span class="mr-who">${T("YOU · SERVER","VOUS · SERVANT")}</span>`:resp?`<span class="mr-who">${S.form==="LOW"&&!u.laOnly?T("YOU","VOUS"):T("ALL","TOUS")}</span>`:srv?`<span class="mr-who s">${T("SERVER","SERVANT")}</span>`:quiet?`<span class="mr-who q">${T("QUIETLY","À VOIX BASSE")}</span>`:"";
   const la=(S.view!=="vern"||!u.v)&&u.la?`<p class="la" lang="la">${br(u.la)}</p>`:"";
   const v=S.view!=="la"&&u.v?`<p class="vn" lang="${u.vLang}">${br(u.v)}</p>`:"";
   const side=S.face==="side"&&la&&v;
@@ -632,7 +666,7 @@ document.addEventListener("click",async e=>{
   if(a==="sheetPanel")return sheetPanel();
   if(a==="votivePanel")return votivePanel();
   if(a==="pr"){S.pr[el.dataset.k]=v;return sheetPanel()}
-  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??"",ember:S.emberShort?"short":"full"};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
+  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??"",ember:S.emberShort?"short":"full",ashes:S.afterAshes?"1":"0"};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
   if(a==="doPrint")return window.print();
   if(a==="exitPrint"){return window.AO&&AO.embedded?AO.back():(location.href="mass.html?"+new URLSearchParams({date:S.date,lang:S.lang}))}
   if(a==="schola"){closeSheet();return window.AO&&AO.go("scholalive",{})}
