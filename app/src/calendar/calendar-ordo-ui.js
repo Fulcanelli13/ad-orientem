@@ -286,7 +286,7 @@ function yearOf(id){for(const k in D.years){const y=D.years[k];if(id>=y.start&&i
 function periodOf(id){const y=yearOf(id);return y?y.periods.find(p=>id>=p.start&&id<=p.end):null}
 const pName=p=>L==='fr'?p.fr:p.en;
 const PREF={'Communis':['Common','Commune'],'de sanctissima Trinitate':['Holy Trinity','Sainte Trinité'],'de Nativitate Domini':['Nativity','Nativité'],'de Apostolis':['Apostles','Apôtres'],
- 'de D.N. Jesu Christi Rege':['Christ the King','Christ-Roi'],'de Epiphania Domini':['Epiphany','Épiphanie'],'de Beata Maria Virgine':['Blessed Virgin','Sainte Vierge'],'Defunctorum':['For the Dead','Des défunts']};
+ 'de D.N. Jesu Christi Rege':['Christ the King','Christ-Roi'],'de Epiphania Domini':['Epiphany','Épiphanie'],'de Beata Maria Virgine':['Blessed Virgin','Sainte Vierge'],'de Quadragesima':['Lent','Carême'],'Defunctorum':['For the Dead','Des défunts']};
 const isRequiem=id=>{const d=day(id);return !!d&&(/All Souls|Requiem/.test(d.en)||d.c==='b')};
 const isSunday=id=>dow(id)===0;
 const MASSES=D.masses;const massById=id=>MASSES.find(m=>m.id===id);
