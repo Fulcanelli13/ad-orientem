@@ -19,7 +19,7 @@ import {gospelRefFromLatin, catenaCovers} from "../scripture/catena-coverage.js"
 const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
 const FORM_OF={low:"LOW",cantata:"SUNG",sung:"SUNG",solemn:"SUNG",LOW:"LOW",SUNG:"SUNG"};
 const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form==="solemn",mode:Q.mode==="missal"?"missal":"live",
-  emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
+  emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",afterPalms:Q.palms==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
   view:"both",dialogue:false,rubrics:true,incense:Q.incense==="1",sing:"responses",face:"stacked",
   asp:Q.asp!=="0",leo:Q.leo!=="0",abs:Q.abs==="1",body:Q.body==="1",proc:Q.proc==="1",th:Q.th==="full"?"full":"brief",
   sch:null,pin:false,dock:Q.dock!=="0",dockH:null,size:"m",omit:"mark",serve:false,shown:new Set(),print:Q.print==="1",panel:Q.panel||null,votive:Q.votive||null,pr:{view:Q.view||"both",face:Q.face||"side",paper:["a5","book"].includes(Q.paper)?Q.paper:"a4"},
@@ -163,7 +163,7 @@ function lastGospelOmitted(){
   return null;
 }
 // The curated LIVE cards own individual cues, not entire source blocks.
-function properChantTitle(path){return path==="Tempora/Quadp3-3"||/^Tempora\/(?:Quadp[123]|Quad[1-6])-0$/.test(path||"")?["Tract","Trait"]:path==="Tempora/Pasc0-0"?["Alleluia · Sequence","Alléluia · Séquence"]:path==="Tempora/Pasc1-0"||/^Sancti\/12-25m[123]$/.test(path||"")?["Alleluia","Alléluia"]:null}
+function properChantTitle(path){return path==="Tempora/Quadp3-3"||path==="Tempora/Quad6-0r"||/^Tempora\/(?:Quadp[123]|Quad[1-6])-0$/.test(path||"")?["Tract","Trait"]:path==="Tempora/Pasc0-0"?["Alleluia · Sequence","Alléluia · Séquence"]:path==="Tempora/Pasc1-0"||/^Sancti\/12-25m[123]$/.test(path||"")?["Alleluia","Alléluia"]:null}
 const liveOwners=new Map();for(const c of LIVE_CARDS)for(const id of c.blocks)liveOwners.set(id,(liveOwners.get(id)||0)+1);
 function liveBlockForCard(card,x){
  if(card.n==null||!x||liveOwners.get(x.b.id)<=1||!liveOwners.has(x.b.id))return x;
@@ -182,11 +182,15 @@ function buildSeq(){
   if(passion)for(const n of [4,5,6,7,8,9,10,11,12,13,126,127])omit.add("AO.SM.C"+String(n).padStart(4,"0"));
   const ash=!req&&!VOT?.ok&&P?.sourcePath==="Tempora/Quadp3-3"&&P.special?.superPopulum?.length===4&&P.special?.tractLast;
   const afterAshes=!!ash&&S.afterAshes===true;
-  if(afterAshes)for(let n=1;n<=39;n++)omit.add("AO.SM.C"+String(n).padStart(4,"0"));
+  const palm=!req&&!VOT?.ok&&P?.sourcePath==="Tempora/Quad6-0r"&&P.special?.schema==="PALM_MASS_REVIEW_V1"&&P.special?.passion?.passage?.length===7;
+  const afterPalms=!!palm&&S.afterPalms===true;
+  if(afterAshes||afterPalms)for(let n=1;n<=39;n++)omit.add("AO.SM.C"+String(n).padStart(4,"0"));
   const out=[];
   for(const b of O.forms[S.form]){
     const omitted=(b.id==="AO.SM.B016"&&P&&!P.showGloria)||(b.id==="AO.SM.B027"&&P&&!P.showCredo);
     if(omitted&&!(S.mode==="missal"&&S.omit==="mark"&&!S.print))continue;
+    if(palm&&["AO.SM.B024","AO.SM.B025"].includes(b.id))continue; // Passion has no Gospel greeting or Gloria tibi.
+    if(afterPalms&&["AO.SM.B093","AO.SM.B094","AO.SM.B095"].includes(b.id))continue;
     if(b.id==="AO.SM.B096")continue; // optional sermon: shown as a rubric line in its place below
     if((b.id==="AO.SM.B013"&&(!effectiveIncense()||req))||(b.id==="AO.SM.B036"&&!effectiveIncense())||(req&&b.id==="AO.SM.B092"))continue;
     let units;
@@ -199,6 +203,32 @@ function buildSeq(){
       if(!la){return {c:u.c,rub:u.en,rubFb:S.lang==="fr"}}
       if(!v&&S.lang==="fr"&&u.en){v=u.en;vLang="en"}
       return {c:u.c,s:u.s,la,v,vLang,k:u.k}});
+    if(palm){
+      const row=(c,la,v,k="PUBLIC_TEXT")=>({c,la,v,vLang:S.lang,k});
+      if(b.id==="AO.SM.B023"){
+        // At a solemn celebration the appointed Passion ministers seek a blessing;
+        // do not assume there are three readers merely from Mass form.
+        units=units.filter(u=>u.c!=="AO.SM.C0081");
+        if(S.form==="SUNG"&&S.solemn){
+          const m=P.special.munda,la=m.lat.split("\n"),v=m[S.lang].split("\n").filter(l=>l!=="Sacerdos respondet:");
+          if(la.length!==4||v.length!==4)throw Error("Passion preparation source shape");
+          units=[{c:"X.PALM.PREP.R",rub:T("If appointed ministers proclaim the Passion, they kneel before the altar without incense or candles and request the blessing. Otherwise the celebrant prepares as usual.","Si les ministres désignés proclament la Passion, ils s’agenouillent devant l’autel, sans encens ni cierges, et demandent la bénédiction. Sinon, le célébrant se prépare comme à l’ordinaire.")},...la.map((x,i)=>row("X.PALM.PREP."+i,x,v[i],"PRIEST_PRIVATE"))];
+        }
+      }
+      if(b.id==="AO.SM.B020"){
+        const e=P.special.epistle.first;units=[row("X.PALM.EP.FIRST",e.la,e[S.lang])];
+      }
+      if(b.id==="AO.SM.B026"){
+        const h=P.special.passion.heading;
+        units=[{c:"X.PALM.PASSION.R",rub:T("Stand. Put down the palms. No incense, candles, greeting or signing of the book. Source roles: J. Christ; C. narrator; S. other voices.","Debout. Déposez les rameaux. Ni encens, ni cierges, ni salutation, ni signe de croix sur le livre. Rôles de la source : J. Christ ; C. narrateur ; S. autres voix.")},row("X.PALM.PASSION.HEADING",h.la,h[S.lang])];
+      }
+      if(!afterPalms&&b.id==="AO.SM.B094"){
+        const g=P.special.lastGospel;units=[row("AO.SM.C0269",g.la.heading,g[S.lang].heading),row("AO.SM.C0270",g.la.response,g[S.lang].response,S.form==="LOW"?"MINISTER_RESPONSE":"USER_RESPONSE")];
+      }
+      if(!afterPalms&&b.id==="AO.SM.B095"){
+        const g=P.special.lastGospel;units=[row("X.PALM.LAST",g.la.reference+"\n"+g.la.text,g[S.lang].reference+"\n"+g[S.lang].text),...units.filter(u=>u.c==="AO.SM.C0275")];
+      }
+    }
     if(!units||!units.length)continue;
     // A resolved seasonal Introit normally already omits the doxology.
     // Only remove an explicitly complete, standalone doxology line from a legacy pack.
@@ -220,7 +250,8 @@ function buildSeq(){
       v:S.lang==="fr"?(u.v||"").replace("de votre famille entière, ","de votre famille entière, "+H.fr+" "):(u.v||"").replace("Thy whole household.","Thy whole household, "+H.en+".")});
       units.push({c:"AO.SM.B050.N",rub:T("Proper Hanc igitur of the Easter and Pentecost weeks (RGMR 501).","Hanc igitur propre des semaines de Pâques et de la Pentecôte (RGMR 501).")})}
     if((b.id==="AO.SM.B093"||b.id==="AO.SM.B094"||b.id==="AO.SM.B095")&&lastGospelOmitted()){if(b.id==="AO.SM.B093")out.push({b:{...b,title:T("Last Gospel","Dernier Évangile")},units:[{c:"AO.SM.B093.OMIT",rub:lastGospelOmitted()}]});continue}
-    out.push(omitted?{b,units,omitted:true}:{b,units});
+    const shown=palm&&b.id==="AO.SM.B026"?{...b,title:T("Passion","Passion")}:palm&&b.id==="AO.SM.B094"?{...b,title:"Sequentia sancti Evangelii secundum Matthaeum"}:palm&&b.id==="AO.SM.B095"?{...b,title:"Cum appropinquasset · "+T("Last Gospel","Dernier Évangile")}:b;
+    out.push(omitted?{b:shown,units,omitted:true}:{b:shown,units});
     if(b.id==="AO.SM.B027"||(b.id==="AO.SM.B026"&&P&&!P.showCredo)){/* sermon place */}
   }
   // The pre-Gospel sequence precedes the ordinary greeting, not the Epistle alone.
@@ -248,10 +279,24 @@ function buildSeq(){
     });
     insert("X.ASH.SUP","AO.SM.B089",["Oratio super populum","Prière sur le peuple"],"Postcommunion","KNEEL",units,true);
   }
+  if(palm){
+    const add=(id,before,title,part,posture,units)=>{
+      const at=out.findIndex(x=>x.b.id===before);if(at<0)throw Error("Palm Sunday anchor missing "+before);
+      const entry={b:{id,extra:"palm",section:id,part,title:title[0],titleT:T(...title),posture},units};
+      out.splice(at,0,entry);ashBlocks.push(entry);
+    };
+    if(afterPalms)add("X.PALM.ENTRY",effectiveIncense()?"AO.SM.B013":"AO.SM.B014",["Mass after the procession","Messe après la procession"],"Ascent and Altar Preparation",null,[{c:"X.PALM.ENTRY.R",rub:T("The red vestments of the preceding rite are replaced by violet for Mass. The celebrant ascends and kisses the altar; the introductory prayers are omitted (RGMR 424c).","Les ornements rouges du rite précédent sont remplacés par les ornements violets de la Messe. Le célébrant monte à l’autel et le baise ; les prières initiales sont omises (RGMR 424c).")}]);
+    const e=P.special.epistle.last,resp=P.slots.EPISTLE_OR_LESSON.paras[S.form].find(p=>p.id==="AO.SM.C0076");
+    add("X.PALM.EP.TAIL","AO.SM.B021",["Epistle · At the name of Jesus","Épître · Au nom de Jésus"],"Epistle and Chants before the Gospel","KNEEL",[{c:"X.PALM.EP.R",rub:T("Genuflect at the name of Jesus.","Faites la génuflexion au nom de Jésus.")},{c:"X.PALM.EP.V",la:e.la,v:e[S.lang],vLang:S.lang,k:"PUBLIC_TEXT"},{c:resp.id,la:resp.la,v:resp[S.lang],vLang:S.lang,k:S.form==="LOW"?"MINISTER_RESPONSE":"USER_RESPONSE"}]);
+    for(const [i,q] of P.special.passion.passage.entries()){
+      if(i===P.special.passion.deathAfterIndex+1)add("X.PALM.DEATH","AO.SM.B027",["The death of Christ · Pause","La mort du Christ · Silence"],"Gospel Preparation and Proclamation","KNEEL",[{c:"X.PALM.DEATH.R",rub:T("Kneel and pause in silence.","Agenouillez-vous et recueillez-vous en silence.")}]);
+      add(q.id,"AO.SM.B027",q.title,"Gospel Preparation and Proclamation","STAND",[{c:q.id+".REF",head:q.ref},{c:q.id+".TEXT",la:q.la,v:q[S.lang],vLang:S.lang,k:"PUBLIC_TEXT",proper:"GOSPEL"}]);
+    }
+  }
   // the optional sermon, in its source position (after the Gospel / Credo)
   const sermon=O.forms[S.form].find(b=>b.id==="AO.SM.B096");
-  if(sermon){const at=out.findIndex(x=>x.b.id==="AO.SM.B026");if(at>=0)out.splice(at+1,0,{b:sermon,units:[{c:"AO.SM.B096.SYN",rub:T("Sermon (optional).","Sermon (facultatif).")}]})}
-  const pre=aspEligible()&&S.asp?aspergesSeq():[];
+  if(sermon){const at=out.findIndex(x=>x.b.id===(palm?"X.PALM.PASSION.6":"AO.SM.B026"));if(at>=0)out.splice(at+1,0,{b:sermon,units:[{c:"AO.SM.B096.SYN",rub:T("Sermon (optional).","Sermon (facultatif).")}]})}
+  const pre=!afterPalms&&aspEligible()&&S.asp?aspergesSeq():[];
   const post=[...(S.form==="LOW"&&P&&!P.isRequiem&&S.leo?leonineSeq():[]),...(P?.isRequiem&&S.abs?absolutionSeq():[]),...afterSeq()];
   out.unshift(...pre);out.push(...post);
   SEQ=out;
@@ -265,7 +310,7 @@ function buildSeq(){
 
     if(!out.find(x=>x.b.id==="AO.SM.B096")||true){const si=at.get("AO.SM.B026");const sermonIdx=out.findIndex(x=>x.b.id==="AO.SM.B096");
       if(sermonIdx>=0){const k=CARDS.findIndex(c=>c.items.includes(sermonIdx-1));if(k>=0&&!CARDS[k].items.includes(sermonIdx))CARDS[k].items.push(sermonIdx)}}
-    // Custom Ash Wednesday blocks receive one ordered LIVE card each.
+    // Custom seasonal blocks receive one ordered LIVE card each.
     for(const x of ashBlocks){
       const i=at.get(x.b.id),k=CARDS.findIndex(c=>c.items.some(j=>j>i));
       if(k<0)CARDS.push(...xc(i,[x]));
@@ -273,6 +318,13 @@ function buildSeq(){
         if(split>0)CARDS.splice(k,1,{...c,items:c.items.slice(0,split)},...xc(i,[x]),{...c,items:c.items.slice(split)});
         else CARDS.splice(k,0,...xc(i,[x]));
       }
+    }
+    if(palm){
+      const g=at.get("AO.SM.B026");for(const c of CARDS){if(c.items.includes(g))c.title=T("Passion of Our Lord","Passion de Notre-Seigneur");if(c.items.some(i=>out[i].b.id==="AO.SM.B095"))c.title=T("Last Gospel · Matthew","Dernier Évangile · Matthieu");}
+      // The optional sermon belongs after the last Passion section, never inside an earlier scene.
+      const si=at.get("AO.SM.B096"),tail=at.get("X.PALM.PASSION.6");
+      for(const c of CARDS)c.items=c.items.filter(i=>i!==si);
+      const owner=CARDS.find(c=>c.items.includes(tail));if(owner&&si!=null)owner.items.push(si);
     }
     // Remove empty slices (e.g. second half of an omitted Last Gospel), without mutating Missal blocks.
     CARDS=CARDS.map(c=>({...c,items:c.items.filter(i=>liveBlockForCard(c,out[i])?.units.length)})).filter(c=>c.items.length);
@@ -666,7 +718,7 @@ document.addEventListener("click",async e=>{
   if(a==="sheetPanel")return sheetPanel();
   if(a==="votivePanel")return votivePanel();
   if(a==="pr"){S.pr[el.dataset.k]=v;return sheetPanel()}
-  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??"",ember:S.emberShort?"short":"full",ashes:S.afterAshes?"1":"0"};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
+  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??"",ember:S.emberShort?"short":"full",ashes:S.afterAshes?"1":"0",palms:S.afterPalms?"1":"0"};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
   if(a==="doPrint")return window.print();
   if(a==="exitPrint"){return window.AO&&AO.embedded?AO.back():(location.href="mass.html?"+new URLSearchParams({date:S.date,lang:S.lang}))}
   if(a==="schola"){closeSheet();return window.AO&&AO.go("scholalive",{})}
