@@ -73,3 +73,30 @@ for(const lang of ["en","fr"])for(const mode of ["live","missal"])for(const q of
  ok(!html.includes('class="mr-u resp')&&!html.includes('>ALL</span>')&&!html.includes('>TOUS</span>'),"no false congregation ownership");roleChecks++;
 }
 console.log("PASS "+roleChecks+" isolated role HTML assertions");
+
+let riteChecks=0,riteConfigs=0;
+for(const [form,solemn,incense] of [["LOW",false,false],["SUNG",false,false],["SUNG",false,true],["SUNG",true,true]])for(const lang of ["en","fr"])for(const mode of ["live","missal"])for(const palmsRite of [false,true]){
+ const {SEQ,CARDS}=run(O,LIVE_CARDS,CARD_TITLES_FR,EMBER_ADVENT,buildAdventEmber,P,{form,solemn,incense,mode,lang,omit:"hide",palmsRite,date:P.date,asp:true,shortPalm:true,i:0},X);riteConfigs++;
+ const check=(v,m)=>{if(!v)throw Error(m);riteChecks++},pre=SEQ.filter(x=>x.b.extra==="palm-rite"),has=id=>SEQ.some(x=>x.b.id===id);
+ check(pre.length===(palmsRite?26:0),"rite prefix count");
+ if(!palmsRite)continue;
+ check(SEQ[0].b.id==="X.PALM.RITE.ENTRANCE","rite first");
+ check(SEQ[26].b.id==="X.PALM.ENTRY","handoff to Mass");
+ check(pre.at(-1).b.rite.stage==="TRANSITION"&&pre.at(-1).b.rite.to==="Violet","transition");
+ check(!SEQ.some(x=>x.b.extra==="asp")&&!has("AO.SM.B001")&&!has("AO.SM.B093")&&!has("AO.SM.B095"),"handoff omissions");
+ check(has("X.PALM.PASSION.0")&&!has("X.PALM.SHORT.DEATH"),"full Passion after procession");
+ check(has("X.PALM.RITE.GOSPEL_BLESSING")===solemn&&has("X.PALM.RITE.GOSPEL_SELF")===!solemn,"Gospel preparation by form");
+ for(const [i,x] of pre.entries()){
+  const q=x.b.rite;check(CARDS.filter(c=>c.items.includes(i)).length===1,"one rite card");
+  check(CARDS.find(c=>c.items.includes(i)).posture===q.posture,"rite posture");
+  for(const u of q.units){const rendered=x.units.find(y=>y.c===u.id);check(!!rendered,"unit retained");
+   if(u.kind==="TEXT"||u.kind==="VERSICLE"||u.kind==="RESPONSE"||u.kind==="REFRAIN"||u.kind==="PRIVATE"){check(rendered.la===u.la&&rendered.v===u[lang],"trilingual text");check(!rendered.la.includes("$Gloria")&&!rendered.la.includes("$Dominus"),"resolved macros");}
+  }
+ }
+ const bless=pre.find(x=>x.b.id==="X.PALM.RITE.BLESSING"),conclusion=pre.find(x=>x.b.id==="X.PALM.RITE.CONCLUSION"),inv=pre.find(x=>x.b.id==="X.PALM.RITE.PROCEDAMUS");
+ for(const x of [bless,conclusion]){check(x.units.filter(u=>u.la==="℟. Amen.").length===1,"single Amen");check(x.units.some(u=>u.la==="℣. Orémus."),"Oremus");}
+ check(inv.units.find(u=>u.la?.includes("Procedámus")).speaker===(solemn?"DEACON":"PRIEST"),"procession invitation");
+ const hymn=pre.filter(x=>x.b.id.startsWith("X.PALM.RITE.HYMN"));check(hymn.length===6&&hymn.every(x=>x.units[1].riteSpeaker==="ALL"),"hymn all refrains");
+ for(const id of ["DIST23","DIST46","PS147"]){const x=pre.find(x=>x.b.id==="X.PALM.RITE."+id);check(x.units.some(u=>u.la?.startsWith("Glória Patri")),"rite doxology "+id);}
+}
+console.log("PASS "+riteChecks+" Palm rite and handoff assertions across "+riteConfigs+" configurations");
