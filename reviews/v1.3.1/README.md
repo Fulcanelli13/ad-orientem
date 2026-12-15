@@ -58,3 +58,5 @@ Holy Innocents and 29–31 December now carry Gloria and Credo per retained Ordo
 ## Batch 10C-3 — Quinquagesima pinned source recovery
 
 Executed the original packed ProperResolver module 8 from ao-boot-74ea99bfe3a49436.js against exact pinned Missale Meum/Divinum Officium roots, using same-language structural inheritance and resolved Epi3-0 Secret reference. All nine main sections recovered in Latin, English and French; Trinity Preface borrowed from the matched Sexagesima Proper. 58 source checks passed. Full DayResolver not executed; compact calendar identifies 2027-02-07 as II-class violet Quinquagesima, no commemoration marker. Retained raw source evidence, diagnostics and resolved Proper in reviews/v1.3.1/seasonal/2027-02-07-quinquagesima-source.json. Review candidate, not runtime activation yet. No publication.
+
+Quinquagesima full DayResolver replay subsequently succeeded with 6 additional source requests; exact calendar identity, zero commemorations and complete vernacular coverage retained in source intake.
