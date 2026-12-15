@@ -6,6 +6,7 @@
    (injectDayPropers below only places them). Postures and gestures come from the repo's
    cue-anchored events, with its approved icons. Nothing here writes liturgical text. */
 import {MASS_ORDINARY as O} from "./mass-ordinary.data.js";
+import {buildAdventEmber, EMBER_ADVENT} from "./advent-ember-v131.js";
 import {LIVE_CARDS} from "./schola.data.js";
 import {CARD_TITLES_FR} from "./schola.titles-fr.js";
 import {KYRIALE as KY} from "./kyriale.data.js";
@@ -17,7 +18,7 @@ import {gospelRefFromLatin, catenaCovers} from "../scripture/catena-coverage.js"
 const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
 const FORM_OF={low:"LOW",cantata:"SUNG",sung:"SUNG",solemn:"SUNG",LOW:"LOW",SUNG:"SUNG"};
 const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form==="solemn",mode:Q.mode==="missal"?"missal":"live",
-  date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
+  emberShort:Q.ember==="short",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
   view:"both",dialogue:false,rubrics:true,incense:Q.incense==="1",sing:"responses",face:"stacked",
   asp:Q.asp!=="0",leo:Q.leo!=="0",abs:Q.abs==="1",body:Q.body==="1",proc:Q.proc==="1",th:Q.th==="full"?"full":"brief",
   sch:null,pin:false,dock:Q.dock!=="0",dockH:null,size:"m",omit:"mark",serve:false,shown:new Set(),print:Q.print==="1",panel:Q.panel||null,votive:Q.votive||null,pr:{view:Q.view||"both",face:Q.face||"side",paper:["a5","book"].includes(Q.paper)?Q.paper:"a4"},
@@ -177,6 +178,9 @@ function buildSeq(){
     out.push(omitted?{b,units,omitted:true}:{b,units});
     if(b.id==="AO.SM.B027"||(b.id==="AO.SM.B026"&&P&&!P.showCredo)){/* sermon place */}
   }
+  // The pre-Gospel sequence precedes the ordinary greeting, not the Epistle alone.
+  const ember=EMBER_ADVENT.days[P?.sourcePath]&&!VOT?.ok?buildAdventEmber({sourcePath:P.sourcePath,collectUnits:out.find(x=>x.b.id==="AO.SM.B019")?.units,form:S.form,lang:S.lang,short:S.emberShort,solemn:S.solemn}):null;
+  if(ember){const collect=out.find(x=>x.b.id==="AO.SM.B019");collect.units=ember.finalUnits;collect.b={...collect.b,title:ember.finalTitle};const at=out.findIndex(x=>x.b.id==="AO.SM.B017");if(at<0)throw Error("Ember greeting anchor missing");out.splice(at,0,...ember.prefix);}
   // the optional sermon, in its source position (after the Gospel / Credo)
   const sermon=O.forms[S.form].find(b=>b.id==="AO.SM.B096");
   if(sermon){const at=out.findIndex(x=>x.b.id==="AO.SM.B026");if(at>=0)out.splice(at+1,0,{b:sermon,units:[{c:"AO.SM.B096.SYN",rub:T("Sermon (optional).","Sermon (facultatif).")}]})}
@@ -190,6 +194,8 @@ function buildSeq(){
     CARDS=LIVE_CARDS.map((c,n)=>({n,title:S.lang==="fr"?CARD_TITLES_FR[n]:c.title,part:c.part,items:c.blocks.map(id=>at.get(id)).filter(i=>i!=null)})).filter(c=>c.items.length);
     const xc=(i0,arr)=>arr.map((x,k)=>({extra:x.b.extra,title:x.b.titleT,part:x.b.part,posture:x.b.posture,items:[i0+k]}));
     CARDS=[...xc(0,pre),...CARDS,...xc(out.length-post.length,post)];
+    if(ember){const greeting=at.get("AO.SM.B017"),idx=CARDS.findIndex(c=>c.items.includes(greeting));if(idx<0)throw Error("Ember LIVE greeting anchor missing");const first=CARDS[idx],split=first.items.findIndex(i=>i>=greeting),insert=xc(greeting-ember.prefix.length,ember.prefix);if(split>0){const left={...first,items:first.items.slice(0,split)},right={...first,items:first.items.slice(split)};CARDS.splice(idx,1,left,...insert,right);}else CARDS.splice(idx,0,...insert);}
+
     if(!out.find(x=>x.b.id==="AO.SM.B096")||true){const si=at.get("AO.SM.B026");const sermonIdx=out.findIndex(x=>x.b.id==="AO.SM.B096");
       if(sermonIdx>=0){const k=CARDS.findIndex(c=>c.items.includes(sermonIdx-1));if(k>=0&&!CARDS[k].items.includes(sermonIdx))CARDS[k].items.push(sermonIdx)}}
     if(P?.isRequiem){const k=at.get("AO.SM.B090");const c=CARDS.find(c=>c.items.includes(k));if(c&&/Ite/.test(c.title))c.title=c.title.replace(/Ite,? missa est/,"Requiescant in pace")}
@@ -329,6 +335,7 @@ function dayHeader(){
    ${vt?`<p class="mr-note">${T("A just cause (necessity, benefit or devotion) is required; the choice is the celebrant’s (RG 387–389). Follow the Mass your church announces.","Une juste cause (nécessité, utilité ou dévotion) est requise ; le choix revient au célébrant (RG 387–389). Suivez la messe annoncée par votre église.")}${VOT.cov[S.lang]?"":" "+T("","Certaines pièces n’ont pas de traduction française dans la source : l’anglais est donné.")} <button class="mr-link" data-a="votiveOff">${T("Back to the Mass of the day ›","Revenir à la messe du jour ›")}</button></p>`:""}
    <div class="mr-chips">${chips.map(c=>`<i>${esc(c)}</i>`).join("")}</div>
    ${e.files.length>1?`<div class="mr-seg mr-fm" role="group" aria-label="${T("Which Mass","Quelle messe")}">${e.files.map((f,k)=>`<button data-a="fi" data-v="${k}" class="${k===S.fi?"on":""}" aria-pressed="${k===S.fi}">${esc(f.label||String(k+1))}</button>`).join("")}</div>`:""}
+   ${P.sourcePath==="Tempora/Adv3-6"?`<div class="mr-seg" role="group" aria-label="${T("Ember Saturday form","Forme du samedi des Quatre-Temps")}"><button data-a="ember" data-v="full" aria-pressed="${!S.emberShort}">${T("Full form","Forme longue")}</button><button data-a="ember" data-v="short" aria-pressed="${S.emberShort}">${T("Shorter form","Forme brève")}</button></div><p class="mr-note">${T("The full form is required at conventual and ordination Masses. Use the shorter form only when the celebrant uses it (RG 468).","La forme longue est requise aux messes conventuelles et d’ordination. Choisissez la forme brève seulement si le célébrant la suit (RG 468).")}</p>`:""}
    ${S.solemn?`<p class="mr-note">${T("Solemn Mass: the sacred ministers’ parts are not separated in this reader yet; the sung text is shared.","Messe solennelle : les parties des ministres sacrés ne sont pas encore distinguées ici ; le texte chanté est commun.")}</p>`:""}
    ${S.serve&&S.form==="LOW"?`<div class="mr-serve"><span class="mr-svk">${T("Serving","Vous servez")}</span> · ${T("your responses are marked YOU · SERVER; the priest’s lines stay as cues.","vos réponses portent la mention VOUS · SERVANT ; les paroles du prêtre restent en repère.")}<button class="mr-link" data-a="jump">${T("Lost your place? Go to a part ›","Perdu le fil ? Aller à une partie ›")}</button></div>`:""}
    <button class="mr-link mr-prep" data-a="folio" data-k="prepare" data-v="brief">${T("Before Mass · preparation prayers","Avant la messe · prières de préparation")} ›</button>
@@ -478,10 +485,10 @@ function renderPrint(){
   $("#bar").innerHTML=`<div class="mr-printbar"><button class="mr-done" data-a="doPrint">${T("Print or save as PDF","Imprimer ou enregistrer en PDF")}</button><button class="mr-link" data-a="exitPrint">${T("Back to the Mass","Retour à la messe")}</button></div>`;
   if(!pr.ok){body.innerHTML=`<p class="mr-note warn">${esc(pr.why)}</p>`;return}
   const name=S.lang==="fr"&&P.nameFr&&P.nameFr!==P.name?P.nameFr:P.name;
-  const blocks=SEQ.filter(x=>x.b.slot);
+  const blocks=SEQ.filter(x=>x.b.slot||x.b.emberProper);
   const col=(u)=>{const la=(S.view!=="vern"||!u.v)&&u.la?`<div lang="la"><p>${br(u.la)}</p></div>`:"";const v=S.view!=="la"&&u.v?`<div lang="${u.vLang}"><p>${br(u.v)}</p></div>`:"";return `<div class="ps-u${S.face==="side"&&la&&v?" side":""}">${la}${v}</div>`};
   body.innerHTML=`<article class="ps"><header><small>${esc(fmtDate(S.date))}</small><h1>${esc(name)}</h1><p>${esc(P.rank||"")} · ${esc(P.color||"")}</p>${P.commemorations?.length?`<p><i>${T("Commemorations","Commémoraisons")}: ${esc(P.commemorations.join("; "))}</i></p>`:""}</header>
-   ${blocks.map(x=>`<section><h2>${esc(T(...SLOT_L[x.b.slot]))}</h2>${x.units.filter(u=>u.la||u.v).map(col).join("")}</section>`).join("")}
+   ${blocks.map(x=>`<section><h2>${esc(x.b.emberProper?x.b.titleT:T(...SLOT_L[x.b.slot]))}</h2>${x.units.filter(u=>u.la||u.v).map(col).join("")}</section>`).join("")}
    <footer><p>${esc(T(...PRINT_NOTE))}</p><p>Missale Romanum 1962 · ${esc(P.sourcePath||"")} · Ad Orientem</p></footer></article>`;
   body.scrollTop=0;
 }
@@ -517,7 +524,8 @@ document.addEventListener("click",async e=>{
   if(a==="opt1"){S[el.dataset.k]=v==="true";return render()}
   if(a==="form"){S.form=v;S.i=0;return render()}
   if(a==="mode"){S.mode=v;return render()}
-  if(a==="fi"){S.fi=+v;await loadDay();S.i=0;return render()}
+  if(a==="fi"){S.fi=+v;await loadDay();S.i=0;S.sch=null;S.pin=false;return render()}
+  if(a==="ember"&&P?.sourcePath==="Tempora/Adv3-6"){S.emberShort=v==="short";S.i=0;S.sch=null;S.pin=false;return render()}
   if(a==="opt"){const k=el.dataset.k;S[k]=v==="true"?true:v==="false"?false:v;savePrefs();const cur=CARDS[S.i]?.title;render();return optionsSheet()}
   if(a==="nota")return notaSheet(v);
   if(a==="votiveOn"){S.votive=v;closeSheet();await loadDay();S.i=0;return render()}
@@ -528,7 +536,7 @@ document.addEventListener("click",async e=>{
   if(a==="sheetPanel")return sheetPanel();
   if(a==="votivePanel")return votivePanel();
   if(a==="pr"){S.pr[el.dataset.k]=v;return sheetPanel()}
-  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??""};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
+  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??"",ember:S.emberShort?"short":"full"};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
   if(a==="doPrint")return window.print();
   if(a==="exitPrint"){return window.AO&&AO.embedded?AO.back():(location.href="mass.html?"+new URLSearchParams({date:S.date,lang:S.lang}))}
   if(a==="schola"){closeSheet();return window.AO&&AO.go("scholalive",{})}
