@@ -163,7 +163,7 @@ function lastGospelOmitted(){
   return null;
 }
 // The curated LIVE cards own individual cues, not entire source blocks.
-function properChantTitle(path){return /^Tempora\/Quadp[123]-0$/.test(path||"")?["Tract","Trait"]:path==="Tempora/Pasc0-0"?["Alleluia · Sequence","Alléluia · Séquence"]:path==="Tempora/Pasc1-0"||/^Sancti\/12-25m[123]$/.test(path||"")?["Alleluia","Alléluia"]:null}
+function properChantTitle(path){return /^Tempora\/(?:Quadp[123]|Quad1)-0$/.test(path||"")?["Tract","Trait"]:path==="Tempora/Pasc0-0"?["Alleluia · Sequence","Alléluia · Séquence"]:path==="Tempora/Pasc1-0"||/^Sancti\/12-25m[123]$/.test(path||"")?["Alleluia","Alléluia"]:null}
 const liveOwners=new Map();for(const c of LIVE_CARDS)for(const id of c.blocks)liveOwners.set(id,(liveOwners.get(id)||0)+1);
 function liveBlockForCard(card,x){
  if(card.n==null||!x||liveOwners.get(x.b.id)<=1||!liveOwners.has(x.b.id))return x;

@@ -72,3 +72,7 @@ Original DayResolver executed for 10 February 2027 using prior pinned calendar w
 ## Batch 10C-6 — Lenten Sunday source intake
 
 Original DayResolver replay for 2027-02-14 (ready), 2027-02-21 (failed); 1 complete trilingual source candidate(s) retained with exact pinned evidence. 13 additional requests. Review-only, no runtime activation or public deployment.
+
+## Batch 10C-7 — First Sunday of Lent runtime activation
+
+Full original DayResolver evidence retained in reviews/v1.3.1/seasonal/2027-02-14-lent-sunday-source.json. Projected via existing readyEnvelope and composeProperReaderParagraphs; source-explicit Gradual/Tract split, both languages, both forms, all 11 slots ready. Complete 13-section Qui habitat Tract retained. Lenten Preface source and RGMR 486a match. 14 February 2027 indexed; exact February pack/calendar snapshot/door registry atomically updated. 78 intake/projection checks; PASS 344 Lent I runtime sequence assertions across 16 assembled configurations. The full properToReaderSlots wrapper was not replayed; direct source-specific projection uses its readyEnvelope. Ash Wednesday still review-only, II Lent intake hit per-call source-fetch budget, later Lenten Sundays/Passiontide pending. No browser/CI/offline regeneration. No publication.
