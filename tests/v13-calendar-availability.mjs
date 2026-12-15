@@ -22,8 +22,8 @@ for(const e of idx.dates){
   ok(select(idx,e.date,i)===null,"invalid reader index");
  }
 }
-for(const date of ["2027-02-10","2027-03-21","2027-03-25","2027-03-26","2027-03-27","2027-03-29","2028-01-01"])ok(!cal.massReady(date)&&select(idx,date,0)===null,"no substitute "+date);
-for(const date of ["2027-02-07","2027-02-14","2027-02-21","2027-02-28","2027-03-07","2027-03-14"])ok(cal.massReady(date)&&D.days[date]&&select(idx,date,0)?.file===date+".json","new date qualified "+date);
+for(const date of ["2027-03-21","2027-03-25","2027-03-26","2027-03-27","2027-03-29","2028-01-01"])ok(!cal.massReady(date)&&select(idx,date,0)===null,"no substitute "+date);
+for(const date of ["2027-02-10","2027-02-07","2027-02-14","2027-02-21","2027-02-28","2027-03-07","2027-03-14"])ok(cal.massReady(date)&&D.days[date]&&select(idx,date,0)?.file===date+".json","new date qualified "+date);
 for(const date of ["2027-03-28","2027-04-04"])ok(cal.massReady(date)&&!D.days[date],"packed date reachable despite compact-only snapshot");
 ok(cal.lc("rv").en==="Red / Violet"&&cal.lc("bv").en==="Black / Violet"&&cal.lc("vw").en==="Violet / White","combined colours");
 ok(cal.lc("pv").en==="Rose or Violet","optional rose");
@@ -42,3 +42,10 @@ for(const name of ["begin","missal"]){
 }
 ok(pol.includes('massReady(id)?'),"Ordo actual availability");ok(mr.includes('if(!P){\n   SEQ=[];CARDS=[];'),"reader blocks missing day");new Function(ui);new Function(pol);
 console.log("PASS "+n+" calendar availability assertions");
+
+let ashChecks=0;for(const name of ["begin","missal"])for(const afterAshes of [false,true])for(const date of ["2027-02-10","2027-02-14"]){
+ const line=ui.split("\n").find(x=>x.trim().startsWith(name+"(){"));let result=null;const AO={go:(r,p)=>result={r,p}},S={date,doorDate:date,door:{form:"cantata",which:0,trans:"en",incense:true,asp:false,afterAshes,after:"brief"}};
+ new Function("S","ordinaryState","prof","window","AO","formularyReady","return ({"+line+"})["+JSON.stringify(name)+"]")(S,()=>({sel:{}}),()=>({}),{AO},AO,cal.formularyReady)();
+ if(result?.p.ashes!==(date==="2027-02-10"&&afterAshes?1:0))throw Error("Ash Wednesday handoff");ashChecks++;
+}
+console.log("PASS "+ashChecks+" explicit ashes handoff checks");
