@@ -1347,7 +1347,8 @@
       "fr": "Purifiez mon cœur et mes lèvres, Dieu tout-puissant, qui avez purifié les lèvres du prophète Isaïe avec un charbon ardent. Daignez par votre miséricordieuse bonté me purifier pour que je sois capable de proclamer dignement votre saint évangile. Par le Christ notre Seigneur. Amen.\nD. Père, veuillez me bénir.\nSacerdos respondet:\nS. Que le Seigneur soit dans vos cœurs et sur vos lèvres pour que vous proclamiez son évangile d'une manière correcte et digne. Au nom du Père et du Fils ✠ et du Saint-Esprit. Amen.\nD. Amen."
     },
     "holds": [
-      "Independent verse-level and editorial approval, source rights and browser acceptance outstanding. Full blessing/procession not yet implemented."
+      "Independent editorial approval, source rights and actual browser acceptance outstanding.",
+      "Rite chant options are manually navigated; distribution early-close/repeat timing, local posture and icon/Schola rendering require qualification."
     ],
     "shortGospel": {
       "reference": "Mt 27:45–52",
@@ -1369,6 +1370,1684 @@
         "fr": "Et voilà que le voile du temple fut déchiré en deux, du haut jusqu’en bas ; la terre trembla, les pierres se fendirent, les sépulcres s’ouvrirent et plusieurs corps de Saints, qui étaient morts, ressuscitèrent."
       },
       "note": "Short Gospel incipit and verse 52 ending reconciled against 1962 ICRSP witness. English incipit editorial translation of Latin; remaining English and French wording retained from pinned narrative. Ordinary Gospel ceremonies apply; separate death pause."
+    },
+    "palmRite": {
+      "schema": "AO_PALM_RITE_REVIEW_V1",
+      "status": "REVIEW_CANDIDATE",
+      "source": "reviews/v1.3.1/seasonal/2027-03-21-palm-sunday-source.json#Prelude",
+      "sourceLineIndex": "zero-based within resolved Prelude in each language",
+      "rubricWitness": "https://icrspfrance.fr/textes-liturgiques.php?article=a0593_ancien",
+      "cards": [
+        {
+          "id": "X.PALM.RITE.ENTRANCE",
+          "title": [
+            "Hosanna filio David",
+            "Hosanna filio David"
+          ],
+          "stage": "BLESSING",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "RUBRIC",
+              "en": "The celebrant wears red and stands behind the table of branches facing the people. No Asperges precedes this rite.",
+              "fr": "Le célébrant est en rouge, derrière la table des rameaux, tourné vers les fidèles. Pas d’Asperges avant ce rite.",
+              "source": [
+                1,
+                2
+              ],
+              "id": "X.PALM.RITE.ENTRANCE.01"
+            },
+            {
+              "kind": "HEADING",
+              "la": "Mt 21:9",
+              "id": "X.PALM.RITE.ENTRANCE.02"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Ant. Hosánna fílio David: benedíctus, qui venit in nómine Dómini. O Rex Israël: Hosánna in excélsis.",
+              "en": "Ant. Hosanna to the Son of David Blessed is He that cometh in the Name of the Lord. O King of Israel: Hosanna in the highest",
+              "fr": "Ant. Hosanna au fils de David ! Béni celui qui vient au nom du Seigneur. Ô Roi d’Israël ! Hosanna au plus haut des cieux.",
+              "source": {
+                "la": 4,
+                "en": 3,
+                "fr": 4
+              },
+              "id": "X.PALM.RITE.ENTRANCE.03"
+            }
+          ],
+          "station": [
+            "Behind the table · facing the people",
+            "Derrière la table · face aux fidèles"
+          ],
+          "schola": true
+        },
+        {
+          "id": "X.PALM.RITE.BLESSING",
+          "title": [
+            "Blessing of the palms",
+            "Bénédiction des rameaux"
+          ],
+          "stage": "BLESSING",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "VERSICLE",
+              "speaker": "PRIEST",
+              "la": "℣. Dóminus vobíscum.",
+              "en": "℣. The Lord be with you.",
+              "fr": "℣. Le Seigneur soit avec vous.",
+              "source": {
+                "la": 6,
+                "en": 6,
+                "fr": 6
+              },
+              "id": "X.PALM.RITE.BLESSING.01"
+            },
+            {
+              "kind": "RESPONSE",
+              "speaker": "ALL",
+              "la": "℟. Et cum spíritu tuo.",
+              "en": "℟. And with thy spirit.",
+              "fr": "℟. Et avec votre esprit.",
+              "source": {
+                "la": 7,
+                "en": 7,
+                "fr": 7
+              },
+              "id": "X.PALM.RITE.BLESSING.02"
+            },
+            {
+              "kind": "VERSICLE",
+              "speaker": "PRIEST",
+              "la": "℣. Orémus.",
+              "en": "℣. Let us pray.",
+              "fr": "℣. Prions.",
+              "source": {
+                "la": 9,
+                "en": 8,
+                "fr": 9
+              },
+              "id": "X.PALM.RITE.BLESSING.03"
+            },
+            {
+              "kind": "RUBRIC",
+              "en": "The celebrant names the kind of branches being blessed.",
+              "fr": "Le célébrant nomme la sorte de rameaux à bénir.",
+              "source": 8,
+              "id": "X.PALM.RITE.BLESSING.04"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "PRIEST",
+              "la": "Bene ✠ dic, quǽsumus, Dómine, hos palmárum (seu olivárum aut aliarum arborum) ramos: et præsta; ut, quod pópulus tuus in tui veneratiónem hodiérna die corporáliter agit, hoc spirituáliter summa devotióne perfíciat, de hoste victóriam reportándo et opus misericórdiæ summópere diligéndo.\nPer Dóminum nostrum Iesum Christum, Fílium tuum: Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.",
+              "en": "Bless, ✠ we beseech Thee, O Lord, these branches of palm - or olive or other trees: - and grant that what Thy people today bodily perform for Thy honor, they may perfect spiritually with the utmost devotion, by gaining the victory over the enemy, and ardently loving every work of mercy.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end.",
+              "fr": "Daignez, Seigneur bénir ces branches de palmier (ou d’olivier ou d’autres arbres) et faites que votre peuple accomplisse spirituellement, avec une dévotion véritable, ce qu’il fait extérieurement aujourd’hui en votre honneur, et que, remportant la victoire sur l’ennemi, il réponde par l’amour à l’œuvre de miséricorde que vous avez accomplie pour son salut.\nPar Notre-Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles.",
+              "source": {
+                "la": 10,
+                "en": [
+                  9,
+                  10
+                ],
+                "fr": 10,
+                "conclusion": "RGMR long Per Dominum; canonical Ash Wednesday conclusion"
+              },
+              "id": "X.PALM.RITE.BLESSING.05"
+            },
+            {
+              "kind": "RESPONSE",
+              "speaker": "ALL",
+              "la": "℟. Amen.",
+              "en": "℟. Amen.",
+              "fr": "℟. Amen.",
+              "source": {
+                "la": 11,
+                "en": 10,
+                "fr": 11
+              },
+              "id": "X.PALM.RITE.BLESSING.06"
+            }
+          ],
+          "station": [
+            "Behind the table · facing the people",
+            "Derrière la table · face aux fidèles"
+          ],
+          "voice": [
+            "Ferial tone",
+            "Ton férial"
+          ]
+        },
+        {
+          "id": "X.PALM.RITE.SPRINKLING",
+          "title": [
+            "Sprinkling of the palms",
+            "Aspersion des rameaux"
+          ],
+          "stage": "BLESSING",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "RUBRIC",
+              "en": "The celebrant sprinkles the branches on the table three times, then those held by the faithful at the rail or in the nave.",
+              "fr": "Le célébrant asperge trois fois les rameaux sur la table, puis ceux des fidèles à la table de communion ou dans la nef.",
+              "source": 12,
+              "id": "X.PALM.RITE.SPRINKLING.01"
+            }
+          ],
+          "station": [
+            "Table and faithful",
+            "Table et fidèles"
+          ]
+        },
+        {
+          "id": "X.PALM.RITE.INCENSATION",
+          "title": [
+            "Incensation of the palms",
+            "Encensement des rameaux"
+          ],
+          "stage": "BLESSING",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "RUBRIC",
+              "en": "The celebrant prepares incense and incenses the blessed branches on the table three times, then those held by the faithful. The ministers or servers assist.",
+              "fr": "Le célébrant impose l’encens, encense trois fois les rameaux bénits sur la table, puis ceux des fidèles. Les ministres ou servants l’assistent.",
+              "source": 12,
+              "id": "X.PALM.RITE.INCENSATION.01"
+            }
+          ],
+          "station": [
+            "Table and faithful",
+            "Table et fidèles"
+          ]
+        },
+        {
+          "id": "X.PALM.RITE.DIST23",
+          "title": [
+            "Pueri Hebraeorum · Psalm 23",
+            "Pueri Hebraeorum · Psaume 23"
+          ],
+          "stage": "DISTRIBUTION",
+          "posture": null,
+          "color": "Red",
+          "units": [
+            {
+              "kind": "RUBRIC",
+              "en": "Distribution follows local practice. Receive the branch when directed. The psalm may conclude early with the doxology and final antiphon, or be repeated as needed.",
+              "fr": "La distribution suit l’usage local. Recevez le rameau lorsque vous y êtes invité. Le psaume peut se terminer plus tôt par la doxologie et l’antienne finale, ou être répété selon le besoin.",
+              "source": [
+                16,
+                17,
+                18,
+                52
+              ],
+              "id": "X.PALM.RITE.DIST23.01"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Ant. Púeri Hebræórum, portántes ramos olivárum, obviavérunt Dómino, clamántes et dicéntes: Hosánna in excélsis.",
+              "en": "Ant. The Hebrew children bearing olive branches, went forth to meet the Lord, crying out and saying, Hosanna in the highest.",
+              "fr": "Ant. Les enfants des Hébreux, portant des branches d’olivier, allèrent au-devant du Seigneur ; ils criaient et disaient : Hosanna au plus haut des cieux.",
+              "source": {
+                "la": 19,
+                "en": 14,
+                "fr": 19
+              },
+              "id": "X.PALM.RITE.DIST23.02"
+            },
+            {
+              "kind": "HEADING",
+              "la": "Ps 23:1–2; 7–10",
+              "id": "X.PALM.RITE.DIST23.03"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Dómini est terra et plenitúdo eius, orbis terrárum et univérsi qui hábitant in eo.\nQuia ipse super mária fundávit eum et super flúmina præparávit eum.",
+              "en": "℣. The earth is the Lord's and the fullness thereof: the world and all they that dwell therein. For He hath founded it upon the seas: and hath prepared it upon the rivers.",
+              "fr": "℣. Au Seigneur est la terre et toute sa plénitude : le globe du monde et tous ceux qui l’habitent.\nParce que c’est lui-même qui l’a fondé au-dessus des mers, et qui l’a disposé au –dessus des fleuves.",
+              "source": {
+                "la": [
+                  21,
+                  22
+                ],
+                "en": 16,
+                "fr": [
+                  21,
+                  22
+                ]
+              },
+              "id": "X.PALM.RITE.DIST23.04"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Ant. Púeri Hebræórum, portántes ramos olivárum, obviavérunt Dómino, clamántes et dicéntes: Hosánna in excélsis.",
+              "en": "Ant. The Hebrew children bearing olive branches, went forth to meet the Lord, crying out and saying, Hosanna in the highest.",
+              "fr": "Ant. Les enfants des Hébreux, portant des branches d’olivier, allèrent au-devant du Seigneur ; ils criaient et disaient : Hosanna au plus haut des cieux.",
+              "source": {
+                "la": 23,
+                "en": 17,
+                "fr": 23
+              },
+              "id": "X.PALM.RITE.DIST23.05"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Attóllite portas, príncipes, vestras: et elevámini, portæ æternáles: et introíbit rex glóriæ.\nQuis est iste rex glóriæ? Dóminus fortis et potens: Dóminus potens in prǽlio.",
+              "en": "℣. Lift up your gates, O ye princes, and be ye lifted up, O eternal gates: and the King of Glory shall enter in. Who is this King of Glory? The Lord who is strong and mighty: the Lord mighty in battle.",
+              "fr": "℣. Élevez vos portes, princes, et vous, élevez-vous, portes éternelles : et le Roi de gloire entrera.\nQuel est ce Roi de gloire ? Le Seigneur, fort et puissant : le Seigneur, puissant au combat.",
+              "source": {
+                "la": [
+                  24,
+                  25
+                ],
+                "en": 18,
+                "fr": [
+                  24,
+                  25
+                ]
+              },
+              "id": "X.PALM.RITE.DIST23.06"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Ant. Púeri Hebræórum, portántes ramos olivárum, obviavérunt Dómino, clamántes et dicéntes: Hosánna in excélsis.",
+              "en": "Ant. The Hebrew children bearing olive branches, went forth to meet the Lord, crying out and saying, Hosanna in the highest.",
+              "fr": "Ant. Les enfants des Hébreux, portant des branches d’olivier, allèrent au-devant du Seigneur ; ils criaient et disaient : Hosanna au plus haut des cieux.",
+              "source": {
+                "la": 26,
+                "en": 19,
+                "fr": 26
+              },
+              "id": "X.PALM.RITE.DIST23.07"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Attóllite portas, príncipes, vestras: et elevámini, portæ æternáles: et introíbit rex glóriæ.\nQuis est iste rex glóriæ? Dóminus virtútum ipse est rex glóriæ.",
+              "en": "℣. Lift up your gates, O ye princes, and be ye lifted up, O eternal gates: and the King of Glory shall enter in.\nWho is this King of Glory? The Lord of hosts, he is the King of Glory.",
+              "fr": "℣. Élevez vos portes, princes, et vous, élevez-vous, portes éternelles : et le Roi de gloire entrera.\nQuel est ce Roi de gloire ? Le Seigneur des armées : c’est lui qui est le Roi de gloire.",
+              "source": {
+                "la": [
+                  27,
+                  28
+                ],
+                "en": [
+                  20,
+                  21
+                ],
+                "fr": [
+                  27,
+                  28
+                ]
+              },
+              "id": "X.PALM.RITE.DIST23.08"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Ant. Púeri Hebræórum, portántes ramos olivárum, obviavérunt Dómino, clamántes et dicéntes: Hosánna in excélsis.",
+              "en": "Ant. The Hebrew children bearing olive branches, went forth to meet the Lord, crying out and saying, Hosanna in the highest.",
+              "fr": "Ant. Les enfants des Hébreux, portant des branches d’olivier, allèrent au-devant du Seigneur ; ils criaient et disaient : Hosanna au plus haut des cieux.",
+              "source": {
+                "la": 29,
+                "en": 22,
+                "fr": 29
+              },
+              "id": "X.PALM.RITE.DIST23.09"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Glória Patri, et Fílio, et Spirítui Sancto.\nSicut erat in princípio, et nunc, et semper: et in saecula sæculórum. Amen.",
+              "en": "Glory be to the Father, and to the Son, and to the Holy Ghost.\nAs it was in the beginning, is now, and ever shall be, world without end. Amen.",
+              "fr": "Gloire au Père et au Fils, et au Saint-Esprit.\nComme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.",
+              "source": {
+                "macro": "$Gloria",
+                "canonical": [
+                  "AO.SM.C0010",
+                  "AO.SM.C0011"
+                ]
+              },
+              "id": "X.PALM.RITE.DIST23.10"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Ant. Púeri Hebræórum, portántes ramos olivárum, obviavérunt Dómino, clamántes et dicéntes: Hosánna in excélsis.",
+              "en": "Ant. The Hebrew children bearing olive branches, went forth to meet the Lord, crying out and saying, Hosanna in the highest.",
+              "fr": "Ant. Les enfants des Hébreux, portant des branches d’olivier, allèrent au-devant du Seigneur ; ils criaient et disaient : Hosanna au plus haut des cieux.",
+              "source": {
+                "la": 31,
+                "en": 24,
+                "fr": 31
+              },
+              "id": "X.PALM.RITE.DIST23.11"
+            }
+          ],
+          "variable": true,
+          "schola": true,
+          "station": [
+            "Altar steps / Communion rail",
+            "Marchepied / table de communion"
+          ]
+        },
+        {
+          "id": "X.PALM.RITE.DIST46",
+          "title": [
+            "Pueri Hebraeorum · Psalm 46",
+            "Pueri Hebraeorum · Psaume 46"
+          ],
+          "stage": "DISTRIBUTION",
+          "posture": null,
+          "color": "Red",
+          "units": [
+            {
+              "kind": "RUBRIC",
+              "en": "If distribution is finished, conclude the current psalm as indicated; the second psalm need not be sung in full.",
+              "fr": "Si la distribution est terminée, concluez le psaume en cours comme indiqué ; ce deuxième psaume n’est pas obligatoirement chanté en entier.",
+              "source": 52,
+              "id": "X.PALM.RITE.DIST46.01"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Ant. Púeri Hebræórum vestiménta prosternébant in via, et clamábant dicéntes: Hosánna filio David; benedíctus qui venit in nómine Dómini.",
+              "en": "Ant. The Hebrew children spread their garments in the way, and cried out, saying: Hosanna to the Son of David: blessed is He that cometh in the Name of the Lord.",
+              "fr": "Ant. Les enfants des Hébreux étendaient leurs vêtements sur le chemin ; ils criaient et disaient : Hosanna au fils de David ! Béni soit celui qui vient au nom du Seigneur !",
+              "source": {
+                "la": 35,
+                "en": "Editorial reconciliation against Latin/French and https://sensusfidelium.com/the-liturgical-year-dom-prosper-gueranger/lent/palm-sunday/",
+                "fr": 35
+              },
+              "id": "X.PALM.RITE.DIST46.02"
+            },
+            {
+              "kind": "HEADING",
+              "la": "Ps 46",
+              "id": "X.PALM.RITE.DIST46.03"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Omnes gentes pláudite mánibus: iubiláte Deo in voce exultatiónis.\nQuóniam Dóminus excélsus, terríbilis, rex magnus super omnem terram.",
+              "en": "℣. O clap your hands, all ye nations: shout unto God with the voice of joy. For the Lord is high, terrible: a great king over all the earth.",
+              "fr": "℣. Nations, battez toutes des mains : poussez des cris de joie vers Dieu, avec une voix d’exultation.\nParce que le Seigneur est élevé et terrible : c’est un grand Roi sur toute la terre.",
+              "source": {
+                "la": [
+                  36,
+                  37
+                ],
+                "en": 29,
+                "fr": [
+                  36,
+                  37
+                ]
+              },
+              "id": "X.PALM.RITE.DIST46.04"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Ant. Púeri Hebræórum vestiménta prosternébant in via, et clamábant dicéntes: Hosánna filio David; benedíctus qui venit in nómine Dómini.",
+              "en": "Ant. The Hebrew children spread their garments in the way, and cried out, saying: Hosanna to the Son of David: blessed is He that cometh in the Name of the Lord.",
+              "fr": "Ant. Les enfants des Hébreux étendaient leurs vêtements sur le chemin ; ils criaient et disaient : Hosanna au fils de David ! Béni soit celui qui vient au nom du Seigneur !",
+              "source": {
+                "la": 38,
+                "en": "Editorial reconciliation against Latin/French and https://sensusfidelium.com/the-liturgical-year-dom-prosper-gueranger/lent/palm-sunday/",
+                "fr": 38
+              },
+              "id": "X.PALM.RITE.DIST46.05"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Subiécit pópulos nobis: et gentes sub pédibus nóstris.\nElegit nobis hereditátem suam: spéciem Iacob quam diléxit.",
+              "en": "℣. He hath subdued the people under us: and the nations under our feet. He hath chosen for us His inheritance: the beauty of Jacob which He hath loved.",
+              "fr": "℣. Il nous a assujetti des peuples, et des nations sous nos pieds.\nIl nous a choisi pour héritage : la beauté de Jacob qu’il a aimée.",
+              "source": {
+                "la": [
+                  39,
+                  40
+                ],
+                "en": 31,
+                "fr": [
+                  39,
+                  40
+                ]
+              },
+              "id": "X.PALM.RITE.DIST46.06"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Ant. Púeri Hebræórum vestiménta prosternébant in via, et clamábant dicéntes: Hosánna filio David; benedíctus qui venit in nómine Dómini.",
+              "en": "Ant. The Hebrew children spread their garments in the way, and cried out, saying: Hosanna to the Son of David: blessed is He that cometh in the Name of the Lord.",
+              "fr": "Ant. Les enfants des Hébreux étendaient leurs vêtements sur le chemin ; ils criaient et disaient : Hosanna au fils de David ! Béni soit celui qui vient au nom du Seigneur !",
+              "source": {
+                "la": 41,
+                "en": "Editorial reconciliation against Latin/French and https://sensusfidelium.com/the-liturgical-year-dom-prosper-gueranger/lent/palm-sunday/",
+                "fr": 41
+              },
+              "id": "X.PALM.RITE.DIST46.07"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Ascéndit Deus in iúbilo: et Dóminus in voce tubæ.\nPsállite Deo nostro, psállite: psállite regi nostro, psállite.",
+              "en": "℣. God is ascended with jubilee: and the Lord with the sound of trumpet. Sing praises to our God, sing ye: sing praises to our king, sing ye.",
+              "fr": "℣. Dieu est monté au milieu des acclamations de joies, et le Seigneur au son de la trompette.\nChantez notre Dieu, chantez : chantez notre Roi, chantez.",
+              "source": {
+                "la": [
+                  42,
+                  43
+                ],
+                "en": 33,
+                "fr": [
+                  42,
+                  43
+                ]
+              },
+              "id": "X.PALM.RITE.DIST46.08"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Ant. Púeri Hebræórum vestiménta prosternébant in via, et clamábant dicéntes: Hosánna filio David; benedíctus qui venit in nómine Dómini.",
+              "en": "Ant. The Hebrew children spread their garments in the way, and cried out, saying: Hosanna to the Son of David: blessed is He that cometh in the Name of the Lord.",
+              "fr": "Ant. Les enfants des Hébreux étendaient leurs vêtements sur le chemin ; ils criaient et disaient : Hosanna au fils de David ! Béni soit celui qui vient au nom du Seigneur !",
+              "source": {
+                "la": 44,
+                "en": "Editorial reconciliation against Latin/French and https://sensusfidelium.com/the-liturgical-year-dom-prosper-gueranger/lent/palm-sunday/",
+                "fr": 44
+              },
+              "id": "X.PALM.RITE.DIST46.09"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Quóniam rex omnis terræ Deus: psállite sapiénter.\nRegnábit Deus super gentes: Deus sedit super sedem sanctam suam.",
+              "en": "℣. For God is the king of all the earth: sing ye wisely. God shall reign over the nations: God sitteth on His holy throne.",
+              "fr": "℣. Parce que le Roi de toute la terre est Dieu : chantez avec sagesse.\nDieu règnera sur les nations : Dieu est assis sur son trône saint.",
+              "source": {
+                "la": [
+                  45,
+                  46
+                ],
+                "en": 35,
+                "fr": [
+                  45,
+                  46
+                ]
+              },
+              "id": "X.PALM.RITE.DIST46.10"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Ant. Púeri Hebræórum vestiménta prosternébant in via, et clamábant dicéntes: Hosánna filio David; benedíctus qui venit in nómine Dómini.",
+              "en": "Ant. The Hebrew children spread their garments in the way, and cried out, saying: Hosanna to the Son of David: blessed is He that cometh in the Name of the Lord.",
+              "fr": "Ant. Les enfants des Hébreux étendaient leurs vêtements sur le chemin ; ils criaient et disaient : Hosanna au fils de David ! Béni soit celui qui vient au nom du Seigneur !",
+              "source": {
+                "la": 47,
+                "en": "Editorial reconciliation against Latin/French and https://sensusfidelium.com/the-liturgical-year-dom-prosper-gueranger/lent/palm-sunday/",
+                "fr": 47
+              },
+              "id": "X.PALM.RITE.DIST46.11"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Príncipes populórum congregáti sunt cum Deo Abraham: quóniam Dei fortes terræ veheménter elevati sunt.",
+              "en": "℣. The princes of the people are gathered together: with the God of Abraham. For the strong gods of the earth: are exceedingly exalted.",
+              "fr": "℣. Les princes des peuples se sont réunis au Dieu d’Abraham : parce que les dieux puissants de la terre ont été extraordinairement élevés.",
+              "source": {
+                "la": 48,
+                "en": 37,
+                "fr": 48
+              },
+              "id": "X.PALM.RITE.DIST46.12"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Ant. Púeri Hebræórum vestiménta prosternébant in via, et clamábant dicéntes: Hosánna filio David; benedíctus qui venit in nómine Dómini.",
+              "en": "Ant. The Hebrew children spread their garments in the way, and cried out, saying: Hosanna to the Son of David: blessed is He that cometh in the Name of the Lord.",
+              "fr": "Ant. Les enfants des Hébreux étendaient leurs vêtements sur le chemin ; ils criaient et disaient : Hosanna au fils de David ! Béni soit celui qui vient au nom du Seigneur !",
+              "source": {
+                "la": 49,
+                "en": "Editorial reconciliation against Latin/French and https://sensusfidelium.com/the-liturgical-year-dom-prosper-gueranger/lent/palm-sunday/",
+                "fr": 49
+              },
+              "id": "X.PALM.RITE.DIST46.13"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Glória Patri, et Fílio, et Spirítui Sancto.\nSicut erat in princípio, et nunc, et semper: et in saecula sæculórum. Amen.",
+              "en": "Glory be to the Father, and to the Son, and to the Holy Ghost.\nAs it was in the beginning, is now, and ever shall be, world without end. Amen.",
+              "fr": "Gloire au Père et au Fils, et au Saint-Esprit.\nComme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.",
+              "source": {
+                "macro": "$Gloria",
+                "canonical": [
+                  "AO.SM.C0010",
+                  "AO.SM.C0011"
+                ]
+              },
+              "id": "X.PALM.RITE.DIST46.14"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Ant. Púeri Hebræórum vestiménta prosternébant in via, et clamábant dicéntes: Hosánna filio David; benedíctus qui venit in nómine Dómini.",
+              "en": "Ant. The Hebrew children spread their garments in the way, and cried out, saying: Hosanna to the Son of David: blessed is He that cometh in the Name of the Lord.",
+              "fr": "Ant. Les enfants des Hébreux étendaient leurs vêtements sur le chemin ; ils criaient et disaient : Hosanna au fils de David ! Béni soit celui qui vient au nom du Seigneur !",
+              "source": {
+                "la": 51,
+                "en": "Editorial reconciliation against Latin/French and https://sensusfidelium.com/the-liturgical-year-dom-prosper-gueranger/lent/palm-sunday/",
+                "fr": 51
+              },
+              "id": "X.PALM.RITE.DIST46.15"
+            }
+          ],
+          "optional": true,
+          "variable": true,
+          "schola": true
+        },
+        {
+          "id": "X.PALM.RITE.GOSPEL_PREP",
+          "title": [
+            "Preparation for the Gospel",
+            "Préparation à l’Évangile"
+          ],
+          "stage": "GOSPEL",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "RUBRIC",
+              "en": "After distribution, the celebrant washes his hands silently, kisses the altar and prepares incense. The Gospel is proclaimed in the usual manner, by the deacon or celebrant according to the form.",
+              "fr": "Après la distribution, le célébrant se lave les mains en silence, baise l’autel et prépare l’encens. L’Évangile est proclamé de la manière habituelle, par le diacre ou le célébrant selon la forme.",
+              "source": 56,
+              "id": "X.PALM.RITE.GOSPEL_PREP.01"
+            },
+            {
+              "kind": "PRIVATE",
+              "speaker": "GOSPEL_MINISTER",
+              "la": "℣. Munda cor meum ac lábia mea, omnípotens Deus, qui lábia Isaíæ Prophétæ cálculo mundásti igníto: ita me tua grata miseratióne dignáre mundáre, ut sanctum Evangélium tuum digne váleam nuntiáre. Per Christum, Dóminum nostrum. Amen.",
+              "en": "℣. Cleanse my heart and my lips, O almighty God, who didst cleanse the lips of the prophet Isaias with a burning coal, and vouchsafe, through Thy gracious mercy, so to purify me, that I may worthily announce Thy holy Gospel. Through Christ our Lord. Amen.",
+              "fr": "℣. Purifiez mon cœur et mes lèvres, Dieu tout-puissant, qui avez purifié les lèvres du prophète Isaïe avec un charbon ardent. Daignez par votre miséricordieuse bonté me purifier pour que je sois capable de proclamer dignement votre saint évangile. Par le Christ notre Seigneur. Amen.",
+              "source": {
+                "la": 57,
+                "en": [
+                  44,
+                  45
+                ],
+                "fr": 57
+              },
+              "id": "X.PALM.RITE.GOSPEL_PREP.02"
+            }
+          ],
+          "station": [
+            "Altar",
+            "Autel"
+          ],
+          "voice": [
+            "Quiet prayer",
+            "Prière à voix basse"
+          ]
+        },
+        {
+          "id": "X.PALM.RITE.GOSPEL_BLESSING",
+          "title": [
+            "Blessing of the deacon",
+            "Bénédiction du diacre"
+          ],
+          "stage": "GOSPEL",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "PRIVATE",
+              "speaker": "DEACON",
+              "la": "D. Jube, domne, benedícere.",
+              "en": "D. Sir, give me thy blessing.",
+              "fr": "D. Père, veuillez me bénir.",
+              "source": {
+                "la": 59,
+                "en": 47,
+                "fr": 59
+              },
+              "id": "X.PALM.RITE.GOSPEL_BLESSING.01"
+            },
+            {
+              "kind": "PRIVATE",
+              "speaker": "PRIEST",
+              "la": "S. Dóminus sit in corde tuo et in lábiis tuis: ut digne et competénter annúnties Evangélium suum: In nómine Patris, et Fílii, ✠ et Spíritus Sancti. Amen.",
+              "en": "P. The Lord be in thy heart and on thy lips, that thou mayest worthily and in a becoming manner, proclaim His holy Gospel. In the Name of the Father, and of the Son, ✠ and of the Holy Spirit. Amen.",
+              "fr": "S. Que le Seigneur soit dans votre cœur et sur vos lèvres pour que vous proclamiez son évangile d'une manière correcte et digne. Au nom du Père et du Fils ✠ et du Saint-Esprit. Amen.",
+              "source": {
+                "la": 61,
+                "en": 49,
+                "fr": 61
+              },
+              "id": "X.PALM.RITE.GOSPEL_BLESSING.02"
+            }
+          ],
+          "solemnOnly": true
+        },
+        {
+          "id": "X.PALM.RITE.GOSPEL_SELF",
+          "title": [
+            "Preparation of the celebrant",
+            "Préparation du célébrant"
+          ],
+          "stage": "GOSPEL",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "PRIVATE",
+              "speaker": "PRIEST",
+              "la": "Iube, Dómine, benedícere. Dóminus sit in corde meo et in lábiis meis:\nut digne et competénter annúntiem Evangélium suum. Amen.",
+              "en": "Grant, O Lord, Thy blessing. May the Lord be in my heart and on my lips,\nthat I may worthily and fittingly proclaim His Gospel. Amen.",
+              "fr": "Seigneur, veuillez me bénir. Que le Seigneur soit dans mon cœur et sur mes lèvres,\nafin que j’annonce dignement et convenablement son Évangile. Ainsi soit-il.",
+              "source": {
+                "canonical": "AO.SM.C0080"
+              },
+              "id": "X.PALM.RITE.GOSPEL_SELF.01"
+            }
+          ],
+          "nonSolemnOnly": true
+        },
+        {
+          "id": "X.PALM.RITE.GOSPEL",
+          "title": [
+            "Gospel · Entry into Jerusalem",
+            "Évangile · Entrée à Jérusalem"
+          ],
+          "stage": "GOSPEL",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "VERSICLE",
+              "speaker": "GOSPEL_MINISTER",
+              "la": "℣. Dóminus vobíscum.",
+              "en": "℣. The Lord be with you.",
+              "fr": "℣. Le Seigneur soit avec vous.",
+              "source": {
+                "macro": "$Dominus vobiscum"
+              },
+              "id": "X.PALM.RITE.GOSPEL.01"
+            },
+            {
+              "kind": "RESPONSE",
+              "speaker": "ALL",
+              "la": "℟. Et cum spíritu tuo.",
+              "en": "℟. And with thy spirit.",
+              "fr": "℟. Et avec votre esprit.",
+              "source": {
+                "la": 7,
+                "en": 7,
+                "fr": 7
+              },
+              "id": "X.PALM.RITE.GOSPEL.02"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "GOSPEL_MINISTER",
+              "la": "Sequéntia ✠ sancti Evangélii secúndum Matthǽum.",
+              "en": "Continuation ✠ of the holy Gospel according to Matthew.",
+              "fr": "Suite du saint Évangile selon saint Matthieu.",
+              "source": {
+                "la": 65,
+                "en": 54,
+                "fr": 65
+              },
+              "id": "X.PALM.RITE.GOSPEL.03"
+            },
+            {
+              "kind": "RESPONSE",
+              "speaker": "ALL",
+              "la": "℟. Glória tibi, Dómine.",
+              "en": "℟. Glory be to Thee, O Lord.",
+              "fr": "℟. Gloire à vous, Seigneur.",
+              "source": {
+                "la": 66,
+                "en": 55,
+                "fr": 66
+              },
+              "id": "X.PALM.RITE.GOSPEL.04"
+            },
+            {
+              "kind": "HEADING",
+              "la": "Mt 21:1–9",
+              "id": "X.PALM.RITE.GOSPEL.05"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "GOSPEL_MINISTER",
+              "la": "In illo témpore: Cum appropinquásset Jesus Jerosólymis, et venísset Béthphage ad montem Olivéti: tunc misit duos discípulos suos, dicens eis: Ite in castéllum, quod contra vos est, et statim inveniétis ásinam alligátam et pullum cum ea: sólvite et addúcite mihi: et si quis vobis áliquid díxerit, dícite, quia Dóminus his opus habet, et conféstim dimíttet eos. Hoc autem totum factum est, ut adimplerétur, quod dictum est per Prophétam, dicéntem: Dícite fíliæ Sion: Ecce, Rex tuus venit tibi mansuétus, sedens super ásinam et pullum, fílium subjugális. Eúntes autem discípuli, fecérunt, sicut præcépit illis Jesus. Et adduxérunt ásinam et pullum: et imposuérunt super eos vestiménta sua, et eum désuper sedére tecérunt. Plúrima autem turba stravérunt vestiménta sua in via: álii autem cædébant ramos de arbóribus, et sternébant in via: turbæ autem, quæ præcedébant et quæ sequebántur, clamábant, dicéntes: Hosánna fílio David: benedíctus, qui venit in nómine Dómini.",
+              "en": "At that time, when Jesus drew nigh to Jerusalem, and was come to Bethphage, unto Mount Olivet, then He sent two disciples, saying to them: Go ye into the village that is over against you, and immediately you shall find an ass tied, and a colt with her: loose them and bring them to Me.  And if any man shall say anything to you, say ye, that the Lord hath need of them: and forthwith he will let them go.  Now all this was done that it might be fulfilled which was spoken by the prophet, saying: Tell ye the daughter of Sion: Behold thy King cometh to thee, meek, and sitting upon an ass, and a colt the foal of her that is used to the yoke.  And the disciples going, did as Jesus commanded them.  And they brought the ass and the colt, and laid their garments upon them, and made him sit thereon.  And a very great multitude spread their garments in the way: and others cut boughs from the trees, and strewed them in the way, and the multitudes that went before and that followed, cried, saying: Hosanna to the Son of David: Blessed is He that cometh in the name of the Lord.",
+              "fr": "En ce temps-là, comme il approchait de Jérusalem, et qu’il était arrivé à Bethphagé, au mont des Oliviers, Jésus envoya deux de ses disciples, en leur disant : « Allez au village qui est devant vous et vous trouverez aussitôt une ânesse attachée et un ânon avec elle ; détachez-les et amenez-les-moi. Si on vous dit quelque chose, vous direz : Le Seigneur en a besoin, et aussitôt on les laissera aller. » Or, cela se faisait afin que s’accomplît ce qui avait été dit par le Prophète : Dites à la fille de Sion : Voici que ton roi vient à toi plein de douceur et monté sur un âne et sur un ânon, le petit de celui qui porte le joug. Les disciples allèrent et firent comme Jésus leur avait ordonné. Ils amenèrent l’ânesse et l’ânon, mirent sur eux leurs manteaux et l’y firent monter. Beaucoup de gens de la foule étendirent leurs vêtements sur le chemin ; d’autres coupèrent des branches d’arbres et en jonchèrent la route. Les foules qui précédaient Jésus et celles qui le suivaient criaient : « Hosanna au Fils de David ! Béni soit celui qui vient au nom du Seigneur ! »",
+              "source": {
+                "la": 68,
+                "en": 57,
+                "fr": 68
+              },
+              "id": "X.PALM.RITE.GOSPEL.06"
+            },
+            {
+              "kind": "RESPONSE",
+              "speaker": "ALL",
+              "la": "℟. Laus tibi, Christe!",
+              "en": "℟. Praise be to Thee, O Christ.",
+              "fr": "℟. Louange à vous, ô Christ !",
+              "source": {
+                "la": 69,
+                "en": 58,
+                "fr": 69
+              },
+              "id": "X.PALM.RITE.GOSPEL.07"
+            },
+            {
+              "kind": "PRIVATE",
+              "speaker": "PRIEST",
+              "la": "S. Per Evangélica dicta, deleántur nostra delícta.",
+              "en": "S. By the words of the Gospel may our sins be blotted out.",
+              "fr": "S. Que par les paroles évangéliques nos péchés soient effacés.",
+              "source": {
+                "la": 70,
+                "en": 59,
+                "fr": 70
+              },
+              "id": "X.PALM.RITE.GOSPEL.08"
+            },
+            {
+              "kind": "RUBRIC",
+              "en": "The celebrant kisses the Gospel book; he is not incensed by the deacon after this Gospel.",
+              "fr": "Le célébrant baise le livre des Évangiles ; le diacre ne l’encense pas après cet Évangile.",
+              "source": 71,
+              "id": "X.PALM.RITE.GOSPEL.09"
+            }
+          ],
+          "station": [
+            "Gospel place",
+            "Lieu de l’Évangile"
+          ]
+        },
+        {
+          "id": "X.PALM.RITE.PROCEDAMUS",
+          "title": [
+            "Procedamus in pace",
+            "Procedamus in pace"
+          ],
+          "stage": "PROCESSION",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "RUBRIC",
+              "en": "Incense is prepared; the deacon or celebrant invites the procession to begin. The faithful carry the blessed palms.",
+              "fr": "L’encens est préparé ; le diacre ou le célébrant invite à commencer la procession. Les fidèles portent les rameaux bénits.",
+              "source": [
+                75,
+                80
+              ],
+              "id": "X.PALM.RITE.PROCEDAMUS.01"
+            },
+            {
+              "kind": "VERSICLE",
+              "speaker": "PROCESSION_MINISTER",
+              "la": "℣. Procedámus in pace.",
+              "en": "℣. Let us go forth in peace.",
+              "fr": "℣. Avançons dans la paix.",
+              "source": {
+                "la": 76,
+                "en": 64,
+                "fr": 76
+              },
+              "id": "X.PALM.RITE.PROCEDAMUS.02"
+            },
+            {
+              "kind": "RESPONSE",
+              "speaker": "ALL",
+              "la": "℟. In nómine Christi. Amen.",
+              "en": "℟. In the name of Christ. Amen.",
+              "fr": "℟. Au nom du Christ. Ainsi soit-il.",
+              "source": {
+                "la": 78,
+                "en": 65,
+                "fr": 78
+              },
+              "id": "X.PALM.RITE.PROCEDAMUS.03"
+            }
+          ],
+          "station": [
+            "Procession departure",
+            "Départ de la procession"
+          ]
+        },
+        {
+          "id": "X.PALM.RITE.ANT1",
+          "title": [
+            "Occurrunt turbae",
+            "Occurrunt turbae"
+          ],
+          "stage": "PROCESSION",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "RUBRIC",
+              "en": "Sung as appropriate during the procession; follow the chant actually being sung.",
+              "fr": "Chantée selon les circonstances de la procession ; suivez le chant réellement exécuté.",
+              "source": 82,
+              "id": "X.PALM.RITE.ANT1.01"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Occúrrunt turbæ cum flóribus et palmis Redemptóri óbviam: et victóri triumphánti digna dant obséquia: Fílium Dei ore gentes prædicant: et in laudem Christi voces tonant per núbila: «Hosánna in excélsis».",
+              "en": "℣. The multitude goeth forth to meet our Redeemer with flowers and palms, and payeth the homage due to a triumphant Conqueror: the Gentiles proclaim the Son of God; and their voices thunder through the skies in praise of Christ: Hosanna in the highest!",
+              "fr": "℣. Des foules viennent au-devant du Rédempteur avec des fleurs et des palmes ; elles rendent un digne hommage à ce vainqueur triomphant. Les gentils publient la grandeur du Fils de Dieu et l’air retentit d’acclamations à la gloire du Christ : Hosanna dans les hauteurs des cieux.",
+              "source": {
+                "la": 83,
+                "en": 68,
+                "fr": 83
+              },
+              "id": "X.PALM.RITE.ANT1.02"
+            }
+          ],
+          "optional": true,
+          "schola": true
+        },
+        {
+          "id": "X.PALM.RITE.ANT2",
+          "title": [
+            "Cum Angelis",
+            "Cum Angelis"
+          ],
+          "stage": "PROCESSION",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "RUBRIC",
+              "en": "Sung as appropriate during the procession; follow the chant actually being sung.",
+              "fr": "Chantée selon les circonstances de la procession ; suivez le chant réellement exécuté.",
+              "source": 82,
+              "id": "X.PALM.RITE.ANT2.01"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Cum Angelis et púeris fidéles inveniántur, triumphatóri mortis damántes: «Hosánna in excélsis».",
+              "en": "℣. Let the faithful join with the Angels and children singing to the Conqueror of death: Hosanna in the highest!",
+              "fr": "℣. Fidèles , unissons-nous aux anges et aux enfants ; chantons le vainqueur de la mort : Hosanna au plus haut des cieux !",
+              "source": {
+                "la": 85,
+                "en": 70,
+                "fr": 85
+              },
+              "id": "X.PALM.RITE.ANT2.02"
+            }
+          ],
+          "optional": true,
+          "schola": true
+        },
+        {
+          "id": "X.PALM.RITE.ANT3",
+          "title": [
+            "Turba multa",
+            "Turba multa"
+          ],
+          "stage": "PROCESSION",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "RUBRIC",
+              "en": "Sung as appropriate during the procession; follow the chant actually being sung.",
+              "fr": "Chantée selon les circonstances de la procession ; suivez le chant réellement exécuté.",
+              "source": 82,
+              "id": "X.PALM.RITE.ANT3.01"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Turba multa, quæ convénerat ad diem festum, clamábat Dómino: Benedíctus, qui venit in nómine Dómini: «Hosánna in excélsis».",
+              "en": "℣. A great multitude that was met together at the festival cried out to the Lord: Blessed is He that cometh in the Name of the Lord: Hosanna in the highest!",
+              "fr": "℣. Une foule nombreuse, qui était venue pour la fête, acclama Notre Seigneur : Béni soit celui qui vient au nom du Seigneur ! Hosanna au plus haut des cieux !",
+              "source": {
+                "la": 87,
+                "en": 72,
+                "fr": 87
+              },
+              "id": "X.PALM.RITE.ANT3.02"
+            }
+          ],
+          "optional": true,
+          "schola": true
+        },
+        {
+          "id": "X.PALM.RITE.ANT4",
+          "title": [
+            "Coeperunt omnes turbae",
+            "Coeperunt omnes turbae"
+          ],
+          "stage": "PROCESSION",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "RUBRIC",
+              "en": "Sung as appropriate during the procession; follow the chant actually being sung.",
+              "fr": "Chantée selon les circonstances de la procession ; suivez le chant réellement exécuté.",
+              "source": 82,
+              "id": "X.PALM.RITE.ANT4.01"
+            },
+            {
+              "kind": "HEADING",
+              "la": "Lc 19:37–38",
+              "id": "X.PALM.RITE.ANT4.02"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Cœpérunt omnes turbæ descendéntium gaudéntes laudáre Deum voce magna, super ómnibus quas víderant virtútibus, dicéntes: «Benedíctus qui venit Rex in nómine Dómini; pax in terra, et glória in excélsis».",
+              "en": "℣. Near the descent the whole multitude began with joy to praise God with a loud voice for all the mighty works they had seen, saying: Blessed be the King who cometh in the name of the Lord; peace on earth and glory on high.",
+              "fr": "℣. Dans la joie, la foule de tous ceux qui descendaient se mit à louer Dieu d’une voix forte pour tous les miracles qu’ils avaient vus. Ils disaient : Béni soit le Roi qui vient au nom du Seigneur ! Paix sur terre et gloire au plus haut des cieux !",
+              "source": {
+                "la": 90,
+                "en": 74,
+                "fr": 90
+              },
+              "id": "X.PALM.RITE.ANT4.03"
+            }
+          ],
+          "optional": true,
+          "schola": true
+        },
+        {
+          "id": "X.PALM.RITE.HYMN0",
+          "title": [
+            "Gloria, laus et honor",
+            "Gloria, laus et honor"
+          ],
+          "stage": "PROCESSION",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Glória, laus et honor tibi sit, Rex Christe, Redémptor: Cui pueríle decus prompsit Hosánna pium.",
+              "en": "℣. Glory, praise and honor to Thee, O King Christ, the Redeemer: to whom children poured their glad and sweet hosanna's song.",
+              "fr": "℣. Gloire, louange, honneur à vous, Christ-Roi, Rédempteur, à qui l’élite des enfants chanta avec amour : Hosanna !",
+              "source": {
+                "la": 97,
+                "en": 78,
+                "fr": 97
+              },
+              "id": "X.PALM.RITE.HYMN0.01"
+            },
+            {
+              "kind": "REFRAIN",
+              "speaker": "ALL",
+              "la": "Glória, laus et honor tibi sit, Rex Christe, Redémptor: Cui pueríle decus prompsit Hosánna pium.",
+              "en": "℟. Glory, praise and honor to Thee, O King Christ, the Redeemer: to whom children poured their glad and sweet hosanna's song.",
+              "fr": "Gloire, louange, honneur à vous, Christ-Roi, Rédempteur, à qui l’élite des enfants chanta avec amour : Hosanna !",
+              "source": {
+                "la": 99,
+                "en": 79,
+                "fr": 99
+              },
+              "id": "X.PALM.RITE.HYMN0.02"
+            }
+          ],
+          "schola": true,
+          "variable": true
+        },
+        {
+          "id": "X.PALM.RITE.HYMN1",
+          "title": [
+            "Gloria, laus et honor",
+            "Gloria, laus et honor"
+          ],
+          "stage": "PROCESSION",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Israël es tu Rex, Davídis et ínclita proles: Nómine qui in Dómini, Rex benedícte, venis.",
+              "en": "℣. Hail, King of Israel! David's Son of royal fame! Who comest in the Name of the Lord, O blessed King.",
+              "fr": "℣. Vous êtes le roi d’Israël, le noble fils de David, ô Roi béni, qui venez au nom du Seigneur.",
+              "source": {
+                "la": 101,
+                "en": 80,
+                "fr": 101
+              },
+              "id": "X.PALM.RITE.HYMN1.01"
+            },
+            {
+              "kind": "REFRAIN",
+              "speaker": "ALL",
+              "la": "Glória, laus et honor tibi sit, Rex Christe, Redémptor: Cui pueríle decus prompsit Hosánna pium.",
+              "en": "℟. Glory, praise and honor to Thee, O King Christ, the Redeemer: to whom children poured their glad and sweet hosanna's song.",
+              "fr": "Gloire, louange, honneur à vous, Christ-Roi, Rédempteur, à qui l’élite des enfants chanta avec amour : Hosanna !",
+              "source": {
+                "la": 103,
+                "en": 81,
+                "fr": 103
+              },
+              "id": "X.PALM.RITE.HYMN1.02"
+            }
+          ],
+          "schola": true,
+          "variable": true
+        },
+        {
+          "id": "X.PALM.RITE.HYMN2",
+          "title": [
+            "Gloria, laus et honor",
+            "Gloria, laus et honor"
+          ],
+          "stage": "PROCESSION",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Cœtus in excélsis te laudat cælicus omnis, Et mortális homo, et cuncta creáta simul.",
+              "en": "℣. The Angel host laud Thee on high, On earth mankind, with all created things.",
+              "fr": "℣. L’armée angélique, au plus haut des cieux, l’homme mortel et toute créature vous louent ensemble.",
+              "source": {
+                "la": 105,
+                "en": 82,
+                "fr": 105
+              },
+              "id": "X.PALM.RITE.HYMN2.01"
+            },
+            {
+              "kind": "REFRAIN",
+              "speaker": "ALL",
+              "la": "Glória, laus et honor tibi sit, Rex Christe, Redémptor: Cui pueríle decus prompsit Hosánna pium.",
+              "en": "℟. Glory, praise and honor to Thee, O King Christ, the Redeemer: to whom children poured their glad and sweet hosanna's song.",
+              "fr": "Gloire, louange, honneur à vous, Christ-Roi, Rédempteur, à qui l’élite des enfants chanta avec amour : Hosanna !",
+              "source": {
+                "la": 107,
+                "en": 83,
+                "fr": 107
+              },
+              "id": "X.PALM.RITE.HYMN2.02"
+            }
+          ],
+          "schola": true,
+          "variable": true
+        },
+        {
+          "id": "X.PALM.RITE.HYMN3",
+          "title": [
+            "Gloria, laus et honor",
+            "Gloria, laus et honor"
+          ],
+          "stage": "PROCESSION",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Plebs Hebrǽa tibi cum palmis óbvia venit: Cum prece, voto, hymnis, ádsumus ecce tibi.",
+              "en": "℣. With palms the Jews went forth to meet Thee. We greet Thee now with prayers and hymns.",
+              "fr": "℣. Le peuple hébreu vint au-devant de vous avec des palmes ; nous voici avec des prières, des vœux et des cantiques.",
+              "source": {
+                "la": 109,
+                "en": 84,
+                "fr": 109
+              },
+              "id": "X.PALM.RITE.HYMN3.01"
+            },
+            {
+              "kind": "REFRAIN",
+              "speaker": "ALL",
+              "la": "Glória, laus et honor tibi sit, Rex Christe, Redémptor: Cui pueríle decus prompsit Hosánna pium.",
+              "en": "℟. Glory, praise and honor to Thee, O King Christ, the Redeemer: to whom children poured their glad and sweet hosanna's song.",
+              "fr": "Gloire, louange, honneur à vous, Christ-Roi, Rédempteur, à qui l’élite des enfants chanta avec amour : Hosanna !",
+              "source": {
+                "la": 111,
+                "en": 85,
+                "fr": 111
+              },
+              "id": "X.PALM.RITE.HYMN3.02"
+            }
+          ],
+          "schola": true,
+          "variable": true
+        },
+        {
+          "id": "X.PALM.RITE.HYMN4",
+          "title": [
+            "Gloria, laus et honor",
+            "Gloria, laus et honor"
+          ],
+          "stage": "PROCESSION",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Hi tibi passúro solvébant múnia laudis: Nos tibi regnánti pángimus ecce melos.",
+              "en": "℣. On Thy way to die, they crowned Thee with praise. We raise our song to Thee, now King on high.",
+              "fr": "℣. Avant votre Passion ce peuple vous paya son tribut de louange : maintenant que vous régnez, nous vous adressons ces hymnes.",
+              "source": {
+                "la": 113,
+                "en": 86,
+                "fr": 113
+              },
+              "id": "X.PALM.RITE.HYMN4.01"
+            },
+            {
+              "kind": "REFRAIN",
+              "speaker": "ALL",
+              "la": "Glória, laus et honor tibi sit, Rex Christe, Redémptor: Cui pueríle decus prompsit Hosánna pium.",
+              "en": "℟. Glory, praise and honor to Thee, O King Christ, the Redeemer: to whom children poured their glad and sweet hosanna's song.",
+              "fr": "Gloire, louange, honneur à vous, Christ-Roi, Rédempteur, à qui l’élite des enfants chanta avec amour : Hosanna !",
+              "source": {
+                "la": 115,
+                "en": 87,
+                "fr": 115
+              },
+              "id": "X.PALM.RITE.HYMN4.02"
+            }
+          ],
+          "schola": true,
+          "variable": true
+        },
+        {
+          "id": "X.PALM.RITE.HYMN5",
+          "title": [
+            "Gloria, laus et honor",
+            "Gloria, laus et honor"
+          ],
+          "stage": "PROCESSION",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Hi placuére tibi, pláceat devótio nostra: Rex bone, Rex clemens, cui bona cuncta placent.",
+              "en": "℣. Their poor homage pleased Thee, O gracious King! O clement King, accept too ours, the best we can bring.",
+              "fr": "℣. Leurs vœux furent agréés ; que notre dévotion le soit aussi, Roi de bonté, Roi de clémence, à qui tout ce qui est bon plaît toujours.",
+              "source": {
+                "la": 117,
+                "en": 88,
+                "fr": 117
+              },
+              "id": "X.PALM.RITE.HYMN5.01"
+            },
+            {
+              "kind": "REFRAIN",
+              "speaker": "ALL",
+              "la": "Glória, laus et honor tibi sit, Rex Christe, Redémptor: Cui pueríle decus prompsit Hosánna pium.",
+              "en": "℟. Glory, praise and honor to Thee, O King Christ, the Redeemer: to whom children poured their glad and sweet hosanna's song.",
+              "fr": "Gloire, louange, honneur à vous, Christ-Roi, Rédempteur, à qui l’élite des enfants chanta avec amour : Hosanna !",
+              "source": {
+                "la": 119,
+                "en": 89,
+                "fr": 119
+              },
+              "id": "X.PALM.RITE.HYMN5.02"
+            }
+          ],
+          "schola": true,
+          "variable": true
+        },
+        {
+          "id": "X.PALM.RITE.PS147",
+          "title": [
+            "Omnes collaudant · Psalm 147",
+            "Omnes collaudant · Psaume 147"
+          ],
+          "stage": "PROCESSION",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Ant. Omnes colláudant nomen tuum, et dicunt: «Benedíctus qui venit in nómine Dómini: Hosánna in excélsis».",
+              "en": "Ant. All praise Thy name highly and say: Blessed is He who cometh in the name of the Lord: Hosanna in the highest.",
+              "fr": "Ant. Tous ensemble chantent votre nom et disent : Béni soit celui qui vient au nom du Seigneur ! Hosanna au plus haut des cieux !",
+              "source": {
+                "la": 122,
+                "en": 92,
+                "fr": 122
+              },
+              "id": "X.PALM.RITE.PS147.01"
+            },
+            {
+              "kind": "HEADING",
+              "la": "Ps 147",
+              "id": "X.PALM.RITE.PS147.02"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Lauda, Jerúsalem, Dóminum: * lauda Deum tuum, Sion.",
+              "en": "℣. Praise the Lord, O Jerusalem: * praise thy God, O Sion.",
+              "fr": "℣. Jérusalem, loue le Seigneur : loue ton Dieu, ô Sion.",
+              "source": {
+                "la": 124,
+                "en": 94,
+                "fr": 124
+              },
+              "id": "X.PALM.RITE.PS147.03"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Quóniam confortávit seras portárum tuárum: * benedíxit fíliis tuis in te.",
+              "en": "Because He hath strengthened the bolts of thy gates: * He hath blessed thy children within thee.",
+              "fr": "Parce qu’il a affermi les serrures de tes portes : il a béni tes fils au milieu de toi.",
+              "source": {
+                "la": 125,
+                "en": 95,
+                "fr": 125
+              },
+              "id": "X.PALM.RITE.PS147.04"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Qui pósuit fines tuos pacem: * et ádipe fruménti sátiat te.",
+              "en": "Who hath placed peace in thy borders: * and filleth thee with the fat of corn.",
+              "fr": "C’est lui qui a établi la paix sur tes frontières, et qui te rassasie de moelle de froment.",
+              "source": {
+                "la": 126,
+                "en": 96,
+                "fr": 126
+              },
+              "id": "X.PALM.RITE.PS147.05"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Qui emíttit elóquium suum terræ: * velóciter currit sermo ejus.",
+              "en": "Who sendeth forth His speech to the earth: * His word runneth swiftly.",
+              "fr": "C’est lui qui envoie sa parole à la terre : avec vitesse court sa parole.",
+              "source": {
+                "la": 127,
+                "en": 97,
+                "fr": 127
+              },
+              "id": "X.PALM.RITE.PS147.06"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Qui dat nivem sicut lanam: * nébulam sicut cínerem spargit.",
+              "en": "Who giveth snow like wool: * scattereth mists like ashes.",
+              "fr": "C’est lui qui donne la neige comme la laine, répand le brouillard comme de la cendre.",
+              "source": {
+                "la": 128,
+                "en": 98,
+                "fr": 128
+              },
+              "id": "X.PALM.RITE.PS147.07"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Mittit crystállum suam sicut buccéllas: * ante fáciem frígoris ejus quis sustinébit?",
+              "en": "He sendeth His crystal like morsels: * Who shall stand before the face of His cold?",
+              "fr": "Il envoie sa glace comme des morceaux de pains : à la face de son froid, qui tiendra ?",
+              "source": {
+                "la": 129,
+                "en": 99,
+                "fr": 129
+              },
+              "id": "X.PALM.RITE.PS147.08"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Emíttet verbum suum, et liquefáciet ea: * flabit spíritus ejus, et fluent aquæ.",
+              "en": "He shall send out His Word and shall melt them: * His wind shall blow and the waters shall run.",
+              "fr": "Il enverra sa parole, et il les fera fondre : son vent soufflera, et les eaux couleront.",
+              "source": {
+                "la": 130,
+                "en": 100,
+                "fr": 130
+              },
+              "id": "X.PALM.RITE.PS147.09"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Qui annúntiat verbum suum Jacob: * justítias, et judícia sua Israël.",
+              "en": "Who declareth His word to Jacob: * His justice and His judgements to Israel.",
+              "fr": "C’est lui qui annonce sa parole à Jacob ; ses justices et ses jugements à Israël.",
+              "source": {
+                "la": 131,
+                "en": 101,
+                "fr": 131
+              },
+              "id": "X.PALM.RITE.PS147.10"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Non fecit táliter omni natióni: * et judícia sua non manifestávit eis.",
+              "en": "He hath not done in like manner to every nation: * and His judgements He hath not made manifest to them.",
+              "fr": "Il n’a pas fait ainsi pour les autres peuples : et ses jugements, il ne leur a pas manifestés.",
+              "source": {
+                "la": 132,
+                "en": 102,
+                "fr": 132
+              },
+              "id": "X.PALM.RITE.PS147.11"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Glória Patri, et Fílio, et Spirítui Sancto.\nSicut erat in princípio, et nunc, et semper: et in saecula sæculórum. Amen.",
+              "en": "Glory be to the Father, and to the Son, and to the Holy Ghost.\nAs it was in the beginning, is now, and ever shall be, world without end. Amen.",
+              "fr": "Gloire au Père et au Fils, et au Saint-Esprit.\nComme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.",
+              "source": {
+                "macro": "$Gloria",
+                "canonical": [
+                  "AO.SM.C0010",
+                  "AO.SM.C0011"
+                ]
+              },
+              "id": "X.PALM.RITE.PS147.12"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Ant. Omnes colláudant nomen tuum, et dicunt: «Benedíctus qui venit in nómine Dómini: Hosánna in excélsis».",
+              "en": "Ant. All praise Thy name highly and say: Blessed is He who cometh in the name of the Lord: Hosanna in the highest.",
+              "fr": "Ant. Tous ensemble chantent votre nom et disent : Béni soit celui qui vient au nom du Seigneur ! Hosanna au plus haut des cieux !",
+              "source": {
+                "la": 134,
+                "en": 104,
+                "fr": 134
+              },
+              "id": "X.PALM.RITE.PS147.13"
+            }
+          ],
+          "optional": true,
+          "schola": true
+        },
+        {
+          "id": "X.PALM.RITE.ANT137",
+          "title": [
+            "Fulgentibus palmis",
+            "Fulgentibus palmis"
+          ],
+          "stage": "PROCESSION",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Fulgéntibus palmis prostérnimur adveniénti Dómino: huic omnes occurrámus cum hymnis et cánticis, glorificántes et dicéntes: «Benedíctus Dóminus».",
+              "en": "℣. We are strewn with the shining palms before the Lord as He approacheth; let us all run to meet Him with hymns and songs, glorify Him and say: Blessed be the Lord!",
+              "fr": "℣. Dans l’éclat des palmes, nous nous prosternons devant le Seigneur qui arrive. Avec des hymnes et des cantiques, courons tous au devant de lui, le glorifiant et disant : Béni soit le Seigneur !",
+              "source": {
+                "la": 137,
+                "en": 107,
+                "fr": 137
+              },
+              "id": "X.PALM.RITE.ANT137.01"
+            }
+          ],
+          "optional": true,
+          "schola": true
+        },
+        {
+          "id": "X.PALM.RITE.ANT138",
+          "title": [
+            "Ave, Rex noster",
+            "Ave, Rex noster"
+          ],
+          "stage": "PROCESSION",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Ave, Rex noster, Fili David, Redémptor mundi, quem prophétæ prædixérunt Salvatórem dómui Israël esse ventúrum. Te enim ad salutárem víctimam Pater misit in mundum, quem exspectábant omnes sancti ab orígine mundi, et nunc: «Hosánna Fílio David. Benedíctus qui venit in nómine Dómini. Hosánna in excélsis».",
+              "en": "℣. Hail, our King, O Son of David, O world's Redeemer, whom prophets did foretell as the Saviour to come of the house of Israel.  For the Father sent Thee into the world as victim for salvation; from the beginning of the world all the saints awaited Thee: Hosanna now to the Son of David!  Blessed be He who cometh in the name of the Lord.  Hosanna in the highest.",
+              "fr": "℣. Salut, notre Roi, Fils de David, Rédempteur du monde ! Vous dont les prophètes ont annoncé la venue pour être le Sauveur de la maison d’Israël : C’est vous que le Père a envoyé dans le monde comme victime de salut, vous qu’attendaient tous les saints depuis le commencement du monde, et maintenant. Hosanna au Fils de David ! Béni soit celui qui vient au nom du Seigneur ! Hosanna au plus haut des cieux !",
+              "source": {
+                "la": 138,
+                "en": 109,
+                "fr": 138
+              },
+              "id": "X.PALM.RITE.ANT138.01"
+            }
+          ],
+          "optional": true,
+          "schola": true
+        },
+        {
+          "id": "X.PALM.RITE.RETURN",
+          "title": [
+            "Ingrediente Domino",
+            "Ingrediente Domino"
+          ],
+          "stage": "RETURN",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "RUBRIC",
+              "en": "At the entrance of the church, the final antiphon begins. The 1962 order does not prescribe knocking at the door.",
+              "fr": "À l’entrée de l’église commence la dernière antienne. L’ordonnance de 1962 ne prescrit pas de frapper à la porte.",
+              "source": 142,
+              "id": "X.PALM.RITE.RETURN.01"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "℣. Ingrediénte Dómino in sanctam civitátem, Hebræórum púeri resurrectiónem vitæ pronuntiántes,",
+              "en": "℣. As our Lord entered the holy city, the Hebrew children, declaring the resurrection of life,",
+              "fr": "℣. Comme le Seigneur entrait dans la ville sainte, les enfants des Hébreux annoncèrent la résurrection de celui qui est la vie.",
+              "source": {
+                "la": 143,
+                "en": 114,
+                "fr": 143
+              },
+              "id": "X.PALM.RITE.RETURN.02"
+            },
+            {
+              "kind": "REFRAIN",
+              "speaker": "SCHOLA",
+              "la": "Cum ramis palmárum: «Hosánna, clamábant, in excélsis».",
+              "en": "℟. With palm branches, cried out: Hosanna in the highest.",
+              "fr": "Et, tenant des rameaux de palmier, ils criaient : Hosanna au plus haut des cieux !",
+              "source": {
+                "la": 144,
+                "en": 115,
+                "fr": 144
+              },
+              "id": "X.PALM.RITE.RETURN.03"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "SCHOLA",
+              "la": "Cum audísset pópulus, quod Jesus veníret Jerosólymam, exiérunt óbviam ei.",
+              "en": "℣. When the people heard that Jesus was coming to Jerusalem, they went forth to meet Him:",
+              "fr": "Ayant appris que Jésus venait à Jérusalem, le peuple sortit au-devant de lui.",
+              "source": {
+                "la": 145,
+                "en": 116,
+                "fr": 145
+              },
+              "id": "X.PALM.RITE.RETURN.04"
+            },
+            {
+              "kind": "REFRAIN",
+              "speaker": "SCHOLA",
+              "la": "Cum ramis palmárum: «Hosánna, clamábant, in excélsis».",
+              "en": "℟. With palm branches, cried out: Hosanna in the highest.",
+              "fr": "Et, tenant des rameaux de palmier, ils criaient : Hosanna au plus haut des cieux !",
+              "source": {
+                "la": 146,
+                "en": 117,
+                "fr": 146
+              },
+              "id": "X.PALM.RITE.RETURN.05"
+            }
+          ],
+          "schola": true
+        },
+        {
+          "id": "X.PALM.RITE.CONCLUSION",
+          "title": [
+            "Concluding prayer",
+            "Oraison finale"
+          ],
+          "stage": "RETURN",
+          "posture": "STAND",
+          "color": "Red",
+          "units": [
+            {
+              "kind": "RUBRIC",
+              "en": "At the altar, the celebrant faces the faithful, hands joined, and chants the concluding prayer in the ferial tone.",
+              "fr": "À l’autel, le célébrant se tourne vers les fidèles, les mains jointes, et chante l’oraison finale sur le ton férial.",
+              "source": [
+                149,
+                150
+              ],
+              "id": "X.PALM.RITE.CONCLUSION.01"
+            },
+            {
+              "kind": "VERSICLE",
+              "speaker": "PRIEST",
+              "la": "℣. Dóminus vobíscum.",
+              "en": "℣. The Lord be with you.",
+              "fr": "℣. Le Seigneur soit avec vous.",
+              "source": {
+                "la": 6,
+                "en": 6,
+                "fr": 6
+              },
+              "id": "X.PALM.RITE.CONCLUSION.02"
+            },
+            {
+              "kind": "RESPONSE",
+              "speaker": "ALL",
+              "la": "℟. Et cum spíritu tuo.",
+              "en": "℟. And with thy spirit.",
+              "fr": "℟. Et avec votre esprit.",
+              "source": {
+                "la": 7,
+                "en": 7,
+                "fr": 7
+              },
+              "id": "X.PALM.RITE.CONCLUSION.03"
+            },
+            {
+              "kind": "VERSICLE",
+              "speaker": "PRIEST",
+              "la": "℣. Orémus.",
+              "en": "℣. Let us pray.",
+              "fr": "℣. Prions.",
+              "source": {
+                "la": 9,
+                "en": 8,
+                "fr": 9
+              },
+              "id": "X.PALM.RITE.CONCLUSION.04"
+            },
+            {
+              "kind": "TEXT",
+              "speaker": "PRIEST",
+              "la": "Dómine Jesu Christe, Rex ac Redémptor noster, in cuius honórem, hoc ramos gestántes, solémnes laudes decantávimus: concéde propítius ut, quocúmque hi rami deportáti fúerint, ibi tuæ benedictiónis grátia descéndat, et quavis dǽmonum iniquitáte vel illusióne profligáta, déxtera tua prótegat, quos redémit: Qui vivis et regnas in sǽcula sæculórum.",
+              "en": "℣. O Lord Jesus Christ, our King and Redeemer, in whose honor we have borne these palms and gone on praising Thee with song and solemnity: mercifully grant that whithersoever these palms are taken, there the grace of Thy blessing may descend; may every wickedness and trick of the demons be frustrated; and may Thy right hand protect those it hath redeemed.  Who livest and reignest for ever and ever.",
+              "fr": "Seigneur Jésus-Christ, notre Roi et notre Rédempteur, en votre honneur nous portons ces rameaux et nous avons chanté toutes ces louanges solennelles : accordez-nous favorablement que, partout où seront portés ces rameaux, descende la grâce de votre bénédiction et, qu’après avoir triomphé de toute malice et de toute tromperie des démons, votre droite protège ceux qu’elle a racheté. Vous qui vivez dans les siècles des siècles.",
+              "source": {
+                "la": 153,
+                "en": 124,
+                "fr": 153
+              },
+              "id": "X.PALM.RITE.CONCLUSION.05"
+            },
+            {
+              "kind": "RESPONSE",
+              "speaker": "ALL",
+              "la": "℟. Amen.",
+              "en": "℟. Amen.",
+              "fr": "℟. Amen.",
+              "source": {
+                "la": 155,
+                "en": 125,
+                "fr": 155
+              },
+              "id": "X.PALM.RITE.CONCLUSION.06"
+            }
+          ],
+          "station": [
+            "Altar centre · facing the people",
+            "Centre de l’autel · face aux fidèles"
+          ],
+          "voice": [
+            "Ferial tone",
+            "Ton férial"
+          ]
+        },
+        {
+          "id": "X.PALM.RITE.TRANSITION",
+          "title": [
+            "From red to violet",
+            "Du rouge au violet"
+          ],
+          "stage": "TRANSITION",
+          "posture": null,
+          "color": "TRANSITION",
+          "units": [
+            {
+              "kind": "RUBRIC",
+              "en": "The celebrant and ministers remove red vestments and put on violet vestments for Mass. The palms are not held during the Passion.",
+              "fr": "Le célébrant et les ministres quittent les ornements rouges et revêtent les ornements violets pour la Messe. On ne tient pas les rameaux pendant la Passion.",
+              "source": [
+                156,
+                157
+              ],
+              "id": "X.PALM.RITE.TRANSITION.01"
+            }
+          ],
+          "handoff": "AFTER_PALM_PROCESSION",
+          "from": "Red",
+          "to": "Violet"
+        }
+      ],
+      "notes": [
+        "Latin ceremonial structure governs incomplete English and untranslated French rubrics. Guide text is editorial.",
+        "English second antiphon corrected; blessing conclusion harmonized to long Per Dominum. Raw witnesses retained.",
+        "Variable chant following, not fixed performance. Door knocking not prescribed in 1962 order.",
+        "Christus vincit or other hymn to Christ the King permitted; no text supplied in source."
+      ]
     }
   }
 }
