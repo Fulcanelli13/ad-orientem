@@ -143,8 +143,9 @@ const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>
 const ROM=['','I','II','III','IV'];
 
 /* ---------------- state ---------------- */
+function defaultDoorFollow(){try{const mode=JSON.parse(localStorage.getItem('ao.mass.defaults')||'{}').mode;return mode==='simple'?'simple':mode==='missal'?'pace':'live'}catch(e){return 'live'}}
 const S={screen:'home',date:TODAY,doorDate:TODAY,sel:TODAY,hour:'night',lang:'en',ctab:'day',cmonth:TODAY.slice(0,7),mview:'grid',lyKey:null,lyPeriod:null,
- door:{form:'cantata',incense:true,asp:true,afterAshes:false,ashesRite:false,afterPalms:false,palmsRite:false,passionMinisters:false,shortPalm:false,which:0,follow:'live',trans:'en',before:'none',after:'anima',alt:null},
+ door:{form:'cantata',incense:true,asp:true,afterAshes:false,ashesRite:false,afterPalms:false,palmsRite:false,passionMinisters:false,shortPalm:false,which:0,follow:defaultDoorFollow(),trans:'en',before:'none',after:'anima',alt:null},
  sheetMode:'whole',sheetOpen:false,pop:false,prof:'p1',
  profiles:[
   {id:'p1',name:'My parish schola',parish:'Sunday & feast-day Mass',sel:{KYRIE:'MASS_08',GLORIA:'MASS_08',SANCTUS_BENEDICTUS:'MASS_08',AGNUS_DEI:'MASS_08'},credo:'CREDO_03',asp:'I',propers:'greg',sanctus:'greg',organIn:true,organOut:true,offMotet:'Ave verum corpus',comMotet:'',faure:false,libera:true},
