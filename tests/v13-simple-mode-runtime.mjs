@@ -1,0 +1,48 @@
+import {readFileSync} from "node:fs";
+const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+const base="app/src/mass/",reader=read(base+"mass-reader.js");
+const {EMBER_ADVENT,buildAdventEmber}=new Function(read(base+"advent-ember-v131.js").replace(/^export /gm,"")+";return {EMBER_ADVENT,buildAdventEmber}")();
+const O=new Function(read(base+"mass-ordinary.data.js").replace(/^export /gm,"")+";return MASS_ORDINARY")(),LIVE_CARDS=new Function(read(base+"schola.data.js").replace(/^export /gm,"")+";return LIVE_CARDS")(),CARD_TITLES_FR=new Function(read(base+"schola.titles-fr.js").replace(/^export /gm,"")+";return CARD_TITLES_FR")(),X=new Function(read(base+"mass-extras.data.js").replace(/^export /gm,"")+";return MASS_EXTRAS")();
+const slice=(a,b)=>reader.slice(reader.indexOf(a),reader.indexOf(b,reader.indexOf(a)));
+const run=new Function("O","LIVE_CARDS","CARD_TITLES_FR","EMBER_ADVENT","buildAdventEmber","P","S","X",slice("const SLOT_L=","/* ---------- day propers")+slice("function injectDayPropers(block){","/* ---------- rites")+slice("const KIND=","function leonineSeq")+slice("// The curated LIVE cards own individual cues","/* ---------- postures")+'\nfunction T(a,b){return S.lang==="fr"?b:a}\nlet VOT=null,SEQ=[],CARDS=[];\nconst canonWindow=()=>null,lastGospelOmitted=()=>null,aspEligible=()=>S.form==="SUNG",leonineSeq=()=>[],absolutionSeq=()=>[],afterSeq=()=>[];\nbuildSeq();return {get SEQ(){return SEQ},get CARDS(){return CARDS},buildSeq,liveBlockForCard,captureFormAnchor,findFormAnchor,switchReaderMode,normalizeReaderMode};');
+const days=["2026-12","2026-11","2027-02","2027-03"].flatMap(m=>Object.values(JSON.parse(read(base+"propers/pack-"+m+".json")).files)).filter(p=>["2026-12-16","2026-12-19","2026-12-20","2026-12-25","2026-11-02","2027-02-10","2027-02-14","2027-03-14","2027-03-21"].includes(p.date));
+let n=0,configs=0,transfers=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
+const view=q=>q.CARDS.map(c=>({title:c.title,extra:c.extra,units:c.items.flatMap(i=>q.liveBlockForCard(c,q.SEQ[i]).units)}));
+for(const P of days)for(const [form,solemn,incense] of [["LOW",false,false],["SUNG",false,false],["SUNG",false,true],["SUNG",true,true]])for(const lang of ["en","fr"])for(const fullRite of [false,true]){
+ const S={form,solemn,incense,lang,mode:"live",omit:"mark",i:0,date:P.date,asp:true,ashesRite:fullRite,palmsRite:fullRite};
+ const q=run(O,LIVE_CARDS,CARD_TITLES_FR,EMBER_ADVENT,buildAdventEmber,P,S,X),live=view(q);
+ S.mode="simple";q.buildSeq();const simple=view(q);configs++;
+ ok(JSON.stringify(live)===JSON.stringify(simple),"Simple must share exact LIVE cards and source units");
+ ok(simple.length>0&&simple.every(c=>c.units.length>0),"nonempty cards");
+ for(let i=0;i<simple.length;i++){
+  S.i=i;S.formAnchor=null;const a=q.captureFormAnchor();
+  q.switchReaderMode("missal",a);q.switchReaderMode("live",a);
+  ok(S.i===i,"exact source card after round trip "+JSON.stringify({date:P.date,form,lang,i,actual:S.i,anchor:a}));
+  q.switchReaderMode("simple",a);ok(S.i===i,"exact Simple index");transfers++;
+ }
+}
+console.log("PASS "+n+" shared sequence and mode transfer assertions across "+configs+" configurations and "+transfers+" round trips; "+days.length+" formularies");
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const simpleHTML=new Function("S","T","esc","unitHTML","gestureChip",slice("function simpleUnitHTML","function blockHTML")+";return simpleUnitHTML");
+let renderChecks=0;
+for(const lang of ["en","fr"]){
+ const T=(a,b)=>lang==="fr"?b:a,render=simpleHTML({lang},T,esc,u=>'<p>'+esc(u.la)+'</p>',g=>'<i>'+esc(g.label)+'</i>');
+ const long="A very long source prayer ".repeat(20);
+ for(const u of [{c:"1",k:"PRIEST_PRIVATE",la:long},{c:"2",k:"PUBLIC_TEXT",la:long},{c:"3",k:"USER_RESPONSE",la:"Amen."},{c:"4",k:"PRIEST_PUBLIC",la:"℣. Orémus."},{c:"5",rub:"Kneel."}]){
+  const html=render(u,new Map(),new Map([["1",[{label:"Bow"}]]]));
+  if(u.c==="1"||u.c==="2"){if(!html.includes("<details")||!html.includes(long))throw Error("full source text disclosure");}
+  else if(html.includes("<details"))throw Error("essential cue hidden");
+  if(u.c==="1"&&!html.startsWith("<i>Bow</i>"))throw Error("gesture outside disclosure");
+  renderChecks++;
+ }
+}
+console.log("PASS "+renderChecks+" isolated Simple renderer checks");
+const ui=read("app/src/calendar/calendar-ordo-ui.js"),begin=ui.split("\n").find(l=>l.trim().startsWith("begin(){"));
+let doorChecks=0;
+for(const follow of ["simple","live","pace",undefined])for(const available of [false,true]){
+ let out=null;const AO={go:(r,p)=>out=p},S={date:"2027-02-10",doorDate:"2027-02-10",door:{follow,form:"cantata",which:0,trans:"fr",ashesRite:true}};
+ new Function("S","ordinaryState","prof","window","AO","formularyReady","return ({"+begin+"}).begin")(S,()=>({sel:{}}),()=>({}),{AO},AO,()=>available)();
+ if(!available?out!==null:out?.mode!==(follow==="simple"?"simple":follow==="pace"?"missal":"live")||out?.ashesRite!==1)throw Error("entry mode and rite handoff");
+ doorChecks++;
+}
+console.log("PASS "+doorChecks+" entrance mode and availability checks");
