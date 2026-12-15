@@ -19,7 +19,7 @@ import {gospelRefFromLatin, catenaCovers} from "../scripture/catena-coverage.js"
 const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
 const FORM_OF={low:"LOW",cantata:"SUNG",sung:"SUNG",solemn:"SUNG",LOW:"LOW",SUNG:"SUNG"};
 const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form==="solemn",mode:Q.mode==="missal"?"missal":"live",
-  emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",afterPalms:Q.palms==="1",passionMinisters:Q.passionMinisters==="1",shortPalm:Q.shortPalm==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
+  emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",afterPalms:Q.palms==="1",palmsRite:Q.palmsRite==="1",passionMinisters:Q.passionMinisters==="1",shortPalm:Q.shortPalm==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
   view:"both",dialogue:false,rubrics:true,incense:Q.incense==="1",sing:"responses",face:"stacked",
   asp:Q.asp!=="0",leo:Q.leo!=="0",abs:Q.abs==="1",body:Q.body==="1",proc:Q.proc==="1",th:Q.th==="full"?"full":"brief",
   sch:null,pin:false,dock:Q.dock!=="0",dockH:null,size:"m",omit:"mark",serve:false,shown:new Set(),print:Q.print==="1",panel:Q.panel||null,votive:Q.votive||null,pr:{view:Q.view||"both",face:Q.face||"side",paper:["a5","book"].includes(Q.paper)?Q.paper:"a4"},
@@ -183,7 +183,8 @@ function buildSeq(){
   const ash=!req&&!VOT?.ok&&P?.sourcePath==="Tempora/Quadp3-3"&&P.special?.superPopulum?.length===4&&P.special?.tractLast;
   const afterAshes=!!ash&&S.afterAshes===true;
   const palm=!req&&!VOT?.ok&&P?.sourcePath==="Tempora/Quad6-0r"&&P.special?.schema==="PALM_MASS_REVIEW_V1"&&P.special?.passion?.passage?.length===7;
-  const afterPalms=!!palm&&S.afterPalms===true;
+  const includePalms=!!palm&&S.palmsRite===true&&P.special.palmRite?.schema==="AO_PALM_RITE_REVIEW_V1";
+  const afterPalms=!!palm&&(S.afterPalms===true||includePalms);
   const shortPalm=!!palm&&!!P.special.shortGospel&&S.form==="LOW"&&!afterPalms&&S.shortPalm===true;
   if(afterAshes||afterPalms)for(let n=1;n<=39;n++)omit.add("AO.SM.C"+String(n).padStart(4,"0"));
   const out=[];
@@ -312,7 +313,18 @@ function buildSeq(){
   // the optional sermon, in its source position (after the Gospel / Credo)
   const sermon=O.forms[S.form].find(b=>b.id==="AO.SM.B096");
   if(sermon){const at=out.findIndex(x=>x.b.id===(shortPalm?"X.PALM.SHORT.TAIL":palm?"X.PALM.PASSION.6":"AO.SM.B026"));if(at>=0)out.splice(at+1,0,{b:sermon,units:[{c:"AO.SM.B096.SYN",rub:T("Sermon (optional).","Sermon (facultatif).")}]})}
-  const pre=!afterPalms&&aspEligible()&&S.asp?aspergesSeq():[];
+  // A preceding rite is an explicit user choice, not inferred from the date.
+  const pre=includePalms?P.special.palmRite.cards.filter(c=>!(c.solemnOnly&&!(S.form==="SUNG"&&S.solemn))&&!(c.nonSolemnOnly&&S.form==="SUNG"&&S.solemn)).map(c=>{
+    const solemn=S.form==="SUNG"&&S.solemn;
+    const units=c.units.map(u=>{
+      if(u.kind==="RUBRIC")return {c:u.id,rub:u[S.lang]};
+      if(u.kind==="HEADING")return {c:u.id,head:u.la};
+      const speaker=["GOSPEL_MINISTER","PROCESSION_MINISTER"].includes(u.speaker)?(solemn?"DEACON":"PRIEST"):u.speaker;
+      const k=u.kind==="PRIVATE"?"PRIEST_PRIVATE":u.kind==="RESPONSE"||u.kind==="REFRAIN"&&speaker==="ALL"?"USER_RESPONSE":speaker==="SCHOLA"?"SCHOLA_PUBLIC":speaker==="PRIEST"?"PRIEST_PUBLIC":"PUBLIC_TEXT";
+      return {c:u.id,la:u.la,v:u[S.lang],vLang:S.lang,k,speaker,riteSpeaker:speaker};
+    });
+    return {b:{id:c.id,extra:"palm-rite",section:c.id,part:"Palm Sunday rites",title:c.title[0],titleT:T(...c.title),posture:c.posture,rite:c},units};
+  }):!afterPalms&&aspEligible()&&S.asp?aspergesSeq():[];
   const post=[...(S.form==="LOW"&&P&&!P.isRequiem&&S.leo?leonineSeq():[]),...(P?.isRequiem&&S.abs?absolutionSeq():[]),...afterSeq()];
   out.unshift(...pre);out.push(...post);
   SEQ=out;
@@ -474,7 +486,7 @@ function unitHTML(u,pm,gm){
   const quiet=u.k==="PRIEST_PRIVATE";
   const cls=["mr-u",resp?"resp":"",srv?"srv":"",quiet?"quiet":"",u.proper?"prop":"",cue?"cue":""].join(" ");
   const pr=u.k==="PRIEST_PUBLIC";
-  const tag=u.passionRole?`<span class="mr-who s">${u.passionRole==="J"?T("CHRIST","LE CHRIST"):u.passionRole==="C"?T("NARRATOR","LE NARRATEUR"):T("OTHER VOICES","AUTRES VOIX")}</span>`:u.speaker==="DEACON"?`<span class="mr-who s">${T("THE DEACON","LE DIACRE")}</span>`:pr?`<span class="mr-who s">${T("THE PRIEST","LE PRÊTRE")}</span>`:mine?`<span class="mr-who">${T("YOU · SERVER","VOUS · SERVANT")}</span>`:resp?`<span class="mr-who">${S.form==="LOW"&&!u.laOnly?T("YOU","VOUS"):T("ALL","TOUS")}</span>`:srv?`<span class="mr-who s">${T("SERVER","SERVANT")}</span>`:quiet?`<span class="mr-who q">${T("QUIETLY","À VOIX BASSE")}</span>`:"";
+  const tag=u.riteSpeaker==="SCHOLA"?`<span class="mr-who s">${T("SCHOLA","SCHOLA")}</span>`:u.riteSpeaker==="ALL"?`<span class="mr-who">${T("ALL","TOUS")}</span>`:u.passionRole?`<span class="mr-who s">${u.passionRole==="J"?T("CHRIST","LE CHRIST"):u.passionRole==="C"?T("NARRATOR","LE NARRATEUR"):T("OTHER VOICES","AUTRES VOIX")}</span>`:u.speaker==="DEACON"?`<span class="mr-who s">${T("THE DEACON","LE DIACRE")}</span>`:pr?`<span class="mr-who s">${T("THE PRIEST","LE PRÊTRE")}</span>`:mine?`<span class="mr-who">${T("YOU · SERVER","VOUS · SERVANT")}</span>`:resp?`<span class="mr-who">${S.form==="LOW"&&!u.laOnly?T("YOU","VOUS"):T("ALL","TOUS")}</span>`:srv?`<span class="mr-who s">${T("SERVER","SERVANT")}</span>`:quiet?`<span class="mr-who q">${T("QUIETLY","À VOIX BASSE")}</span>`:"";
   const la=(S.view!=="vern"||!u.v)&&u.la?`<p class="la" lang="la">${br(u.la)}</p>`:"";
   const v=S.view!=="la"&&u.v?`<p class="vn" lang="${u.vLang}">${br(u.v)}</p>`:"";
   const side=S.face==="side"&&la&&v;
@@ -488,6 +500,11 @@ function blockHTML(x,pm,gm,{head=true}={}){
   if(x.omitted)return `<section class="mr-omit-open"><p class="mr-note">${T("Not said today · shown on request","Omis aujourd’hui · affiché à la demande")} <button class="mr-link" data-a="hideOmit" data-v="${x.b.id}">${T("Hide","Masquer")}</button></p>${blockHTML({...x,omitted:false},pm,gm,{head})}</section>`;
   let h="";
   const bp=pm.get(x.b.id);if(bp&&S.mode==="missal")h+=bp.map(p=>postureChip(p,{inline:true})).join("");
+  if(x.b.rite){
+    const q=x.b.rite;
+    if(q.optional||q.variable)h+=`<p class="mr-note">${q.optional?T("Optional according to the ceremony.","Facultatif selon le déroulement de la cérémonie."):T("Repeat or conclude according to the ceremony.","Répéter ou conclure selon le déroulement de la cérémonie.")}</p>`;
+    if(q.stage==="TRANSITION")h+=`<div class="mr-palm-transition" role="img" aria-label="${T("Red vestments change to violet","Les ornements rouges deviennent violets")}" style="margin:12px 0;padding:28px 14px;text-align:center;border-radius:14px;color:white;background:linear-gradient(100deg,#781f29 0%,#781f29 26%,#442353 74%,#442353 100%)"><strong>${T("RED → VIOLET","ROUGE → VIOLET")}</strong><p>${T("The Mass follows","La Messe suit")}</p></div>`;
+  }
   const title=P?.isRequiem&&x.b.id==="AO.SM.B090"?O.requiem.dismissal["AO.SM.C0259"].lat.replace(/^℣\.\s*/,"").replace(/\.$/,""):x.b.title;
   if(head&&!x.b.extra)h+=`<h3 class="mr-bh">${x.b.slot?esc(x.b.slot==="ALLELUIA_TRACT_SEQUENCE"&&properChantTitle(P?.sourcePath)?T(...properChantTitle(P.sourcePath)):title===x.b.slot?T(...SLOT_L[x.b.slot]):title):`<span lang="la">${esc(title)}</span>`}</h3>`;
   else if(head&&x.b.extra&&S.mode==="missal")h+=`<h3 class="mr-bh">${x.b.latinTitle?`<span lang="la">${esc(x.b.titleT)}</span>`:esc(x.b.titleT)}</h3>`;
@@ -525,6 +542,11 @@ function endHTML(){
 }
 function fmtDate(iso){return new Date(iso+"T12:00:00Z").toLocaleDateString(S.lang==="fr"?"fr-FR":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).toUpperCase()}
 function ceremonialReferenceHTML(c){
+ const rite=c.items.map(i=>SEQ[i]?.b.rite).find(Boolean);
+ if(rite){
+  const lines=[rite.station?[T("Celebrant · position","Célébrant · position"),T(...rite.station)]:null,rite.voice?[T("Celebrant · voice","Célébrant · voix"),T(...rite.voice)]:null,rite.schola?[T("Expected chant","Chant attendu"),rite.title[S.lang==="fr"?1:0]]:null].filter(Boolean);
+  return lines.length?`<aside class="mr-ref"><div class="mr-ref-cap">${T("EXPECTED · NOT OBSERVED","ATTENDU · NON OBSERVÉ")}</div>${lines.map(([k,v])=>`<div class="mr-ref-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</aside>`:"";
+ }
  const ctx={form:S.form,solemn:S.form==="SUNG"&&S.solemn,incense:effectiveIncense(),requiem:!!P?.isRequiem,sourcePath:P?.sourcePath||"",lang:S.lang};
  const cues=c.items.flatMap(i=>{const x=liveBlockForCard(c,SEQ[i]);if(x.b.extra)return [];if(x.b.slot){return x.units.some(u=>u.la||u.v)?[x.b.u[0].c]:[]}return x.units.map(u=>u.c).filter(id=>/^AO\.SM\.C\d{4}$/.test(id))});
  if(!cues.length)return "";
@@ -557,7 +579,7 @@ function render(){
   $("#more").hidden=false;
   if(S.print)return renderPrint();
   buildSeq();
-  root.dataset.lc=P?.isRequiem?"b":({White:"w",Red:"r",Green:"g",Violet:"v",Purple:"v",Rose:"p",Black:"b",Gold:"w"}[P?.color]||"");
+  root.dataset.lc=S.mode==="live"&&CARDS[S.i]?.items.some(i=>SEQ[i]?.b.rite?.color==="Red")?"r":P?.isRequiem?"b":({White:"w",Red:"r",Green:"g",Violet:"v",Purple:"v",Rose:"p",Black:"b",Gold:"w"}[P?.color]||"");
   const pm=postureMap(),gm=gestMap();
   const body=$("#body");
   if(S.mode==="missal"){
@@ -586,7 +608,7 @@ function dockModel(ci){
   const units=[],scores=[];
   // Use active, filtered cue slices rather than static Schola text from suppressed cards.
   for(const i of c.items){const x=liveBlockForCard(c,SEQ[i]);
-    for(const u of x.units)if(u.k==="SCHOLA_PUBLIC"&&u.la)units.push(u.la);
+    for(const u of x.units)if((u.k==="SCHOLA_PUBLIC"||x.b.rite?.schola&&u.riteSpeaker==="ALL")&&u.la)units.push(u.la);
     if(x.b.slot&&PROPER_SUNG.has(x.b.slot)){x.units.filter(u=>u.la).forEach(u=>units.push(u.la));properScores(x.b.slot).forEach((r,k)=>scores.push(PS_KEY(x.b.slot,k)))}
     if(x.b.sung)x.units.filter(u=>u.la&&u.k!=="PRIEST_PUBLIC").forEach(u=>units.push(u.la));
     const mv=ORD_BLOCK[x.b.id];if(mv&&!P?.isRequiem&&S.sel[mv]&&KY.research[mv+":"+S.sel[mv]])scores.push(mv+":"+S.sel[mv]);}
@@ -734,7 +756,7 @@ document.addEventListener("click",async e=>{
   if(a==="sheetPanel")return sheetPanel();
   if(a==="votivePanel")return votivePanel();
   if(a==="pr"){S.pr[el.dataset.k]=v;return sheetPanel()}
-  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??"",ember:S.emberShort?"short":"full",ashes:S.afterAshes?"1":"0",palms:S.afterPalms?"1":"0",passionMinisters:S.passionMinisters?"1":"0",shortPalm:S.shortPalm&&S.form==="LOW"?"1":"0",form:S.form==="LOW"?"low":S.solemn?"solemn":"cantata"};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
+  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??"",ember:S.emberShort?"short":"full",ashes:S.afterAshes?"1":"0",palms:S.afterPalms?"1":"0",palmsRite:S.palmsRite?"1":"0",passionMinisters:S.passionMinisters?"1":"0",shortPalm:S.shortPalm&&S.form==="LOW"?"1":"0",form:S.form==="LOW"?"low":S.solemn?"solemn":"cantata"};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
   if(a==="doPrint")return window.print();
   if(a==="exitPrint"){return window.AO&&AO.embedded?AO.back():(location.href="mass.html?"+new URLSearchParams({date:S.date,lang:S.lang}))}
   if(a==="schola"){closeSheet();return window.AO&&AO.go("scholalive",{})}
