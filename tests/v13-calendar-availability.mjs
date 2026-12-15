@@ -55,3 +55,11 @@ let palmChecks=0;for(const name of ["begin","missal"])for(const afterPalms of [f
  if(!available){if(result)throw Error("Palm gate");}else if(result?.p.palms!==(date==="2027-03-21"&&afterPalms?1:0)||result?.p.passionMinisters!==(date==="2027-03-21"&&form!=="low"&&passionMinisters?1:0))throw Error("Palm parameters");
  palmChecks++;
 }console.log("PASS "+palmChecks+" gated Palm Sunday entrance checks (availability simulated)");
+
+let shortDoorChecks=0;
+for(const name of ["begin","missal"])for(const afterPalms of [false,true])for(const shortPalm of [false,true])for(const form of ["low","cantata","solemn"])for(const date of ["2027-03-21","2027-03-14"])for(const available of [false,true]){
+ const line=ui.split("\n").find(x=>x.trim().startsWith(name+"(){"));let result=null;const AO={go:(r,p)=>result={r,p}},S={date,doorDate:date,door:{form,which:0,trans:"en",incense:true,asp:true,afterPalms,shortPalm,after:"brief"}};
+ new Function("S","ordinaryState","prof","window","AO","formularyReady","return ({"+line+"})["+JSON.stringify(name)+"]")(S,()=>({sel:{}}),()=>({}),{AO},AO,()=>available)();
+ if(!available){if(result)throw Error("short Gospel gate");}else if(result?.p.shortPalm!==(date==="2027-03-21"&&form==="low"&&!afterPalms&&shortPalm?1:0))throw Error("short Gospel parameters");
+ shortDoorChecks++;
+}console.log("PASS "+shortDoorChecks+" alternate Gospel entrance checks (availability simulated)");
