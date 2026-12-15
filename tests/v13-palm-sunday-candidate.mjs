@@ -28,7 +28,7 @@ for(const [form,solemn,incense] of [["LOW",false,false],["SUNG",false,false],["S
  ok(at("X.PALM.PASSION.0")===at("AO.SM.B026")+1,"Passion start");
  for(let i=0;i<7;i++){
   const id="X.PALM.PASSION."+i,j=at(id),q=P.special.passion.passage[i];
-  ok(j>=0&&byCue(id+".TEXT").la===q.la&&byCue(id+".TEXT").v===q[lang],"scene text "+id);
+  ok(j>=0,"scene "+id);for(const row of q.roleRows){const u=byCue(row.id);ok(u?.la===row.la&&u?.v===row[lang]&&u?.passionRole===row.role,"role span "+row.id);}
   ok(CARDS.filter(c=>c.items.includes(j)).length===1,"single card "+id);
   ok(CARDS.find(c=>c.items.includes(j)).posture==="STAND","standing");
   if(i<6)ok(at("X.PALM.PASSION."+(i+1))===j+(i===5?2:1),"scene order");
@@ -43,3 +43,21 @@ for(const [form,solemn,incense] of [["LOW",false,false],["SUNG",false,false],["S
  const cardOrder=CARDS.flatMap(c=>c.items);for(const id of ["X.PALM.EP.TAIL",...P.special.passion.passage.map(q=>q.id),"X.PALM.DEATH"])ok(cardOrder.indexOf(at(id))<cardOrder.indexOf(at(id)+1),"card order "+id);
 }
 console.log("PASS "+n+" Palm Sunday candidate sequence assertions across "+configurations+" configurations");
+
+let shortChecks=0,shortConfigurations=0;for(const [form,solemn,incense] of [["LOW",false,false],["SUNG",false,false],["SUNG",false,true],["SUNG",true,true]])for(const lang of ["en","fr"])for(const mode of ["live","missal"])for(const afterPalms of [false,true])for(const shortPalm of [false,true]){
+ const {SEQ,CARDS}=run(O,LIVE_CARDS,CARD_TITLES_FR,EMBER_ADVENT,buildAdventEmber,P,{form,solemn,incense,mode,lang,omit:"hide",afterPalms,shortPalm,date:P.date,asp:true,i:0},X);shortConfigurations++;
+ const u=SEQ.flatMap(x=>x.units),at=id=>SEQ.findIndex(x=>x.b.id===id),has=id=>at(id)>=0,cue=id=>u.find(x=>x.c===id),expect=form==="LOW"&&!afterPalms&&shortPalm,check=(v,m)=>{if(!v)throw Error(m);shortChecks++};
+ check(has("X.PALM.SHORT.DEATH")===expect,"short eligibility");
+ check(has("X.PALM.PASSION.0")===!expect,"full default");
+ check(has("AO.SM.B024")===expect&&has("AO.SM.B025")===expect,"normal greeting only on short");
+ check(!!cue("AO.SM.C0085")===expect&&!!cue("AO.SM.C0087")===expect&&!!cue("AO.SM.C0088")===expect,"normal responses only on short");
+ if(expect){
+  check(cue("X.PALM.SHORT.FIRST").la.endsWith(P.special.shortGospel.first.la),"short first");
+  check(cue("X.PALM.SHORT.LAST").v===P.special.shortGospel.last[lang],"short final");
+  check(at("X.PALM.SHORT.DEATH")===at("AO.SM.B026")+1&&at("X.PALM.SHORT.TAIL")===at("X.PALM.SHORT.DEATH")+1,"short pause order");
+  check(CARDS.find(c=>c.items.includes(at("X.PALM.SHORT.DEATH"))).posture==="KNEEL","kneeling");
+  check(at("AO.SM.B096")===at("X.PALM.SHORT.TAIL")+1,"sermon follows short Gospel");
+  check(!u.some(x=>x.passionRole),"not dramatic Passion");
+ }
+}
+console.log("PASS "+shortChecks+" short Gospel eligibility/sequence assertions across "+shortConfigurations+" configurations");
