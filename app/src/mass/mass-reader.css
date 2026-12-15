@@ -183,3 +183,6 @@ span.mr-ib{width:44px;height:44px}
 
 /* Source reference, not live detection */
 .mr-ref{margin:0 0 14px;padding:9px 12px;border:1px solid rgba(191,166,115,.28);border-radius:10px;line-height:1.4;font-size:.85em}.mr-ref-cap{font-size:.72em;letter-spacing:.09em;opacity:.8;margin-bottom:4px}.mr-ref summary{cursor:pointer;font-weight:600}.mr-ref-row{display:grid;gap:2px;margin:6px 0}.mr-ref-row span{opacity:.78;font-size:.88em}.mr-ref-event{margin:5px 0;font-weight:600;overflow-wrap:anywhere}
+
+/* Locked icons; no substitutions or changed artwork. */
+.mr-ref-icon{width:28px;height:28px;object-fit:contain;flex:none;vertical-align:middle}.mr-ref summary,.mr-ref-event{display:flex;align-items:center;gap:8px}.mr-ref summary span{flex:1;min-width:0}.mr-ref summary{list-style:none}.mr-ref summary::after{content:'+';margin-left:auto}.mr-ref details[open] summary::after{content:'−'}

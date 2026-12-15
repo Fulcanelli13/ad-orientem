@@ -402,9 +402,13 @@ function ceremonialReferenceHTML(c){
  if(positions.length)lines.push([T("Celebrant · position","Célébrant · position"),positions.join(" → ")]);
  if(voices.length)lines.push([T("Celebrant · voice","Célébrant · voix"),voices.join(" → ")]);
  const rows=lines.map(([k,v])=>`<div class="mr-ref-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
- const notices=[...roles,...b].map(x=>`<p class="mr-ref-event">${esc(x.label)}</p>`).join("");
+ const icon=(path)=>path?`<img class="mr-ref-icon" src="${esc(path)}" alt="" width="28" height="28">`:"";
+ const firstPos=states.find(s=>s.station),firstVoice=states.find(s=>s.voice),actionNames={"priest.action.offer_host":T("Offers the host","Offre l’hostie"),"priest.action.offer_chalice":T("Offers the chalice","Offre le calice"),"priest.action.elevate_host":T("Elevation of the Host","Élévation de l’Hostie"),"priest.action.elevate_chalice":T("Elevation of the Chalice","Élévation du Calice"),"priest.action.genuflect":T("Genuflects","Fait la génuflexion"),"priest.action.fraction":T("Fraction","Fraction"),"priest.action.commingling":T("Commingling","Immixtion"),"priest.action.receive_host":T("Celebrant receives the Host","Le célébrant communie à l’Hostie"),"priest.action.receive_chalice":T("Celebrant receives the Precious Blood","Le célébrant communie au Précieux Sang"),"priest.action.purify_chalice":T("First ablution","Première ablution"),"priest.action.purify_fingers":T("Second ablution","Seconde ablution")};
+ const actions=states.filter(s=>s.actionIcon&&actionNames[s.actionMeaning]).map(s=>`<p class="mr-ref-event">${icon(s.actionIcon)}${esc(actionNames[s.actionMeaning])}</p>`).join("");
+ const notices=actions+[...roles,...b].map(x=>`<p class="mr-ref-event">${icon(x.icon)}${esc(x.label)}</p>`).join("");
+ const summaryIcons=icon(firstPos?.stationIcon)+icon(firstVoice?.voiceIcon);
  if(!rows&&!notices)return "";
- return `<aside class="mr-ref" aria-label="${T("Expected ceremonial reference","Repères cérémoniels attendus")}"><div class="mr-ref-cap">${T("EXPECTED · NOT OBSERVED","ATTENDU · NON OBSERVÉ")}</div>${rows?`<details><summary>${esc(positions[0]||T("Ceremonial cues","Repères cérémoniels"))}</summary>${rows}</details>`:""}${notices}</aside>`;
+ return `<aside class="mr-ref" aria-label="${T("Expected ceremonial reference","Repères cérémoniels attendus")}"><div class="mr-ref-cap">${T("EXPECTED · NOT OBSERVED","ATTENDU · NON OBSERVÉ")}</div>${rows?`<details><summary>${summaryIcons}<span>${esc(positions[0]||T("Ceremonial cues","Repères cérémoniels"))}</span></summary>${rows}</details>`:""}${notices}</aside>`;
 }
 function render(){
   document.documentElement.lang=S.lang;
