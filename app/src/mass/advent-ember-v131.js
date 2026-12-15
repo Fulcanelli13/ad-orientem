@@ -56,9 +56,9 @@ export const EMBER_ADVENT={
           "fr": "℟. Ainsi soit-il."
         },
         "conclusion": {
-          "la": "℟. Qui vivis et regnas cum Deo Patre, in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.",
-          "en": "℟. Who livest and reignest with God the Father, in the unity of the Holy Ghost, God, world without end.",
-          "fr": "℟. Vous qui, étant Dieu, vivez et régnez avec Dieu le Père, dans l’unité du Saint-Esprit, dans tous les siècles des siècles."
+          "la": "Qui vivis et regnas cum Deo Patre, in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.",
+          "en": "Who livest and reignest with God the Father, in the unity of the Holy Ghost, God, world without end.",
+          "fr": "Vous qui, étant Dieu, vivez et régnez avec Dieu le Père, dans l’unité du Saint-Esprit, dans tous les siècles des siècles."
         },
         "source": {
           "path": "Tempora/Adv3-3",
@@ -121,9 +121,9 @@ export const EMBER_ADVENT={
           "fr": "℟. Ainsi soit-il."
         },
         "conclusion": {
-          "la": "℟. Qui tecum vivit et regnat in unitáte Spíritus Sancti Deus per ómnia sǽcula sæculórum.",
-          "en": "℟. Who liveth and reigneth with thee, in the unity of the Holy Ghost, God, world without end.",
-          "fr": "℟. Qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles."
+          "la": "Qui tecum vivit et regnat in unitáte Spíritus Sancti Deus per ómnia sǽcula sæculórum.",
+          "en": "Who liveth and reigneth with thee, in the unity of the Holy Ghost, God, world without end.",
+          "fr": "Qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles."
         },
         "source": {
           "path": "Tempora/Adv3-6",
@@ -184,9 +184,9 @@ export const EMBER_ADVENT={
           "fr": "℟. Ainsi soit-il."
         },
         "conclusion": {
-          "la": "℟. Qui tecum vivit et regnat in unitáte Spíritus Sancti Deus per ómnia sǽcula sæculórum.",
-          "en": "℟. Who liveth and reigneth with thee, in the unity of the Holy Ghost, God, world without end.",
-          "fr": "℟. Qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles."
+          "la": "Qui tecum vivit et regnat in unitáte Spíritus Sancti Deus per ómnia sǽcula sæculórum.",
+          "en": "Who liveth and reigneth with thee, in the unity of the Holy Ghost, God, world without end.",
+          "fr": "Qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles."
         },
         "source": {
           "path": "Tempora/Adv3-6",
@@ -247,9 +247,9 @@ export const EMBER_ADVENT={
           "fr": "℟. Ainsi soit-il."
         },
         "conclusion": {
-          "la": "℟. Per eúndem Dóminum nostrum Jesum Christum Fílium tuum, qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.",
-          "en": "℟. Through the same Jesus Christ, thy Son, Our Lord, Who liveth and reigneth with thee in the unity of the Holy Ghost, God, world without end. ",
-          "fr": "℟. Par le même Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous, en l’unité du même Saint-Esprit, dans tous les siècles des siècles. "
+          "la": "Per eúndem Dóminum nostrum Jesum Christum Fílium tuum, qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.",
+          "en": "Through the same Jesus Christ, thy Son, Our Lord, Who liveth and reigneth with thee in the unity of the Holy Ghost, God, world without end. ",
+          "fr": "Par le même Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous, en l’unité du même Saint-Esprit, dans tous les siècles des siècles. "
         },
         "source": {
           "path": "Tempora/Adv3-6",
@@ -310,9 +310,9 @@ export const EMBER_ADVENT={
           "fr": "℟. Ainsi soit-il."
         },
         "conclusion": {
-          "la": "℟. Qui vivis et regnas cum Deo Patre, in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.",
-          "en": "℟. Who livest and reignest with God the Father, in the unity of the Holy Ghost, God, world without end.",
-          "fr": "℟. Vous qui, étant Dieu, vivez et régnez avec Dieu le Père, dans l’unité du Saint-Esprit, dans tous les siècles des siècles."
+          "la": "Qui vivis et regnas cum Deo Patre, in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.",
+          "en": "Who livest and reignest with God the Father, in the unity of the Holy Ghost, God, world without end.",
+          "fr": "Vous qui, étant Dieu, vivez et régnez avec Dieu le Père, dans l’unité du Saint-Esprit, dans tous les siècles des siècles."
         },
         "source": {
           "path": "Tempora/Adv3-6",
@@ -352,9 +352,9 @@ export const EMBER_ADVENT={
           "fr": "℟. Ainsi soit-il."
         },
         "conclusion": {
-          "la": "℟. Per Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti Deus, per ómnia sǽcula sæculórum.",
-          "en": "℟. Through Jesus Christ, thy Son our Lord, Who liveth and reigneth with thee, in the unity of the Holy Ghost, God, world without end.",
-          "fr": "℟. Par notre Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous, en l’unité du Saint-Esprit, dans tous les siècles des siècles."
+          "la": "Per Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti Deus, per ómnia sǽcula sæculórum.",
+          "en": "Through Jesus Christ, thy Son our Lord, Who liveth and reigneth with thee, in the unity of the Holy Ghost, God, world without end.",
+          "fr": "Par notre Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous, en l’unité du Saint-Esprit, dans tous les siècles des siècles."
         },
         "source": {
           "path": "Tempora/Adv3-6",
@@ -372,9 +372,9 @@ export const EMBER_ADVENT={
       "fr": "Prions."
     },
     "Flectamus": {
-      "la": "℣. Flectámus génua.\n℟. Leváte.",
-      "en": "℣. Let us kneel.\n℟. Arise.",
-      "fr": "℣. Mettons-nous à genoux.\n℟. Levons-nous."
+      "la": "℣. Flectámus génua.\n℣. Leváte.",
+      "en": "℣. Let us kneel.\n℣. Arise.",
+      "fr": "℣. Mettons-nous à genoux.\n℣. Levons-nous."
     },
     "Dominus vobiscum": {
       "la": "℣. Dóminus vobíscum.\n℟. Et cum spíritu tuo.",
