@@ -19,7 +19,7 @@ import {gospelRefFromLatin, catenaCovers} from "../scripture/catena-coverage.js"
 const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
 const FORM_OF={low:"LOW",cantata:"SUNG",sung:"SUNG",solemn:"SUNG",LOW:"LOW",SUNG:"SUNG"};
 const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form==="solemn",mode:Q.mode==="missal"?"missal":"live",
-  emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",afterPalms:Q.palms==="1",passionMinisters:Q.passionMinisters==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
+  emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",afterPalms:Q.palms==="1",passionMinisters:Q.passionMinisters==="1",shortPalm:Q.shortPalm==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
   view:"both",dialogue:false,rubrics:true,incense:Q.incense==="1",sing:"responses",face:"stacked",
   asp:Q.asp!=="0",leo:Q.leo!=="0",abs:Q.abs==="1",body:Q.body==="1",proc:Q.proc==="1",th:Q.th==="full"?"full":"brief",
   sch:null,pin:false,dock:Q.dock!=="0",dockH:null,size:"m",omit:"mark",serve:false,shown:new Set(),print:Q.print==="1",panel:Q.panel||null,votive:Q.votive||null,pr:{view:Q.view||"both",face:Q.face||"side",paper:["a5","book"].includes(Q.paper)?Q.paper:"a4"},
@@ -184,12 +184,13 @@ function buildSeq(){
   const afterAshes=!!ash&&S.afterAshes===true;
   const palm=!req&&!VOT?.ok&&P?.sourcePath==="Tempora/Quad6-0r"&&P.special?.schema==="PALM_MASS_REVIEW_V1"&&P.special?.passion?.passage?.length===7;
   const afterPalms=!!palm&&S.afterPalms===true;
+  const shortPalm=!!palm&&!!P.special.shortGospel&&S.form==="LOW"&&!afterPalms&&S.shortPalm===true;
   if(afterAshes||afterPalms)for(let n=1;n<=39;n++)omit.add("AO.SM.C"+String(n).padStart(4,"0"));
   const out=[];
   for(const b of O.forms[S.form]){
     const omitted=(b.id==="AO.SM.B016"&&P&&!P.showGloria)||(b.id==="AO.SM.B027"&&P&&!P.showCredo);
     if(omitted&&!(S.mode==="missal"&&S.omit==="mark"&&!S.print))continue;
-    if(palm&&["AO.SM.B024","AO.SM.B025"].includes(b.id))continue; // Passion has no Gospel greeting or Gloria tibi.
+    if(palm&&!shortPalm&&["AO.SM.B024","AO.SM.B025"].includes(b.id))continue; // Passion has no Gospel greeting or Gloria tibi.
     if(afterPalms&&["AO.SM.B093","AO.SM.B094","AO.SM.B095"].includes(b.id))continue;
     if(b.id==="AO.SM.B096")continue; // optional sermon: shown as a rubric line in its place below
     if((b.id==="AO.SM.B013"&&(!effectiveIncense()||req))||(b.id==="AO.SM.B036"&&!effectiveIncense())||(req&&b.id==="AO.SM.B092"))continue;
@@ -205,7 +206,7 @@ function buildSeq(){
       return {c:u.c,s:u.s,la,v,vLang,k:u.k}});
     if(palm){
       const row=(c,la,v,k="PUBLIC_TEXT")=>({c,la,v,vLang:S.lang,k});
-      if(b.id==="AO.SM.B023"){
+      if(!shortPalm&&b.id==="AO.SM.B023"){
         // At a solemn celebration the appointed Passion ministers seek a blessing;
         // do not assume there are three readers merely from Mass form.
         units=units.filter(u=>u.c!=="AO.SM.C0081");
@@ -218,7 +219,15 @@ function buildSeq(){
       if(b.id==="AO.SM.B020"){
         const e=P.special.epistle.first;units=[row("X.PALM.EP.FIRST",e.la,e[S.lang])];
       }
-      if(b.id==="AO.SM.B026"){
+      if(shortPalm&&b.id==="AO.SM.B025"){
+        const h=P.special.shortGospel.heading;
+        units=[row("AO.SM.C0084",h.la,h[S.lang]),...units.filter(u=>u.c==="AO.SM.C0085")];
+      }
+      if(shortPalm&&b.id==="AO.SM.B026"){
+        const g=P.special.shortGospel;
+        units=[{c:"X.PALM.SHORT.R",rub:T("This alternate Gospel is permitted at a second or third Low Mass of the same celebrant, in place of repeating the Passion.","Cet Évangile est permis à la deuxième ou troisième messe basse du même célébrant, à la place de la répétition de la Passion.")},row("X.PALM.SHORT.FIRST",g.reference+"\n"+g.first.la,g.reference+"\n"+g.first[S.lang])];
+      }
+      if(!shortPalm&&b.id==="AO.SM.B026"){
         const h=P.special.passion.heading;
         units=[{c:"X.PALM.PASSION.R",rub:T("Stand. Put down the palms. No incense, candles, greeting or signing of the book. Source roles: J. Christ; C. narrator; S. other voices.","Debout. Déposez les rameaux. Ni encens, ni cierges, ni salutation, ni signe de croix sur le livre. Rôles de la source : J. Christ ; C. narrateur ; S. autres voix.")},row("X.PALM.PASSION.HEADING",h.la,h[S.lang])];
       }
@@ -250,7 +259,7 @@ function buildSeq(){
       v:S.lang==="fr"?(u.v||"").replace("de votre famille entière, ","de votre famille entière, "+H.fr+" "):(u.v||"").replace("Thy whole household.","Thy whole household, "+H.en+".")});
       units.push({c:"AO.SM.B050.N",rub:T("Proper Hanc igitur of the Easter and Pentecost weeks (RGMR 501).","Hanc igitur propre des semaines de Pâques et de la Pentecôte (RGMR 501).")})}
     if((b.id==="AO.SM.B093"||b.id==="AO.SM.B094"||b.id==="AO.SM.B095")&&lastGospelOmitted()){if(b.id==="AO.SM.B093")out.push({b:{...b,title:T("Last Gospel","Dernier Évangile")},units:[{c:"AO.SM.B093.OMIT",rub:lastGospelOmitted()}]});continue}
-    const shown=palm&&b.id==="AO.SM.B026"?{...b,title:T("Passion","Passion")}:palm&&b.id==="AO.SM.B094"?{...b,title:"Sequentia sancti Evangelii secundum Matthaeum"}:palm&&b.id==="AO.SM.B095"?{...b,title:"Cum appropinquasset · "+T("Last Gospel","Dernier Évangile")}:b;
+    const shown=palm&&!shortPalm&&b.id==="AO.SM.B026"?{...b,title:T("Passion","Passion")}:palm&&b.id==="AO.SM.B094"?{...b,title:"Sequentia sancti Evangelii secundum Matthaeum"}:palm&&b.id==="AO.SM.B095"?{...b,title:"Cum appropinquasset · "+T("Last Gospel","Dernier Évangile")}:b;
     out.push(omitted?{b:shown,units,omitted:true}:{b:shown,units});
     if(b.id==="AO.SM.B027"||(b.id==="AO.SM.B026"&&P&&!P.showCredo)){/* sermon place */}
   }
@@ -288,14 +297,21 @@ function buildSeq(){
     if(afterPalms)add("X.PALM.ENTRY",effectiveIncense()?"AO.SM.B013":"AO.SM.B014",["Mass after the procession","Messe après la procession"],"Ascent and Altar Preparation",null,[{c:"X.PALM.ENTRY.R",rub:T("The red vestments of the preceding rite are replaced by violet for Mass. The celebrant ascends and kisses the altar; the introductory prayers are omitted (RGMR 424c).","Les ornements rouges du rite précédent sont remplacés par les ornements violets de la Messe. Le célébrant monte à l’autel et le baise ; les prières initiales sont omises (RGMR 424c).")}]);
     const e=P.special.epistle.last,resp=P.slots.EPISTLE_OR_LESSON.paras[S.form].find(p=>p.id==="AO.SM.C0076");
     add("X.PALM.EP.TAIL","AO.SM.B021",["Epistle · At the name of Jesus","Épître · Au nom de Jésus"],"Epistle and Chants before the Gospel","KNEEL",[{c:"X.PALM.EP.R",rub:T("Genuflect at the name of Jesus.","Faites la génuflexion au nom de Jésus.")},{c:"X.PALM.EP.V",la:e.la,v:e[S.lang],vLang:S.lang,k:"PUBLIC_TEXT"},{c:resp.id,la:resp.la,v:resp[S.lang],vLang:S.lang,k:S.form==="LOW"?"MINISTER_RESPONSE":"USER_RESPONSE"}]);
-    for(const [i,q] of P.special.passion.passage.entries()){
+    if(shortPalm){
+      add("X.PALM.SHORT.DEATH","AO.SM.B027",["The death of Christ · Pause","La mort du Christ · Silence"],"Gospel Preparation and Proclamation","KNEEL",[{c:"X.PALM.SHORT.DEATH.R",rub:T("Kneel and pause in silence.","Agenouillez-vous et recueillez-vous en silence.")}]);
+      const g=P.special.shortGospel.last;
+      const tail={c:"X.PALM.SHORT.LAST",la:g.la,v:g[S.lang],vLang:S.lang,k:"PUBLIC_TEXT",proper:"GOSPEL"};
+      const reply={c:"AO.SM.C0087",la:"℟. Laus tibi, Christe.",v:T("℟. Praise be to Thee, O Christ.","℟. Louange à vous, ô Christ."),vLang:S.lang,k:"MINISTER_RESPONSE"};
+      const kiss={c:"AO.SM.C0088",la:"Per evangélica dicta deleántur nostra delícta.",v:T("By the words of the Gospel may our sins be blotted out.","Que par les paroles évangéliques nos péchés soient effacés."),vLang:S.lang,k:"PRIEST_PRIVATE"};
+      add("X.PALM.SHORT.TAIL","AO.SM.B027",["Gospel · After the death of Christ","Évangile · Après la mort du Christ"],"Gospel Preparation and Proclamation","STAND",[tail,reply,kiss]);
+    }else for(const [i,q] of P.special.passion.passage.entries()){
       if(i===P.special.passion.deathAfterIndex+1)add("X.PALM.DEATH","AO.SM.B027",["The death of Christ · Pause","La mort du Christ · Silence"],"Gospel Preparation and Proclamation","KNEEL",[{c:"X.PALM.DEATH.R",rub:T("Kneel and pause in silence.","Agenouillez-vous et recueillez-vous en silence.")}]);
-      add(q.id,"AO.SM.B027",q.title,"Gospel Preparation and Proclamation","STAND",[{c:q.id+".REF",head:q.ref},{c:q.id+".TEXT",la:q.la,v:q[S.lang],vLang:S.lang,k:"PUBLIC_TEXT",proper:"GOSPEL"}]);
+      add(q.id,"AO.SM.B027",q.title,"Gospel Preparation and Proclamation","STAND",[{c:q.id+".REF",head:q.ref},...(q.roleRows?.length?q.roleRows.map(u=>({c:u.id,la:u.la,v:u[S.lang],vLang:S.lang,k:"PUBLIC_TEXT",proper:"GOSPEL",passionRole:u.role})):[{c:q.id+".TEXT",la:q.la,v:q[S.lang],vLang:S.lang,k:"PUBLIC_TEXT",proper:"GOSPEL"}])]);
     }
   }
   // the optional sermon, in its source position (after the Gospel / Credo)
   const sermon=O.forms[S.form].find(b=>b.id==="AO.SM.B096");
-  if(sermon){const at=out.findIndex(x=>x.b.id===(palm?"X.PALM.PASSION.6":"AO.SM.B026"));if(at>=0)out.splice(at+1,0,{b:sermon,units:[{c:"AO.SM.B096.SYN",rub:T("Sermon (optional).","Sermon (facultatif).")}]})}
+  if(sermon){const at=out.findIndex(x=>x.b.id===(shortPalm?"X.PALM.SHORT.TAIL":palm?"X.PALM.PASSION.6":"AO.SM.B026"));if(at>=0)out.splice(at+1,0,{b:sermon,units:[{c:"AO.SM.B096.SYN",rub:T("Sermon (optional).","Sermon (facultatif).")}]})}
   const pre=!afterPalms&&aspEligible()&&S.asp?aspergesSeq():[];
   const post=[...(S.form==="LOW"&&P&&!P.isRequiem&&S.leo?leonineSeq():[]),...(P?.isRequiem&&S.abs?absolutionSeq():[]),...afterSeq()];
   out.unshift(...pre);out.push(...post);
@@ -458,7 +474,7 @@ function unitHTML(u,pm,gm){
   const quiet=u.k==="PRIEST_PRIVATE";
   const cls=["mr-u",resp?"resp":"",srv?"srv":"",quiet?"quiet":"",u.proper?"prop":"",cue?"cue":""].join(" ");
   const pr=u.k==="PRIEST_PUBLIC";
-  const tag=u.speaker==="DEACON"?`<span class="mr-who s">${T("THE DEACON","LE DIACRE")}</span>`:pr?`<span class="mr-who s">${T("THE PRIEST","LE PRÊTRE")}</span>`:mine?`<span class="mr-who">${T("YOU · SERVER","VOUS · SERVANT")}</span>`:resp?`<span class="mr-who">${S.form==="LOW"&&!u.laOnly?T("YOU","VOUS"):T("ALL","TOUS")}</span>`:srv?`<span class="mr-who s">${T("SERVER","SERVANT")}</span>`:quiet?`<span class="mr-who q">${T("QUIETLY","À VOIX BASSE")}</span>`:"";
+  const tag=u.passionRole?`<span class="mr-who s">${u.passionRole==="J"?T("CHRIST","LE CHRIST"):u.passionRole==="C"?T("NARRATOR","LE NARRATEUR"):T("OTHER VOICES","AUTRES VOIX")}</span>`:u.speaker==="DEACON"?`<span class="mr-who s">${T("THE DEACON","LE DIACRE")}</span>`:pr?`<span class="mr-who s">${T("THE PRIEST","LE PRÊTRE")}</span>`:mine?`<span class="mr-who">${T("YOU · SERVER","VOUS · SERVANT")}</span>`:resp?`<span class="mr-who">${S.form==="LOW"&&!u.laOnly?T("YOU","VOUS"):T("ALL","TOUS")}</span>`:srv?`<span class="mr-who s">${T("SERVER","SERVANT")}</span>`:quiet?`<span class="mr-who q">${T("QUIETLY","À VOIX BASSE")}</span>`:"";
   const la=(S.view!=="vern"||!u.v)&&u.la?`<p class="la" lang="la">${br(u.la)}</p>`:"";
   const v=S.view!=="la"&&u.v?`<p class="vn" lang="${u.vLang}">${br(u.v)}</p>`:"";
   const side=S.face==="side"&&la&&v;
@@ -718,7 +734,7 @@ document.addEventListener("click",async e=>{
   if(a==="sheetPanel")return sheetPanel();
   if(a==="votivePanel")return votivePanel();
   if(a==="pr"){S.pr[el.dataset.k]=v;return sheetPanel()}
-  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??"",ember:S.emberShort?"short":"full",ashes:S.afterAshes?"1":"0",palms:S.afterPalms?"1":"0",passionMinisters:S.passionMinisters?"1":"0"};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
+  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??"",ember:S.emberShort?"short":"full",ashes:S.afterAshes?"1":"0",palms:S.afterPalms?"1":"0",passionMinisters:S.passionMinisters?"1":"0",shortPalm:S.shortPalm&&S.form==="LOW"?"1":"0",form:S.form==="LOW"?"low":S.solemn?"solemn":"cantata"};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
   if(a==="doPrint")return window.print();
   if(a==="exitPrint"){return window.AO&&AO.embedded?AO.back():(location.href="mass.html?"+new URLSearchParams({date:S.date,lang:S.lang}))}
   if(a==="schola"){closeSheet();return window.AO&&AO.go("scholalive",{})}
