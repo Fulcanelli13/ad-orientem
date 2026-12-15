@@ -64,3 +64,7 @@ Quinquagesima full DayResolver replay subsequently succeeded with 6 additional s
 ## Batch 10C-4 — Quinquagesima runtime activation
 
 Full original DayResolver evidence retained in reviews/v1.3.1/seasonal/2027-02-07-quinquagesima-source.json. Projected via existing readyEnvelope and composeProperReaderParagraphs functions; source-explicit Gradual/Tract split, both languages, both forms, all 11 slots ready. Canonical responses and final Secret boundary preserved. First new date beyond January: 7 February 2027. Exact index/February pack/calendar snapshot/door registry updated atomically. Correct old Christmas Vigil calendar Credo metadata. 75 intake/projection checks; PASS 337 Quinquagesima runtime sequence assertions across 16 assembled configurations. The full properToReaderSlots wrapper was not replayed; direct source-specific projection uses its readyEnvelope. No browser/CI/offline regeneration. No publication.
+
+## Batch 10C-5 — Ash Wednesday source intake
+
+Original DayResolver executed for 10 February 2027 using prior pinned calendar witnesses and 6 additional fetches. Exact source Tempora/Quadp3-3; all resolved Latin/English/French coverage retained in reviews/v1.3.1/seasonal/2027-02-10-ash-wednesday-source.json. Review only; Ash blessing/imposition remains separate, Mass runtime not activated. No publication.
