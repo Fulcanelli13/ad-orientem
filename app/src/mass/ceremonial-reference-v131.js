@@ -35,9 +35,15 @@ export function referenceAt(cue,{form="LOW",solemn=false,incense=false,requiem=f
 const bellLabels={"MC-SAN-020":["Sanctus bell","Clochette du Sanctus"],"MC-CAN-070":["Warning bell before Consecration","Clochette avant la consécration"],"MC-CNS-040":["Bell at the elevation of the Host","Clochette à l’élévation de l’Hostie"],"MC-CNS-110":["Bell at the elevation of the Chalice","Clochette à l’élévation du Calice"]};
 // Donor: 5293c3f / data/research/1962-cross-rite-bell-cue-inventory.v1.json.
 // Cantata is a source-supported reference projection, NOT a certified MC graph.
-export function referenceBells(cues,{form="LOW",solemn=false,incense=false,requiem=false,sourcePath="",lang="en",communicants=null}={}){
+export function referenceBells(cues,{form="LOW",solemn=false,incense=false,requiem=false,sourcePath="",lang="en",communicants=null,distinctRite=null,massStarted=false}={}){
  const i=lang==="fr"?1:0, icon=LOCKED_CEREMONIAL_ICONS.icons["bell.altar_bells"].path;
  if(!["LOW","SUNG"].includes(form))return [];
+ // Future distinct-rite adapter: explicit identity and actual Mass handoff.
+ // No inherited Mass bells in isolated rites or unqualified Vigil stages.
+ if(distinctRite){
+  if(distinctRite!=="EASTER_VIGIL"||massStarted!==true||requiem)return [];
+  return cues.includes("AO.SM.C0053")?[{id:"EV-GLORIA-BELLS",cue:"AO.SM.C0053",label:i?"Retour des cloches et clochettes au Gloria":"Church and altar bells return at the Gloria",icon:null,instrument:"CHURCH_AND_ALTAR_BELLS",authority:"TRIDUUM_GLORIA_RUBRIC",expected:true,observed:false}]:[];
+ }
  // Authenticated donor Proper only; never infer a Triduum rite from a civil date.
  if(sourcePath==="Tempora/Quad6-4r"&&!requiem){
   return cues.includes("AO.SM.C0053")?[{id:"HT-GLORIA-BELLS",cue:"AO.SM.C0053",label:i?"Cloches et clochettes au début du Gloria":"Church and altar bells at the Gloria",icon:null,instrument:"CHURCH_AND_ALTAR_BELLS",authority:"TRIDUUM_GLORIA_RUBRIC",expected:true,observed:false}]:[];
