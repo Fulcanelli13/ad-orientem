@@ -32,6 +32,37 @@ let browser;const report={schema:"AO_V131_SHELL_BROWSER_V1",commit:process.env.G
 const frame=page=>page.frameLocator("#frames iframe").last();
 const state=page=>frame(page).locator("body").evaluate(()=>{const m=window.__mass;return m&&{mode:m.S.mode,date:m.P?.date,fi:m.S.fi,lang:m.S.lang,form:m.S.form,solemn:m.S.solemn,incense:m.S.incense,ashesRite:m.S.ashesRite,afterAshes:m.S.afterAshes,palmsRite:m.S.palmsRite,shortPalm:m.S.shortPalm,count:m.CARDS.length,i:m.S.i,source:m.P?.sourcePath,formulary:m.P?.formulary?.index,focus:!!m.S.scholaFocus};});
 const select=(f,k,v)=>f.locator('#sheet.on [data-a="set"][data-k="'+k+'"][data-v="'+v+'"]').click();
+// Use rendered cue nodes, not the unfiltered source blocks, to detect duplicate
+// consecrations and inapplicable incensation. A card may share a source block.
+const consecrationCues=["AO.SM.C0173","AO.SM.C0174","AO.SM.C0179","AO.SM.C0181"];
+const initialIncense=["AO.SM.C0040","AO.SM.C0041"];
+const offertoryIncense=["AO.SM.C0120","AO.SM.C0121","AO.SM.C0122","AO.SM.C0123","AO.SM.C0124"];
+const tracked=[...consecrationCues,...initialIncense,...offertoryIncense];
+const auditCases=c=>c.date==="2026-12-16"||c.date==="2026-12-20"||c.date==="2027-02-14"||c.date==="2026-11-02"&&(c.fi===0&&c.form==="low"||c.fi===1&&c.form==="cantata"||c.fi===2&&c.form==="solemn");
+async function auditRenderedCues(page,f,r){
+ const v=await state(page),counts=Object.fromEntries(tracked.map(id=>[id,0])),owners={};
+ const read=async(index)=>{
+  const ids=await f.locator("#body").evaluate(el=>Array.from(el.querySelectorAll("[data-cue]"),n=>n.dataset.cue));
+  for(const id of ids)if(Object.hasOwn(counts,id)){counts[id]++;(owners[id]??=[]).push(index);}
+ };
+ if(v.mode==="missal"){await read("missal");}
+ else{
+  for(let i=v.i;i>0;i--){await f.locator('#nav [data-a="prev"]').click();assert.equal((await state(page)).i,i-1,"previous card index");}
+  for(let i=0;i<v.count;i++){
+   assert.equal((await state(page)).i,i,"rendered card index");
+   await read(i);
+   if(i<v.count-1)await f.locator('#nav [data-a="next"]').click();
+  }
+ }
+ const incense=v.form==="SUNG"&&(v.solemn||v.incense),requiem=v.date==="2026-11-02";
+ r.cueAudit={mode:v.mode,form:v.form,incense,requiem,visited:v.mode==="missal"?"continuous":v.count,counts,owners};
+ for(const id of consecrationCues)assert.equal(counts[id],1,"rendered consecration/elevation cue "+id);
+ assert.equal(counts[initialIncense[0]],incense&&!requiem?1:0,"initial incensation");
+ assert.equal(counts[offertoryIncense[0]],incense?1:0,"offertory incensation");
+ if(!incense)for(const id of [...initialIncense,...offertoryIncense])assert.equal(counts[id],0,"inapplicable incensation "+id);
+ if(requiem)for(const id of initialIncense)assert.equal(counts[id],0,"Requiem initial incensation "+id);
+ r.checks.push("Rendered consecration/elevation uniqueness and incensation conditions");
+}
 try{
  browser=await chromium.launch({headless:true});
  for(const c of cases){
@@ -44,13 +75,15 @@ try{
   try{
    await page.goto(origin+"/index.html",{waitUntil:"domcontentloaded"});let f=frame(page);
    await f.locator('#home [data-a="openCal"]').first().click();
-   await f.locator('#cal.on [data-a="ctab"][data-v="month"]').click();
+   await f.locator('#cal.on .ctabs > button[data-a="ctab"][data-v="month"]').click();
    await f.locator('#cal.on [data-a="mview"][data-v="grid"]').click();
    const month=Number(c.date.slice(0,4))*12+Number(c.date.slice(5,7)),start=2026*12+12;
    for(let n=start;n!==month;){const step=n<month?1:-1;n+=step;const yr=Math.floor((n-1)/12),mo=(n-1)%12+1;await f.locator('#cal.on [data-a="month"][data-v="'+yr+"-"+String(mo).padStart(2,"0")+'"]').click();}
    await f.locator('#cal.on [data-a="filter"][data-v="all"]').click();
    await f.locator('#cal.on .cell[data-a="selDay"][data-v="'+c.date+'"]').click();
-   await f.locator('#cal.on [data-a="ctab"][data-v="day"]').click();
+   // Both the month summary and tab bar expose ctab/day. Target the tab bar explicitly.
+   await f.locator('#cal.on .ctabs > button[data-a="ctab"][data-v="day"]').click();
+   r.checks.push("Calendar month grid and unambiguous day tab reached");
    await snap("calendar");await f.locator('#cal.on [data-a="openDoor"][data-v="'+c.date+'"]').click();
    await f.locator('#door.on [data-a="form"][data-v="'+c.form+'"]').click();
    if(c.fi!=null)await f.locator('#door.on [data-a="which"][data-v="'+c.fi+'"]').click();
@@ -92,6 +125,7 @@ try{
      r.checks.push("AO-25/26: same-session Requiem Schola and preserved return configuration");
     }
    }
+   if(auditCases(c))await auditRenderedCues(page,f,r);
    await f.locator("#back").click();
    if(c.mode!=="missal"){
     await page.locator('#ov.on [data-a="ovclose"]').click();
