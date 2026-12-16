@@ -194,3 +194,9 @@ span.mr-ib{width:44px;height:44px}
 
 /* Dedicated Schola is the same live session with an expanded music pane. */
 .MR.schola-focus .mr-bar{display:none}.MR.schola-focus .mr-top{border-bottom:1px solid rgba(201,173,120,.15)}.MR.schola-focus .mr-ttl b{font-size:20px}.MR.schola-focus .mr-card{padding-top:4px}
+
+/* Batch 13C-2: the three formulary labels must fit within the reader, even
+   when the selected celebration has a long localized name. Keep all text
+   and 44px touch targets; only this selector is allowed to wrap. */
+.mr-fm{width:100%;max-width:100%;min-width:0;align-items:stretch}
+.mr-fm button{flex:1 1 0;min-width:44px;min-height:44px;white-space:normal;overflow-wrap:anywhere;line-height:1.2;padding:5px 4px}

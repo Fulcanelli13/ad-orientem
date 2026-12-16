@@ -323,7 +323,9 @@
       "fi": 2,
       "lang": "en",
       "width": 360,
-      "reason": "horizontal body overflow; exact card not yet localized"
+      "reason": "horizontal body overflow; exact card not yet localized",
+      "evidence": "Artifact 16966522257, 2026-12-25-2-low-en-360--failure.png: first LIVE card; long Mass during the Day button overflows the third formulary selector",
+      "status": "candidate corrected; native rerun pending"
     }
   },
   "latestStandalone": {
@@ -375,7 +377,7 @@
       "status": "candidate corrected",
       "paths": 23,
       "source": "existing approved root blobs, exact SHA reuse",
-      "browser": "pending"
+      "browser": "expanded suite checks 23 direct HTTP/decode results and every rendered mr-ref-icon"
     }
   },
   "runInspection": [
