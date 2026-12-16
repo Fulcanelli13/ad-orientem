@@ -1,0 +1,36 @@
+name: v1.3.1 special-rite Schola browser acceptance
+on:
+  push:
+    branches: [fix/v1.3.1-stabilization-20261215]
+    paths:
+      - 'app/src/mass/mass-reader.js'
+      - 'app/src/mass/mass-extras.data.js'
+      - 'app/src/mass/propers/**'
+      - 'tests/v13-special-rite-schola-browser.mjs'
+      - '.github/workflows/v131-special-rite-schola-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v131-special-rite-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    if: github.ref == 'refs/heads/fix/v1.3.1-stabilization-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/v13-special-rite-schola-runtime.mjs
+      - run: npm install --no-audit --no-fund --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/v13-special-rite-schola-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v131-special-rite-schola-browser
+          path: artifacts/v13-special-rite-schola/
+          retention-days: 7
