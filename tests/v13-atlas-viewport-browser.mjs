@@ -17,7 +17,11 @@ try{for(const width of [320,360,390])for(const lang of ["en","fr"]){
   await page.goto(origin+"/atlas.html?lens=mass&lang="+lang);
   await page.waitForFunction(()=>!!window.__atlas);
   await page.locator("#q").fill("Dublin");
-  await page.waitForFunction(()=>document.querySelectorAll("#map [data-pin]").length===1);
+  // Wait for the exact debounced search result, not an unrelated lone pin.
+  await page.waitForFunction(()=>{
+   const pins=[...document.querySelectorAll("#map [data-pin]")];
+   return pins.length===1&&/Saint Kevin's Church/i.test(pins[0].getAttribute("aria-label")||"");
+  });
   const pin=page.locator("#map [data-pin]");
   await pin.waitFor({state:"visible"});
   const g=await pin.evaluate(el=>{const b=el.getBoundingClientRect(),m=document.querySelector("#map").getBoundingClientRect(),p=document.querySelector("#panel").getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;return {label:el.getAttribute("aria-label"),pin:[b.left,b.top,b.right,b.bottom],map:[m.left,m.top,m.right,m.bottom],panelBottom:p.bottom,hit:el.contains(document.elementFromPoint(x,y))}});

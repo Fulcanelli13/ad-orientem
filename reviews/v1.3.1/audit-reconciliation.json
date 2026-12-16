@@ -276,13 +276,30 @@
     "artifact": 16966625397
   },
   "interfaceAcceptance": {
-    "status": "prepared",
+    "status": "partial",
     "scenarios": 15,
-    "calendarFilterFixture": "3/3",
-    "priorShell": {
-      "id": 49726333514,
-      "status": "completed",
-      "conclusion": "success"
+    "passed": 11,
+    "failed": 4,
+    "run": 49726956144,
+    "calendarFormationOffice": {
+      "passed": 9,
+      "failed": 0
+    },
+    "explore": {
+      "passed": 2,
+      "failed": 4,
+      "reason": "test sampled unrelated pin before debounced search; exact-label wait corrected; native rerun pending"
     }
-  }
+  },
+  "followupFindings": [
+    {
+      "id": "DEV-SERMON-OWNERSHIP",
+      "status": "candidate corrected",
+      "affectedConfigurationsBefore": 144,
+      "sourceUnitOccurrences": 56296,
+      "configurations": 208,
+      "closure": "OPEN",
+      "description": "Optional sermon rubric duplicated between Gospel and curated sermon card; preserve existing curated owner."
+    }
+  ]
 }

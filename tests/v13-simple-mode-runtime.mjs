@@ -6,11 +6,19 @@ const O=new Function(read(base+"mass-ordinary.data.js").replace(/^export /gm,"")
 const slice=(a,b)=>reader.slice(reader.indexOf(a),reader.indexOf(b,reader.indexOf(a)));
 const run=new Function("O","LIVE_CARDS","CARD_TITLES_FR","EMBER_ADVENT","buildAdventEmber","P","S","X",slice("const SLOT_L=","/* ---------- day propers")+slice("function injectDayPropers(block){","/* ---------- rites")+slice("const KIND=","function leonineSeq")+slice("// The curated LIVE cards own individual cues","/* ---------- postures")+'\nfunction T(a,b){return S.lang==="fr"?b:a}\nlet VOT=null,SEQ=[],CARDS=[];\nconst canonWindow=()=>null,lastGospelOmitted=()=>null,aspEligible=()=>S.form==="SUNG",leonineSeq=()=>[],absolutionSeq=()=>[],afterSeq=()=>[];\nbuildSeq();return {get SEQ(){return SEQ},get CARDS(){return CARDS},buildSeq,liveBlockForCard,captureFormAnchor,findFormAnchor,switchReaderMode,normalizeReaderMode};');
 const days=["2026-12","2026-11","2027-02","2027-03"].flatMap(m=>Object.values(JSON.parse(read(base+"propers/pack-"+m+".json")).files)).filter(p=>["2026-12-16","2026-12-19","2026-12-20","2026-12-25","2026-11-02","2027-02-10","2027-02-14","2027-03-14","2027-03-21"].includes(p.date));
-let n=0,configs=0,transfers=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
+let n=0,configs=0,transfers=0,conservedUnits=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
 const view=q=>q.CARDS.map(c=>({title:c.title,extra:c.extra,units:c.items.flatMap(i=>q.liveBlockForCard(c,q.SEQ[i]).units)}));
 for(const P of days)for(const [form,solemn,incense] of [["LOW",false,false],["SUNG",false,false],["SUNG",false,true],["SUNG",true,true]])for(const lang of ["en","fr"])for(const fullRite of [false,true]){
  const S={form,solemn,incense,lang,mode:"live",omit:"mark",i:0,date:P.date,asp:true,ashesRite:fullRite,palmsRite:fullRite};
  const q=run(O,LIVE_CARDS,CARD_TITLES_FR,EMBER_ADVENT,buildAdventEmber,P,S,X),live=view(q);
+ // Compare every applicable source occurrence, including payload and role.
+ const unitKey=u=>JSON.stringify([u.c,u.la,u.v,u.rub,u.head,u.note,u.end,u.k,u.speaker,u.riteSpeaker,u.passionRole]);
+ const multiset=us=>{const m=new Map();for(const u of us){const k=unitKey(u);m.set(k,(m.get(k)||0)+1)}return m};
+ const sourceUnits=q.SEQ.filter(x=>!x.omitted).flatMap(x=>x.units),projectedUnits=live.flatMap(v=>v.units);
+ const expected=multiset(sourceUnits),actual=multiset(projectedUnits);
+ for(const k of new Set([...expected.keys(),...actual.keys()]))if((expected.get(k)||0)!==(actual.get(k)||0))throw Error("Full cue conservation "+JSON.stringify({date:P.date,source:P.sourcePath,form,solemn,incense,lang,fullRite,cue:JSON.parse(k)[0],expected:expected.get(k)||0,actual:actual.get(k)||0}));
+ conservedUnits+=sourceUnits.length;
+
  S.mode="simple";q.buildSeq();const simple=view(q);configs++;
  ok(JSON.stringify(live)===JSON.stringify(simple),"Simple must share exact LIVE cards and source units");
  ok(simple.length>0&&simple.every(c=>c.units.length>0),"nonempty cards");
@@ -22,6 +30,7 @@ for(const P of days)for(const [form,solemn,incense] of [["LOW",false,false],["SU
  }
 }
 console.log("PASS "+n+" shared sequence and mode transfer assertions across "+configs+" configurations and "+transfers+" round trips; "+days.length+" formularies");
+console.log("PASS "+conservedUnits+" complete source-unit occurrences conserved across "+configs+" configurations");
 const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const simpleHTML=new Function("S","T","esc","unitHTML","gestureChip","postureChip",slice("function simpleUnitHTML","function blockHTML")+";return simpleUnitHTML");
 let renderChecks=0;

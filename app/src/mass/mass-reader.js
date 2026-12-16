@@ -341,8 +341,12 @@ function buildSeq(){
     CARDS=[...xc(0,pre),...CARDS,...xc(out.length-post.length,post)];
     if(ember){const greeting=at.get("AO.SM.B017"),idx=CARDS.findIndex(c=>c.items.includes(greeting));if(idx<0)throw Error("Ember LIVE greeting anchor missing");const first=CARDS[idx],split=first.items.findIndex(i=>i>=greeting),insert=xc(greeting-ember.prefix.length,ember.prefix);if(split>0){const left={...first,items:first.items.slice(0,split)},right={...first,items:first.items.slice(split)};CARDS.splice(idx,1,left,...insert,right);}else CARDS.splice(idx,0,...insert);}
 
-    if(!out.find(x=>x.b.id==="AO.SM.B096")||true){const si=at.get("AO.SM.B026");const sermonIdx=out.findIndex(x=>x.b.id==="AO.SM.B096");
-      if(sermonIdx>=0){const k=CARDS.findIndex(c=>c.items.includes(sermonIdx-1));if(k>=0&&!CARDS[k].items.includes(sermonIdx))CARDS[k].items.push(sermonIdx)}}
+    // The curated Sermon / Homily card already owns B096.
+    const sermonIdx=at.get("AO.SM.B096");
+    if(sermonIdx!=null&&!CARDS.some(c=>c.items.includes(sermonIdx))){
+      const k=CARDS.findIndex(c=>c.items.includes(sermonIdx-1));
+      if(k>=0)CARDS[k].items.push(sermonIdx);
+    }
     // Custom seasonal blocks receive one ordered LIVE card each.
     for(const x of ashBlocks){
       const i=at.get(x.b.id),k=CARDS.findIndex(c=>c.items.some(j=>j>i));
