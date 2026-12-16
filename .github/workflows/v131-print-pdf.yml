@@ -7,6 +7,8 @@ on:
       - 'app/src/mass/mass-reader.css'
       - 'tests/v13-print-pdf-browser.mjs'
       - 'tests/v13-print-pdf-preflight.py'
+      - 'scripts/impose_a5_booklet.py'
+      - 'tests/v13-print-booklet-imposition.py'
       - '.github/workflows/v131-print-pdf.yml'
   workflow_dispatch:
 permissions:
@@ -26,6 +28,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: node tests/v13-print-pdf-browser.mjs
       - run: python3 tests/v13-print-pdf-preflight.py
+      - run: python3 -m pip install 'PyMuPDF==1.26.7'
+      - run: python3 tests/v13-print-booklet-imposition.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

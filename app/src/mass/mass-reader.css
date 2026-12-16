@@ -228,3 +228,6 @@ span.mr-ib{width:44px;height:44px}
  .ps footer{color:#111}
  [data-paper=a5] .ps .ps-u.side,[data-paper=book] .ps .ps-u.side{column-gap:3mm}
 }
+
+/* Prevent the source notice alone from becoming an almost empty final page. */
+@media print{.ps section:last-of-type{break-after:avoid-page}.ps footer{break-inside:avoid-page;break-before:avoid-page;margin-top:8px;padding-top:5px;font-size:9pt}.ps footer p{margin:3px 0;line-height:1.25}}
