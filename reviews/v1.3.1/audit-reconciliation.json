@@ -1,0 +1,273 @@
+{
+  "schema": "AO_V131_AUDIT_CROSSWALK_V1",
+  "source": "Ad-Orientem-v1.3-audit-pass3.html",
+  "sourceLibraryId": "libfile_437abaa508d0819181ad86ad814ee97b",
+  "baseline": "869a0ef914515b4bf41b1faddc67f8c4d69bbf8c",
+  "counts": {
+    "candidate": 20,
+    "unaddressed": 4,
+    "partial": 2
+  },
+  "findings": [
+    {
+      "id": "AO-01",
+      "severity": "High",
+      "title": "Wrong date on reset",
+      "implementation": "candidate",
+      "batches": "1",
+      "retest": "Civil-date provider and reset candidate; check Home and Calendar local midnight, both reset routes and subsequent Mass.",
+      "evidence": "v13-stabilization-batch1.mjs",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-02",
+      "severity": "High",
+      "title": "Christmas selection lost",
+      "implementation": "candidate",
+      "batches": "1, 3, 12-1",
+      "retest": "Selected index, variant preview and shell handoff; Christmas I/II/III in every form, both entrances and readers.",
+      "evidence": "v13-christmas-formularies.mjs; v13-shell-browser.mjs (three sampled cases)",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-03",
+      "severity": "High",
+      "title": "Ember Wednesday incomplete",
+      "implementation": "candidate",
+      "batches": "2",
+      "retest": "Restored preparatory Ember lessons and chants; verify both Isaiah readings, graduals, invitations and kneeling in LIVE/Missal/Simple.",
+      "evidence": "v13-advent-ember-sequence.mjs",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-04",
+      "severity": "High",
+      "title": "Rosary has no visible exit",
+      "implementation": "candidate",
+      "batches": "1",
+      "retest": "Selection exit and inert layers; test caller, back and retained bead.",
+      "evidence": "v13-stabilization-batch1.mjs (source checks)",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-05",
+      "severity": "Medium",
+      "title": "Map pin obscured",
+      "implementation": "unaddressed",
+      "batches": "—",
+      "retest": "No documented stabilization repair; reproduce Dublin pin under affiliation bar at 320/360px and verify unobstructed hit target.",
+      "evidence": "No identified targeted test",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-06",
+      "severity": "Medium",
+      "title": "Unnamed calendar arrows",
+      "implementation": "partial",
+      "batches": "1",
+      "retest": "Directional day/month labels implemented; full-date and selected-state semantics of cells and announcement still require work/check.",
+      "evidence": "v13-stabilization-batch1.mjs",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-07",
+      "severity": "Medium",
+      "title": "Wrong ceremony title",
+      "implementation": "unaddressed",
+      "batches": "—",
+      "retest": "No documented repair; verify active Tenebrae frame/document title and distinct exit/previous controls.",
+      "evidence": "No identified targeted test",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-08",
+      "severity": "Medium",
+      "title": "Clipped launch summary",
+      "implementation": "candidate",
+      "batches": "3",
+      "retest": "Launch summary wrapping; test EN/FR at narrow widths and enlarged text.",
+      "evidence": "Visual retest; shell screenshots not sufficient alone",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-09",
+      "severity": "Medium",
+      "title": "Internal labels in worship",
+      "implementation": "candidate",
+      "batches": "3, 5",
+      "retest": "Localized slot and Low card headings; verify no internal labels or redundant Introit in LIVE, Simple, Missal and index.",
+      "evidence": "Visual/DOM retest",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-10",
+      "severity": "Medium",
+      "title": "Source claims conflict",
+      "implementation": "unaddressed",
+      "batches": "—",
+      "retest": "No documented repair; reconcile provenance claims on Three Guides landing and St Pius X profile.",
+      "evidence": "No identified targeted test",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-11",
+      "severity": "Medium",
+      "title": "Compline listed as unavailable",
+      "implementation": "unaddressed",
+      "batches": "—",
+      "retest": "No documented repair; compare dated Compline availability against unavailable-hours listing.",
+      "evidence": "No identified targeted test",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-12",
+      "severity": "Low",
+      "title": "Singular venue count",
+      "implementation": "candidate",
+      "batches": "1",
+      "retest": "Singular venue count candidate; check 0/1/many EN/FR.",
+      "evidence": "v13-stabilization-batch1.mjs",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-13",
+      "severity": "High",
+      "title": "Incense setting ignored",
+      "implementation": "candidate",
+      "batches": "4, 8, 12-3",
+      "retest": "Effective incense gate; compare same date Sung enabled/disabled, including rendered cue counts and actual options.",
+      "evidence": "v13-live-cue-ownership.mjs; v13-ceremonial-conditions.mjs; v13-shell-browser.mjs",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-14",
+      "severity": "High",
+      "title": "Low Mass inherits Sung incensation",
+      "implementation": "candidate",
+      "batches": "4, 8, 12-3",
+      "retest": "Low Mass incense excluded from source sequence; verify direct launch and Sung-to-Low switch, prayers, actions, reference panels.",
+      "evidence": "v13-live-cue-ownership.mjs; v13-ceremonial-conditions.mjs; v13-shell-browser.mjs",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-15",
+      "severity": "High",
+      "title": "Consecutive consecration cards repeat the entire action",
+      "implementation": "candidate",
+      "batches": "4, 5, 12-3",
+      "retest": "Cue-level ownership and elevation display; inspect all four consecutive cards, actual formula counts, Previous/Next and full Missal.",
+      "evidence": "v13-live-cue-ownership.mjs; v13-shell-browser.mjs",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-16",
+      "severity": "High",
+      "title": "Gloria and Credo split by title only",
+      "implementation": "candidate",
+      "batches": "4",
+      "retest": "Shared-block cue slicing; assert each Gloria/Credo passage once and check Incarnation gesture once.",
+      "evidence": "v13-live-cue-ownership.mjs; standalone browser not a complete text traversal",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-17",
+      "severity": "Medium",
+      "title": "Unfinished editorial note in the Canon",
+      "implementation": "candidate",
+      "batches": "5",
+      "retest": "Clipped editorial triggers removed; check both elevations and both languages visually, including notes not indexed by data-cue.",
+      "evidence": "v13-gesture-editorial.mjs",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-18",
+      "severity": "High",
+      "title": "St Anastasia missing at Christmas Dawn",
+      "implementation": "candidate",
+      "batches": "3",
+      "retest": "Dawn commemorative Collect, Secret and Postcommunion; verify all forms and modes, not Midnight/Day.",
+      "evidence": "v13-christmas-formularies.mjs",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-19",
+      "severity": "High",
+      "title": "Requiem incenses clergy and people",
+      "implementation": "candidate",
+      "batches": "4, 8",
+      "retest": "Restrict Requiem incensation to celebrant among persons; inspect actual wording and recipient, all three formularies.",
+      "evidence": "v13-live-cue-ownership.mjs; v13-ceremonial-conditions.mjs",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-20",
+      "severity": "Medium",
+      "title": "Empty Final Blessing directs users to stand",
+      "implementation": "candidate",
+      "batches": "4, 5",
+      "retest": "Omit empty Final Blessing and misleading Psalm 42 title; retain Placeat and Last Gospel; check actual navigation and posture.",
+      "evidence": "v13-live-cue-ownership.mjs",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-21",
+      "severity": "High",
+      "title": "Green on Good Friday and Holy Saturday",
+      "implementation": "partial",
+      "batches": "9",
+      "retest": "Combined-colour mappings no longer fall back to green; exact Good Friday/Holy Saturday dates, ritual-stage distinctions and missing-Proper UI not yet qualified.",
+      "evidence": "v13-calendar-availability.mjs",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-22",
+      "severity": "Medium",
+      "title": "Form change resets progress",
+      "implementation": "candidate",
+      "batches": "4, 11",
+      "retest": "Stable source cue/card anchor across form and reader mode changes; retest mid-Mass and final Low group using actual controls.",
+      "evidence": "v13-live-cue-ownership.mjs; v13-simple-mode-runtime.mjs; v13-simple-browser.mjs (mode transfer)",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-23",
+      "severity": "Medium",
+      "title": "English commemoration uses inflected Latin names",
+      "implementation": "candidate",
+      "batches": "5",
+      "retest": "Six English Eusebius rows corrected; inspect three complete commemoration prayers and vernacular boundaries.",
+      "evidence": "v13-gesture-editorial.mjs (related batch); targeted text/visual retest",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-24",
+      "severity": "High",
+      "title": "All Souls launch ignores the chosen formulary",
+      "implementation": "candidate",
+      "batches": "12-2",
+      "retest": "Exact All Souls source/formulary gate; check all selections in preview, launch, and re-entry including in-reader switches.",
+      "evidence": "v13-requiem-schola-runtime.mjs; v13-shell-browser.mjs",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-25",
+      "severity": "High",
+      "title": "Dedicated Schola loses the active Requiem",
+      "implementation": "candidate",
+      "batches": "12-2",
+      "retest": "Canonical same-document Schola focus; verify actual Requiem chant content, no Gloria/Credo, pin/catch-up/Rejoin and current context.",
+      "evidence": "v13-requiem-schola-runtime.mjs; v13-shell-browser.mjs",
+      "closure": "OPEN"
+    },
+    {
+      "id": "AO-26",
+      "severity": "Medium",
+      "title": "Returning from Schola restores an earlier selection",
+      "implementation": "candidate",
+      "batches": "12-2",
+      "retest": "Retain current configuration and source anchor on return; reproduce original Low-to-Sung and in-reader Mass II transitions.",
+      "evidence": "v13-requiem-schola-runtime.mjs; v13-shell-browser.mjs",
+      "closure": "OPEN"
+    }
+  ]
+}
