@@ -240,3 +240,13 @@ html:not(.ao-embed) .AT:before{height:130px}
 .at-xs,.at-xap{font:14px/1.45 var(--ao-serif);color:var(--ao-mu);margin:4px 0}
 .at-xdb{display:block;width:100%;text-align:left;min-height:52px;padding:8px 12px;margin:6px 0;border-radius:12px;border:1px solid rgba(201,173,120,.35);background:rgba(201,173,120,.06)}
 .at-xdb b{display:block;font:500 17px var(--ao-corm);color:var(--ao-ink)}.at-xdb small{font:italic 13px var(--ao-serif);color:var(--ao-mu)}
+
+/* AO-05: real Mass-map viewport below the measured control panel. A scrollable
+   panel preserves 44px targets on short screens; zoom and legend sit outside
+   the map hit region rather than intercepting map markers. */
+.AT[data-lens=mass] .at-panel{max-height:max(88px,calc(100% - 154px - var(--tb) - 156px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+html:not(.ao-embed) .AT[data-lens=mass] .at-panel{max-height:max(88px,calc(100% - 124px - var(--tb) - 156px))}
+.AT[data-lens=mass] .at-panel>*{flex-shrink:0}
+.AT[data-lens=mass] .at-map{top:var(--mass-map-top,320px);bottom:calc(var(--tb) + 68px);right:62px;overflow:hidden}
+.AT[data-lens=mass] .at-legend{top:auto;bottom:calc(var(--tb) + 32px)}
+.AT .at-panel[hidden],.AT .at-vlist[hidden],.AT .at-sheet[hidden]{display:none}

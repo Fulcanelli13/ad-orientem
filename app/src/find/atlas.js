@@ -17,6 +17,15 @@ const T=(en,fr)=>S.lang==="fr"?fr:en;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 const root=$("#at"),mapEl=$("#map"),sheet=$("#sheet"),panel=$("#panel");
+// The Mass map uses a measured, unobstructed viewport, not the whole screen.
+// Keep the canonical geographic coordinates; only the available canvas changes.
+function syncMassViewport(){
+ const mass=S.lens==="mass";
+ if(mass)root.style.setProperty("--mass-map-top",(panel.offsetTop+panel.offsetHeight+8)+"px");
+ else root.style.removeProperty("--mass-map-top");
+ mapEl.inert=mass&&S.list;
+ MAP?.redraw?.();
+}
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let SHEETS={},VENUES=null;
 const loadSheets=async()=>SHEETS[S.lang]||(SHEETS[S.lang]=await fetch(`src/find/atlas-sheets.${S.lang}.json`).then(r=>r.json()));
@@ -78,7 +87,12 @@ function svgAdapter(el,cb){
     getView:()=>({...V}),
     setMarkers(ms){markers=ms;drawMarkers()},
     fitBounds([[w,s],[e,n]],pad=60){W=el.clientWidth||390;H=el.clientHeight||844;const a=merc(w,n),b=merc(e,s);const dx=Math.max(1e-6,b[0]-a[0]),dy=Math.max(1e-6,b[1]-a[1]);
-      const base=256*(W/256>1?W/256:1);V.zoom=Math.max(0,Math.min(14,Math.log2(Math.min((W-pad*2)/(dx*base),(H-pad*2-200)/(dy*base)))));
+      const base=256*(W/256>1?W/256:1);
+      // A short mobile map can be smaller than the requested padding.
+      // The actual Mass viewport already excludes controls; do not subtract 200px again.
+      const pxPad=Math.min(pad,Math.max(0,(Math.min(W,H)-44)/2));
+      const usableW=Math.max(1,W-2*pxPad),usableH=Math.max(1,H-2*pxPad-(S.lens==="mass"?0:200));
+      V.zoom=Math.max(0,Math.min(14,Math.log2(Math.min(usableW/(dx*base),usableH/(dy*base)))));
       const [lng,lat]=inv((a[0]+b[0])/2,(a[1]+b[1])/2);V.lng=lng;V.lat=lat;draw()},
     redraw:draw,destroy(){el.innerHTML=""}};
   draw();return api;
@@ -128,8 +142,17 @@ function filteredVenues(){
   return v;
 }
 const dist=(a,b)=>{const R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lng-a.lng)*t;const h=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+function fitMassSearch(){
+  if(!MAP||S.lens!=="mass"||!S.q.trim())return;
+  const hits=filteredVenues();if(!hits.length)return;
+  syncMassViewport();
+  if(hits.length===1){const v=hits[0];MAP.setView({lng:v.lng,lat:v.lat,zoom:10});return}
+  let w=180,e=-180,s=90,n=-90;
+  for(const v of hits){w=Math.min(w,v.lng);e=Math.max(e,v.lng);s=Math.min(s,v.lat);n=Math.max(n,v.lat)}
+  MAP.fitBounds([[w,s],[e,n]],28);
+}
 function refreshMarkers(){
-  if(!MAP)return;let ms=[];
+  if(!MAP)return;syncMassViewport();let ms=[];
   if(S.lens==="places")ms=WORLD.pins.filter(placeVisible).map(p=>({id:p.id,lng:p.lng,lat:p.lat,kind:"place",ph:p.ph,ind:p.ind,on:S.sel===p.id,label:p.n}));
   else if(S.lens==="shrines")ms=WORLD.pins.filter(p=>shrinePlaces.has(p.id)&&(!S.kind||shrinePlaces.get(p.id).some(s=>s.kind===S.kind))).map(p=>({id:p.id,lng:p.lng,lat:p.lat,kind:"shrine",ph:p.ph,ind:p.ind,on:S.sel===p.id,label:p.n}));
   else if(S.lens==="routes")ms=routeMarkers();
@@ -270,6 +293,7 @@ function drawPanel(){
    <div class="at-count"><span>${n.toLocaleString(S.lang==="fr"?"fr-FR":"en-GB")} ${n===1?T("venue","lieu"):T("venues","lieux")}${S.near?" · "+T("nearest first","les plus proches d’abord"):""}</span><button data-list aria-pressed="${S.list}">${S.list?T("Map","Carte"):T("List","Liste")}</button></div>`;
 }
 function drawList(){
+  syncMassViewport();
   const list=$("#vlist");if(S.lens!=="mass"||!S.list){list.hidden=true;return}
   const v=filteredVenues().slice(0,80),i=S.lang==="fr"?1:0;list.hidden=false;
   list.style.top=(panel.offsetTop+panel.offsetHeight+6)+"px";
@@ -292,7 +316,7 @@ function render(){
   $("#attr").textContent=T("Land: Natural Earth · pins: repo sources on each card","Terres : Natural Earth · repères : sources du dépôt sur chaque fiche");
   root.dataset.lens=S.lens;drawPanel();drawList();refreshMarkers();placeLegend();
 }
-function placeLegend(){const lg=$("#legend");const b=panel.hidden?$("#lens"):panel;lg.style.top=(b.offsetTop+b.offsetHeight+8)+"px"}
+function placeLegend(){const lg=$("#legend");const b=panel.hidden?$("#lens"):panel;lg.style.top=S.lens==="mass"?"auto":(b.offsetTop+b.offsetHeight+8)+"px"}
 root.addEventListener("change",e=>{if(e.target.id==="region"){const v=e.target.value;if(v.startsWith("CC:"))return;S.region=v;S.country=null;S.sel=null;sheet.hidden=true;drawPanel();drawList();refreshMarkers();fitRegion()}});
 root.addEventListener("submit",e=>{if(e.target.id!=="manual")return;e.preventDefault();const q=norm($("#mq").value.trim());if(!q)return;
   const hits=(VENUES||[]).filter(v=>norm(v.loc+" "+v.t).includes(q)||norm(v.q).includes(q));
@@ -300,7 +324,7 @@ root.addEventListener("submit",e=>{if(e.target.id!=="manual")return;e.preventDef
   const c={lat:hits.reduce((a,v)=>a+v.lat,0)/hits.length,lng:hits.reduce((a,v)=>a+v.lng,0)/hits.length};
   S.near={...c,manual:$("#mq").value.trim()};S.manual=false;S.list=true;MAP.setView({lng:c.lng,lat:c.lat,zoom:7});drawPanel();drawList();refreshMarkers()});
 root.addEventListener("input",e=>{if(e.target.id==="pq"){S.pq=e.target.value;clearTimeout(root._t);root._t=setTimeout(()=>{const pos=e.target.selectionStart;drawPanel();refreshMarkers();const q=$("#pq");q.focus();q.setSelectionRange(pos,pos)},200);return}
-  if(e.target.id==="q"){S.q=e.target.value;clearTimeout(root._t);root._t=setTimeout(()=>{const pos=e.target.selectionStart;drawPanel();drawList();refreshMarkers();const q=$("#q");q.focus();q.setSelectionRange(pos,pos)},180)}});
+  if(e.target.id==="q"){S.q=e.target.value;clearTimeout(root._t);root._t=setTimeout(()=>{const pos=e.target.selectionStart;drawPanel();drawList();refreshMarkers();fitMassSearch();const q=$("#q");q.focus();q.setSelectionRange(pos,pos)},180)}});
 root.addEventListener("click",async e=>{
   const t=e.target.closest("button,[data-find-close-place]");if(!t)return;
   if(t.id==="back"){if(!sheet.hidden){if(S.state==="detail"&&S.sel&&pinById.has(S.sel)){openPlace(S.sel,"preview");return}closeSheet();return}if(S.list){S.list=false;render();return}window.AO?AO.back():history.back();return}
@@ -312,7 +336,7 @@ root.addEventListener("click",async e=>{
   if(t.dataset.xcomm){window.AO?AO.go("community",{chapel:t.dataset.xcomm,lang:S.lang}):toast(t.dataset.xcomm);return}
   if(t.dataset.xday){window.AO?AO.go("massdoor",{date:t.dataset.xday}):toast(t.dataset.xday);return}
   if(t.dataset.kind!==undefined){S.kind=t.dataset.kind||null;drawPanel();refreshMarkers();return}
-  if(t.dataset.inst){S.inst.has(t.dataset.inst)?S.inst.delete(t.dataset.inst):S.inst.add(t.dataset.inst);drawPanel();drawList();refreshMarkers();return}
+  if(t.dataset.inst){S.inst.has(t.dataset.inst)?S.inst.delete(t.dataset.inst):S.inst.add(t.dataset.inst);drawPanel();drawList();refreshMarkers();fitMassSearch();return}
   if(t.dataset.list!==undefined){S.list=!S.list;drawPanel();drawList();return}
   if(t.dataset.near!==undefined){
     if(S.near){S.near=null;drawPanel();drawList();refreshMarkers();return}
@@ -329,16 +353,17 @@ root.addEventListener("click",async e=>{
   if(t.matches("[data-close],button[data-find-close-place]")){closeSheet();return}
 });
 function toast(m){if(window.AO&&AO.embedded){AO.toast(m);return}let t=$("#attoast");if(!t){t=document.createElement("div");t.id="attoast";t.className="at-toast";root.appendChild(t)}t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2600)}
-addEventListener("resize",()=>MAP?.redraw?.());
+addEventListener("resize",syncMassViewport);
+if(typeof ResizeObserver!=="undefined")new ResizeObserver(syncMassViewport).observe(panel);
 function moduleBack(){if(sheet.hidden){if(S.list){S.list=false;render();return true}return false}if(S.state==="detail"&&pinById.has(S.sel)){openPlace(S.sel,"preview");return true}closeSheet();return true}
 if(window.AO){AO.chrome({tabbar:true,screen:"atlas"});AO.on(m=>{if(m.type==="settings"&&m.lang&&m.lang!==S.lang){S.lang=m.lang;render()}if(m.type==="back")moduleBack()});AO.ready&&AO.ready({screen:"atlas"})}
 if(RM)root.classList.add("rm");
 MAP=svgAdapter(mapEl,mapCallbacks);
 if(Q.route||Q.venue)S.lens=Q.route?"routes":"mass";
 if(S.lens==="mass")await loadVenues();
+render();
 if(Q.place&&pinById.has(Q.place)){const p=pinById.get(Q.place);MAP.setView({lng:p.lng,lat:p.lat,zoom:6})}
 else fitRegion();
-render();
 if(Q.place&&pinById.has(Q.place))openPlace(Q.place);
 else if(Q.route&&WORLD.routes.find(r=>r.id===Q.route)){const r=WORLD.routes.find(r=>r.id===Q.route),d=pinById.get(r.dest);if(d)MAP.setView({lng:d.lng,lat:d.lat,zoom:6});openRoute(r.id)}
 else if(Q.venue){const v=VENUES.find(x=>x.id===Q.venue||x.id==="tlm:r49:"+Q.venue);if(v){MAP.setView({lng:v.lng,lat:v.lat,zoom:11});openVenue(v.id)}}

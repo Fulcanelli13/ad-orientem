@@ -4,8 +4,7 @@
   "sourceLibraryId": "libfile_437abaa508d0819181ad86ad814ee97b",
   "baseline": "869a0ef914515b4bf41b1faddc67f8c4d69bbf8c",
   "counts": {
-    "candidate": 25,
-    "unaddressed": 1
+    "candidate": 26
   },
   "findings": [
     {
@@ -52,10 +51,10 @@
       "id": "AO-05",
       "severity": "Medium",
       "title": "Map pin obscured",
-      "implementation": "unaddressed",
-      "batches": "—",
-      "retest": "No documented stabilization repair; reproduce Dublin pin under affiliation bar at 320/360px and verify unobstructed hit target.",
-      "evidence": "No identified targeted test",
+      "implementation": "candidate",
+      "batches": "12-6",
+      "retest": "Measured Mass map viewport and single/multiple search result fit. Check Dublin/St Kevin's at 320/360px, touch hit target, EN/FR, filter changes, list/map toggle and resize.",
+      "evidence": "app/src/find/atlas.js; app/src/find/atlas.css; tests/v13-atlas-viewport-browser.mjs (planned native execution)",
       "closure": "OPEN"
     },
     {
