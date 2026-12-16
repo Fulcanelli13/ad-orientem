@@ -22,7 +22,7 @@ const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form
   emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",ashesRite:Q.ashesRite==="1",afterPalms:Q.palms==="1",palmsRite:Q.palmsRite==="1",passionMinisters:Q.passionMinisters==="1",shortPalm:Q.shortPalm==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
   view:"both",dialogue:false,rubrics:true,incense:Q.incense==="1",sing:"responses",face:"stacked",
   asp:Q.asp!=="0",leo:Q.leo!=="0",abs:Q.abs==="1",body:Q.body==="1",proc:Q.proc==="1",th:Q.th==="full"?"full":"brief",
-  sch:null,pin:false,dock:Q.dock!=="0",dockH:null,size:"m",omit:"mark",serve:false,shown:new Set(),print:Q.print==="1",panel:Q.panel||null,votive:Q.votive||null,pr:{view:Q.view||"both",face:Q.face||"side",paper:["a5","book"].includes(Q.paper)?Q.paper:"a4"},
+  sch:null,pin:false,dock:Q.dock!=="0",dockH:null,size:"m",omit:"mark",serve:false,shown:new Set(),print:Q.print==="1",panel:Q.panel||null,votive:Q.votive||null,pr:{scope:Q.scope==="full"?"full":"proper",view:Q.view||"both",face:Q.face||"side",paper:["a5","book"].includes(Q.paper)?Q.paper:"a4"},
   sel:{KYRIE:Q.ky||null,GLORIA:Q.gl||null,SANCTUS_BENEDICTUS:Q.sa||null,AGNUS_DEI:Q.ag||null,CREDO:Q.cr||null}};
 /* Settings → Mass reader defaults (src/settings/settings-ui.js · localStorage ao.mass.defaults); URL params win. */
 try{const d=JSON.parse(localStorage.getItem("ao.mass.defaults")||"{}");
@@ -643,7 +643,7 @@ function restoreMissalAnchor(body,anchor){
 }
 function render(anchor=null){
   // Preserve position for language/display-only redraws, not after selecting another formulary.
-  if(!anchor&&S.mode==="missal"&&P&&$("#body").dataset.massIdentity===JSON.stringify([S.date,S.fi,S.votive,S.form,S.ashesRite,S.palmsRite,S.emberShort]))anchor=currentReaderAnchor();
+  if(!S.print&&!anchor&&S.mode==="missal"&&P&&$("#body").dataset.massIdentity===JSON.stringify([S.date,S.fi,S.votive,S.form,S.ashesRite,S.palmsRite,S.emberShort]))anchor=currentReaderAnchor();
   document.documentElement.lang=S.lang;
   $("#back").setAttribute("aria-label",S.scholaFocus?T("Return to Mass","Revenir à la messe"):T("Back","Retour"));$("#more").setAttribute("aria-label",T("Reading options","Options de lecture"));
   $("#ttl").innerHTML=`<span class="eyb">MISSALE ROMANUM · 1962</span><b>${S.scholaFocus?"SCHOLA · LIVE":S.mode==="simple"?"Simple":S.mode==="live"?"LIVE":T("Missal","Missel")}</b>`;
@@ -785,8 +785,10 @@ function jumpSheet(){
 
 /* ---------- v1.1: printable Mass sheet (Proper only, after src/calendar/print-proper.js) ---------- */
 const PRINT_NOTE=["Mass Proper only. This document omits the Ordinary, gestures, rubrics and exceptional ceremonies. Check local propers.","Propre de la messe uniquement. Ce document ne comprend ni l’Ordinaire, ni les gestes, ni les rubriques ou cérémonies particulières. Vérifier le propre local."];
+const FULL_PRINT_NOTE=["Available Mass reading texts for the selected configuration, including the Ordinary and Proper and selected integrated rites. Not a ceremonial manual; no chant notation. Check local propers.","Textes disponibles de la messe selon la configuration choisie, comprenant l’Ordinaire, le Propre et les rites intégrés sélectionnés. Ni cérémonial complet ni partitions. Vérifier le propre local."];
 function printable(){
   if(!P)return {ok:false,why:T("No Mass Proper is available for this day.","Aucun propre n’est disponible pour ce jour.")};
+  if(S.pr.scope==="full"){if(S.votive&&!VOT?.ok)return {ok:false,why:T("The selected votive Mass is unavailable.","La messe votive choisie est indisponible.")};return {ok:true}}
   if(P.isRequiem||!["ordinary_mass","ordinary_mass_1962"].includes(String(P.riteProfile||"ordinary_mass").toLowerCase()))return {ok:false,why:T("This Mass has a special structure: use the Missal reader instead.","Cette messe a une structure particulière : utilisez le missel.")};
   return {ok:true};
 }
@@ -795,10 +797,11 @@ function sheetPanel(){
   const seg=(k,arr)=>`<div class="mr-seg" role="group">${arr.map(([v,l])=>`<button data-a="pr" data-k="${k}" data-v="${v}" class="${S.pr[k]===v?"on":""}" aria-pressed="${S.pr[k]===v}">${l}</button>`).join("")}</div>`;
   const name=P?(S.lang==="fr"&&P.nameFr&&P.nameFr!==P.name?P.nameFr:P.name):"";
   openSheet(`<h2>${T("Mass sheet","Feuille de messe")}</h2><p class="mr-sub2">${esc(name)} · ${esc(fmtDate(S.date))}</p>
+   <div class="mr-row"><span class="eyb">${T("CONTENTS","CONTENU")}</span>${seg("scope",[["proper",T("Proper only","Propre seul")],["full",T("Ordinary + Proper","Ordinaire + Propre")]])}</div>
    ${pr.ok?`<div class="mr-row"><span class="eyb">${T("TEXT","TEXTE")}</span>${seg("view",[["both",T("Both","Les deux")],["la","Latin"],["vern",T("English","Français")]])}</div>
    <div class="mr-row"><span class="eyb">${T("LAYOUT","DISPOSITION")}</span>${seg("face",[["side",T("Side by side","En regard")],["stacked",T("Stacked","Superposé")]])}</div>
    <div class="mr-row"><span class="eyb">${T("PAPER","FORMAT")}</span>${seg("paper",[["a4","A4"],["a5","A5"],["book",T("Booklet","Livret")]])}</div>${S.pr.paper==="book"?`<p class="mr-note">${T("A5 pages in reading order. In the print dialog choose A4 paper and the “Booklet” layout (two pages per side, double-sided, fold in half).","Pages A5 dans l’ordre de lecture. Dans la fenêtre d’impression, choisissez du papier A4 et la disposition « Livret » (deux pages par face, recto verso, pliez en deux).")}</p>`:""}
-   <div class="mr-row"><p>${esc(T(...PRINT_NOTE))}</p><p>${T("Chant scores will join the sheet once their licences are cleared.","Les partitions s’ajouteront une fois leurs droits vérifiés.")}</p></div>
+   <div class="mr-row"><p>${esc(T(...(S.pr.scope==="full"?FULL_PRINT_NOTE:PRINT_NOTE)))}</p><p>${T("Chant scores will join the sheet once their licences are cleared.","Les partitions s’ajouteront une fois leurs droits vérifiés.")}</p></div>
    <button class="mr-done" data-a="makeSheet">${T("Open the sheet to print or save as PDF","Ouvrir la feuille pour l’imprimer ou l’enregistrer en PDF")}</button>
    <button class="mr-link mr-cancel" data-a="close">${T("Cancel","Annuler")}</button>`:`<div class="mr-row"><p class="mr-note warn">${esc(pr.why)}</p></div><button class="mr-done" data-a="close">${T("Done","Terminé")}</button>`}`,{done:false});
 }
@@ -808,6 +811,7 @@ function seasonalPrintBlock(x,path){
   if(path==="Tempora/Quad6-0r")return x.b.extra==="palm-rite"||/^X\.PALM\.(?:EP\.TAIL|PASSION\.\d+|DEATH|SHORT\.(?:DEATH|TAIL))$/.test(x.b.id)||["AO.SM.B094","AO.SM.B095"].includes(x.b.id);
   return false;
 }
+let printReturn=null;
 function renderPrint(){
   buildSeq();document.documentElement.dataset.paper=S.pr.paper;let ps=document.getElementById("mrPage");if(!ps){ps=document.createElement("style");ps.id="mrPage";document.head.appendChild(ps)}ps.textContent=`@page{size:${S.pr.paper==="a4"?"A4":"A5"};margin:${S.pr.paper==="a4"?"16mm 15mm":S.pr.paper==="book"?"12mm 10mm 14mm":"12mm 11mm"}}${S.pr.paper==="book"?"@page{@bottom-center{content:counter(page);font:9pt serif}}":""}`;root.classList.add("print");$("#nav").innerHTML="";if(!dock.hidden)dock.hidden=true;
   const pr=printable(),body=$("#body");
@@ -815,13 +819,14 @@ function renderPrint(){
   $("#bar").innerHTML=`<div class="mr-printbar"><button class="mr-done" data-a="doPrint">${T("Print or save as PDF","Imprimer ou enregistrer en PDF")}</button><button class="mr-link" data-a="exitPrint">${T("Back to the Mass","Retour à la messe")}</button></div>`;
   if(!pr.ok){body.innerHTML=`<p class="mr-note warn">${esc(pr.why)}</p>`;return}
   const name=S.lang==="fr"&&P.nameFr&&P.nameFr!==P.name?P.nameFr:P.name;
-  const blocks=SEQ.filter(x=>seasonalPrintBlock(x,P.sourcePath));
+  const full=S.pr.scope==="full";
+  const blocks=SEQ.filter(x=>!x.omitted&&(full?x.b.extra!=="end"&&x.units.some(u=>u.la||u.v||u.rub||u.head||u.note):seasonalPrintBlock(x,P.sourcePath)));
   const seasonal=P.sourcePath==="Tempora/Quadp3-3"||P.sourcePath==="Tempora/Quad6-0r";
-  const col=(u)=>{if(u.head)return `<h3>${esc(u.head)}</h3>`;if(u.rub)return `<p class="mr-rub">${esc(u.rub)}</p>`;const role=u.passionRole?`<small>${u.passionRole==="J"?T("Christ","Le Christ"):u.passionRole==="C"?T("Narrator","Le narrateur"):T("Other voices","Autres voix")}</small>`:"";const la=(S.view!=="vern"||!u.v)&&u.la?`<div lang="la"><p>${br(u.la)}</p></div>`:"";const v=S.view!=="la"&&u.v?`<div lang="${u.vLang}"><p>${br(u.v)}</p></div>`:"";return `${role}<div class="ps-u${S.face==="side"&&la&&v?" side":""}">${la}${v}</div>`};
-  body.innerHTML=`<article class="ps"><header><small>${esc(fmtDate(S.date))}</small><h1>${esc(name)}</h1><p>${esc(P.rank||"")} · ${esc(P.color||"")}</p>${P.commemorations?.length?`<p><i>${T("Commemorations","Commémoraisons")}: ${esc(P.commemorations.join("; "))}</i></p>`:""}</header>
+  const col=(u)=>{if(u.note)return `<p class="ps-note">${esc(u.note)}</p>`;if(u.head)return `<h3>${esc(u.head)}</h3>`;if(u.rub)return `<p class="mr-rub">${esc(u.rub)}</p>`;const role=u.passionRole?`<small>${u.passionRole==="J"?T("Christ","Le Christ"):u.passionRole==="C"?T("Narrator","Le narrateur"):T("Other voices","Autres voix")}</small>`:"";const la=(S.view!=="vern"||!u.v)&&u.la?`<div lang="la"><p>${br(u.la)}</p></div>`:"";const v=S.view!=="la"&&u.v?`<div lang="${u.vLang}"><p>${br(u.v)}</p></div>`:"";return `${role}<div data-print-cue="${esc(u.c)}" class="ps-u${S.face==="side"&&la&&v?" side":""}">${la}${v}</div>`};
+  body.innerHTML=`<article class="ps" data-print-scope="${full?"full":"proper"}"><header><small>${esc(fmtDate(S.date))}</small><h1>${esc(name)}</h1><p>${esc(P.rank||"")} · ${esc(P.color||"")}</p>${P.commemorations?.length?`<p><i>${T("Commemorations","Commémoraisons")}: ${esc(P.commemorations.join("; "))}</i></p>`:""}</header>
    ${(P.source?.reviewOnly||SEQ.some(x=>x.b.extra==="ash-rite"))?`<p class="mr-note warn">${T("Review candidate — textual and ceremonial approval pending.","Version de révision — validation textuelle et cérémonielle en attente.")}</p>`:""}
-   ${blocks.map(x=>`<section><h2>${esc(x.b.titleT|| (x.b.slot?(seasonal&&x.b.slot==="GOSPEL"&&x.b.title!==x.b.slot?x.b.title:T(...SLOT_L[x.b.slot])):x.b.title))}</h2>${x.units.filter(u=>u.la||u.v||seasonal&&(u.rub||u.head)).map(col).join("")}</section>`).join("")}
-   <footer><p>${esc(seasonal?T("Mass Proper with selected seasonal texts and notes; not the complete Ordinary or a full ceremonial manual.","Propre de la messe avec les textes et indications saisonniers sélectionnés ; ni l’Ordinaire intégral ni un cérémonial complet."):T(...PRINT_NOTE))}</p><p>Missale Romanum 1962 · ${esc(P.sourcePath||"")} · Ad Orientem</p></footer></article>`;
+   ${blocks.map(x=>`<section data-print-block="${esc(x.b.id)}"><h2>${esc(x.b.titleT|| (x.b.slot?(seasonal&&x.b.slot==="GOSPEL"&&x.b.title!==x.b.slot?x.b.title:T(...SLOT_L[x.b.slot])):x.b.title))}</h2>${x.units.filter(u=>u.la||u.v||(full||seasonal)&&(u.rub||u.head||full&&u.note)).map(col).join("")}</section>`).join("")}
+   <footer><p>${esc(full?T(...FULL_PRINT_NOTE):seasonal?T("Mass Proper with selected seasonal texts and notes; not the complete Ordinary or a full ceremonial manual.","Propre de la messe avec les textes et indications saisonniers sélectionnés ; ni l’Ordinaire intégral ni un cérémonial complet."):T(...PRINT_NOTE))}</p><p>Missale Romanum 1962 · ${esc(P.sourcePath||"")} · Ad Orientem</p></footer></article>`;
   body.scrollTop=0;
 }
 /* ---------- votive Mass panel ---------- */
@@ -842,7 +847,7 @@ async function votivePanel(){
 /* ---------- events ---------- */
 document.addEventListener("click",async e=>{
   const el=e.target.closest("[data-a],#back,#more");if(!el)return;
-  if(el.id==="back"){if(sheet.classList.contains("on"))return closeSheet();if(S.scholaFocus)return exitScholaFocus();return window.AO?AO.back():history.back()}
+  if(el.id==="back"){if(S.print&&printReturn)return document.querySelector('[data-a="exitPrint"]').click();if(sheet.classList.contains("on"))return closeSheet();if(S.scholaFocus)return exitScholaFocus();return window.AO?AO.back():history.back()}
   if(el.id==="more")return optionsSheet();
   const a=el.dataset.a,v=el.dataset.v;
   if(a==="close")return closeSheet();
@@ -868,9 +873,17 @@ document.addEventListener("click",async e=>{
   if(a==="sheetPanel")return sheetPanel();
   if(a==="votivePanel")return votivePanel();
   if(a==="pr"){S.pr[el.dataset.k]=v;return sheetPanel()}
-  if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??"",ember:S.emberShort?"short":"full",ashes:S.afterAshes&&!S.ashesRite?"1":"0",ashesRite:S.ashesRite?"1":"0",palms:S.afterPalms?"1":"0",palmsRite:S.palmsRite?"1":"0",passionMinisters:S.passionMinisters?"1":"0",shortPalm:S.shortPalm&&S.form==="LOW"?"1":"0",form:S.form==="LOW"?"low":S.solemn?"solemn":"cantata"};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
+  if(a==="makeSheet"){
+    if(!printable().ok)return;closeSheet();
+    printReturn={mode:S.mode,view:S.view,face:S.face,i:S.i,sch:S.sch,pin:S.pin,anchor:currentReaderAnchor()};
+    S.print=true;S.mode="missal";S.view=S.pr.view;S.face=S.pr.face;
+    if(window.AO)AO.guard&&AO.guard({on:false});return render();
+  }
   if(a==="doPrint")return window.print();
-  if(a==="exitPrint"){return window.AO&&AO.embedded?AO.back():(location.href="mass.html?"+new URLSearchParams({date:S.date,lang:S.lang}))}
+  if(a==="exitPrint"){
+    if(printReturn){const saved=printReturn;printReturn=null;S.print=false;Object.assign(S,{mode:saved.mode,view:saved.view,face:saved.face,i:saved.i,sch:saved.sch,pin:saved.pin});root.classList.remove("print");delete document.documentElement.dataset.paper;$("#mrPage")?.remove();return render(saved.anchor)}
+    return window.AO&&AO.embedded?AO.back():(history.length>1?history.back():location.href="mass.html?"+new URLSearchParams({date:S.date,lang:S.lang,fi:S.fi??"",form:S.form==="LOW"?"low":S.solemn?"solemn":"cantata"}))
+  }
   if(a==="schola"){closeSheet();return S.scholaFocus?exitScholaFocus():enterScholaFocus()}
   if(a==="rite"){closeSheet();return window.AO&&AO.go(v,{})}
 });

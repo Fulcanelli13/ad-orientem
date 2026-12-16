@@ -200,3 +200,7 @@ span.mr-ib{width:44px;height:44px}
    and 44px touch targets; only this selector is allowed to wrap. */
 .mr-fm{width:100%;max-width:100%;min-width:0;align-items:stretch}
 .mr-fm button{flex:1 1 0;min-width:44px;min-height:44px;white-space:normal;overflow-wrap:anywhere;line-height:1.2;padding:5px 4px}
+
+/* Full Mass print preview: keep headings with following text; permit long sections to paginate. */
+.ps .ps-note{font-size:12px;color:#5a4a3a}.ps[data-print-scope=full] h2{overflow-wrap:anywhere}
+@media print{.ps[data-print-scope=full] section{break-inside:auto}.ps[data-print-scope=full] h2,.ps[data-print-scope=full] h3{break-after:avoid-page}.ps[data-print-scope=full] .ps-u p{orphans:2;widows:2}}

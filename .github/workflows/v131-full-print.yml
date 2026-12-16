@@ -1,0 +1,31 @@
+name: v1.3.1 full Mass print acceptance
+on:
+  push:
+    branches: [fix/v1.3.1-stabilization-20261215]
+    paths:
+      - 'app/src/mass/mass-reader.js'
+      - 'app/src/mass/mass-reader.css'
+      - 'tests/v13-full-print-browser.mjs'
+      - '.github/workflows/v131-full-print.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/fix/v1.3.1-stabilization-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/v13-full-print-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v131-full-print-review
+          path: artifacts/v13-full-print/
+          retention-days: 7
