@@ -64,7 +64,7 @@
       "implementation": "candidate",
       "batches": "1, 12-5",
       "retest": "Directional day/month labels implemented; full-date and selected-state semantics of cells and announcement still require work/check.",
-      "evidence": "v13-stabilization-batch1.mjs; Batch 12-5 source correction, pending browser and visual retest",
+      "evidence": "v13-stabilization-batch1.mjs; Batch 12-5 source correction, pending browser and visual retest; v13-audit-interface-browser.mjs (native retest prepared)",
       "closure": "OPEN"
     },
     {
@@ -74,7 +74,7 @@
       "implementation": "candidate",
       "batches": "—12-5",
       "retest": "No documented repair; verify active Tenebrae frame/document title and distinct exit/previous controls.",
-      "evidence": "No identified targeted test; Batch 12-5 source correction, pending browser and visual retest",
+      "evidence": "No identified targeted test; Batch 12-5 source correction, pending browser and visual retest; v13-audit-interface-browser.mjs (native retest prepared)",
       "closure": "OPEN"
     },
     {
@@ -104,7 +104,7 @@
       "implementation": "candidate",
       "batches": "—12-5",
       "retest": "No documented repair; reconcile provenance claims on Three Guides landing and St Pius X profile.",
-      "evidence": "No identified targeted test; Batch 12-5 source correction, pending browser and visual retest",
+      "evidence": "No identified targeted test; Batch 12-5 source correction, pending browser and visual retest; v13-audit-interface-browser.mjs (native retest prepared)",
       "closure": "OPEN"
     },
     {
@@ -114,7 +114,7 @@
       "implementation": "candidate",
       "batches": "—12-5",
       "retest": "No documented repair; compare dated Compline availability against unavailable-hours listing.",
-      "evidence": "No identified targeted test; Batch 12-5 source correction, pending browser and visual retest",
+      "evidence": "No identified targeted test; Batch 12-5 source correction, pending browser and visual retest; v13-audit-interface-browser.mjs (native retest prepared)",
       "closure": "OPEN"
     },
     {
@@ -214,7 +214,7 @@
       "implementation": "candidate",
       "batches": "9, 12-5",
       "retest": "Combined-colour mappings no longer fall back to green; exact Good Friday/Holy Saturday dates, ritual-stage distinctions and missing-Proper UI not yet qualified.",
-      "evidence": "v13-calendar-availability.mjs; Batch 12-5 source correction, pending browser and visual retest",
+      "evidence": "v13-calendar-availability.mjs; Batch 12-5 source correction, pending browser and visual retest; v13-audit-interface-browser.mjs (native retest prepared)",
       "closure": "OPEN"
     },
     {
@@ -274,5 +274,15 @@
     "passed": 17,
     "failed": 0,
     "artifact": 16966625397
+  },
+  "interfaceAcceptance": {
+    "status": "prepared",
+    "scenarios": 15,
+    "calendarFilterFixture": "3/3",
+    "priorShell": {
+      "id": 49726333514,
+      "status": "completed",
+      "conclusion": "success"
+    }
   }
 }

@@ -48,3 +48,15 @@ Run [49725341910](https://github.com/Fulcanelli13/ad-orientem/actions/runs/49725
 ## Batch 12-6 — AO-05 viewport candidate
 
 The final documented implementation gap is addressed: the Mass map uses the actual remaining area below measured affiliation/search controls, with separate space for zoom and legend, a scrollable control panel at short heights, and search-result fitting using unchanged geographic coordinates. A single result is centered at zoom 10; multi-result fit uses actual canvas size, guarding short-screen padding. Map hit targets are inert while the list intentionally covers them. Other map lenses retain their existing viewport. Exact built-in SVG adapter tested in an isolated synthetic element at 12 size combinations; finite fit and centered 44px target passed. This is not a native DOM interaction result. Added six standalone Chromium cases for Dublin at 320/360/390px, EN/FR, hit-test and tap to venue sheet; not executed yet. The prior five-correction shell run 49726333514 remained in progress at inspection; do not cancel or duplicate it. All 26 findings have documented candidate corrections; all remain OPEN pending independent retest. Layout decision: reserve a 62px zoom rail on Mass lens and permit control-panel scrolling on short screens. External map adapter, real device and broader search/filters still require acceptance. No data, approved images, or public release changed.
+
+## Batch 12-7 — native interface acceptance harness
+
+Full-shell run [49726333514](https://github.com/Fulcanelli13/ad-orientem/actions/runs/49726333514) completed SUCCESS on 6cae1020 (before AO-05). Native logs:
+- 2026-12-16T05:26:02.4285933Z PASS 24820 shared sequence and mode transfer assertions across 208 configurations and 12202 round trips; 13 formularies
+- 2026-12-16T05:26:02.4289950Z PASS 12 isolated Simple renderer checks
+- 2026-12-16T05:26:02.4301196Z PASS 8 entrance mode and availability checks
+- 2026-12-16T05:26:02.7089853Z PASS 1033 AO-24/25/26 assertions; 12 exact/corrupt pack loads, 108 entrance scenarios, 144 Schola focus scenarios
+- 2026-12-16T05:28:52.7619873Z   "passed": 17,
+- 2026-12-16T05:28:52.7620622Z   "failed": 0,
+
+Added nine English shell interface scenarios (3 widths × Calendar/date/filter/Triduum, Formation/guide provenance/Tenebrae, and dated Compline) plus six bilingual standalone Dublin pin scenarios. Native results not claimed. Exact current Calendar filter replacement fixture passes All/Sanctorale/Temporale (3/3), preserving selected-date and full-label attributes. Dublin registry verified exactly one hit, Saint Kevin's Church. New test syntax parsed in isolated V8. Branch-only path-gated read-only workflow installs Chromium once, executes both suites, uploads evidence, and does not publish. No application files modified, no formal audit closure; independent visual and broader bilingual shell coverage remain pending. No extra paid resources requested.
