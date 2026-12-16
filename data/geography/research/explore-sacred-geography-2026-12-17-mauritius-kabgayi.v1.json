@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-17",
+  "publication": false,
+  "baseline": {
+    "places": 530,
+    "queue": 750,
+    "registry_sha": "5c59fb8ebd4e0f57387485d9b0c008ef9c36a703",
+    "queue_sha": "8ac474ec724251da87313e51e8581634f2b1a015",
+    "previous_ledger_sha": "a20e6a1dcb1474a8c6da482b5e0cc407f52716e1"
+  },
+  "records": [
+    {
+      "candidate_id": "SG-INV-0709",
+      "canonical_place_id": "place:RW:cathedrale-basilique-immaculee-conception-kabgayi",
+      "status": "proposed_existing_match",
+      "facts": [
+        "Papal letter Inter sacras grants minor basilica title 1992-10-22; dedication Immaculate Conception (8 December); letter dates construction to 1906, secondary directory lists consecration April 1923; John Paul II visited 1990-09-08 and prayed at tombs of bishops Hirt, Classe and Déprimoz; episcopal burials are not authenticated saints' relics."
+      ],
+      "en": "Kabgayi Cathedral, dedicated to the Immaculate Conception, is a historic centre of Catholic evangelisation in Rwanda. John Paul II visited in 1990 and granted it minor basilica status in 1992.",
+      "fr": "La cathédrale de Kabgayi, dédiée à l’Immaculée-Conception, est un centre historique de l’évangélisation catholique au Rwanda. Jean-Paul II la visita en 1990 et lui accorda le titre de basilique mineure en 1992.",
+      "sources": [
+        "https://www.vatican.va/content/john-paul-ii/la/apost_letters/1992/documents/hf_jp-ii_apl_19921022_inter-sacras.html",
+        "https://www.vatican.va/content/john-paul-ii/fr/speeches/1990/september/documents/hf_jp-ii_spe_19900908_cattedrale-kabgayi.html",
+        "https://gcatholic.org/churches/africa/1291"
+      ],
+      "missing": [
+        "current access",
+        "relic inventory",
+        "construction chronology reconciliation"
+      ]
+    },
+    {
+      "candidate_id": "SG-INV-0732",
+      "canonical_place_id": "place:MU:marie-reine-de-la-paix-port-louis",
+      "status": "proposed_existing_match",
+      "facts": [
+        "Monument inaugurated 1940-08-15; first diocesan pilgrimage 1941-08-15 according to diocesan historical annuary; papal Masses 1989-10-14 and 2019-09-09; open-air Marian monument, not a basilica; Assumption anniversary distinct from formal patronal feast."
+      ],
+      "en": "Marie Reine de la Paix is an open-air Marian pilgrimage monument overlooking Port Louis, inaugurated in 1940. John Paul II and Francis celebrated Mass there in 1989 and 2019.",
+      "fr": "Marie-Reine-de-la-Paix est un monument marial de pèlerinage en plein air dominant Port-Louis, inauguré en 1940. Jean-Paul II et François y célébrèrent la messe en 1989 et 2019.",
+      "sources": [
+        "https://cultus.mu/archivespl/annuaire/2025Chapitre05.html",
+        "https://www.vatican.va/content/john-paul-ii/fr/homilies/1989/documents/hf_jp-ii_hom_19891014_port-louis.html",
+        "https://www.vatican.va/content/francesco/fr/homilies/2019/documents/papa-francesco_20190909_omelia-maurizio.html"
+      ],
+      "missing": [
+        "routine access",
+        "formal shrine decree",
+        "relic inventory"
+      ]
+    },
+    {
+      "candidate_id": "SG-INV-0734",
+      "canonical_place_id": "place:MU:pere-laval-sainte-croix",
+      "status": "proposed_existing_match",
+      "facts": [
+        "Tomb of Blessed Jacques-Désiré Laval at Sainte-Croix confirmed by Holy See visit report 2019-09-09; annual pilgrimage 8–9 September; diocesan 2026 programme gives event-specific tomb access until midnight on 8 September and 05:30–18:00 on 9 September; actual homily 8 September confirms event; new tomb structure inaugurated 2014-08-16 according to annuary."
+      ],
+      "en": "The shrine at Sainte-Croix houses the tomb of Blessed Jacques-Désiré Laval, remembered for his ministry to formerly enslaved people. The annual September pilgrimage includes prayer, Mass and confession.",
+      "fr": "Le sanctuaire de Sainte-Croix abrite le tombeau du bienheureux Jacques-Désiré Laval, connu pour son ministère auprès des anciens esclaves. Le pèlerinage annuel de septembre comprend prières, messes et confessions.",
+      "sources": [
+        "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2019/09/09/190909c.html",
+        "https://dioceseportlouis.org/informations-sur-le-pelerinage-au-caveau-du-pere-laval/",
+        "https://dioceseportlouis.org/pelerinage-pere-laval-mgr-durhone-appelle-a-ecouter-les-cris-des-pauvres-et-a-batir-la-fraternite/",
+        "https://cultus.mu/archivespl/annuaire/2025Chapitre03.html"
+      ],
+      "missing": [
+        "routine access outside pilgrimage",
+        "separate relic inventory"
+      ]
+    }
+  ],
+  "provisional": [
+    "PH SG-INV-0631,0632,0633,0638,0649,0654 appear to have canonical counterparts; original checkpoint not recovered; do not count as new or apply matches until source reconciliation"
+  ],
+  "held": [
+    "new Place IDs",
+    "routine hours inferred from special event",
+    "saints relic claims from episcopal graves"
+  ],
+  "next": [
+    "Recover Philippines checkpoint via research branch inventory",
+    "Reconcile Philippine candidate aliases and Tarlac dedication",
+    "Find genuine unmatched priority candidates"
+  ],
+  "limitations": [
+    "No Philippines branch returned by philipp search; complete branch history not checked; no coordinates or routes added"
+  ]
+}
