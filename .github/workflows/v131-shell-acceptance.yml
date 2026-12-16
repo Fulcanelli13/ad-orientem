@@ -7,6 +7,12 @@ on:
       - '.github/workflows/v131-shell-acceptance.yml'
       - 'tests/v13-shell-browser.mjs'
       - 'app/index.html'
+      - 'app/home.html'
+      - 'app/schola.html'
+      - 'app/src/calendar/home-calendar-visuals.data.js'
+      - 'app/src/mass/mass-reader.js'
+      - 'app/src/mass/mass-reader.css'
+      - 'tests/v13-requiem-schola-runtime.mjs'
       - 'app/src/calendar/calendar-ordo-ui.js'
       - 'app/src/app/door-router.js'
   workflow_dispatch:
@@ -26,7 +32,9 @@ jobs:
         with:
           node-version: 22
       - name: Source sequence and entrance regression
-        run: node tests/v13-simple-mode-runtime.mjs
+        run: |
+          node tests/v13-simple-mode-runtime.mjs
+          node tests/v13-requiem-schola-runtime.mjs
       - run: npm install --no-audit --no-fund --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - name: Native Calendar, Mass entrance and return navigation
