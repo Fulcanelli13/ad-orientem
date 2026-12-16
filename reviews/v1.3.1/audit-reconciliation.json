@@ -310,13 +310,21 @@
     "head": "bc3585a9f9a4a44172666fea2e5464e5ffc5f852"
   },
   "renderedSequence": {
-    "status": "prepared",
-    "configurations": 17,
-    "modes": [
-      "missal",
-      "live",
-      "simple"
-    ]
+    "status": "partial",
+    "run": 49727764364,
+    "head": "862d75b3628a91f2c6901176f774ba4016f2b974",
+    "passed": 16,
+    "failed": 1,
+    "cardVisits": 1836,
+    "artifact": 16966522257,
+    "failure": {
+      "date": "2026-12-25",
+      "form": "low",
+      "fi": 2,
+      "lang": "en",
+      "width": 360,
+      "reason": "horizontal body overflow; exact card not yet localized"
+    }
   },
   "latestStandalone": {
     "run": 49727418289,
@@ -362,7 +370,13 @@
       "assets/active/mass-final/new_priest_genuflect.png"
     ],
     "treeTruncated": false,
-    "scope": "ordinary references only; no observed timing, audio, actual DOM or special-rite bell completeness"
+    "scope": "ordinary references only; no observed timing, audio, actual DOM or special-rite bell completeness",
+    "assetPackaging": {
+      "status": "candidate corrected",
+      "paths": 23,
+      "source": "existing approved root blobs, exact SHA reuse",
+      "browser": "pending"
+    }
   },
   "runInspection": [
     {
