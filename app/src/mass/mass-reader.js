@@ -28,7 +28,7 @@ const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form
 try{const d=JSON.parse(localStorage.getItem("ao.mass.defaults")||"{}");
   if(!Q.mode&&d.mode)S.mode=normalizeReaderMode(d.mode);if(!Q.form&&d.form)S.form=d.form==="LOW"?"LOW":"SUNG";
   if(d.view)S.view=d.view;if(!Q.dock&&typeof d.dock==="boolean")S.dock=d.dock}catch(e){}
-try{Object.assign(S,JSON.parse(sessionStorage.getItem("ao.mass.prefs")||"{}"),{lang:S.lang})}catch(e){}
+try{const saved=JSON.parse(sessionStorage.getItem("ao.mass.prefs")||"{}");for(const k of ["view","dialogue","rubrics","sing","face","dock","size","omit","serve"])if(Object.hasOwn(saved,k))S[k]=saved[k]}catch(e){}
 const savePrefs=()=>{try{sessionStorage.setItem("ao.mass.prefs",JSON.stringify({view:S.view,dialogue:S.dialogue,rubrics:S.rubrics,sing:S.sing,face:S.face,dock:S.dock,size:S.size,omit:S.omit,serve:S.serve}))}catch(e){}};
 if(S.print){S.mode="missal";if(Q.view)S.view=Q.view;if(Q.face)S.face=Q.face}
 const T=(en,fr)=>S.lang==="fr"?fr:en;
@@ -73,6 +73,8 @@ async function loadDay(){
  const {entry:e,index:k,file}=choice;S.fi=k;
  try{P=await properFile(file)}catch(err){P=null}
  if(!P||P.date!==S.date){P=null;S.unavailable="PACK_UNAVAILABLE";return null}
+ // A valid date alone does not establish the identity of a multi-formulary Mass.
+ if(e.files.length>1&&P.formulary?.index!==k){P=null;S.unavailable="FORMULARY_IDENTITY_MISMATCH";return null}
  DAY=P;
  if(S.votive){const v=await votiveFor(S.votive);if(v&&v.ok){VOT=v;P={...v.data,rank:DAY.rank,commemorations:[],showGloria:v.gloria,showCredo:false,preface:null}}else{VOT=v;}}
  return e;
@@ -371,6 +373,24 @@ function buildSeq(){
 
 function normalizeReaderMode(mode){return ["simple","live","missal"].includes(mode)?mode:"live"}
 function switchReaderMode(mode,anchor){S.mode=normalizeReaderMode(mode);buildSeq();S.i=findFormAnchor(anchor);S.sch=null;S.pin=false;return anchor;}
+ // Dedicated Schola is a focus view of this reader, never a second Mass engine.
+ let scholaReturn=null;
+ function enterScholaFocus(){
+  if(!P||S.print||S.form!=="SUNG"||S.scholaFocus)return;
+  const anchor=currentReaderAnchor();
+  scholaReturn={mode:S.mode,dock:S.dock,dockCol:S.dockCol,dockH:S.dockH};
+  if(S.mode!=="live")switchReaderMode("live",anchor);
+  if(!S.dock){S.sch=S.i;S.pin=false}
+  S.scholaFocus=true;S.dock=true;S.dockCol=false;S.dockH=Math.round(root.clientHeight*.56);
+  window.AO&&AO.inner&&AO.inner(true);render(anchor);
+ }
+ function exitScholaFocus(){
+  if(!S.scholaFocus||!scholaReturn)return;
+  const anchor=currentReaderAnchor(),saved=scholaReturn;scholaReturn=null;S.scholaFocus=false;
+  S.dock=saved.dock;S.dockCol=saved.dockCol;S.dockH=saved.dockH;
+  if(S.mode!==saved.mode)switchReaderMode(saved.mode,anchor);
+  window.AO&&AO.inner&&AO.inner(false);render(anchor);
+ }
 // Preserve the current source cue on a form switch; if its exact cue is absent,
 // use the closest surviving ordinary block rather than returning to Mass entrance.
 function readerCardKey(c){return c.items.map(i=>{const b=liveBlockForCard(c,SEQ[i]);return b.b.id+":"+b.units.map(u=>u.c||u.id||"").join(",")}).join("|")}
@@ -621,11 +641,11 @@ function render(anchor=null){
   // Preserve position for language/display-only redraws, not after selecting another formulary.
   if(!anchor&&S.mode==="missal"&&P&&$("#body").dataset.massIdentity===JSON.stringify([S.date,S.fi,S.votive,S.form,S.ashesRite,S.palmsRite,S.emberShort]))anchor=currentReaderAnchor();
   document.documentElement.lang=S.lang;
-  $("#back").setAttribute("aria-label",T("Back","Retour"));$("#more").setAttribute("aria-label",T("Reading options","Options de lecture"));
-  $("#ttl").innerHTML=`<span class="eyb">MISSALE ROMANUM · 1962</span><b>${S.mode==="simple"?"Simple":S.mode==="live"?"LIVE":T("Missal","Missel")}</b>`;
+  $("#back").setAttribute("aria-label",S.scholaFocus?T("Return to Mass","Revenir à la messe"):T("Back","Retour"));$("#more").setAttribute("aria-label",T("Reading options","Options de lecture"));
+  $("#ttl").innerHTML=`<span class="eyb">MISSALE ROMANUM · 1962</span><b>${S.scholaFocus?"SCHOLA · LIVE":S.mode==="simple"?"Simple":S.mode==="live"?"LIVE":T("Missal","Missel")}</b>`;
   $("#bar").innerHTML=`<div class="mr-seg" role="group" aria-label="${T("Form","Forme")}"><button data-a="form" data-v="LOW" class="${S.form==="LOW"?"on":""}" aria-pressed="${S.form==="LOW"}">${T("Low","Basse")}</button><button data-a="form" data-v="SUNG" class="${S.form==="SUNG"?"on":""}" aria-pressed="${S.form==="SUNG"}">${T("Sung","Chantée")}</button></div>
    <div class="mr-seg" role="group" aria-label="${T("Reading","Lecture")}"><button data-a="mode" data-v="simple" class="${S.mode==="simple"?"on":""}" aria-pressed="${S.mode==="simple"}">Simple</button><button data-a="mode" data-v="live" class="${S.mode==="live"?"on":""}" aria-pressed="${S.mode==="live"}">LIVE</button><button data-a="mode" data-v="missal" class="${S.mode==="missal"?"on":""}" aria-pressed="${S.mode==="missal"}">${T("Missal","Missel")}</button></div>`;
-  root.dataset.size=S.size;root.dataset.mode=S.mode;
+  root.dataset.size=S.size;root.dataset.mode=S.mode;root.classList.toggle("schola-focus",!!S.scholaFocus);
   if(!P){
    SEQ=[];CARDS=[];S.i=0;root.dataset.lc="";$("#bar").innerHTML="";$("#nav").innerHTML="";$("#dock").hidden=true;$("#more").hidden=true;
    $("#body").innerHTML=`<div class="mr-day"><small>${esc(fmtDate(S.date))}</small><b>${T("Mass Proper unavailable","Propre de la messe indisponible")}</b><p class="mr-note warn">${T("The selected date or formulary is not available. No other Mass has been substituted.","La date ou le formulaire sélectionné n’est pas disponible. Aucune autre messe n’a été substituée.")}</p></div>`;
@@ -706,7 +726,7 @@ function footer(){
 /* ---------- sheet: options + jump ---------- */
 const sheet=$("#sheet"),root=$("#mr");
 function openSheet(html,opt={}){window.AO&&AO.inner&&AO.inner(true);sheet.innerHTML=`<div class="mr-sh" role="dialog" aria-modal="true"><div class="grab"></div>${html}${opt.done===false?"":`<button class="mr-done" data-a="close">${T("Done","Terminé")}</button>`}</div>`;sheet.classList.add("on");sheet.setAttribute("aria-hidden","false");eng&&!html.includes('id="staff"')&&(eng.destroy?.(),eng=null);sheet.querySelector("button")?.focus()}
-const closeSheet=()=>{sheet.classList.remove("on");sheet.setAttribute("aria-hidden","true");window.AO&&AO.inner&&AO.inner(false)};
+const closeSheet=()=>{sheet.classList.remove("on");sheet.setAttribute("aria-hidden","true");window.AO&&AO.inner&&AO.inner(!!S.scholaFocus)};
 const RITES=[["candlemas",["Candlemas","Chandeleur"]],["ashes",["Ash Wednesday","Mercredi des Cendres"]],["palms",["Palm Sunday","Rameaux"]],["holythursday",["Holy Thursday","Jeudi saint"]],
   ["goodfriday",["Good Friday","Vendredi saint"]],["vigil",["Easter Vigil","Vigile pascale"]],["corpus",["Corpus Christi procession","Procession de la Fête-Dieu"]],["rogations",["Rogations","Rogations"]],["absolution",["Absolution for the dead","Absoute"]]];
 function optionsSheet(){
@@ -725,7 +745,7 @@ function optionsSheet(){
    <div class="mr-row"><span class="eyb">${T("RUBRICS IN THE MISSAL","RUBRIQUES DANS LE MISSEL")}</span>${seg("rubrics",[[true,T("Shown","Affichées")],[false,T("Hidden","Masquées")]])}</div>
    <div class="mr-row"><span class="eyb">${T("PARTS NOT SAID TODAY","PARTIES OMISES AUJOURD’HUI")}</span><p>${T("In the Missal, marked parts stay in place, crossed out, with “Show it anyway”.","Dans le missel, les parties signalées restent en place, barrées, avec « Afficher quand même ».")}</p>${seg("omit",[["hide",T("Hidden","Masquées")],["mark",T("Marked","Signalées")]])}</div>
    ${S.form==="SUNG"?`<div class="mr-row"><span class="eyb">${T("YOUR PART","VOTRE PART")}</span><p>${T("The schola sings the Proper. The people may sing the responses, and the Ordinary with the schola where that is the custom.","La schola chante le Propre. Les fidèles peuvent chanter les réponses, et l’Ordinaire avec la schola là où c’est l’usage.")}</p>${seg("sing",[["listen",T("Listen","Écouter")],["responses",T("Responses","Réponses")],["ordinary",T("+ Ordinary","+ Ordinaire")]])}</div>`:""}
-   ${S.form==="SUNG"?`<div class="mr-row"><span class="eyb">SCHOLA</span><button class="mr-link" data-a="schola">${T("Open the Schola view","Ouvrir la vue de la schola")} ›</button></div>`:""}
+   ${S.form==="SUNG"?`<div class="mr-row"><span class="eyb">SCHOLA</span><button class="mr-link" data-a="schola">${T(S.scholaFocus?"Return to Mass":"Open the Schola view",S.scholaFocus?"Revenir à la messe":"Ouvrir la vue de la schola")} ›</button></div>`:""}
    <div class="mr-row"><span class="eyb">${T("PRINT","IMPRIMER")}</span><button class="mr-link" data-a="sheetPanel">${T("Make a Mass sheet","Créer une feuille de messe")} ›</button></div>
    <div class="mr-row"><span class="eyb">${T("VOTIVE MASS","MESSE VOTIVE")}</span><button class="mr-link" data-a="votivePanel">${T("Votive Masses","Messes votives")} ›</button></div>
    <div class="mr-row"><span class="eyb">${T("SPECIAL RITES","RITES PARTICULIERS")}</span><div class="mr-rites">${RITES.map(([r,l])=>`<button class="mr-link" data-a="rite" data-v="${r}">${esc(T(...l))}</button>`).join("")}</div></div>`);
@@ -794,7 +814,7 @@ async function votivePanel(){
 /* ---------- events ---------- */
 document.addEventListener("click",async e=>{
   const el=e.target.closest("[data-a],#back,#more");if(!el)return;
-  if(el.id==="back"){if(sheet.classList.contains("on"))return closeSheet();return window.AO?AO.back():history.back()}
+  if(el.id==="back"){if(sheet.classList.contains("on"))return closeSheet();if(S.scholaFocus)return exitScholaFocus();return window.AO?AO.back():history.back()}
   if(el.id==="more")return optionsSheet();
   const a=el.dataset.a,v=el.dataset.v;
   if(a==="close")return closeSheet();
@@ -806,8 +826,8 @@ document.addEventListener("click",async e=>{
   if(a==="dcol"){S.dockCol=!S.dockCol;return drawDock()}
   if(a==="folio")return window.AO&&AO.go(el.dataset.k,{depth:v,lang:S.lang});
   if(a==="opt1"){S[el.dataset.k]=v==="true";return render()}
-  if(a==="form"){if(S.form===v)return;const anchor=currentReaderAnchor();S.form=v;buildSeq();S.i=findFormAnchor(anchor);S.sch=null;S.pin=false;return render(anchor)}
-  if(a==="mode"){if(S.mode===v||!["simple","live","missal"].includes(v))return;const anchor=currentReaderAnchor();switchReaderMode(v,anchor);return render(anchor)}
+  if(a==="form"){if(S.scholaFocus||S.form===v)return;const anchor=currentReaderAnchor();S.form=v;buildSeq();S.i=findFormAnchor(anchor);S.sch=null;S.pin=false;return render(anchor)}
+  if(a==="mode"){if(S.scholaFocus||S.mode===v||!["simple","live","missal"].includes(v))return;const anchor=currentReaderAnchor();switchReaderMode(v,anchor);return render(anchor)}
   if(a==="fi"){S.formAnchor=null;S.fi=+v;await loadDay();S.i=0;S.sch=null;S.pin=false;return render()}
   if(a==="ember"&&P?.sourcePath==="Tempora/Adv3-6"){S.formAnchor=null;S.emberShort=v==="short";S.i=0;S.sch=null;S.pin=false;return render()}
   if(a==="opt"){const k=el.dataset.k;S[k]=v==="true"?true:v==="false"?false:v;savePrefs();const cur=CARDS[S.i]?.title;render();return optionsSheet()}
@@ -823,14 +843,15 @@ document.addEventListener("click",async e=>{
   if(a==="makeSheet"){closeSheet();const q={date:S.date,print:"1",view:S.pr.view,face:S.pr.face,paper:S.pr.paper,lang:S.lang,fi:S.fi??"",ember:S.emberShort?"short":"full",ashes:S.afterAshes&&!S.ashesRite?"1":"0",ashesRite:S.ashesRite?"1":"0",palms:S.afterPalms?"1":"0",palmsRite:S.palmsRite?"1":"0",passionMinisters:S.passionMinisters?"1":"0",shortPalm:S.shortPalm&&S.form==="LOW"?"1":"0",form:S.form==="LOW"?"low":S.solemn?"solemn":"cantata"};return window.AO&&AO.embedded?AO.go("mass",q):(location.href="mass.html?"+new URLSearchParams(q))}
   if(a==="doPrint")return window.print();
   if(a==="exitPrint"){return window.AO&&AO.embedded?AO.back():(location.href="mass.html?"+new URLSearchParams({date:S.date,lang:S.lang}))}
-  if(a==="schola"){closeSheet();return window.AO&&AO.go("scholalive",{})}
+  if(a==="schola"){closeSheet();return S.scholaFocus?exitScholaFocus():enterScholaFocus()}
   if(a==="rite"){closeSheet();return window.AO&&AO.go(v,{})}
 });
 document.addEventListener("keydown",e=>{if(!P||S.mode==="missal"||sheet.classList.contains("on"))return;if(e.key==="ArrowRight"&&S.i<CARDS.length-1){S.formAnchor=null;S.i++;render()}if(e.key==="ArrowLeft"&&S.i>0){S.formAnchor=null;S.i--;render()}});
 let tx=null;$("#body").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 $("#body").addEventListener("touchend",e=>{if(tx==null||S.mode==="missal")return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70){if(dx<0&&S.i<CARDS.length-1)S.i++;else if(dx>0&&S.i>0)S.i--;else return;S.formAnchor=null;render()}},{passive:true});
-if(window.AO){AO.chrome({tabbar:false,screen:"mass"});AO.on(m=>{if(m.type==="settings"&&m.lang&&m.lang!==S.lang){S.lang=m.lang;render()}if(m.type==="back"&&sheet.classList.contains("on"))closeSheet()});AO.ready&&AO.ready()}
+if(window.AO){AO.chrome({tabbar:false,screen:"mass"});AO.on(m=>{if(m.type==="settings"&&m.lang&&m.lang!==S.lang){S.lang=m.lang;render()}if(m.type==="back"){if(sheet.classList.contains("on"))closeSheet();else if(S.scholaFocus)exitScholaFocus()}});AO.ready&&AO.ready()}
 await Promise.all([loadDay(),loadPS()]);render();
+if(Q.scholaFocus==="1"&&P&&S.form==="SUNG"&&!S.print)enterScholaFocus();
 if(P&&S.panel==="votive"&&!S.print)votivePanel();
 addEventListener("resize",()=>{if(!dock.hidden)drawDock()});
 window.__mass={S,get SEQ(){return SEQ},get CARDS(){return CARDS},get P(){return P}};
