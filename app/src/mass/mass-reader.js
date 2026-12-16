@@ -22,7 +22,7 @@ const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form
   emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",ashesRite:Q.ashesRite==="1",afterPalms:Q.palms==="1",palmsRite:Q.palmsRite==="1",passionMinisters:Q.passionMinisters==="1",shortPalm:Q.shortPalm==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
   view:"both",dialogue:false,rubrics:true,incense:Q.incense==="1",sing:"responses",face:"stacked",
   asp:Q.asp!=="0",leo:Q.leo!=="0",abs:Q.abs==="1",body:Q.body==="1",proc:Q.proc==="1",th:Q.th==="full"?"full":"brief",
-  sch:null,pin:false,dock:Q.dock!=="0",dockH:null,size:"m",omit:"mark",serve:false,shown:new Set(),print:Q.print==="1",panel:Q.panel||null,votive:Q.votive||null,pr:{scope:Q.scope==="full"?"full":"proper",view:Q.view||"both",face:Q.face||"side",paper:["a5","book"].includes(Q.paper)?Q.paper:"a4"},
+  sch:null,pin:false,dock:Q.dock!=="0",dockH:null,size:"m",omit:"mark",serve:false,shown:new Set(),print:Q.print==="1",panel:Q.panel||null,votive:Q.votive||null,pr:{scope:Q.scope==="full"?"full":"proper",ink:Q.ink==="mono"?"mono":"rubric",view:Q.view||"both",face:Q.face||"side",paper:["a5","book"].includes(Q.paper)?Q.paper:"a4"},
   sel:{KYRIE:Q.ky||null,GLORIA:Q.gl||null,SANCTUS_BENEDICTUS:Q.sa||null,AGNUS_DEI:Q.ag||null,CREDO:Q.cr||null}};
 /* Settings → Mass reader defaults (src/settings/settings-ui.js · localStorage ao.mass.defaults); URL params win. */
 try{const d=JSON.parse(localStorage.getItem("ao.mass.defaults")||"{}");
@@ -800,7 +800,8 @@ function sheetPanel(){
    <div class="mr-row"><span class="eyb">${T("CONTENTS","CONTENU")}</span>${seg("scope",[["proper",T("Proper only","Propre seul")],["full",T("Ordinary + Proper","Ordinaire + Propre")]])}</div>
    ${pr.ok?`<div class="mr-row"><span class="eyb">${T("TEXT","TEXTE")}</span>${seg("view",[["both",T("Both","Les deux")],["la","Latin"],["vern",T("English","Français")]])}</div>
    <div class="mr-row"><span class="eyb">${T("LAYOUT","DISPOSITION")}</span>${seg("face",[["side",T("Side by side","En regard")],["stacked",T("Stacked","Superposé")]])}</div>
-   <div class="mr-row"><span class="eyb">${T("PAPER","FORMAT")}</span>${seg("paper",[["a4","A4"],["a5","A5"],["book",T("Booklet","Livret")]])}</div>${S.pr.paper==="book"?`<p class="mr-note">${T("A5 pages in reading order. In the print dialog choose A4 paper and the “Booklet” layout (two pages per side, double-sided, fold in half).","Pages A5 dans l’ordre de lecture. Dans la fenêtre d’impression, choisissez du papier A4 et la disposition « Livret » (deux pages par face, recto verso, pliez en deux).")}</p>`:""}
+   <div class="mr-row"><span class="eyb">${T("INK","ENCRE")}</span>${seg("ink",[["rubric",T("Red & black","Rouge et noir")],["mono",T("Black only","Noir seul")]])}</div>
+   <div class="mr-row"><span class="eyb">${T("PAPER","FORMAT")}</span>${seg("paper",[["a4","A4"],["a5","A5"],["book",T("Booklet","Livret")]])}</div>${S.pr.paper==="book"?`<p class="mr-note">${T("A5 pages in reading order, not imposed. Use a booklet-capable print driver or PDF tool for A4 duplex folding.","Pages A5 dans l’ordre de lecture, sans imposition. Utilisez un pilote d’impression ou un outil PDF prenant en charge les livrets A4 recto verso.")}</p>`:""}
    <div class="mr-row"><p>${esc(T(...(S.pr.scope==="full"?FULL_PRINT_NOTE:PRINT_NOTE)))}</p><p>${T("Chant scores will join the sheet once their licences are cleared.","Les partitions s’ajouteront une fois leurs droits vérifiés.")}</p></div>
    <button class="mr-done" data-a="makeSheet">${T("Open the sheet to print or save as PDF","Ouvrir la feuille pour l’imprimer ou l’enregistrer en PDF")}</button>
    <button class="mr-link mr-cancel" data-a="close">${T("Cancel","Annuler")}</button>`:`<div class="mr-row"><p class="mr-note warn">${esc(pr.why)}</p></div><button class="mr-done" data-a="close">${T("Done","Terminé")}</button>`}`,{done:false});
@@ -813,7 +814,7 @@ function seasonalPrintBlock(x,path){
 }
 let printReturn=null;
 function renderPrint(){
-  buildSeq();document.documentElement.dataset.paper=S.pr.paper;let ps=document.getElementById("mrPage");if(!ps){ps=document.createElement("style");ps.id="mrPage";document.head.appendChild(ps)}ps.textContent=`@page{size:${S.pr.paper==="a4"?"A4":"A5"};margin:${S.pr.paper==="a4"?"16mm 15mm":S.pr.paper==="book"?"12mm 10mm 14mm":"12mm 11mm"}}${S.pr.paper==="book"?"@page{@bottom-center{content:counter(page);font:9pt serif}}":""}`;root.classList.add("print");$("#nav").innerHTML="";if(!dock.hidden)dock.hidden=true;
+  buildSeq();document.documentElement.dataset.paper=S.pr.paper;document.documentElement.dataset.printInk=S.pr.ink;let ps=document.getElementById("mrPage");if(!ps){ps=document.createElement("style");ps.id="mrPage";document.head.appendChild(ps)}ps.textContent=`@page{size:${S.pr.paper==="a4"?"A4":"A5"};margin:${S.pr.paper==="a4"?"16mm 15mm":S.pr.paper==="book"?"12mm 10mm 14mm":"12mm 11mm"}}@page{@bottom-center{content:counter(page);font:9pt serif;color:#111}}`;root.classList.add("print");$("#nav").innerHTML="";if(!dock.hidden)dock.hidden=true;
   const pr=printable(),body=$("#body");
   $("#ttl").innerHTML=`<span class="eyb">${T("MASS SHEET","FEUILLE DE MESSE")}</span><b>${T("Print","Imprimer")}</b>`;
   $("#bar").innerHTML=`<div class="mr-printbar"><button class="mr-done" data-a="doPrint">${T("Print or save as PDF","Imprimer ou enregistrer en PDF")}</button><button class="mr-link" data-a="exitPrint">${T("Back to the Mass","Retour à la messe")}</button></div>`;
@@ -881,7 +882,7 @@ document.addEventListener("click",async e=>{
   }
   if(a==="doPrint")return window.print();
   if(a==="exitPrint"){
-    if(printReturn){const saved=printReturn;printReturn=null;S.print=false;Object.assign(S,{mode:saved.mode,view:saved.view,face:saved.face,i:saved.i,sch:saved.sch,pin:saved.pin});root.classList.remove("print");delete document.documentElement.dataset.paper;$("#mrPage")?.remove();return render(saved.anchor)}
+    if(printReturn){const saved=printReturn;printReturn=null;S.print=false;Object.assign(S,{mode:saved.mode,view:saved.view,face:saved.face,i:saved.i,sch:saved.sch,pin:saved.pin});root.classList.remove("print");delete document.documentElement.dataset.paper;delete document.documentElement.dataset.printInk;$("#mrPage")?.remove();return render(saved.anchor)}
     return window.AO&&AO.embedded?AO.back():(history.length>1?history.back():location.href="mass.html?"+new URLSearchParams({date:S.date,lang:S.lang,fi:S.fi??"",form:S.form==="LOW"?"low":S.solemn?"solemn":"cantata"}))
   }
   if(a==="schola"){closeSheet();return S.scholaFocus?exitScholaFocus():enterScholaFocus()}

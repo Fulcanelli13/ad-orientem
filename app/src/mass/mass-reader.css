@@ -204,3 +204,27 @@ span.mr-ib{width:44px;height:44px}
 /* Full Mass print preview: keep headings with following text; permit long sections to paginate. */
 .ps .ps-note{font-size:12px;color:#5a4a3a}.ps[data-print-scope=full] h2{overflow-wrap:anywhere}
 @media print{.ps[data-print-scope=full] section{break-inside:auto}.ps[data-print-scope=full] h2,.ps[data-print-scope=full] h3{break-after:avoid-page}.ps[data-print-scope=full] .ps-u p{orphans:2;widows:2}}
+
+/* Print media qualification: independent of the 390px mobile preview and
+   the fixed/flex app shell. Keep the source paragraph order and allow
+   long paired paragraphs to fragment rather than clipping them. */
+.ps .mr-rub,.ps .ps-note{color:#8a2a1e;background:none;border:0;padding:0}
+.ps h3{color:#8a2a1e;font-weight:600}
+[data-print-ink=mono] .ps,[data-print-ink=mono] .ps *{color:#111!important}
+@media print{
+ html,body,html:not(.ao-embed) body{display:block!important;width:auto!important;height:auto!important;min-height:0!important;overflow:visible!important}
+ .MR.print{display:block!important;inset:auto!important;max-width:none!important;min-height:0!important;height:auto!important}
+ .MR.print .mr-body{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}
+ .ps{width:auto!important;max-width:none!important;color:#111;background:#fff!important}
+ .ps header{break-inside:avoid-page}
+ .ps h2,.ps h3{break-after:avoid-page}
+ .ps section{break-inside:auto}
+ .ps .ps-u{break-inside:auto}
+ .ps .ps-u.side{column-gap:5mm}
+ .ps .ps-u.side p{hyphens:none;overflow-wrap:normal;word-break:normal}
+ .ps .ps-u p{orphans:2;widows:2}
+ .ps .mr-rub,.ps .ps-note{font-size:9pt;line-height:1.35}
+ .ps .mr-note{color:#111;background:none;border:0}
+ .ps footer{color:#111}
+ [data-paper=a5] .ps .ps-u.side,[data-paper=book] .ps .ps-u.side{column-gap:3mm}
+}
