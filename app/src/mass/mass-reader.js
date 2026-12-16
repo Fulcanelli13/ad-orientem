@@ -683,8 +683,32 @@ function render(anchor=null){
 /* ---------- Sung LIVE: the Schola pane (contract #2880: scholaCatchupPinned, REJOIN only when pinned, SOURCE · NOT HEARD) ---------- */
 const dock=$("#dock"),PROPER_SUNG=new Set(["INTROIT","GRADUAL","ALLELUIA_TRACT_SEQUENCE","OFFERTORY","COMMUNION"]);
 let dEng=null,dKey=null;
+// Special-rite music must follow the actual selected rite cards, not the
+// ordinary Mass notation or a length-based guess about the singer.
+// Retained authority: AO.MUS.ASP.ME/VIDI/DIALOGUE, AO.MUS.REQ.LIBERA/IN_PARADISUM.
+function specialDockModel(c){
+  const blocks=c.items.map(i=>liveBlockForCard(c,SEQ[i]));
+  if(!blocks.length||!blocks.every(x=>["asp","abs","ash-rite","palm-rite"].includes(x.b.extra)))return null;
+  const units=[];let responses=false,chant=false;
+  for(const x of blocks){
+    const id=x.b.id;
+    if(id==="X.ASP.ASP-R02"||id==="X.ABS.ABS-R03"||id==="X.ABS.ABS-R05"){
+      // The retained native source assigns the entire antiphon/responsory
+      // or departure chant to this card. Preserve prescribed repetitions.
+      for(const u of x.units)if(u.la)units.push(u.la);
+      chant=true;continue;
+    }
+    for(const u of x.units){
+      if(!u.la)continue;
+      if(u.k==="SCHOLA_PUBLIC"||x.b.rite?.schola&&u.riteSpeaker==="ALL"){units.push(u.la);chant=true;}
+      else if(u.k==="USER_RESPONSE"){units.push(u.la);responses=true;}
+    }
+  }
+  return {units,scores:[],title:c.title,rite:true,responses,chant};
+}
 function dockModel(ci){
   const c=CARDS[ci];if(!c)return {units:[],scores:[]};
+  const rite=specialDockModel(c);if(rite)return rite;
   const units=[],scores=[];
   // Use active, filtered cue slices rather than static Schola text from suppressed cards.
   for(const i of c.items){const x=liveBlockForCard(c,SEQ[i]);
@@ -699,7 +723,7 @@ function drawDock(){
   root.classList.toggle("docked",on);dock.hidden=!on;if(!on){dEng?.destroy?.();dEng=null;dKey=null;return}
   if(S.sch==null||!S.pin)S.sch=S.i;
   const m=dockModel(S.sch),sc=m.scores[0]?scoreByKey(m.scores[0]):null;
-  const st=m.units.length||sc?(sc?T("SOURCE · NOT HEARD","SOURCE · NON ENTENDU"):T("EXPECTED","ATTENDU")):T("SILENT","SILENCE");
+  const st=m.units.length||sc?(sc?T("SOURCE · NOT HEARD","SOURCE · NON ENTENDU"):m.rite&&m.responses&&!m.chant?T("RESPONSES","RÉPONSES"):T("EXPECTED","ATTENDU")):m.rite?T("NO CUE","AUCUN REPÈRE"):T("SILENT","SILENCE");
   const H=root.clientHeight;if(S.dockCol===undefined)S.dockCol=H<640;if(S.dockH==null)S.dockH=Math.min(390,Math.round(H*(H<700?.3:.34)));S.dockH=Math.max(120,Math.min(Math.round(H*.6),390,S.dockH));
   const silent=!m.units.length&&!sc&&!S.pin;
   root.style.setProperty("--dh",(S.dockCol?52:silent?96:S.dockH)+"px");
@@ -709,7 +733,7 @@ function drawDock(){
    ${S.pin?`<button class="dk-rejoin" data-a="rejoin" data-schola-rejoin>${T("REJOIN EXPECTED MUSIC","REJOINDRE LA MUSIQUE ATTENDUE")}</button>`:""}
    <div class="dk-b" ${S.dockCol?"hidden":""}>${sc?`<p class="dk-lab">${esc(sc.title||sc.incipit)} · ${T("RESEARCH TRANSCRIPTION · NOT FACSIMILE-APPROVED","TRANSCRIPTION DE RECHERCHE · NON VALIDÉE SUR FAC-SIMILÉ")}</p>
      <div class="dk-staff" id="dstaff"><p class="mr-note">${T("Engraving…","Gravure…")}</p></div><p class="dk-src">${esc(sc.witness||"")} · <a href="${esc(sc.sourceUrl)}" target="_blank" rel="noopener">GregoBase</a></p>`
-     :m.units.length?`<p class="dk-lab">${T("NO APPROVED SCORE · TEXT ONLY","AUCUNE PARTITION APPROUVÉE · TEXTE SEUL")}</p>`:`<p class="dk-none">${T("No Schola music is expected at this moment.","Aucun chant de la schola n’est attendu à ce moment.")}</p>`}
+     :m.units.length?`<p class="dk-lab">${m.rite&&m.responses&&!m.chant?T("EXPECTED RESPONSES · NOT HEARD","RÉPONSES ATTENDUES · NON ENTENDUES"):T("NO APPROVED SCORE · TEXT ONLY","AUCUNE PARTITION APPROUVÉE · TEXTE SEUL")}</p>`:`<p class="dk-none">${m.rite?T("No source-linked music or response cue on this rite card.","Aucun repère de chant ou de réponse lié à la source sur cette carte du rite."):T("No Schola music is expected at this moment.","Aucun chant de la schola n’est attendu à ce moment.")}</p>`}
     ${m.units.length?`<div class="dk-lyr">${m.units.map(l=>`<p lang="la">${br(l)}</p>`).join("")}</div>`:""}</div>`;
   if(sc&&!S.dockCol){const k=m.scores[0];dEng?.destroy?.();dEng=createOfflineChantEngraver({viewport:$("#dstaff")});dKey=k;
     dEng.engrave(sc.gabc).then(ok=>{if(!ok&&$("#dstaff"))$("#dstaff").innerHTML=`<p class="mr-note">${T("Notation unavailable offline","Notation indisponible hors ligne")}</p>`}).catch(()=>{})}

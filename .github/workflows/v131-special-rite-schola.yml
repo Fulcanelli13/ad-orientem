@@ -1,0 +1,21 @@
+name: v1.3.1 special-rite Schola source review
+on:
+  push:
+    branches: [fix/v1.3.1-stabilization-20261215]
+    paths:
+      - 'tests/v13-special-rite-schola-runtime.mjs'
+      - '.github/workflows/v131-special-rite-schola.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    if: github.ref == 'refs/heads/fix/v1.3.1-stabilization-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/v13-special-rite-schola-runtime.mjs

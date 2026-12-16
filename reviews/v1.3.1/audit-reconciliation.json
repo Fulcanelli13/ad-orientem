@@ -310,27 +310,21 @@
     "head": "bc3585a9f9a4a44172666fea2e5464e5ffc5f852"
   },
   "renderedSequence": {
-    "status": "partial",
-    "run": 49727764364,
-    "head": "862d75b3628a91f2c6901176f774ba4016f2b974",
-    "passed": 16,
-    "failed": 1,
-    "cardVisits": 1836,
-    "artifact": 16966522257,
-    "failure": {
-      "date": "2026-12-25",
-      "form": "low",
-      "fi": 2,
-      "lang": "en",
-      "width": 360,
-      "reason": "horizontal body overflow; exact card not yet localized",
-      "evidence": "Artifact 16966522257, 2026-12-25-2-low-en-360--failure.png: first LIVE card; long Mass during the Day button overflows the third formulary selector",
-      "status": "candidate corrected; native rerun pending"
-    }
+    "status": "passed",
+    "run": 49731127275,
+    "head": "139995aeb7226b1caf7957490e87c458c7e93df7",
+    "passed": 17,
+    "failed": 0,
+    "cardVisits": 1880,
+    "formularyLayout": {
+      "passed": 6,
+      "total": 6
+    },
+    "artifact": 16968182033
   },
   "latestStandalone": {
-    "run": 49727418289,
-    "head": "bc3585a9f9a4a44172666fea2e5464e5ffc5f852",
+    "run": 49731127267,
+    "head": "139995aeb7226b1caf7957490e87c458c7e93df7",
     "passed": 35,
     "failed": 0
   },
@@ -377,7 +371,12 @@
       "status": "candidate corrected",
       "paths": 23,
       "source": "existing approved root blobs, exact SHA reuse",
-      "browser": "expanded suite checks 23 direct HTTP/decode results and every rendered mr-ref-icon"
+      "browser": {
+        "status": "passed",
+        "run": 49731127275,
+        "directPassed": 23,
+        "renderedIconOccurrences": 3288
+      }
     }
   },
   "runInspection": [
@@ -410,5 +409,18 @@
         "2026-12-16T05:38:06.4468988Z AssertionError [ERR_ASSERTION]: Rendered sequence acceptance failed"
       ]
     }
-  ]
+  ],
+  "latestShell": {
+    "run": 49731127276,
+    "head": "139995aeb7226b1caf7957490e87c458c7e93df7",
+    "passed": 17,
+    "failed": 0
+  },
+  "specialRiteSchola": {
+    "status": "candidate corrected; source assertions passed",
+    "checks": [
+      "PASS 901 special-rite Schola assertions, 22 configurations, 220 native stages"
+    ],
+    "scope": "integrated Asperges, Absolution, Ash Wednesday and Palm Sunday; no new bells or notation; separate rite screens pending"
+  }
 }
