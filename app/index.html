@@ -133,7 +133,7 @@ window.addEventListener('message',e=>{const m=e.data;if(!m||!m.ao)return;
   go(m.route,m.params||{});
  }
  else if(m.type==='back')back();
- else if(m.type==='chrome'){if('inner' in m)S.modInner=!!m.inner;if('tabbar' in m)S.tabbar=!!m.tabbar;if(m.lc&&m.lc!==S.lc){S.lc=m.lc;document.documentElement.dataset.lc=S.lc;side()}if(m.screen){S.sub=m.screen;side()}renderTab()}
+ else if(m.type==='chrome'){if(typeof m.title==='string'&&m.title.trim())active.title=m.title.slice(0,160);if('inner' in m)S.modInner=!!m.inner;if('tabbar' in m)S.tabbar=!!m.tabbar;if(m.lc&&m.lc!==S.lc){S.lc=m.lc;document.documentElement.dataset.lc=S.lc;side()}if(m.screen){S.sub=m.screen;side()}renderTab()}
  else if(m.type==='toast')toast(m.text);
  else if(m.type==='pref'&&['lang','art','motion'].includes(m.k)){S[m.k]=m.v;savePref();applyPref();settings();if(m.k==='lang'){renderTab();side()}}
  else if(m.type==='guard')NAV.setGuard(m);

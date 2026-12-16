@@ -17,7 +17,7 @@ function render(){
   <p class="lf-intro">${T("Six tracks, each built from the repository’s own sources. Drafts are marked as drafts.","Six parcours, chacun tiré des sources du dépôt. Les brouillons sont signalés comme tels.")}</p>
   <div class="lf-search"><button class="lf-link" data-go="glossary" style="flex:1"><b>${T("Glossary","Glossaire")}</b><small>${T("450 terms · 350 Latin words · 80 phrases","450 termes · 350 mots latins · 80 expressions")}</small></button></div>
 
-  ${mod("guides",{},"The Three Guides","Les trois guides","St Pius X · Monsieur le Chanoine · The Sacristan — every word from the sources","Saint Pie X · Monsieur le Chanoine · le Sacristain — chaque mot tiré des sources",T("REVIEW","RELECTURE"))}
+  ${mod("guides",{},"The Three Guides","Les trois guides","St Pius X · Monsieur le Chanoine · The Sacristan — source-linked editorial dialogues","Saint Pie X · Monsieur le Chanoine · le Sacristain — dialogues éditoriaux avec références",T("REVIEW","RELECTURE"))}
 
   <section class="lf-track"><span class="eyb">${T("TRACK 1","PARCOURS 1")}</span><h2>${T("The Holy Mass & the ceremonies of the year","La sainte messe et les cérémonies de l’année")}</h2>
    ${study("massstudy","Understand the Mass","Comprendre la messe","Eight source-backed stages (Campion, O’Connell)","Huit étapes sourcées (Campion, O’Connell)")}

@@ -601,6 +601,14 @@ function show(i,animate=true){const Q=seq();i=Math.max(0,Math.min(Q.length-1,i))
  if(!animate){st.cmds.forEach(c=>run(c.slice(1),true))}
  else{PENDING=st.cmds.map(c=>c.slice(1));st.cmds.forEach((c,k)=>{TIMERS.push(setTimeout(()=>{const cmd=st.cmds[k].slice(1);const ix=PENDING.indexOf(cmd);if(ix>=0)PENDING.splice(ix,1);run(cmd,false)},c[0]))})}
  STEP_T0=performance.now();sheet(st,Q);silence(st,animate);
+ const riteName=S.rite==="woc"?(FR()?"Chemin de croix":"Way of the Cross"):S.rite==="ben"?(FR()?"Salut du Saint-Sacrement":"Benediction"):S.rite==="conf"?"Confession":isSac()?V(R_().name):"Ad Orientem";
+ const title="Ad Orientem · "+riteName;
+ document.title=title;
+ document.documentElement.lang=S.lang==="fr"?"fr":"en";
+ const exit=$("#rite-exit");if(exit)exit.setAttribute("aria-label",FR()?"Quitter la cérémonie":"Exit ceremony");
+ const prev=$('[data-nav="-1"]');if(prev)prev.setAttribute("aria-label",FR()?"Scène précédente":"Previous scene");
+ const next=$('[data-nav="1"]');if(next)next.setAttribute("aria-label",FR()?"Scène suivante":"Next scene");
+ if(window.AO&&AO.embedded)AO.chrome({title});
   // The station painting grows only after the 600–2100 ms genuflection.
   clearTimeout(AO_PIP_TIMER);
   if(st.text==='station'){

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="assets/ao.css"><script src="assets/ao-embed.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ad Orientem · Benediction and the Way of the Cross, animated</title><link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/ao-icon-192.png">
+<title>Ad Orientem · Ceremony</title><link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/ao-icon-192.png">
 
 <style>
 :root{--tx:#eee9df;--mu:rgba(238,233,223,.7);--mu2:rgba(238,233,223,.46);--bd:rgba(255,255,255,.11);--gold:#c9ad78;--gold2:#f1d9a3;--litb:rgba(201,173,120,.55);--lits:rgba(201,173,120,.12);--cap:'Cinzel',Georgia,serif;--serif:'EB Garamond',Georgia,serif;--corm:'Cormorant Garamond','EB Garamond',Georgia,serif;--ease:cubic-bezier(.22,.8,.22,1);--red:#9b1c1c}
@@ -409,14 +409,14 @@ html.ao-embed #prog i.on,html.ao-embed #prog .on{background:var(--lc-ink)!import
   <div class="src">Benediction follows your corrected ICKSP file: the ordinary sequence and the Christ the King programme, the Institute’s added invocation, a silent blessing, no invented petitions. The movements are a review model, not a rubric. Altarpiece: Ingres, <i>The Virgin Adoring the Host</i> (Met, public domain). Stations: Giandomenico Tiepolo, San Polo, Venice; photographs Didier Descouens, CC BY-SA 4.0.</div></aside>
  <div class="phone"><div class="scr" data-ao-prayer-reader="claude-scroll-gated-v2"><div class="notch"></div><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
   <div class="vp" id="vp"><div class="w" id="w"></div></div><div class="scrim"></div>
-  <div class="top"><span class="ic">←</span><div id="rite"></div><span class="ic">⋯</span></div><span id="hk" hidden></span>
+  <div class="top"><button type="button" class="ic" id="rite-exit" aria-label="Exit ceremony">←</button><div id="rite"></div><span class="ic">⋯</span></div><span id="hk" hidden></span>
   <div id="silence"></div><div id="pip"></div>
   <div class="sheet"><div class="grab" id="grab"></div><div id="prog"></div><span class="eyb" id="eyb"></span><h2 id="ttl"></h2><div id="you"></div><div id="who"></div><div id="txt"></div><aside id="aoLiveRail" class="ao-live-source-rail" aria-label="Posture and gesture cues"></aside>
-   <div class="ctlb"><button data-nav="-1" aria-label="Back">‹</button><button id="replay">↺ AGAIN</button><button id="play"></button><button data-nav="1" aria-label="Next">›</button></div></div>
+   <div class="ctlb"><button data-nav="-1" aria-label="Previous scene">‹</button><button id="replay">↺ AGAIN</button><button id="play"></button><button data-nav="1" aria-label="Next">›</button></div></div>
   <div id="viewer"></div>
  </div></div>
 </div>
-<script src="src/pray/r4-stage.data.js"></script><script src="src/pray/r4-stage.js"></script><script id="ao-harmony-js">(function(){if(!window.AO||!AO.embedded)return;
+<script src="src/pray/r4-stage.data.js"></script><script src="src/pray/r4-stage.js"></script><script id="ao-harmony-js">(function(){if(!window.AO||!AO.embedded){document.getElementById('rite-exit').addEventListener('click',()=>history.back());return;}
  var q=AO.params,ch=false;
  if(q.rite&&S.rite!==q.rite){S.rite=q.rite;S.i=0;if(S.rite==='ben'&&S.p==='4')S.p='3';ch=true}
  if(q.lang&&S.lang!==q.lang){S.lang=q.lang;ch=true}

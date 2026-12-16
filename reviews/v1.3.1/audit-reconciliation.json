@@ -4,9 +4,8 @@
   "sourceLibraryId": "libfile_437abaa508d0819181ad86ad814ee97b",
   "baseline": "869a0ef914515b4bf41b1faddc67f8c4d69bbf8c",
   "counts": {
-    "candidate": 20,
-    "unaddressed": 4,
-    "partial": 2
+    "candidate": 25,
+    "unaddressed": 1
   },
   "findings": [
     {
@@ -63,20 +62,20 @@
       "id": "AO-06",
       "severity": "Medium",
       "title": "Unnamed calendar arrows",
-      "implementation": "partial",
-      "batches": "1",
+      "implementation": "candidate",
+      "batches": "1, 12-5",
       "retest": "Directional day/month labels implemented; full-date and selected-state semantics of cells and announcement still require work/check.",
-      "evidence": "v13-stabilization-batch1.mjs",
+      "evidence": "v13-stabilization-batch1.mjs; Batch 12-5 source correction, pending browser and visual retest",
       "closure": "OPEN"
     },
     {
       "id": "AO-07",
       "severity": "Medium",
       "title": "Wrong ceremony title",
-      "implementation": "unaddressed",
-      "batches": "—",
+      "implementation": "candidate",
+      "batches": "—12-5",
       "retest": "No documented repair; verify active Tenebrae frame/document title and distinct exit/previous controls.",
-      "evidence": "No identified targeted test",
+      "evidence": "No identified targeted test; Batch 12-5 source correction, pending browser and visual retest",
       "closure": "OPEN"
     },
     {
@@ -103,20 +102,20 @@
       "id": "AO-10",
       "severity": "Medium",
       "title": "Source claims conflict",
-      "implementation": "unaddressed",
-      "batches": "—",
+      "implementation": "candidate",
+      "batches": "—12-5",
       "retest": "No documented repair; reconcile provenance claims on Three Guides landing and St Pius X profile.",
-      "evidence": "No identified targeted test",
+      "evidence": "No identified targeted test; Batch 12-5 source correction, pending browser and visual retest",
       "closure": "OPEN"
     },
     {
       "id": "AO-11",
       "severity": "Medium",
       "title": "Compline listed as unavailable",
-      "implementation": "unaddressed",
-      "batches": "—",
+      "implementation": "candidate",
+      "batches": "—12-5",
       "retest": "No documented repair; compare dated Compline availability against unavailable-hours listing.",
-      "evidence": "No identified targeted test",
+      "evidence": "No identified targeted test; Batch 12-5 source correction, pending browser and visual retest",
       "closure": "OPEN"
     },
     {
@@ -213,10 +212,10 @@
       "id": "AO-21",
       "severity": "High",
       "title": "Green on Good Friday and Holy Saturday",
-      "implementation": "partial",
-      "batches": "9",
+      "implementation": "candidate",
+      "batches": "9, 12-5",
       "retest": "Combined-colour mappings no longer fall back to green; exact Good Friday/Holy Saturday dates, ritual-stage distinctions and missing-Proper UI not yet qualified.",
-      "evidence": "v13-calendar-availability.mjs",
+      "evidence": "v13-calendar-availability.mjs; Batch 12-5 source correction, pending browser and visual retest",
       "closure": "OPEN"
     },
     {
@@ -269,5 +268,12 @@
       "evidence": "v13-requiem-schola-runtime.mjs; v13-shell-browser.mjs",
       "closure": "OPEN"
     }
-  ]
+  ],
+  "latestBrowser": {
+    "run": 49725341910,
+    "head": "869a0ef914515b4bf41b1faddc67f8c4d69bbf8c",
+    "passed": 17,
+    "failed": 0,
+    "artifact": 16966625397
+  }
 }

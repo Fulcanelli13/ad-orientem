@@ -281,6 +281,13 @@ function titleOf(id){
 }
 const rankOf=id=>(day(id)||cmp(id)||{}).r;
 const colOf=id=>(day(id)||cmp(id)||{}).c;
+// The compact Ordo uses sequential colours on these two days; retain both,
+// and explain the transition rather than inferring a green ordinary Mass.
+function triduumColourNote(id){
+ const c=colOf(id);
+ return c==='bv'?(L==='fr'?'Vendredi saint : noir, puis violet pour la communion.':'Good Friday: black, then violet for Communion.'):
+ c==='vw'?(L==='fr'?'Samedi saint : violet pour les rites de la Vigile, puis blanc pour la messe.':'Holy Saturday: violet for the Vigil rites, then white for Mass.'):'';
+}
 const rankLabel=r=>!ROM[r]?(L==='fr'?'Classe non vérifiée':'Rank not verified'):L==='fr'?`${r===1?'Ire':ROM[r]+'e'} ${t('class')}`:`${ROM[r]} ${t('class')}`;
 const commOf=c=>L==='fr'?(c.fr&&!/^(Dominica|Feria|Sabbato)/.test(c.fr)?normFr(c.fr):frTemporal(c.en)):c.en;
 function yearOf(id){for(const k in D.years){const y=D.years[k];if(id>=y.start&&id<=y.end)return y}return null}
@@ -521,6 +528,7 @@ function calDay(){
  h+=`<div class="daycard" style="--glow:${C.glow}">${ribbon(c,'ribbon',84)}<div class="dayhead">${d&&d.la?`<div class="la">${esc(d.la)}</div>`:''}<h1 style="font-size:31px">${esc(titleOf(id))}</h1>
  <div class="chips"><span class="chip">${rankLabel(rankOf(id)).toUpperCase()}</span><span class="chip"><i class="sw" style="background:${C.hex}"></i>${(L==='fr'?C.fr:C.en).toUpperCase()}</span></div>
  ${d&&d.t&&d.t!==d.en&&d.en!=='Feria'?`<div class="season">${t('ofSeason')} · ${esc(L==='fr'?frTemporal(d.t):d.t)}</div>`:''}</div></div>`;
+ if(triduumColourNote(id))h+=`<p class="note" style="margin:10px 14px">${esc(triduumColourNote(id))}</p>`;
  h+=`<div style="margin:0 14px">${ordoBlock(id)}</div>`;
  h+=`<div style="margin:12px 14px 0">${massReady(id)?`<button class="btn ghost" data-a="openDoor" data-v="${id}">${t('openMass')} →</button>`:`<p class="note">${massAvailabilityLabel(id)}</p>`}</div>`;
  const p=periodOf(id),y=yearOf(id);
@@ -543,7 +551,7 @@ function calMonth(){
   const off=dow(first);
   for(let i=0;i<off;i++){h+=`<div></div>`}
   for(let i=1;i<=nd;i++){const id=`${Y}-${pad(M)}-${pad(i)}`,c=cmp(id)||{};
-   h+=`<button class="cell ${dow(id)===0?'sun':''} ${id===TODAY?'today':''} ${id===S.sel?'sel':''} ${c.r===1?'r1':''}" data-a="selDay" data-v="${id}"><span class="n">${i}</span>${c.r&&c.r<=3?`<span class="rk">${ROM[c.r]}</span>`:''}${c.cm?'<span class="cm"></span>':''}<span class="lc" style="background:${lc(c.c).hex}${c.c==='b'?';box-shadow:0 0 0 1px rgba(255,255,255,.3)':''}"></span></button>`}
+   h+=`<button class="cell ${dow(id)===0?'sun':''} ${id===TODAY?'today':''} ${id===S.sel?'sel':''} ${c.r===1?'r1':''}" data-a="selDay" data-v="${id}" aria-label="${esc(fmtLong(id)+' '+id.slice(0,4)+' · '+titleOf(id))}" aria-pressed="${id===S.sel}"${id===TODAY?' aria-current="date"':''}><span class="n">${i}</span>${c.r&&c.r<=3?`<span class="rk">${ROM[c.r]}</span>`:''}${c.cm?'<span class="cm"></span>':''}<span class="lc" style="background:${lc(c.c).hex}${c.c==='b'?';box-shadow:0 0 0 1px rgba(255,255,255,.3)':''}"></span></button>`}
   h+=`</div><div class="legend"><span><b>I · II · III</b>${t('legend')}</span><span>● ${L==='fr'?'mémoire':'commemoration'}</span><span>▬ ${L==='fr'?'couleur':'colour'}</span></div>`;
   const id=S.sel.slice(0,7)===S.cmonth?S.sel:first,d=day(id),c=colOf(id);
   h+=`<div class="selday"><span class="bar" style="background:${lc(c).hex}"></span><div><div class="eyb">${fmtLong(id).toUpperCase()}</div><h3>${esc(titleOf(id))}</h3>${d&&d.la?`<div class="la">${esc(d.la)}</div>`:''}
@@ -555,7 +563,7 @@ function calMonth(){
    if(p&&(!last||last!==p.id)){h+=`<div class="oseason">${esc(pName(p).toUpperCase())}</div>`;last=p.id}
    const sub=[];if(d&&d.comm&&d.comm.length)sub.push(`<i>${t('comm')} ${esc(d.comm.map(commOf).join(', '))}</i>`);
    if(d&&(d.g||d.cr))sub.push([d.g?'Gloria':'',d.cr?'Credo':''].filter(Boolean).join(' · ')+(d.pref?` · ${t('preface')} ${(PREF[d.pref]||[d.pref,d.pref])[L==='fr'?1:0]}`:''));
-   h+=`<button class="orow ${dow(id)===0?'sun':''} ${id===TODAY?'today':''}" data-a="selDayGo" data-v="${id}"><span class="d"><b>${i}</b><small>${wdShort(id)}</small></span><span class="bar" style="background:${lc(c.c).hex}"></span><span><span class="t">${esc(titleOf(id))}${c.r&&c.r<=3?`<em>${ROM[c.r]}</em>`:''}</span>${sub.length?`<div class="s">${sub.join('<br>')}</div>`:''}</span></button>`}
+   h+=`<button class="orow ${dow(id)===0?'sun':''} ${id===TODAY?'today':''}" data-a="selDayGo" data-v="${id}" aria-label="${esc(fmtLong(id)+' '+id.slice(0,4)+' · '+titleOf(id))}"${id===TODAY?' aria-current="date"':''}><span class="d"><b>${i}</b><small>${wdShort(id)}</small></span><span class="bar" style="background:${lc(c.c).hex}"></span><span><span class="t">${esc(titleOf(id))}${c.r&&c.r<=3?`<em>${ROM[c.r]}</em>`:''}</span>${sub.length?`<div class="s">${sub.join('<br>')}</div>`:''}</span></button>`}
   h+=`</div>`;
  }
  return h+'<div style="height:40px"></div>';
@@ -877,6 +885,10 @@ function renderCal(){
  $('#calhd').innerHTML=`<div class="r1"><button class="icb" style="position:relative" data-a="back">${ico.back}</button><h2>${t('calendar')}</h2><button class="today" data-a="calToday">${t('today').toUpperCase()}</button></div>
  <div class="ctabs">${tabs.map(k=>`<button class="${S.ctab===k?'on':''}" data-a="ctab" data-v="${k}">${t(k).toUpperCase()}</button>`).join('')}<i style="transform:translateX(${i*100}%)"></i></div>`;
  $('#calScroll').innerHTML=(S.ctab==='day'?calDay():S.ctab==='month'?calMonth():calYear())+'<div class="tabpad"></div>';
+ let status=$('#cal-date-status');
+ if(!status){status=document.createElement('div');status.id='cal-date-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');status.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';$('#cal').appendChild(status)}
+ const announced=fmtLong(S.sel)+' '+S.sel.slice(0,4)+' · '+titleOf(S.sel);
+ if(status.textContent!==announced)status.textContent=announced;
 }
 const _calDay=calDay;
 calDay=function(){

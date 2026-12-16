@@ -84,8 +84,8 @@ const row = (a, v, b, s) => `<button class="lf-mod" data-a="${a}" data-v="${esc(
 function hub() {
   ttl(T("Formation", "Formation"), T("The Three Guides", "Les trois guides"));
   return `<span class="eyb">${esc(T("Formation · Ask", "Formation · Demander"))}</span><h1 class="lf-h">${esc(T("The Three Guides", "Les trois guides"))}</h1>
-  <p class="lf-intro">${esc(T("Three illustrated guides lead you to the sources. What they say is copied from the repository’s records; nothing is written for them here.",
-    "Trois guides illustrés vous conduisent aux sources. Ce qu’ils disent est repris des fiches du dépôt ; rien n’est rédigé pour eux ici."))}</p>
+  <p class="lf-intro">${esc(T("Three illustrated guides lead you to the sources. Their dialogues include editorial adaptations and navigation prompts; they are not presented as verbatim historical quotations.",
+    "Trois guides illustrés vous conduisent aux sources. Leurs dialogues comprennent des adaptations éditoriales et des indications de navigation ; ils ne sont pas présentés comme des citations historiques littérales."))}</p>
   ${disc(T("Editorial navigation", "Navigation éditoriale"), T("Choose the next question or follow the indicated original source. These prompts are editorial navigation, not words spoken by the portrayed person.",
     "Choisissez une question ou consultez la source originale. Ces indications sont éditoriales et non des paroles attribuées au personnage."))}
   <div class="gd-cards">${Object.entries(GUIDES).map(([k, G]) => `<button class="gd-card" data-a="guide" data-v="${k}"><span class="pt"><img src="${SPR(G.sprite, k === "sacristan" ? "welcoming" : "neutral")}" alt=""></span>
