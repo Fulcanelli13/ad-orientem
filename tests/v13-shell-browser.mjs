@@ -15,7 +15,12 @@ const cases=[
  {date:"2026-12-25",fi:0,form:"solemn",mode:"simple",lang:"fr",width:390},
  {date:"2026-12-25",fi:1,form:"cantata",mode:"missal",lang:"en",width:320},
  {date:"2026-12-25",fi:2,form:"low",mode:"live",lang:"fr",width:360},
+ {date:"2026-11-02",fi:0,form:"low",mode:"live",lang:"en",width:320},
+ {date:"2026-11-02",fi:1,form:"low",mode:"missal",lang:"fr",width:360},
  {date:"2026-11-02",fi:2,form:"low",mode:"simple",lang:"en",width:390},
+ {date:"2026-11-02",fi:0,form:"cantata",mode:"simple",lang:"fr",width:320,incense:false},
+ {date:"2026-11-02",fi:1,form:"cantata",mode:"live",lang:"en",width:360,incense:true},
+ {date:"2026-11-02",fi:2,form:"solemn",mode:"missal",lang:"fr",width:390},
  {date:"2027-02-10",form:"solemn",mode:"simple",lang:"fr",width:360,rite:"ashesRite"},
  {date:"2027-02-10",form:"low",mode:"live",lang:"en",width:320,rite:"afterAshes"},
  {date:"2027-02-14",form:"cantata",mode:"missal",lang:"fr",width:390,incense:true},
@@ -25,7 +30,7 @@ const cases=[
 ];
 let browser;const report={schema:"AO_V131_SHELL_BROWSER_V1",commit:process.env.GITHUB_SHA||null,cases:[]};
 const frame=page=>page.frameLocator("#frames iframe").last();
-const state=page=>frame(page).locator("body").evaluate(()=>{const m=window.__mass;return m&&{mode:m.S.mode,date:m.P?.date,fi:m.S.fi,lang:m.S.lang,form:m.S.form,solemn:m.S.solemn,incense:m.S.incense,ashesRite:m.S.ashesRite,afterAshes:m.S.afterAshes,palmsRite:m.S.palmsRite,shortPalm:m.S.shortPalm,count:m.CARDS.length};});
+const state=page=>frame(page).locator("body").evaluate(()=>{const m=window.__mass;return m&&{mode:m.S.mode,date:m.P?.date,fi:m.S.fi,lang:m.S.lang,form:m.S.form,solemn:m.S.solemn,incense:m.S.incense,ashesRite:m.S.ashesRite,afterAshes:m.S.afterAshes,palmsRite:m.S.palmsRite,shortPalm:m.S.shortPalm,count:m.CARDS.length,i:m.S.i,source:m.P?.sourcePath,formulary:m.P?.formulary?.index,focus:!!m.S.scholaFocus};});
 const select=(f,k,v)=>f.locator('#sheet.on [data-a="set"][data-k="'+k+'"][data-v="'+v+'"]').click();
 try{
  browser=await chromium.launch({headless:true});
@@ -62,6 +67,31 @@ try{
    assert.equal(v.date,c.date);assert.equal(v.fi,c.fi??0);assert.equal(v.lang,c.lang);assert.equal(v.mode,c.mode);assert.equal(v.form,c.form==="low"?"LOW":"SUNG");assert.equal(v.solemn,c.form==="solemn");assert.ok(v.count>0);
    if(c.rite)assert.equal(v[c.rite],true,"rite option lost");if(c.incense!=null)assert.equal(v.incense,c.incense);
    r.checks.push("calendar date, form, language, formulary and mode passed through actual shell");await snap("reader");
+   if(c.date==="2026-11-02"){
+    assert.equal(v.source,"Sancti/11-02m"+(c.fi+1),"AO-24: wrong source formulary");assert.equal(v.formulary,c.fi);
+    const proper=await f.locator("body").evaluate(()=>{const m=window.__mass,p=m.P;return {ep:p.slots.EPISTLE_OR_LESSON.paras[m.S.form].map(x=>x.la).join("\n"),go:p.slots.GOSPEL.paras[m.S.form].map(x=>x.la).join("\n"),req:p.isRequiem,gloria:p.showGloria,credo:p.showCredo};});
+    assert.ok(proper.ep.includes(["1 Cor 15:51-57","2 Mach 12:43-46","Apoc 14:13"][c.fi]));assert.ok(proper.go.includes(["Joann 5:25-29","Joann 6:37-40","Joann 6:51-55"][c.fi]));
+    assert.equal(proper.req,true);assert.equal(proper.gloria,false);assert.equal(proper.credo,false);r.checks.push("AO-24: exact All Souls readings and source index");
+    await f.locator("#more").click();
+    const sch=f.locator('#sheet.on [data-a="schola"]');
+    if(c.form==="low"){assert.equal(await sch.count(),0,"Low Mass has no Schola focus");await f.locator('#sheet.on [data-a="close"]').click();}
+    else{
+     const oldUrl=await f.locator("body").evaluate(()=>location.href);
+     await sch.click();await f.locator("#mr.schola-focus").waitFor();
+     const focused=await state(page);assert.equal(focused.focus,true);assert.equal(focused.mode,"live");
+     for(const k of ["date","fi","source","formulary","lang","form","solemn","incense"])assert.equal(focused[k],v[k],"AO-25: context "+k);
+     assert.equal(await f.locator("body").evaluate(()=>location.href),oldUrl,"Schola must not replace the current reader");
+     const active=await f.locator("body").evaluate(()=>{const m=window.__mass;return m.CARDS.flatMap(c=>c.items.map(i=>m.SEQ[i].b.id));});
+     assert.ok(!active.includes("AO.SM.B016")&&!active.includes("AO.SM.B027"),"AO-25: Gloria/Credo present in Requiem");
+     assert.ok(await f.locator("#dock").isVisible());await snap("schola");
+     await f.locator('#nav [data-a="next"]').click();const moved=await state(page);
+     await f.locator("#back").click();await f.locator('#mr[data-mode="'+c.mode+'"]:not(.schola-focus)').waitFor();
+     const returned=await state(page);for(const k of ["date","fi","source","formulary","lang","form","solemn","incense","mode"])assert.equal(returned[k],v[k],"AO-26: restored wrong "+k);
+     if(c.mode!=="missal")assert.equal(returned.i,moved.i,"AO-26: lost current card");
+     assert.equal(await f.locator("body").evaluate(()=>location.href),oldUrl);
+     r.checks.push("AO-25/26: same-session Requiem Schola and preserved return configuration");
+    }
+   }
    await f.locator("#back").click();
    if(c.mode!=="missal"){
     await page.locator('#ov.on [data-a="ovclose"]').click();
