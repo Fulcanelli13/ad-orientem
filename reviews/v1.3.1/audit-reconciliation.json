@@ -323,5 +323,76 @@
     "head": "bc3585a9f9a4a44172666fea2e5464e5ffc5f852",
     "passed": 35,
     "failed": 0
-  }
+  },
+  "ceremonialSourceAcceptance": {
+    "status": "passed isolated source comparison",
+    "head": "862d75b3628a91f2c6901176f774ba4016f2b974",
+    "configurations": 208,
+    "ordinaryCueBearingCards": 10214,
+    "bellAndMinisterEventOccurrences": 2106,
+    "ownershipDifferences": 0,
+    "referenceAssertions": 54,
+    "conditionAssertions": 198,
+    "lockedIconAssertions": 76,
+    "gestureEditorialAssertions": 46,
+    "lockedIconPaths": 23,
+    "missingLockedIconPaths": [
+      "assets/active/mass-final/ref_112210.png",
+      "assets/active/mass-v46/priest_centre_hands_rich.svg",
+      "assets/active/mass-final/new_priest_facing.png",
+      "assets/active/mass-v46/priest_gospel_rich.svg",
+      "assets/active/mass-v46/priest_epistle_rich.svg",
+      "assets/active/mass-v46/priest_sedilia_rich.svg",
+      "assets/active/mass-v46/priest_rail_rich.svg",
+      "assets/active/mass-final/ao_chant.svg",
+      "assets/active/mass-v46/priest_audible.svg",
+      "assets/active/mass-final/ao_pray_audible.svg",
+      "assets/active/mass-final/ao_pray_silent.svg",
+      "assets/active/mass-v46/bells.svg",
+      "assets/active/mass-v46/priest_elevate_host_rich.svg",
+      "assets/active/mass-v46/priest_elevate_chalice_rich.svg",
+      "assets/active/mass-v46/priest_elevation.svg",
+      "assets/active/mass-final/ao_elevation_chalice.svg",
+      "assets/active/mass-final/ea_priest_fraction_host.svg",
+      "assets/active/mass-final/ea_priest_commingling.svg",
+      "assets/active/mass-final/ea_priest_communion_host.svg",
+      "assets/active/mass-final/ea_priest_communion_chalice.svg",
+      "assets/active/mass-final/ao_purify_chalice.svg",
+      "assets/active/mass-final/ao_purify_fingers.svg",
+      "assets/active/mass-final/new_priest_genuflect.png"
+    ],
+    "treeTruncated": false,
+    "scope": "ordinary references only; no observed timing, audio, actual DOM or special-rite bell completeness"
+  },
+  "runInspection": [
+    {
+      "id": 49727418292,
+      "status": "completed",
+      "conclusion": "success",
+      "lines": [
+        "2026-12-16T05:34:08.7216333Z PASS 24820 shared sequence and mode transfer assertions across 208 configurations and 12202 round trips; 13 formularies",
+        "2026-12-16T05:34:08.7218128Z PASS 56296 complete source-unit occurrences conserved across 208 configurations",
+        "2026-12-16T05:34:08.7219319Z PASS 12 isolated Simple renderer checks",
+        "2026-12-16T05:34:08.7229381Z PASS 8 entrance mode and availability checks",
+        "2026-12-16T05:34:08.9918365Z PASS 1033 AO-24/25/26 assertions; 12 exact/corrupt pack loads, 108 entrance scenarios, 144 Schola focus scenarios",
+        "2026-12-16T05:36:49.3174663Z   \"passed\": 17,",
+        "2026-12-16T05:36:49.3175285Z   \"failed\": 0,"
+      ]
+    },
+    {
+      "id": 49727764364,
+      "status": "completed",
+      "conclusion": "failure",
+      "lines": [
+        "2026-12-16T05:36:31.3379754Z PASS 25028 shared sequence and mode transfer assertions across 208 configurations and 12202 round trips; 13 formularies",
+        "2026-12-16T05:36:31.3380578Z PASS 56296 complete source-unit occurrences conserved across 208 configurations",
+        "2026-12-16T05:36:31.3381867Z PASS 12 isolated Simple renderer checks",
+        "2026-12-16T05:36:31.3390956Z PASS 8 entrance mode and availability checks",
+        "2026-12-16T05:38:06.4451788Z   \"passed\": 16,",
+        "2026-12-16T05:38:06.4452048Z   \"failed\": 1,",
+        "2026-12-16T05:38:06.4453874Z       \"failure\": \"AssertionError [ERR_ASSERTION]: horizontal body overflow\\n    at file:///home/runner/work/ad-orientem/ad-orientem/tests/v13-rendered-sequence-browser.mjs:107:12\"",
+        "2026-12-16T05:38:06.4468988Z AssertionError [ERR_ASSERTION]: Rendered sequence acceptance failed"
+      ]
+    }
+  ]
 }
