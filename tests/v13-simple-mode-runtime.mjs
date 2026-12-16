@@ -17,6 +17,8 @@ for(const P of days)for(const [form,solemn,incense] of [["LOW",false,false],["SU
  const sourceUnits=q.SEQ.filter(x=>!x.omitted).flatMap(x=>x.units),projectedUnits=live.flatMap(v=>v.units);
  const expected=multiset(sourceUnits),actual=multiset(projectedUnits);
  for(const k of new Set([...expected.keys(),...actual.keys()]))if((expected.get(k)||0)!==(actual.get(k)||0))throw Error("Full cue conservation "+JSON.stringify({date:P.date,source:P.sourcePath,form,solemn,incense,lang,fullRite,cue:JSON.parse(k)[0],expected:expected.get(k)||0,actual:actual.get(k)||0}));
+ const orderedSource=sourceUnits.map(unitKey),orderedProjected=projectedUnits.map(unitKey);
+ ok(orderedSource.every((k,i)=>k===orderedProjected[i])&&orderedSource.length===orderedProjected.length,"Full source-unit order "+JSON.stringify({date:P.date,form,lang,fullRite}));
  conservedUnits+=sourceUnits.length;
 
  S.mode="simple";q.buildSeq();const simple=view(q);configs++;

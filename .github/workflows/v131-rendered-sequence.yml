@@ -1,0 +1,33 @@
+name: v1.3.1 rendered sequence acceptance
+on:
+  push:
+    branches: [fix/v1.3.1-stabilization-20261215]
+    paths:
+      - '.github/workflows/v131-rendered-sequence.yml'
+      - 'tests/v13-rendered-sequence-browser.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v131-rendered-sequence-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rendered-sequence:
+    if: github.ref == 'refs/heads/fix/v1.3.1-stabilization-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/v13-simple-mode-runtime.mjs
+      - run: npm install --no-audit --no-fund --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/v13-rendered-sequence-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v131-rendered-sequence-review
+          path: artifacts/v13-rendered-sequence/
+          retention-days: 7

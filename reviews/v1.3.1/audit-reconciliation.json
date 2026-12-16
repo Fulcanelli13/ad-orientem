@@ -276,19 +276,19 @@
     "artifact": 16966625397
   },
   "interfaceAcceptance": {
-    "status": "partial",
+    "status": "passed",
     "scenarios": 15,
-    "passed": 11,
-    "failed": 4,
-    "run": 49726956144,
+    "passed": 15,
+    "failed": 0,
+    "run": 49727418300,
+    "head": "bc3585a9f9a4a44172666fea2e5464e5ffc5f852",
     "calendarFormationOffice": {
       "passed": 9,
       "failed": 0
     },
     "explore": {
-      "passed": 2,
-      "failed": 4,
-      "reason": "test sampled unrelated pin before debounced search; exact-label wait corrected; native rerun pending"
+      "passed": 6,
+      "failed": 0
     }
   },
   "followupFindings": [
@@ -301,5 +301,27 @@
       "closure": "OPEN",
       "description": "Optional sermon rubric duplicated between Gospel and curated sermon card; preserve existing curated owner."
     }
-  ]
+  ],
+  "sourceOrder": {
+    "status": "passed in isolated source comparison",
+    "configurations": 208,
+    "sourceOccurrences": 56296,
+    "differences": 0,
+    "head": "bc3585a9f9a4a44172666fea2e5464e5ffc5f852"
+  },
+  "renderedSequence": {
+    "status": "prepared",
+    "configurations": 17,
+    "modes": [
+      "missal",
+      "live",
+      "simple"
+    ]
+  },
+  "latestStandalone": {
+    "run": 49727418289,
+    "head": "bc3585a9f9a4a44172666fea2e5464e5ffc5f852",
+    "passed": 35,
+    "failed": 0
+  }
 }
