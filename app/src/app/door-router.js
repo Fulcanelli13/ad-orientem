@@ -52,7 +52,7 @@
     rogations:    r("devotions.html", "mass", "reader", { rite: "rog" }),
     absolution:   r("devotions.html", "mass", "reader", { rite: "req" }),
     // ---- Mass (entered from Today or the Calendar; never its own tab)
-    scholalive:   r("schola.html", "mass", "reader", null, { guard: "mass" }),
+    scholalive:   r("mass.html", "mass", "reader", { mode: "live", dock: "1", scholaFocus: "1" }, { guard: "mass" }),
     mass:         r("mass.html", "mass", "reader", null, { guard: "mass" }),            // whole-Mass reader (Low · Sung · Requiem; LIVE · Missal)
     massdoor:     r("home.html", "mass", "door", { door: "1" }),                       // the Mass door for a date (?date=)
     masslive:     r("mass.html", "mass", "reader", { mode: "live" }, { guard: "mass" }),
