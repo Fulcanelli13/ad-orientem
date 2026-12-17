@@ -1,9 +1,9 @@
-// 15B-4/5: presentation adapter through the adoration of the Cross.
+// 15B-6/7: complete canonical Good Friday sequence; review-only.
 import {buildGoodFridayReader} from "./reader-good-friday.js";
-export function projectGoodFridayOpening({graph,payload,venerationMode="PERSONAL"}){
- const source=buildGoodFridayReader({graph,payload,jewishPrayerVariant:"PRINTED_1962",venerationMode}),cards=[];
+export function projectGoodFridayOpening({graph,payload,venerationMode="PERSONAL",willReceiveCommunion=false}){
+ const source=buildGoodFridayReader({graph,payload,jewishPrayerVariant:"PRINTED_1962",venerationMode,willReceiveCommunion}),cards=[];
  const get=id=>{const s=source.steps.find(x=>x.recordId===id);if(!s)throw Error("Missing event "+id);return s};
- const add=(id,rows=[],suffix="")=>{const s=get(id);cards.push({id:id+suffix,eventId:id,phase:s.phase,posture:s.posture,action:s.action,title:s.title,personalState:s.personalState,personalOnly:s.personalOnly,rows})};
+ const add=(id,rows=[],suffix="")=>{const s=get(id);cards.push({id:id+suffix,eventId:id,phase:s.phase,posture:s.posture,action:s.action,title:s.title,personalState:s.personalState,personalOnly:s.personalOnly,objectState:s.objectState,rows})};
  add("GF-OPEN-010");add("GF-OPEN-020");add("GF-OPEN-030",get("GF-OPEN-030").paragraphs);add("GF-OPEN-040");
  add("GF-LESS-110",get("GF-LESS-110").paragraphs);
  const oration=get("GF-LESS-120").paragraphs;
@@ -47,7 +47,20 @@ export function projectGoodFridayOpening({graph,payload,venerationMode="PERSONAL
   Object.assign(cards.at(-1),{crossStage:3,crossAction:"VENERATION",expected:i===0?["Improperia","Crucem tuam","Crux fidelis"]:[]});
  }
  add("GF-X-700",get("GF-X-700").paragraphs);Object.assign(cards.at(-1),{crossStage:3,crossAction:"REPLACED"});
+ // The return of the Sacrament, not the antiphon, governs kneeling.
+ add("GF-COM-800",get("GF-COM-800").paragraphs);
+ add("GF-COM-810",get("GF-COM-810").paragraphs);
+ Object.assign(cards.at(-1),{expected:["Adoramus te, Christe","Per lignum servi facti sumus","Salvator mundi"]});
+ add("GF-COM-820");
+ add("GF-COM-830",get("GF-COM-830").paragraphs);
+ const immediate=get("GF-COM-840").paragraphs;
+ const groups=[["PRIEST",["GF-COM-PER","GF-COM-DNSD","GF-COM-CORP"]],["CONFITEOR",immediate.filter(r=>r.id.startsWith("GF-COM-CONF")||r.id.startsWith("GF-COM-MIS")||r.id.startsWith("GF-COM-IND")).map(r=>r.id)],["ECCE",["GF-COM-ECCE","GF-COM-FDNSD"]]];
+ for(const [stage,ids] of groups){add("GF-COM-840",ids.map(id=>{const r=immediate.find(x=>x.id===id);if(!r)throw Error("Missing Communion row "+id);return r}),"-"+stage);Object.assign(cards.at(-1),{communionStage:stage});}
+ if(willReceiveCommunion)add("GF-COM-850",get("GF-COM-850").paragraphs);
+ add("GF-COM-860",get("GF-COM-860").paragraphs);
+ for(const [i,row] of get("GF-END-900").paragraphs.entries()){add("GF-END-900",[row],"-PRAYER-"+(i+1));Object.assign(cards.at(-1),{conclusionNumber:i+1});}
+ add("GF-END-910",get("GF-END-910").paragraphs);
  const ids=cards.flatMap(c=>c.rows.map(r=>r.id));
  if(ids.length!==new Set(ids).size)throw Error("Duplicate liturgical row");
- return {schema:"AO_GF_OPENING_REVIEW_V1",ordinaryMassGraphActive:false,sourceRecordCount:source.sourceRecordCount,jewishPrayerVariant:source.jewishPrayerVariant,venerationMode:source.venerationMode,cards,completeRite:false};
+ return {schema:"AO_GF_OPENING_REVIEW_V1",ordinaryMassGraphActive:false,sourceRecordCount:source.sourceRecordCount,jewishPrayerVariant:source.jewishPrayerVariant,venerationMode:source.venerationMode,willReceiveCommunion:source.willReceiveCommunion,cards,completeRite:true};
 }

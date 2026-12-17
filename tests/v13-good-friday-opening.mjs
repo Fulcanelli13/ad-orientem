@@ -8,9 +8,9 @@ assert.equal(read("app/src/mass/reader-good-friday.js"),read("src/mass/reader-go
 assert.deepEqual(JSON.parse(read("app/data/mass/special-days-core.v1.1.json")).graphs.GF,graph);
 assert.equal(read("app/data/presentation/reader-good-friday.v1.json"),read("data/presentation/reader-good-friday.v1.json"));
 const model=projectGoodFridayOpening({graph,payload}),cards=model.cards;
-assert.equal(model.sourceRecordCount,56);assert.equal(model.completeRite,false);assert.equal(model.ordinaryMassGraphActive,false);
-assert.equal(cards.length,61);
-assert.deepEqual([...new Set(cards.map(c=>c.eventId))],graph.slice(0,47).filter(g=>g.id!=="GF-VEN-650").map(g=>g.id));
+assert.equal(model.sourceRecordCount,56);assert.equal(model.completeRite,true);assert.equal(model.ordinaryMassGraphActive,false);
+assert.equal(cards.length,73);
+assert.deepEqual([...new Set(cards.map(c=>c.eventId))],graph.filter(g=>g.id!=="GF-VEN-650"&&g.id!=="GF-COM-850").map(g=>g.id));
 for(const c of cards)assert.equal(c.posture,graph.find(g=>g.id===c.eventId).posture_state);
 const rows=cards.flatMap(c=>c.rows);assert.equal(rows.length,new Set(rows.map(r=>r.id)).size);
 assert.deepEqual(cards.filter(c=>c.eventId==="GF-OPEN-030").flatMap(c=>c.rows.map(r=>r.latin)),[payload.opening.collect]);
@@ -22,7 +22,7 @@ for(const [id,blocks] of [["GF-PASS-310",payload.passion.preDeath],["GF-PASS-330
 }
 assert.equal(rows.filter(r=>["CHRONISTA","CHRISTUS","SYNAGOGA"].includes(r.speaker)).length,116);
 const death=cards.find(c=>c.eventId==="GF-PASS-320");assert.equal(death.posture,"KNEEL");assert.equal(death.action,"PAUSE_BRIEFLY");assert.equal(death.rows.length,0);
-assert.equal(cards.at(-1).eventId,"GF-X-700");
+assert.equal(cards.at(-1).eventId,"GF-END-910");
 assert.equal(model.jewishPrayerVariant,"PRINTED_1962");
 const source=JSON.parse(read("data/mass/independent-1962-good-friday-b12-solemn-prayers-speaker-and-anchors.v1.json"));
 assert.equal(source.prayers.length,9);
@@ -39,7 +39,7 @@ for(let n=1;n<=9;n++){
 }
 for(const mode of ["PERSONAL","CORPORATE_SILENT"]){
  const m=projectGoodFridayOpening({graph,payload,venerationMode:mode}),cs=m.cards;
- assert.equal(m.venerationMode,mode);assert.equal(cs.length,mode==="PERSONAL"?61:57);
+ assert.equal(m.venerationMode,mode);assert.equal(cs.length,mode==="PERSONAL"?73:69);
  const ids=cs.map(c=>c.id);assert.equal(ids.length,new Set(ids).size);
  const rs=cs.flatMap(c=>c.rows);assert.equal(rs.length,new Set(rs.map(r=>r.id)).size);
  assert.equal(rs.filter(r=>r.latin===payload.cross.unveiling.versicle).length,3);assert.equal(rs.filter(r=>r.latin===payload.cross.unveiling.response).length,3);
@@ -52,6 +52,29 @@ for(const mode of ["PERSONAL","CORPORATE_SILENT"]){
  assert.deepEqual(ven.flatMap(c=>c.rows.map(r=>r.latin)),[...payload.cross.improperia,...payload.cross.crucemTuam,...payload.cross.cruxFidelis]);
  assert.equal(ven.filter(c=>c.action==="ONE_SIMPLE_GENUFLECTION").length,mode==="PERSONAL"?1:0);
  assert.equal(ven.filter(c=>c.action==="SILENT_ADORATION_FROM_PLACE").length,mode==="PERSONAL"?0:1);
- assert.equal(ven.filter(c=>c.expected.length).length,1);assert.equal(cs.at(-1).eventId,"GF-X-700");assert.equal(m.completeRite,false);
+ assert.equal(ven.filter(c=>c.expected.length).length,1);assert.equal(cs.at(-1).eventId,"GF-END-910");assert.equal(m.completeRite,true);
 }
-console.log("PASS 61/57 cards, nine orations, three unveilings, two veneration branches");
+for(const venerationMode of ["PERSONAL","CORPORATE_SILENT"])for(const willReceiveCommunion of [false,true]){
+ const m=projectGoodFridayOpening({graph,payload,venerationMode,willReceiveCommunion}),cs=m.cards,rs=cs.flatMap(c=>c.rows);
+ assert.equal(m.completeRite,true);assert.equal(m.willReceiveCommunion,willReceiveCommunion);
+ assert.equal(cs.length,(venerationMode==="PERSONAL"?73:69)+Number(willReceiveCommunion));
+ assert.deepEqual([...new Set(cs.map(c=>c.eventId))],graph.filter(g=>!(venerationMode==="PERSONAL"?g.id==="GF-VEN-650":/^GF-VEN-6[0-4]0$/.test(g.id))&&(willReceiveCommunion||g.id!=="GF-COM-850")).map(g=>g.id));
+ assert.equal(rs.length,new Set(rs.map(r=>r.id)).size);
+ const find=id=>cs.find(c=>c.eventId===id),r=id=>rs.find(x=>x.id===id);
+ assert.equal(find("GF-COM-810").posture,"KNEEL");assert.equal(find("GF-COM-810").objectState,"BLESSED_SACRAMENT_RETURNING");
+ assert.deepEqual(find("GF-COM-810").rows.map(x=>x.latin),payload.cross.returnAntiphons);
+ assert.equal(find("GF-COM-820").posture,"STAND");assert.equal(find("GF-COM-820").rows.length,0);
+ assert.deepEqual(find("GF-COM-830").rows.map(x=>x.speaker),["CELEBRANT","ALL","CELEBRANT","ALL"]);
+ assert.deepEqual(find("GF-COM-830").rows.map(x=>x.latin),[payload.communion.paterIntro,payload.communion.pater,payload.communion.libera,payload.communion.amen]);
+ assert.deepEqual(cs.filter(c=>c.eventId==="GF-COM-840").map(c=>c.communionStage),["PRIEST","CONFITEOR","ECCE"]);
+ assert.deepEqual(rs.filter(x=>/^GF-COM-CONF-/.test(x.id)).map(x=>x.latin),payload.communion.deaconConfiteor.parts.map(x=>x.latin));
+ assert.ok(rs.filter(x=>/^GF-COM-CONF-/.test(x.id)).every(x=>x.speaker==="DEACON"));
+ for(const [id,key] of [["GF-COM-MIS","misereatur"],["GF-COM-IND","indulgentiam"],["GF-COM-ECCE","ecce"]]){assert.equal(r(id).latin,payload.communion[key]);assert.equal(r(id).speaker,"CELEBRANT");}
+ for(const id of ["GF-COM-MIS-R","GF-COM-IND-R"]){assert.equal(r(id).latin,"Amen.");assert.equal(r(id).speaker,"ALL");}
+ for(const id of ["GF-COM-DNSD","GF-COM-FDNSD"]){assert.equal(r(id).repetitions,3);assert.equal(r(id).speaker,"CELEBRANT");}
+ assert.equal(Boolean(find("GF-COM-850")),willReceiveCommunion);assert.equal(find("GF-COM-860").posture,"STAND");
+ assert.deepEqual(cs.filter(c=>c.eventId==="GF-END-900").flatMap(c=>c.rows.map(x=>x.latin)),payload.conclusion);
+ assert.ok(cs.filter(c=>c.eventId==="GF-END-900").every(c=>c.action==="RESPOND_AMEN"&&c.posture==="STAND"));
+ assert.equal(cs.at(-1).eventId,"GF-END-910");
+}
+console.log("PASS complete rite, 73/74 personal and 69/70 corporate cards, all four participation configurations");
