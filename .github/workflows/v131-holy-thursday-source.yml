@@ -5,6 +5,7 @@ on:
     paths:
       - 'app/src/mass/mass-reader.js'
       - 'tests/v13-holy-thursday-native.mjs'
+      - 'reviews/v1.3.1/holy-thursday-post-translations.json'
       - 'tests/v13-holy-thursday-materialize.mjs'
       - 'tests/v13-holy-thursday-source.mjs'
       - 'tests/v13-holy-thursday-review-adapter.mjs'

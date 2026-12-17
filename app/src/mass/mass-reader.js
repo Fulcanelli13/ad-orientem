@@ -159,8 +159,8 @@ function holyThursdayPostSeq(post){
   const chant=i===0||i===2;
   const posture=i===0?"KNEEL":i===1?(S.htJoining==="JOINING"?"STAND":S.htJoining==="WAITING"?"KNEEL":null):i===2&&S.htJoining!=="NOT_JOINING"?"KNEEL":null;
   const units=[{c:c.id+".R",rub:guides[i]}];
-  if(c.paragraphs.length)units.push({c:c.id+".LANG",note:T("Latin source text; vernacular translation not yet qualified.","Texte latin de la source ; traduction non encore validée.")});
-  units.push(...c.paragraphs.map(p=>({c:p.id,la:p.latin,v:null,k:chant?"SCHOLA_PUBLIC":"PUBLIC_TEXT",riteSpeaker:chant?"SCHOLA":null})));
+  if(c.paragraphs.length)units.push({c:c.id+".LANG",note:post.translationStatus==="EDITORIAL_TRANSLATIONS_FROM_RETAINED_LATIN_NOT_INDEPENDENTLY_APPROVED"?T("Editorial translation of the retained Latin; independent textual approval pending.","Traduction éditoriale du latin conservé ; validation textuelle indépendante en attente."):T("Latin source text; vernacular translation not yet qualified.","Texte latin de la source ; traduction non encore validée.")});
+  units.push(...c.paragraphs.map(p=>({c:p.id,la:p.latin,v:p[S.lang]||null,vLang:S.lang,k:chant?"SCHOLA_PUBLIC":"PUBLIC_TEXT",riteSpeaker:chant?"SCHOLA":null})));
   return {b:{id:"X.HT.POST."+c.id,extra:"ht-post",section:c.id,part:"Holy Thursday post-Mass rites",title:titles[i][0],titleT:T(...titles[i]),posture,postEvent:ids[i],actorScope:c.actorScope,rite:{title:titles[i],schola:chant}},units};
  });
 }
@@ -972,4 +972,4 @@ await Promise.all([loadDay(),loadPS()]);render();
 if(Q.scholaFocus==="1"&&P&&S.form==="SUNG"&&!S.print)enterScholaFocus();
 if(P&&S.panel==="votive"&&!S.print)votivePanel();
 addEventListener("resize",()=>{if(!dock.hidden)drawDock()});
-window.__mass={S,get SEQ(){return SEQ},get CARDS(){return CARDS},get P(){return P}};
+window.__mass={S,get SEQ(){return SEQ},get CARDS(){return CARDS},get P(){return P},dockModel};

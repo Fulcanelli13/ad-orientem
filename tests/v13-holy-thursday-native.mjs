@@ -44,9 +44,12 @@ try{
    const postStart=q.blocks.indexOf("X.HT.POST.HT-R01"),postEnd=q.blocks.indexOf("X.HT.POST.HT-R06");
    assert.ok(postStart>q.blocks.indexOf("AO.SM.B091")&&postEnd<q.blocks.indexOf("X.END"));
    assert.equal(q.post.flatMap(x=>x.units).filter(u=>u.la).length,21);
-   assert.ok(q.post.flatMap(x=>x.units).filter(u=>u.la).every(u=>!u.v));
+   assert.ok(q.post.flatMap(x=>x.units).filter(u=>u.la).every(u=>u.v&&u.vLang===c.lang));
    assert.equal(q.post[1].posture,c.htJoining==="JOINING"?"STAND":c.htJoining==="NOT_JOINING"?null:"KNEEL");
    assert.equal(q.post[4].posture,null);
+   const dock=await p.evaluate(()=>{const m=window.__mass;return m.CARDS.flatMap((c,i)=>{const x=m.SEQ[c.items[0]];if(!x.b.postEvent&&!x.b.mandatumEvent)return [];return [{id:x.b.postEvent||x.b.mandatumEvent,expected:x.units.filter(u=>u.k==="SCHOLA_PUBLIC").map(u=>u.la),model:m.dockModel(i)}]})});
+   for(const d of dock){assert.deepEqual(d.model.units,d.expected,d.id+" chant ownership");assert.deepEqual(d.model.scores,[],d.id+" no unrelated score");}
+   r.scholaStages=dock.length;
    if(c.mandatum==="1"){
     assert.deepEqual(q.stages.map(x=>x.id),Array.from({length:6},(_,i)=>"SP-HT-MAND-"+String((i+1)*10).padStart(3,"0")));
     assert.equal(q.stages.filter(x=>x.action).length,c.mandatumParticipant==="1"?3:0);
