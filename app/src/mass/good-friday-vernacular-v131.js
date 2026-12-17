@@ -546,6 +546,5894 @@ export const GF_VERNACULAR = {
       "source": "data/presentation/reader-good-friday.v1.json",
       "sourceIndex": 10
     }
+  },
+  "GF-PASS-A1": {
+    "latin": "In illo tempore: Egressus est Iesus cum discipulis suis trans torrentem Cedron, ubi erat hortus, in quem introivit ipse, et discipuli eius. Sciebat autem et Iudas, qui tradebat eum, locum: quia frequenter Iesus convenerat illuc cum discipulis suis. Iudas ergo cum accepisset cohortem, et a pontificibus et pharisaeis ministros, venit illuc cum laternis, et facibus, et armis.",
+    "en": "At that time: Jesus went forth with his disciples over the brook Cedron, where there was a garden, into which he entered with his disciples. And Judas also, who betrayed him, knew the place: because Jesus had often resorted thither together with his disciples. Judas therefore having received a band of soldiers and servants from the chief priests and the Pharisees, cometh thither with lanterns and torches and weapons.",
+    "fr": "En ce temps-là: Jésus se rendit, accompagné de ses disciples, au delà du torrent de Cédron, où il y avait un jardin, dans lequel il entra lui et ses disciples. Judas, qui le trahissait, connaissait aussi ce lieu, parce que Jésus y était souvent allé avec ses disciples. Ayant donc pris la cohorte et des satellites fournis par les Pontifes et les Pharisiens, Judas y vint avec des lanternes, des torches et des armes.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A1",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            18,
+            3
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            18,
+            3
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A2": {
+    "latin": "Iesus itaque sciens omnia quae ventura erant super eum, processit, et dixit eis: ",
+    "en": "Jesus therefore, knowing all things that should come upon him, went forth and said to them:",
+    "fr": "Alors Jésus, sachant tout ce qui devait lui arriver, s'avança et leur dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A2",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A2-V02": {
+    "latin": "Quem quaeritis?",
+    "en": "Whom seek ye?",
+    "fr": "Qui cherchez-vous?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A2",
+      "segment": 2,
+      "speaker": "CHRISTUS",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A2-V03": {
+    "latin": " Responderunt ei: ",
+    "en": "They answered him:",
+    "fr": "Ils lui répondirent:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A2",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A2-V04": {
+    "latin": "Iesum Nazarenum.",
+    "en": "Jesus of Nazareth.",
+    "fr": "Jésus de Nazareth.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A2",
+      "segment": 4,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A2-V05": {
+    "latin": " Dicit eis Iesus: ",
+    "en": "Jesus saith to them:",
+    "fr": "Il leur dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A2",
+      "segment": 5,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A2-V06": {
+    "latin": "Ego sum.",
+    "en": "I am he.",
+    "fr": "C'est moi.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A2",
+      "segment": 6,
+      "speaker": "CHRISTUS",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A2-V07": {
+    "latin": " Stabat autem et Iudas, qui tradebat eum, cum ipsis. Ut ergo dixit eis: Ego sum, abierunt retrorsum, et ceciderunt in terram. Iterum ergo interrogavit eos: ",
+    "en": "And Judas also, who betrayed him, stood with them. As soon therefore as he had said to them: I am he; they went backward and fell to the ground. Again therefore he asked them:",
+    "fr": "Or, Judas, qui le trahissait, était là avec eux. Lors donc que Jésus leur eut dit: C'est moi, ils reculèrent et tombèrent par terre. Il leur demanda encore une fois:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A2",
+      "segment": 7,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A2-V08": {
+    "latin": "Quem quaeritis?",
+    "en": "Whom seek ye?",
+    "fr": "Qui cherchez-vous?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A2",
+      "segment": 8,
+      "speaker": "CHRISTUS",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A2-V09": {
+    "latin": " Illi autem dixerunt: ",
+    "en": "And they said:",
+    "fr": "Et ils dirent:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A2",
+      "segment": 9,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A2-V10": {
+    "latin": "Iesum Nazarenum.",
+    "en": "Jesus of Nazareth.",
+    "fr": "Jésus de Nazareth.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A2",
+      "segment": 10,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A2-V11": {
+    "latin": " Respondit Iesus: ",
+    "en": "Jesus answered:",
+    "fr": "Jésus répondit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A2",
+      "segment": 11,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A2-V12": {
+    "latin": "Dixi vobis, quia ego sum: si ergo me quaeritis, sinite hos abire.",
+    "en": "I have told you that I am he. If therefore you seek me, let these go their way,",
+    "fr": "Je vous l'ai dit, c'est moi; si donc c'est moi que vous cherchez, laissez aller ceux-ci.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A2",
+      "segment": 12,
+      "speaker": "CHRISTUS",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A3": {
+    "latin": "Simon ergo Petrus habens gladium eduxit eum: et percussit pontificis servum: et abscidit auriculam eius dexteram. Erat autem nomen servo Malchus. Dixit ergo Iesus Petro: ",
+    "en": "Then Simon Peter, having a sword, drew it and struck the servant of the high priest and cut off his right ear. And the name of the servant was Malchus. Jesus therefore said to Peter:",
+    "fr": "Alors Simon-Pierre, qui avait une épée, la tira, et frappant le serviteur du grand prêtre, il lui coupa l'oreille droite: ce serviteur s'appelait Malchus. Mais Jésus dit à Pierre:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A3",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            10
+          ],
+          [
+            18,
+            11
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            10
+          ],
+          [
+            18,
+            11
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A3-V02": {
+    "latin": "Mitte gladium tuum in vaginam. Calicem, quem dedit mihi Pater, non bibam illum?",
+    "en": "Put up thy sword into the scabbard. The chalice which my father hath given me, shall I not drink it?",
+    "fr": "Remets ton épée dans le fourreau. Ne boirai-je donc pas le calice que mon Père m'a donné?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A3",
+      "segment": 2,
+      "speaker": "CHRISTUS",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            10
+          ],
+          [
+            18,
+            11
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            10
+          ],
+          [
+            18,
+            11
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A4": {
+    "latin": "Cohors ergo, et tribunus, et ministri Iudaeorum comprehenderunt Iesum, et ligaverunt eum: et adduxerunt eum ad Annam primum; erat autem socer Caiphae, qui erat pontifex anni illius. Erat autem Caiphas, qui consilium dederat Iudaeis: Quia expedit unum hominem mori pro populo.",
+    "en": "Then the band and the tribune and the servants of the Jews took Jesus and bound him. And they led him away to Annas first, for he was father-in-law to Caiphas, who was the high priest of that year. Now Caiphas was he who had given the counsel to the Jews: That it was expedient that one man should die for the people.",
+    "fr": "Alors la cohorte, le tribun et les satellites des Juifs se saisirent de Jésus et le lièrent. Ils l'emmenèrent d'abord chez Anne parce qu'il était beau-père de Caïphe, lequel était grand-prêtre cette année-là. Or, Caïphe était celui qui avait donné ce conseil aux Juifs: Il est avantageux qu'un seul homme meure pour le peuple.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A4",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            12
+          ],
+          [
+            18,
+            13
+          ],
+          [
+            18,
+            14
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            12
+          ],
+          [
+            18,
+            13
+          ],
+          [
+            18,
+            14
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A5": {
+    "latin": "Sequebatur autem Iesum Simon Petrus, et alius discipulus. Discipulus autem ille erat notus pontifici, et introivit cum Iesu in atrium pontificis. Petrus autem stabat ad ostium foris. Exivit ergo discipulus alius, qui erat notus pontifici, et dixit ostiariae: et introduxit Petrum. Dicit ergo Petro ancilla ostiaria: ",
+    "en": "And Simon Peter followed Jesus: and so did another disciple. And that disciple was known to the high priest and went in with Jesus into the court of the high priest. But Peter stood at the door without. The other disciple therefore, who was known to the high priest, went out and spoke to the portress and brought in Peter. The maid therefore that was portress saith to Peter:",
+    "fr": "Cependant Simon-Pierre suivait Jésus, avec un autre disciple. Ce disciple, étant connu du grand-prêtre, entra avec Jésus dans la cour du grand-prêtre, mais Pierre était resté près de la porte, en dehors. L'autre disciple, qui était connu du grand-prêtre sortit donc, parla à la portière, et fit entrer Pierre. Cette servante, qui gardait la porte, dit à Pierre:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A5",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            15
+          ],
+          [
+            18,
+            16
+          ],
+          [
+            18,
+            17
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            15
+          ],
+          [
+            18,
+            16
+          ],
+          [
+            18,
+            17
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A5-V02": {
+    "latin": "Numquid et tu ex discipulis es hominis istius?",
+    "en": "Art not thou also one of this man’s disciples?",
+    "fr": "N'es-tu pas, toi aussi, des disciples de cet homme?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A5",
+      "segment": 2,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            15
+          ],
+          [
+            18,
+            16
+          ],
+          [
+            18,
+            17
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            15
+          ],
+          [
+            18,
+            16
+          ],
+          [
+            18,
+            17
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A5-V03": {
+    "latin": " Dicit ille: ",
+    "en": "He saith:",
+    "fr": "Il dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A5",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            15
+          ],
+          [
+            18,
+            16
+          ],
+          [
+            18,
+            17
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            15
+          ],
+          [
+            18,
+            16
+          ],
+          [
+            18,
+            17
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A5-V04": {
+    "latin": "Non sum.",
+    "en": "I am not.",
+    "fr": "Je n'en suis point.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A5",
+      "segment": 4,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            15
+          ],
+          [
+            18,
+            16
+          ],
+          [
+            18,
+            17
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            15
+          ],
+          [
+            18,
+            16
+          ],
+          [
+            18,
+            17
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A6": {
+    "latin": "Stabant autem servi, et ministri ad prunas, quia frigus erat, et calefaciebant se. Erat autem cum eis et Petrus stans, et calefaciens se. Pontifex ergo interrogavit Iesum de discipulis suis, et de doctrina eius. Respondit ei Iesus: ",
+    "en": "Now the servants and ministers stood at a fire of coals, because it was cold, and warmed themselves. And with them was Peter also, standing and warming himself. The high priest therefore asked Jesus of his disciples and of his doctrine. Jesus answered him:",
+    "fr": "Les serviteurs et les satellites étaient rangés autour d'un brasier, parce qu'il faisait froid, et ils se chauffaient; Pierre se tenait aussi avec eux, et se chauffait. Le grand-prêtre interrogea Jésus sur ses disciples et sur sa doctrine. Jésus lui répondit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A6",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            18
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            18,
+            21
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            18
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            18,
+            21
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A6-V02": {
+    "latin": "Ego palam locutus sum mundo: ego semper docui in synagoga, et in templo, quo omnes Iudaei conveniunt: et in occulto locutus sum nihil. Quid me interrogas? interroga eos, qui audierunt quid locutus sim ipsis: ecce hi sciunt quae dixerim ego.",
+    "en": "I have spoken openly to the world. I have always taught in the synagogue and in the temple, whither all the Jews resort: and in secret I have spoken nothing. Why askest thou me? Ask them who have heard what I have spoken unto them. Behold they know what things I have said.",
+    "fr": "J'ai parlé ouvertement au monde; j'ai toujours enseigné dans la synagogue et dans le temple, où tous les Juifs s'assemblent, et je n'ai rien dit en secret. Pourquoi m'interroges-tu? Demande à ceux qui m'ont entendu, ce que je leur ai dit; eux, ils savent ce que j'ai enseigné.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A6",
+      "segment": 2,
+      "speaker": "CHRISTUS",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            18
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            18,
+            21
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            18
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            18,
+            21
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A7": {
+    "latin": "Haec autem cum dixisset, unus assistens ministrorum dedit alapam Iesu, dicens: ",
+    "en": "And when he had said these things, one of the servants standing by gave Jesus a blow, saying:",
+    "fr": "A ces mots, un des satellites qui se trouvait là, donna un soufflet à Jésus, en disant:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A7",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            18,
+            24
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            18,
+            24
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A7-V02": {
+    "latin": "Sic respondes pontifici?",
+    "en": "Answerest thou the high priest so?",
+    "fr": "Est-ce ainsi que tu réponds au grand-prêtre?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A7",
+      "segment": 2,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            18,
+            24
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            18,
+            24
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A7-V03": {
+    "latin": " Respondit ei Iesus: ",
+    "en": "Jesus answered him:",
+    "fr": "Jésus lui répondit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A7",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            18,
+            24
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            18,
+            24
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A7-V04": {
+    "latin": "Si male locutus sum, testimonium perhibe de malo: si autem bene, quid me caedis?",
+    "en": "If I have spoken evil, give testimony of the evil; but if well, why strikest thou me?",
+    "fr": "Si j'ai mal parlé, fais voir ce que j'ai dit de mal; mais si j'ai bien parlé, pourquoi me frappes-tu?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A7",
+      "segment": 4,
+      "speaker": "CHRISTUS",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            18,
+            24
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            18,
+            24
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A7-V05": {
+    "latin": " Et misit eum Annas ligatum ad Caipham pontificem.",
+    "en": "And Annas sent him bound to Caiphas the high priest.",
+    "fr": "Anne avait envoyé Jésus lié à Caïphe, le grand-prêtre.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A7",
+      "segment": 5,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            18,
+            24
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            22
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            18,
+            24
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A8": {
+    "latin": "Erat autem Simon Petrus stans, et calefaciens se. Dixerunt ergo ei: ",
+    "en": "And Simon Peter was standing and warming himself. They said therefore to him:",
+    "fr": "Or, Simon-Pierre était là, se chauffant. Ils lui dirent:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A8",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            25
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            27
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            25
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            27
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A8-V02": {
+    "latin": "Numquid et tu ex discipulis eius es?",
+    "en": "Art not thou also one of his disciples?",
+    "fr": "N'es-tu pas, toi aussi, de ses disciples?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A8",
+      "segment": 2,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            25
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            27
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            25
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            27
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A8-V03": {
+    "latin": " Negavit ille, et dixit: ",
+    "en": "He denied it and said:",
+    "fr": "Il le nia et dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A8",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            25
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            27
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            25
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            27
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A8-V04": {
+    "latin": "Non sum.",
+    "en": "I am not.",
+    "fr": "Je n'en suis point.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A8",
+      "segment": 4,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            25
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            27
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            25
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            27
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A8-V05": {
+    "latin": " Dicit ei unus ex servis pontificis, cognatus eius, cuius abscidit Petrus auriculam: ",
+    "en": "One of the servants of the high priest (a kinsman to him whose ear Peter cut off) saith to him:",
+    "fr": "Un des serviteurs du grand-prêtre, parent de celui à qui Pierre avait coupé l'oreille, lui dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A8",
+      "segment": 5,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            25
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            27
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            25
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            27
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A8-V06": {
+    "latin": "Nonne ego te vidi in horto cum illo?",
+    "en": "Did not I see thee in the garden with him?",
+    "fr": "Ne t'ai-je pas vu avec lui dans le jardin?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A8",
+      "segment": 6,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            25
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            27
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            25
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            27
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A8-V07": {
+    "latin": " Iterum ergo negavit Petrus: et statim gallus cantavit.",
+    "en": "Again therefore Peter denied: and immediately the cock crew.",
+    "fr": "Pierre nia de nouveau et aussitôt le coq chanta.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A8",
+      "segment": 7,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            25
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            27
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            25
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            27
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A9": {
+    "latin": "Adducunt ergo Iesum a Caipha in praetorium. Erat autem mane: et ipsi non introierunt in praetorium, ut non contaminarentur, sed ut manducarent pascha. Exivit ergo Pilatus ad eos foras, et dixit: ",
+    "en": "Then they led Jesus from Caiphas to the governor’s hall. And it was morning: and they went not into the hall, that they might not be defiled, but that they might eat the pasch. Pilate therefore went out to them, and said:",
+    "fr": "Ils conduisirent Jésus de chez Caïphe au prétoire: c'était le matin. Mais ils n'entrèrent pas eux-mêmes dans le prétoire, pour ne pas se souiller et afin de pouvoir manger la Pâque. Pilate sortit donc vers eux, et dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A9",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            28
+          ],
+          [
+            18,
+            29
+          ],
+          [
+            18,
+            30
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            28
+          ],
+          [
+            18,
+            29
+          ],
+          [
+            18,
+            30
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A9-V02": {
+    "latin": "Quam accusationem affertis adversus hominem hunc?",
+    "en": "What accusation bring you against this man?",
+    "fr": "Quelle accusation portez-vous contre cet homme?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A9",
+      "segment": 2,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            28
+          ],
+          [
+            18,
+            29
+          ],
+          [
+            18,
+            30
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            28
+          ],
+          [
+            18,
+            29
+          ],
+          [
+            18,
+            30
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A9-V03": {
+    "latin": " Responderunt, et dixerunt ei: ",
+    "en": "They answered and said to him:",
+    "fr": "Ils lui répondirent:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A9",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            28
+          ],
+          [
+            18,
+            29
+          ],
+          [
+            18,
+            30
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            28
+          ],
+          [
+            18,
+            29
+          ],
+          [
+            18,
+            30
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A9-V04": {
+    "latin": "Si non esset hic malefactor, non tibi tradidissemus eum.",
+    "en": "If he were not a malefactor, we would not have delivered him up to thee.",
+    "fr": "Si ce n'était pas un malfaiteur, nous ne te l'aurions pas livré.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A9",
+      "segment": 4,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            28
+          ],
+          [
+            18,
+            29
+          ],
+          [
+            18,
+            30
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            28
+          ],
+          [
+            18,
+            29
+          ],
+          [
+            18,
+            30
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A10": {
+    "latin": "Dixit ergo eis Pilatus: ",
+    "en": "Pilate therefore said to them:",
+    "fr": "Pilate leur dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A10",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            31
+          ],
+          [
+            18,
+            32
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            31
+          ],
+          [
+            18,
+            32
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A10-V02": {
+    "latin": "Accipite eum vos, et secundum legem vestram iudicate eum.",
+    "en": "Take him you, and judge him according to your law.",
+    "fr": "Prenez-le vous-mêmes, et jugez-le selon votre loi.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A10",
+      "segment": 2,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            31
+          ],
+          [
+            18,
+            32
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            31
+          ],
+          [
+            18,
+            32
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A10-V03": {
+    "latin": " Dixerunt ergo ei Iudaei: ",
+    "en": "The Jews therefore said to him:",
+    "fr": "Les Juifs lui répondirent:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A10",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            31
+          ],
+          [
+            18,
+            32
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            31
+          ],
+          [
+            18,
+            32
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A10-V04": {
+    "latin": "Nobis non licet interficere quemquam.",
+    "en": "It is not lawful for us to put any man to death.",
+    "fr": "Il ne nous est pas permis de mettre personne à mort:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A10",
+      "segment": 4,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            31
+          ],
+          [
+            18,
+            32
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            31
+          ],
+          [
+            18,
+            32
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A10-V05": {
+    "latin": " Ut sermo Iesu impleretur, quem dixit, significans qua morte esset moriturus.",
+    "en": "That the word of Jesus might be fulfilled, which he said, signifying what death he should die.",
+    "fr": "afin que s'accomplît la parole que Jésus avait dite, lorsqu'il avait indiqué de quelle mort il devait mourir.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A10",
+      "segment": 5,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            31
+          ],
+          [
+            18,
+            32
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            31
+          ],
+          [
+            18,
+            32
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A11": {
+    "latin": "Introivit ergo iterum in praetorium Pilatus et vocavit Iesum, et dixit ei: ",
+    "en": "Pilate therefore went into the hall again and called Jesus and said to him:",
+    "fr": "Pilate étant donc rentré dans le prétoire, appela Jésus, et lui dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A11",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            33
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            18,
+            35
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            33
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            18,
+            35
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A11-V02": {
+    "latin": "Tu es Rex Iudaeorum?",
+    "en": "Art thou the king of the Jews?",
+    "fr": "Es-tu le roi des Juifs?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A11",
+      "segment": 2,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            33
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            18,
+            35
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            33
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            18,
+            35
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A11-V03": {
+    "latin": " Respondit Iesus: ",
+    "en": "Jesus answered:",
+    "fr": "Jésus répondit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A11",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            33
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            18,
+            35
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            33
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            18,
+            35
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A11-V04": {
+    "latin": "A temetipso hoc dicis, an alii dixerunt tibi de me?",
+    "en": "Sayest thou this thing of thyself, or have others told it thee of me?",
+    "fr": "Dis-tu cela de toi-même, ou d'autres te l'ont-ils dit de moi?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A11",
+      "segment": 4,
+      "speaker": "CHRISTUS",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            33
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            18,
+            35
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            33
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            18,
+            35
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A11-V05": {
+    "latin": " Respondit Pilatus: ",
+    "en": "Pilate answered:",
+    "fr": "Pilate répondit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A11",
+      "segment": 5,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            33
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            18,
+            35
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            33
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            18,
+            35
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A11-V06": {
+    "latin": "Numquid ego Iudaeus sum? Gens tua, et pontifices tradiderunt te mihi: quid fecisti?",
+    "en": "Am I a Jew? Thy own nation and the chief priests have delivered thee up to me. What hast thou done?",
+    "fr": "Est-ce que je suis Juif? Ta nation et les chefs des prêtres t'ont livré à moi: qu'as-tu fait?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A11",
+      "segment": 6,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            33
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            18,
+            35
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            33
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            18,
+            35
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A12": {
+    "latin": "Respondit Iesus: ",
+    "en": "Jesus answered:",
+    "fr": "Jésus répondit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A12",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            36
+          ],
+          [
+            18,
+            37
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            36
+          ],
+          [
+            18,
+            37
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A12-V02": {
+    "latin": "Regnum meum non est de hoc mundo. Si ex hoc mundo esset regnum meum, ministri mei utique decertarent ut non traderer Iudaeis: nunc autem regnum meum non est hinc.",
+    "en": "My kingdom is not of this world. If my kingdom were of this world, my servants would certainly strive that I should not be delivered to the Jews: but now my kingdom is not from hence.",
+    "fr": "Mon royaume n'est pas de ce monde; si mon royaume était de ce monde, mes serviteurs auraient combattu pour que je ne fusse pas livré aux Juifs, mais maintenant mon royaume n'est point d'ici-bas.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A12",
+      "segment": 2,
+      "speaker": "CHRISTUS",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            36
+          ],
+          [
+            18,
+            37
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            36
+          ],
+          [
+            18,
+            37
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A12-V03": {
+    "latin": " Dixit itaque ei Pilatus: ",
+    "en": "Pilate therefore said to him:",
+    "fr": "Pilate lui dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A12",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            36
+          ],
+          [
+            18,
+            37
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            36
+          ],
+          [
+            18,
+            37
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A12-V04": {
+    "latin": "Ergo Rex es tu?",
+    "en": "Art thou a king then?",
+    "fr": "Tu es donc roi?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A12",
+      "segment": 4,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            36
+          ],
+          [
+            18,
+            37
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            36
+          ],
+          [
+            18,
+            37
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A12-V05": {
+    "latin": " Respondit Iesus: ",
+    "en": "Jesus answered:",
+    "fr": "Jésus répondit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A12",
+      "segment": 5,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            36
+          ],
+          [
+            18,
+            37
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            36
+          ],
+          [
+            18,
+            37
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A12-V06": {
+    "latin": "Tu dicis quia Rex sum ego. Ego in hoc natus sum, et ad hoc veni in mundum, ut testimonium perhibeam veritati: omnis, qui est ex veritate, audit vocem meam.",
+    "en": "Thou sayest that I am a king. For this was I born, and for this came I into the world; that I should give testimony to the truth. Every one that is of the truth heareth my voice.",
+    "fr": "Tu le dis, je suis roi. Je suis né et je suis venu dans le monde pour rendre témoignage à la vérité: quiconque est de la vérité écoute ma voix.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A12",
+      "segment": 6,
+      "speaker": "CHRISTUS",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            36
+          ],
+          [
+            18,
+            37
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            36
+          ],
+          [
+            18,
+            37
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A13": {
+    "latin": "Dicit ei Pilatus: ",
+    "en": "Pilate saith to him:",
+    "fr": "Pilate lui dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A13",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            38
+          ],
+          [
+            18,
+            39
+          ],
+          [
+            18,
+            40
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            38
+          ],
+          [
+            18,
+            39
+          ],
+          [
+            18,
+            40
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A13-V02": {
+    "latin": "Quid est veritas?",
+    "en": "What is truth?",
+    "fr": "Qu'est-ce que la vérité?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A13",
+      "segment": 2,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            38
+          ],
+          [
+            18,
+            39
+          ],
+          [
+            18,
+            40
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            38
+          ],
+          [
+            18,
+            39
+          ],
+          [
+            18,
+            40
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A13-V03": {
+    "latin": " Et cum hoc dixisset, iterum exivit ad Iudaeos, et dicit eis: ",
+    "en": "And when he said this, he went out again to the Jews and saith to them:",
+    "fr": "Ayant dit cela, il sortit de nouveau pour aller vers les Juifs, et il leur dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A13",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            38
+          ],
+          [
+            18,
+            39
+          ],
+          [
+            18,
+            40
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            38
+          ],
+          [
+            18,
+            39
+          ],
+          [
+            18,
+            40
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A13-V04": {
+    "latin": "Ego nullam invenio in eo causam. Est autem consuetudo vobis ut unum dimittam vobis in Pascha: vultis ergo dimittam vobis Regem Iudaeorum?",
+    "en": "I find no cause in him. But you have a custom that I should release one unto you at the Pasch. Will you, therefore, that I release unto you the king of the Jews?",
+    "fr": "Pour moi, je ne trouve aucun crime en lui. Mais c'est la coutume qu'à la fête de Pâque je vous délivre quelqu'un. Voulez-vous que je vous délivre le roi des Juifs?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A13",
+      "segment": 4,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            38
+          ],
+          [
+            18,
+            39
+          ],
+          [
+            18,
+            40
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            38
+          ],
+          [
+            18,
+            39
+          ],
+          [
+            18,
+            40
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A13-V05": {
+    "latin": " Clamaverunt ergo rursum omnes, dicentes: ",
+    "en": "Then cried they all again, saying:",
+    "fr": "Alors tous crièrent de nouveau:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A13",
+      "segment": 5,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            38
+          ],
+          [
+            18,
+            39
+          ],
+          [
+            18,
+            40
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            38
+          ],
+          [
+            18,
+            39
+          ],
+          [
+            18,
+            40
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A13-V06": {
+    "latin": "Non hunc, sed Barabbam.",
+    "en": "Not this man, but Barabbas.",
+    "fr": "Non pas lui, mais Barabbas.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A13",
+      "segment": 6,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            38
+          ],
+          [
+            18,
+            39
+          ],
+          [
+            18,
+            40
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            38
+          ],
+          [
+            18,
+            39
+          ],
+          [
+            18,
+            40
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A13-V07": {
+    "latin": " Erat autem Barabbas latro.",
+    "en": "Now Barabbas was a robber.",
+    "fr": "Or, Barabbas était un brigand.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A13",
+      "segment": 7,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            18,
+            38
+          ],
+          [
+            18,
+            39
+          ],
+          [
+            18,
+            40
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            18,
+            38
+          ],
+          [
+            18,
+            39
+          ],
+          [
+            18,
+            40
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A14": {
+    "latin": "Tunc ergo apprehendit Pilatus Iesum, et flagellavit. Et milites plectentes coronam de spinis, imposuerunt capiti eius: et veste purpurea circumdederunt eum. Et veniebant ad eum, et dicebant: ",
+    "en": "Then therefore Pilate took Jesus and scourged him. And the soldiers platting a crown of thorns, put it upon his head: and they put on him a purple garment. And they came to him and said:",
+    "fr": "Alors Pilate prit Jésus et le fit flageller. Et les soldats ayant tressé une couronne d'épines, la mirent sur sa tête, et le revêtirent d'un manteau de pourpre; puis, s'approchant de lui, ils disaient:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A14",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            19,
+            3
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            19,
+            3
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A14-V02": {
+    "latin": "Ave Rex Iudaeorum.",
+    "en": "Hail, king of the Jews.",
+    "fr": "Salut, roi des Juifs!",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A14",
+      "segment": 2,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            19,
+            3
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            19,
+            3
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A14-V03": {
+    "latin": " Et dabant ei alapas.",
+    "en": "And they gave him blows.",
+    "fr": "et ils le souffletaient.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A14",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            19,
+            3
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            19,
+            3
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A15": {
+    "latin": "Exivit ergo iterum Pilatus foras, et dicit eis: ",
+    "en": "Pilate therefore went forth again and saith to them:",
+    "fr": "Pilate sortit encore une fois et dit aux Juifs:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A15",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            19,
+            6
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            19,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A15-V02": {
+    "latin": "Ecce adduco vobis eum foras, ut cognoscatis quia nullam invenio in eo causam.",
+    "en": "Behold, I bring him forth unto you, that you may know that I find no cause in him.",
+    "fr": "Voici que je vous l'amène dehors, afin que vous sachiez que je ne trouve en lui aucun crime.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A15",
+      "segment": 2,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            19,
+            6
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            19,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A15-V03": {
+    "latin": " Exivit ergo Iesus portans coronam spineam, et purpureum vestimentum. Et dicit eis: ",
+    "en": "(Jesus therefore came forth, bearing the crown of thorns and the purple garment.) And he saith to them:",
+    "fr": "Jésus sortit donc, portant la couronne d'épines et le manteau de pourpre; et Pilate leur dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A15",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            19,
+            6
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            19,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A15-V04": {
+    "latin": "Ecce homo.",
+    "en": "Behold the Man.",
+    "fr": "Voici l'homme.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A15",
+      "segment": 4,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            19,
+            6
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            19,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A15-V05": {
+    "latin": " Cum ergo vidissent eum pontifices et ministri, clamabant, dicentes: ",
+    "en": "When the chief priests, therefore, and the servants had seen him, they cried out, saying:",
+    "fr": "Lorsque les Princes des prêtres et les satellites le virent, ils s'écrièrent:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A15",
+      "segment": 5,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            19,
+            6
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            19,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A15-V06": {
+    "latin": "Crucifige, crucifige eum.",
+    "en": "Crucify him, Crucify him.",
+    "fr": "Crucifie-le! crucifie-le!",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A15",
+      "segment": 6,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            19,
+            6
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            19,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A16": {
+    "latin": "Dicit eis Pilatus: ",
+    "en": "Pilate saith to them:",
+    "fr": "Pilate leur dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A16",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            6
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            9
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            6
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            9
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A16-V02": {
+    "latin": "Accipite eum vos, et crucifigite: ego enim non invenio in eo causam.",
+    "en": "Take him you, and crucify him: for I find no cause in him.",
+    "fr": "Prenez-le vous-mêmes, et crucifiez-le; car, pour moi, je ne trouve aucun crime en lui.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A16",
+      "segment": 2,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            6
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            9
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            6
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            9
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A16-V03": {
+    "latin": " Responderunt ei Iudaei: ",
+    "en": "The Jews answered him:",
+    "fr": "Les Juifs lui répondirent:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A16",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            6
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            9
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            6
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            9
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A16-V04": {
+    "latin": "Nos legem habemus, et secundum legem debet mori, quia Filium Dei se fecit.",
+    "en": "We have a law; and according to the law he ought to die, because he made himself the Son of God.",
+    "fr": "Nous avons une loi, et, d'après notre loi, il doit mourir, parce qu'il s'est fait Fils de Dieu.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A16",
+      "segment": 4,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            6
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            9
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            6
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            9
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A16-V05": {
+    "latin": " Cum ergo audisset Pilatus hunc sermonem, magis timuit. Et ingressus est praetorium iterum: et dixit ad Iesum: ",
+    "en": "When Pilate therefore had heard this saying, he feared the more. And he entered into the hall again; and he said to Jesus:",
+    "fr": "Ayant entendu ces paroles, Pilate fut encore plus effrayé. Et rentrant dans le prétoire, il dit à Jésus:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A16",
+      "segment": 5,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            6
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            9
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            6
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            9
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A16-V06": {
+    "latin": "Unde es tu?",
+    "en": "Whence art thou?",
+    "fr": "D'où es-tu?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A16",
+      "segment": 6,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            6
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            9
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            6
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            9
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A16-V07": {
+    "latin": " Iesus autem responsum non dedit ei.",
+    "en": "But Jesus gave him no answer.",
+    "fr": "Mais Jésus ne lui fit aucune réponse.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A16",
+      "segment": 7,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            6
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            9
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            6
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            9
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A17": {
+    "latin": "Dicit ergo ei Pilatus: ",
+    "en": "Pilate therefore saith to him:",
+    "fr": "Pilate lui dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A17",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            10
+          ],
+          [
+            19,
+            11
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            10
+          ],
+          [
+            19,
+            11
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A17-V02": {
+    "latin": "Mihi non loqueris? Nescis quia potestatem habeo crucifigere te, et potestatem habeo dimittere te?",
+    "en": "Speakest thou not to me? Knowest thou not that I have power to crucify thee, and I have power to release thee?",
+    "fr": "C'est à moi que tu ne parles pas? Ignores-tu que j'ai le pouvoir de te crucifier et le pouvoir de te délivrer?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A17",
+      "segment": 2,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            10
+          ],
+          [
+            19,
+            11
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            10
+          ],
+          [
+            19,
+            11
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A17-V03": {
+    "latin": " Respondit Iesus: ",
+    "en": "Jesus answered:",
+    "fr": "Jésus répondit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A17",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            10
+          ],
+          [
+            19,
+            11
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            10
+          ],
+          [
+            19,
+            11
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A17-V04": {
+    "latin": "Non haberes potestatem adversum me ullam, nisi tibi datum esset desuper. Propterea qui me tradidit tibi, maius peccatum habet.",
+    "en": "Thou shouldst not have any power against me, unless it were given thee from above. Therefore, he that hath delivered me to thee hath the greater sin.",
+    "fr": "Tu n'aurais sur moi aucun pouvoir, s'il ne t'avait pas été donné d'en haut. C'est pourquoi celui qui m'a livré à toi a un plus grand péché.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A17",
+      "segment": 4,
+      "speaker": "CHRISTUS",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            10
+          ],
+          [
+            19,
+            11
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            10
+          ],
+          [
+            19,
+            11
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A18": {
+    "latin": "Et exinde quaerebat Pilatus dimittere eum. Iudaei autem clamabant, dicentes: ",
+    "en": "And from henceforth Pilate sought to release him. But the Jews cried out, saying:",
+    "fr": "Dès ce moment, Pilate cherchait à le délivrer. Mais les Juifs criaient disant:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A18",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            12
+          ],
+          [
+            19,
+            13
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            12
+          ],
+          [
+            19,
+            13
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A18-V02": {
+    "latin": "Si hunc dimittis, non es amicus Caesaris. Omnis enim qui se regem facit, contradicit Caesari.",
+    "en": "If thou release this man, thou art not Caesar’s friend. For whosoever maketh himself a king speaketh against Caesar.",
+    "fr": "Si tu le délivres, tu n'es point ami de César; quiconque se fait roi, se déclare contre César.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A18",
+      "segment": 2,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            12
+          ],
+          [
+            19,
+            13
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            12
+          ],
+          [
+            19,
+            13
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A18-V03": {
+    "latin": " Pilatus autem cum audisset hos sermones, adduxit foras Iesum, et sedit pro tribunali, in loco qui dicitur Lithostrotos, hebraice autem Gabbatha.",
+    "en": "Now when Pilate had heard these words, he brought Jesus forth and sat down in the judgment seat, in the place that is called Lithostrotos, and in Hebrew Gabbatha.",
+    "fr": "Pilate, ayant entendu ces paroles, fit conduire Jésus dehors, et il s'assit sur son tribunal, au lieu appelé Lithostrotos, et en hébreu Gabbatha.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A18",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            12
+          ],
+          [
+            19,
+            13
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            12
+          ],
+          [
+            19,
+            13
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A19": {
+    "latin": "Erat autem Parasceve Paschae, hora quasi sexta, et dicit Iudaeis: ",
+    "en": "And it was the parasceve of the pasch, about the sixth hour: and he saith to the Jews:",
+    "fr": "C'était la Préparation de la Pâque, et environ la sixième heure. — Pilate dit aux Juifs:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A19",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A19-V02": {
+    "latin": "Ecce Rex vester.",
+    "en": "Behold your king.",
+    "fr": "Voici votre roi.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A19",
+      "segment": 2,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A19-V03": {
+    "latin": " Illi autem clamabant: ",
+    "en": "But they cried out:",
+    "fr": "Mais ils se mirent à crier:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A19",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A19-V04": {
+    "latin": "Tolle, tolle, crucifige eum.",
+    "en": "Away with him: Away with him: Crucify him.",
+    "fr": "Qu'il meure! Qu'il meure! Crucifie-le.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A19",
+      "segment": 4,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A19-V05": {
+    "latin": " Dicit eis Pilatus: ",
+    "en": "Pilate saith to them:",
+    "fr": "Pilate leur dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A19",
+      "segment": 5,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A19-V06": {
+    "latin": "Regem vestrum crucifigam?",
+    "en": "shall I crucify your king?",
+    "fr": "Crucifierai-je votre roi?",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A19",
+      "segment": 6,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A19-V07": {
+    "latin": " Responderunt pontifices: ",
+    "en": "The chief priests answered:",
+    "fr": "les Princes des prêtres répondirent:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A19",
+      "segment": 7,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A19-V08": {
+    "latin": "Non habemus regem, nisi Caesarem.",
+    "en": "We have no king but Caesar.",
+    "fr": "Nous n'avons de roi que César.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A19",
+      "segment": 8,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A19-V09": {
+    "latin": " Tunc ergo tradidit eis illum ut crucifigeretur.",
+    "en": "Then therefore he delivered him to them to be crucified.",
+    "fr": "Alors il le leur livra pour être crucifié.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A19",
+      "segment": 9,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            16
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A20": {
+    "latin": "Susceperunt autem Iesum, et eduxerunt. Et baiulans sibi crucem, exivit in eum, qui dicitur Calvariae, locum, hebraice autem Golgotha: ubi crucifixerunt eum, et cum eo alios duos hinc et hinc, medium autem Iesum. Scripsit autem et titulum Pilatus: et posuit super crucem. Erat autem scriptum: Iesus Nazarenus, Rex Iudaeorum.",
+    "en": "And they took Jesus and led him forth. And bearing his own cross, he went forth to the place which is called Calvary, but in Hebrew Golgotha. Where they crucified him, and with him two others, one on each side, and Jesus in the midst. And Pilate wrote a title also: and he put it upon the cross. And the writing was: JESUS OF NAZARETH, THE KING OF THE JEWS.",
+    "fr": "Et ils prirent Jésus et l'emmenèrent. Jésus, portant sa croix, arriva hors de la ville au lieu nommé Calvaire, en Hébreu Golgotha; c'est là qu'ils le crucifièrent, et deux autres avec lui, un de chaque côté, et Jésus au milieu. Pilate fit aussi une inscription, et la fit mettre au haut de la croix; elle portait ces mots: Jésus de Nazareth, le roi des Juifs.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A20",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            16
+          ],
+          [
+            19,
+            17
+          ],
+          [
+            19,
+            18
+          ],
+          [
+            19,
+            19
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            16
+          ],
+          [
+            19,
+            17
+          ],
+          [
+            19,
+            18
+          ],
+          [
+            19,
+            19
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A21": {
+    "latin": "Hunc ergo titulum multi Iudaeorum legerunt, quia prope civitatem erat locus ubi crucifixus est Iesus. Et erat scriptum hebraice, graece et latine. Dicebant ergo Pilato pontifices Iudaeorum: ",
+    "en": "This title therefore many of the Jews did read: because the place where Jesus was crucified was nigh to the city. And it was written in Hebrew, in Greek, and in Latin. Then the chief priests of the Jews said to Pilate:",
+    "fr": "Beaucoup de Juifs lurent cet écriteau, car le lieu où Jésus avait été crucifié était près de la ville, et l'inscription était en hébreu, en grec et en latin. Or, les princes des prêtres des Juifs dirent à Pilate:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A21",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            20
+          ],
+          [
+            19,
+            21
+          ],
+          [
+            19,
+            22
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            20
+          ],
+          [
+            19,
+            21
+          ],
+          [
+            19,
+            22
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A21-V02": {
+    "latin": "Noli scribere, Rex Iudaeorum, sed quia ipse dixit: Rex sum Iudaeorum.",
+    "en": "Write not: The King of the Jews. But that he said: I am the King of the Jews.",
+    "fr": "Ne mets pas: Le roi des Juifs; mais que lui-même a dit: Je suis le roi des Juifs.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A21",
+      "segment": 2,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            20
+          ],
+          [
+            19,
+            21
+          ],
+          [
+            19,
+            22
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            20
+          ],
+          [
+            19,
+            21
+          ],
+          [
+            19,
+            22
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A21-V03": {
+    "latin": " Respondit Pilatus: ",
+    "en": "Pilate answered:",
+    "fr": "Pilate répondit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A21",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            20
+          ],
+          [
+            19,
+            21
+          ],
+          [
+            19,
+            22
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            20
+          ],
+          [
+            19,
+            21
+          ],
+          [
+            19,
+            22
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A21-V04": {
+    "latin": "Quod scripsi, scripsi.",
+    "en": "What I have written, I have written.",
+    "fr": "Ce que j'ai écrit, je l'ai écrit.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A21",
+      "segment": 4,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            20
+          ],
+          [
+            19,
+            21
+          ],
+          [
+            19,
+            22
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            20
+          ],
+          [
+            19,
+            21
+          ],
+          [
+            19,
+            22
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A22": {
+    "latin": "Milites ergo cum crucifixissent eum, acceperunt vestimenta eius et fecerunt quatuor partes: unicuique militi partem, et tunicam. Erat autem tunica inconsutilis, desuper contexta per totum. Dixerunt ergo ad invicem: ",
+    "en": "The soldiers therefore, when they had crucified him, took his garments, (and they made four parts, to every soldier a part) and also his coat. Now the coat was without seam, woven from the top throughout. They said then one to another:",
+    "fr": "Les soldats, après avoir crucifié Jésus, prirent ses vêtements, et ils en firent quatre parts, une pour chacun d'eux. Ils prirent aussi sa tunique: c'était une tunique sans couture, d'un seul tissu depuis le haut jusqu'en bas. Ils se dirent donc entre eux:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A22",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            23
+          ],
+          [
+            19,
+            24
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            23
+          ],
+          [
+            19,
+            24
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A22-V02": {
+    "latin": "Non scindamus eam, sed sortiamur de illa cuius sit.",
+    "en": "Let us not cut it but let us cast lots for it, whose it shall be;",
+    "fr": "Ne la déchirons pas, mais tirons au sort à qui elle sera:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A22",
+      "segment": 2,
+      "speaker": "SYNAGOGA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            23
+          ],
+          [
+            19,
+            24
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            23
+          ],
+          [
+            19,
+            24
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A22-V03": {
+    "latin": " Ut Scriptura impleretur, dicens: Partiti sunt vestimenta mea sibi: et in vestem meam miserunt sortem.",
+    "en": "that the scripture might be fulfilled, saying: They have parted my garments among them, and upon my vesture they have cast lots.",
+    "fr": "afin que s'accomplît cette parole de l'Écriture: Ils se sont partagé mes vêtements, et ils ont tiré ma robe au sort.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A22",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            23
+          ],
+          [
+            19,
+            24
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            23
+          ],
+          [
+            19,
+            24
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A23": {
+    "latin": "Stabant autem iuxta crucem Iesu mater eius, et soror matris eius Maria Cleophae, et Maria Magdalene. Cum vidisset ergo Iesus matrem, et discipulum stantem, quem diligebat, dicit matri suae: ",
+    "en": "Now there stood by the cross of Jesus, his mother and his mother’s sister, Mary of Cleophas, and Mary Magdalen. When Jesus therefore had seen his mother and the disciple standing whom he loved, he saith to his mother:",
+    "fr": "Près de la croix de Jésus se tenaient sa mère et la sœur de sa mère, Marie, femme de Clopas, et Marie-Madeleine. Jésus, ayant vu sa mère, et auprès d'elle le disciple qu'il aimait, dit à sa mère:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A23",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            25
+          ],
+          [
+            19,
+            26
+          ],
+          [
+            19,
+            27
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            25
+          ],
+          [
+            19,
+            26
+          ],
+          [
+            19,
+            27
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A23-V02": {
+    "latin": "Mulier, ecce filius tuus.",
+    "en": "Woman, behold thy son.",
+    "fr": "Femme, voilà votre fils.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A23",
+      "segment": 2,
+      "speaker": "CHRISTUS",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            25
+          ],
+          [
+            19,
+            26
+          ],
+          [
+            19,
+            27
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            25
+          ],
+          [
+            19,
+            26
+          ],
+          [
+            19,
+            27
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A23-V03": {
+    "latin": " Deinde dicit discipulo: ",
+    "en": "After that, he saith to the disciple:",
+    "fr": "Ensuite il dit au disciple:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A23",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            25
+          ],
+          [
+            19,
+            26
+          ],
+          [
+            19,
+            27
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            25
+          ],
+          [
+            19,
+            26
+          ],
+          [
+            19,
+            27
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A23-V04": {
+    "latin": "Ecce mater tua.",
+    "en": "Behold thy mother.",
+    "fr": "Voilà votre mère.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A23",
+      "segment": 4,
+      "speaker": "CHRISTUS",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            25
+          ],
+          [
+            19,
+            26
+          ],
+          [
+            19,
+            27
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            25
+          ],
+          [
+            19,
+            26
+          ],
+          [
+            19,
+            27
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A23-V05": {
+    "latin": " Et ex illa hora accepit eam discipulus in sua.",
+    "en": "And from that hour, the disciple took her to his own.",
+    "fr": "Et depuis cette heure-là, le disciple la prit chez lui.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A23",
+      "segment": 5,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            25
+          ],
+          [
+            19,
+            26
+          ],
+          [
+            19,
+            27
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            25
+          ],
+          [
+            19,
+            26
+          ],
+          [
+            19,
+            27
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A24": {
+    "latin": "Postea sciens Iesus quia omnia consummata sunt, ut consummaretur Scriptura, dixit: ",
+    "en": "Afterwards, Jesus knowing that all things were now accomplished, that the scripture might be fulfilled, said:",
+    "fr": "Après cela, Jésus sachant que tout était maintenant consommé, afin que l'Écriture s'accomplît, dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A24",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            28
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            19,
+            30
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            28
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            19,
+            30
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A24-V02": {
+    "latin": "Sitio.",
+    "en": "I thirst.",
+    "fr": "J'ai soif.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A24",
+      "segment": 2,
+      "speaker": "CHRISTUS",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            28
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            19,
+            30
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            28
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            19,
+            30
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A24-V03": {
+    "latin": " Vas ergo erat positum aceto plenum. Illi autem spongiam plenam aceto, hyssopo circumponentes, obtulerunt ori eius. Cum ergo accepisset Iesus acetum, dixit: ",
+    "en": "Now there was a vessel set there, full of vinegar. And they, putting a sponge full of vinegar about hyssop, put it to his mouth. Jesus therefore, when he had taken the vinegar, said:",
+    "fr": "Il y avait là un vase plein de vinaigre; les soldats en remplirent une éponge, et l'ayant fixée au bout d'une tige d'hysope, ils l'approchèrent de sa bouche. Quand Jésus eut pris le vinaigre, il dit:",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A24",
+      "segment": 3,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            28
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            19,
+            30
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            28
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            19,
+            30
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A24-V04": {
+    "latin": "Consummatum est.",
+    "en": "It is consummated.",
+    "fr": "Tout est consommé;",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A24",
+      "segment": 4,
+      "speaker": "CHRISTUS",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            28
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            19,
+            30
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            28
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            19,
+            30
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-A24-V05": {
+    "latin": " Et inclinato capite, tradidit spiritum.",
+    "en": "And bowing his head, he gave up the ghost.",
+    "fr": "et baissant la tête, il rendit l'esprit.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-A24",
+      "segment": 5,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            28
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            19,
+            30
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            28
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            19,
+            30
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-B1": {
+    "latin": "Iudaei ergo quoniam Parasceve erat, ut non remanerent in cruce corpora sabbato — erat enim magnus dies ille sabbati — rogaverunt Pilatum, ut frangerentur eorum crura, et tollerentur. Venerunt ergo milites: et primi quidem fregerunt crura, et alterius qui crucifixus est cum eo. Ad Iesum autem cum venissent, ut viderunt eum iam mortuum, non fregerunt eius crura: sed unus militum lancea latus eius aperuit, et continuo exivit sanguis et aqua.",
+    "en": "Then the Jews (because it was the parasceve), that the bodies might not remain upon the cross on the sabbath day (for that was a great sabbath day), besought Pilate that their legs might be broken: and that they might be taken away. The soldiers therefore came: and they broke the legs of the first, and of the other that was crucified with him. But after they were come to Jesus, when they saw that he was already dead, they did not break his legs. But one of the soldiers with a spear opened his side: and immediately there came out blood and water.",
+    "fr": "Or, comme c'était la Préparation, de peur que les corps ne restassent sur la croix pendant le sabbat, — car le jour de ce sabbat était très solennel, — les Juifs demandèrent à Pilate qu'on rompît les jambes aux crucifiés et qu'on les détachât. Les soldats vinrent donc, et ils rompirent les jambes du premier, puis de l'autre qui avait été crucifié avec lui. Mais quand ils vinrent à Jésus, le voyant déjà mort, ils ne lui rompirent pas les jambes; mais un des soldats lui transperça le côté avec sa lance, et aussitôt il en sortit du sang et de l'eau.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-B1",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            31
+          ],
+          [
+            19,
+            32
+          ],
+          [
+            19,
+            33
+          ],
+          [
+            19,
+            34
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            31
+          ],
+          [
+            19,
+            32
+          ],
+          [
+            19,
+            33
+          ],
+          [
+            19,
+            34
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-B2": {
+    "latin": "Et qui vidit, testimonium perhibuit: et verum est testimonium eius. Et ille scit, quia vera dicit: ut et vos credatis. Facta sunt enim haec ut Scriptura impleretur: Os non comminuetis ex eo. Et iterum alia Scriptura dicit: Videbunt in quem transfixerunt.",
+    "en": "And he that saw it hath given testimony: and his testimony is true. And he knoweth that he saith true: that you also may believe. For these things were done that the scripture might be fulfilled: You shall not break a bone of him. And again another scripture saith: They shall look on him whom they pierced.",
+    "fr": "Et celui qui l'a vu en rend témoignage, et son témoignage est vrai; et il sait qu'il dit vrai, afin que vous aussi, vous croyiez. Car ces choses sont arrivées afin que l'Écriture fut accomplie: Aucun de ses os ne sera rompu. Et il est encore écrit ailleurs: Ils regarderont celui qu'ils ont transpercé.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-B2",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            35
+          ],
+          [
+            19,
+            36
+          ],
+          [
+            19,
+            37
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            35
+          ],
+          [
+            19,
+            36
+          ],
+          [
+            19,
+            37
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-B3": {
+    "latin": "Post haec autem rogavit Pilatum Ioseph ab Arimathaea, eo quod esset discipulus Iesu, occultus autem propter metum Iudaeorum, ut tolleret corpus Iesu. Et permisit Pilatus. Venit ergo, et tulit corpus Iesu. Venit autem et Nicodemus, qui venerat ad Iesum nocte primum, ferens mixturam myrrhae et aloes, quasi libras centum.",
+    "en": "And after these things, Joseph of Arimathea (because he was a disciple of Jesus, but secretly for fear of the Jews), besought Pilate that he might take away the body of Jesus. And Pilate gave leave. He came therefore and took away the body of Jesus. And Nicodemus also came (he who at the first came to Jesus by night), bringing a mixture of myrrh and aloes, about an hundred pound weight.",
+    "fr": "Après cela, Joseph d'Arimathie, qui était disciple de Jésus, mais en secret par crainte des Juifs, demanda à Pilate d'enlever le corps de Jésus. Et Pilate le permit. Il vint donc, et prit le corps de Jésus. Nicodème, qui était venu la première fois trouver Jésus de nuit, vint aussi, apportant un mélange de myrrhe et d'aloès, d'environ cent livres.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-B3",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            38
+          ],
+          [
+            19,
+            39
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            38
+          ],
+          [
+            19,
+            39
+          ]
+        ]
+      }
+    }
+  },
+  "GF-PASS-B4": {
+    "latin": "Acceperunt ergo corpus Iesu, et ligaverunt illud linteis cum aromatibus, sicut mos est Iudaeis sepelire. Erat autem in loco, ubi crucifixus est, hortus: et in horto monumentum novum, in quo nondum quisquam positus erat. Ibi ergo propter Parasceven Iudaeorum, quia iuxta erat monumentum, posuerunt Iesum.",
+    "en": "They took therefore the body of Jesus and bound it in linen cloths, with the spices, as the manner of the Jews is to bury. Now there was in the place where he was crucified a garden: and in the garden a new sepulchre, wherein no man yet had been laid. There, therefore, because of the parasceve of the Jews, they laid Jesus: because the sepulchre was nigh at hand.",
+    "fr": "Ils prirent donc le corps de Jésus, et l'enveloppèrent dans des linges, avec les aromates, selon la manière d'ensevelir en usage chez les Juifs. Or, au lieu où Jésus avait été crucifié, il y avait un jardin, et dans le jardin un sépulcre neuf, où personne n'avait encore été mis. C'est là, à cause de la Préparation des Juifs, qu'ils déposèrent Jésus, parce que le sépulcre était proche.",
+    "method": "SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "block": "GF-PASS-B4",
+      "segment": 1,
+      "speaker": "CHRONISTA",
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/John.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            19,
+            40
+          ],
+          [
+            19,
+            41
+          ],
+          [
+            19,
+            42
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/John.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            19,
+            40
+          ],
+          [
+            19,
+            41
+          ],
+          [
+            19,
+            42
+          ]
+        ]
+      }
+    }
   }
 };
 export const GF_DONOR_AUDIT = [
@@ -617,3 +6505,258 @@ export function goodFridayVernacular(row,lang){
  const candidate=GF_VERNACULAR[row.id];
  return candidate?.latin===row.latin&&["en","fr"].includes(lang)?candidate[lang]:null;
 }
+
+export const GF_PASSION_WITNESS_AUDIT = [
+  {
+    "block": "GF-PASS-A1",
+    "chapter": 18,
+    "first": 1,
+    "last": 3,
+    "rows": 1,
+    "enAdjusted": true,
+    "frAdjusted": true
+  },
+  {
+    "block": "GF-PASS-A2",
+    "chapter": 18,
+    "first": 4,
+    "last": 8,
+    "rows": 12,
+    "enAdjusted": false,
+    "frAdjusted": true
+  },
+  {
+    "block": "GF-PASS-A3",
+    "chapter": 18,
+    "first": 10,
+    "last": 11,
+    "rows": 2,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-A4",
+    "chapter": 18,
+    "first": 12,
+    "last": 14,
+    "rows": 1,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-A5",
+    "chapter": 18,
+    "first": 15,
+    "last": 17,
+    "rows": 4,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-A6",
+    "chapter": 18,
+    "first": 18,
+    "last": 21,
+    "rows": 2,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-A7",
+    "chapter": 18,
+    "first": 22,
+    "last": 24,
+    "rows": 5,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-A8",
+    "chapter": 18,
+    "first": 25,
+    "last": 27,
+    "rows": 7,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-A9",
+    "chapter": 18,
+    "first": 28,
+    "last": 30,
+    "rows": 4,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-A10",
+    "chapter": 18,
+    "first": 31,
+    "last": 32,
+    "rows": 5,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-A11",
+    "chapter": 18,
+    "first": 33,
+    "last": 35,
+    "rows": 6,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-A12",
+    "chapter": 18,
+    "first": 36,
+    "last": 37,
+    "rows": 6,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-A13",
+    "chapter": 18,
+    "first": 38,
+    "last": 40,
+    "rows": 7,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-A14",
+    "chapter": 19,
+    "first": 1,
+    "last": 3,
+    "rows": 3,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-A15",
+    "chapter": 19,
+    "first": 4,
+    "last": 6,
+    "rows": 6,
+    "enAdjusted": true,
+    "frAdjusted": true
+  },
+  {
+    "block": "GF-PASS-A16",
+    "chapter": 19,
+    "first": 6,
+    "last": 9,
+    "rows": 7,
+    "enAdjusted": true,
+    "frAdjusted": true
+  },
+  {
+    "block": "GF-PASS-A17",
+    "chapter": 19,
+    "first": 10,
+    "last": 11,
+    "rows": 4,
+    "enAdjusted": false,
+    "frAdjusted": true
+  },
+  {
+    "block": "GF-PASS-A18",
+    "chapter": 19,
+    "first": 12,
+    "last": 13,
+    "rows": 3,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-A19",
+    "chapter": 19,
+    "first": 14,
+    "last": 16,
+    "rows": 9,
+    "enAdjusted": true,
+    "frAdjusted": true
+  },
+  {
+    "block": "GF-PASS-A20",
+    "chapter": 19,
+    "first": 16,
+    "last": 19,
+    "rows": 1,
+    "enAdjusted": true,
+    "frAdjusted": true
+  },
+  {
+    "block": "GF-PASS-A21",
+    "chapter": 19,
+    "first": 20,
+    "last": 22,
+    "rows": 4,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-A22",
+    "chapter": 19,
+    "first": 23,
+    "last": 24,
+    "rows": 3,
+    "enAdjusted": true,
+    "frAdjusted": true
+  },
+  {
+    "block": "GF-PASS-A23",
+    "chapter": 19,
+    "first": 25,
+    "last": 27,
+    "rows": 5,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-A24",
+    "chapter": 19,
+    "first": 28,
+    "last": 30,
+    "rows": 5,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-B1",
+    "chapter": 19,
+    "first": 31,
+    "last": 34,
+    "rows": 1,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-B2",
+    "chapter": 19,
+    "first": 35,
+    "last": 37,
+    "rows": 1,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-B3",
+    "chapter": 19,
+    "first": 38,
+    "last": 39,
+    "rows": 1,
+    "enAdjusted": false,
+    "frAdjusted": false
+  },
+  {
+    "block": "GF-PASS-B4",
+    "chapter": 19,
+    "first": 40,
+    "last": 42,
+    "rows": 1,
+    "enAdjusted": false,
+    "frAdjusted": false
+  }
+];

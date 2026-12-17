@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {projectGoodFridayOpening} from "../app/src/mass/good-friday-opening-v131.js";
-import {GF_VERNACULAR,GF_DONOR_AUDIT,goodFridayVernacular} from "../app/src/mass/good-friday-vernacular-v131.js";
+import {GF_VERNACULAR,GF_DONOR_AUDIT,goodFridayVernacular,GF_PASSION_WITNESS_AUDIT} from "../app/src/mass/good-friday-vernacular-v131.js";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const graph=JSON.parse(read("data/mass/special-days-core.v1.1.json")).graphs.GF;
 const payload=JSON.parse(read("data/presentation/reader-good-friday.v1.json"));
@@ -80,7 +80,7 @@ for(const venerationMode of ["PERSONAL","CORPORATE_SILENT"])for(const willReceiv
 }
 console.log("PASS complete rite, 73/74 personal and 69/70 corporate cards, all four participation configurations");
 
-assert.equal(Object.keys(GF_VERNACULAR).length,41);
+assert.equal(Object.keys(GF_VERNACULAR).length,157);
 assert.equal(GF_DONOR_AUDIT.filter(x=>x.intentionNormalizedMatch).length,6);
 assert.deepEqual(GF_DONOR_AUDIT.filter(x=>x.editionQuarantined).map(x=>x.number),[7,8]);
 for(const [id,v] of Object.entries(GF_VERNACULAR)){
@@ -89,8 +89,8 @@ for(const [id,v] of Object.entries(GF_VERNACULAR)){
  assert.equal(goodFridayVernacular(r,"es"),null);
 }
 for(const id of ["GF-SOP-07-I","GF-SOP-07-P","GF-SOP-08-I","GF-SOP-08-P"])assert.equal(GF_VERNACULAR[id].method,"DIRECT_LATIN_EDITORIAL_DRAFT");
-assert.equal(goodFridayVernacular(rows.find(r=>r.speaker==="CHRONISTA"),"en"),null);
-console.log("PASS 41 exact Latin-bound bilingual editorial rows and edition firewall");
+assert.ok(goodFridayVernacular(rows.find(r=>r.speaker==="CHRONISTA"),"en"));
+console.log("PASS 157 exact Latin-bound bilingual editorial rows and edition firewall");
 
 const lessonRows=rows.filter(r=>/^GF-L[12]-(T|R)/.test(r.id));
 assert.equal(lessonRows.length,18);
@@ -99,3 +99,15 @@ for(const id of ["GF-L1-T","GF-L2-T"]){const v=GF_VERNACULAR[id];assert.equal(v.
 assert.equal(GF_VERNACULAR["GF-L1-T"].provenance.fr.verses[0][0],5);assert.equal(GF_VERNACULAR["GF-L1-T"].provenance.fr.verses[0][1],15);
 assert.ok(GF_VERNACULAR["GF-L2-T"].fr.includes("passage du Seigneur"));
 console.log("PASS 18 lesson/chant rows; scripture witness provenance and liturgical boundaries");
+
+const passionRows=rows.filter(r=>/^GF-PASS-[AB]/.test(r.id));
+assert.equal(passionRows.length,116);assert.equal(GF_PASSION_WITNESS_AUDIT.length,28);
+const roleCounts={CHRONISTA:67,CHRISTUS:15,SYNAGOGA:34};
+for(const [role,count] of Object.entries(roleCounts))assert.equal(passionRows.filter(r=>r.speaker===role).length,count);
+for(const r of passionRows){const v=GF_VERNACULAR[r.id];assert.equal(v.provenance.speaker,r.speaker);assert.equal(v.latin,r.latin);assert.ok(v.en.trim()&&v.fr.trim());assert.equal(v.method,"SCRIPTURE_WITNESS_VOCAL_ALIGNMENT_REVIEW");}
+for(const a of GF_PASSION_WITNESS_AUDIT){const rs=passionRows.filter(r=>GF_VERNACULAR[r.id].provenance.block===a.block);assert.equal(rs.length,a.rows);
+ for(const lang of ["en","fr"]){const v=GF_VERNACULAR[rs[0].id].provenance[lang],w=JSON.parse(read(v.path));assert.equal(v.sourceCommit,w.sourceCommit);assert.equal(v.edition,w.editionId);for(const [c,n] of v.verses)assert.ok(w.verses.some(x=>x[0]===c&&x[1]===n));}}
+assert.equal(GF_VERNACULAR["GF-PASS-A24-V05"].en,"And bowing his head, he gave up the ghost.");
+assert.ok(GF_VERNACULAR["GF-PASS-A24-V05"].fr.includes("rendit l'esprit"));
+assert.equal(goodFridayVernacular({id:"GF-PASS-A2-V02",latin:"wrong Latin"},"en"),null);
+console.log("PASS 116 bilingual vocal turns; 28 source windows, exact row identity and speaker parity");

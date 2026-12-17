@@ -20,12 +20,14 @@ try{browser=await chromium.launch();for(const width of [320,360,390])for(const l
  assert.equal(await page.locator('[data-gf-row="GF-COM-FDNSD"] [data-repetitions="3"]').count(),1);
  assert.equal(await page.locator('[data-gf-row^="GF-COM-CONF-"][data-speaker="DEACON"]').count(),3);
  assert.equal(await page.locator('[data-event="GF-END-900"]').count(),3);
- assert.equal(await page.locator('[data-vn-status="EDITORIAL_REVIEW_ONLY"]').count(),41);
- assert.equal(await page.locator('.gf-row.side .mr-face [data-vn-status="EDITORIAL_REVIEW_ONLY"]').count(),41);
- assert.equal(await page.locator('[data-vn-status="EDITORIAL_REVIEW_ONLY"][lang="'+lang+'"]').count(),41);
+ assert.equal(await page.locator('[data-vn-status="EDITORIAL_REVIEW_ONLY"]').count(),157);
+ assert.equal(await page.locator('.gf-row.side .mr-face [data-vn-status="EDITORIAL_REVIEW_ONLY"]').count(),157);
+ assert.equal(await page.locator('[data-vn-status="EDITORIAL_REVIEW_ONLY"][lang="'+lang+'"]').count(),157);
  assert.equal(await page.locator('[data-gf-row="GF-SOP-08-I"] [data-vn-status="EDITORIAL_REVIEW_ONLY"]').count(),1);
  assert.equal(await page.locator('[data-event="GF-LESS-110"] [data-vn-status="EDITORIAL_REVIEW_ONLY"]').count(),6);
  assert.equal(await page.locator('[data-event="GF-LESS-210"] [data-vn-status="EDITORIAL_REVIEW_ONLY"]').count(),12);
+ assert.equal(await page.locator('[data-gf-row^="GF-PASS-"] [data-vn-status="EDITORIAL_REVIEW_ONLY"]').count(),116);
+ for(const [role,count] of [["CHRONISTA",67],["CHRISTUS",15],["SYNAGOGA",34]])assert.equal(await page.locator('[data-speaker="'+role+'"] [data-vn-status="EDITORIAL_REVIEW_ONLY"]').count(),count);
  assert.equal(await page.locator('[data-event="GF-COM-850"]').count(),0);
  await page.locator('[data-communion="true"]').click();assert.equal((await state()).count,74);assert.equal(await page.locator('[data-event="GF-COM-850"]').count(),1);
  await page.locator('[data-veneration="CORPORATE_SILENT"]').click();assert.equal((await state()).count,70);assert.equal(await page.locator('[data-event="GF-COM-850"]').count(),1);
