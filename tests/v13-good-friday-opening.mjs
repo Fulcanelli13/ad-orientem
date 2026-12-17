@@ -80,7 +80,7 @@ for(const venerationMode of ["PERSONAL","CORPORATE_SILENT"])for(const willReceiv
 }
 console.log("PASS complete rite, 73/74 personal and 69/70 corporate cards, all four participation configurations");
 
-assert.equal(Object.keys(GF_VERNACULAR).length,23);
+assert.equal(Object.keys(GF_VERNACULAR).length,41);
 assert.equal(GF_DONOR_AUDIT.filter(x=>x.intentionNormalizedMatch).length,6);
 assert.deepEqual(GF_DONOR_AUDIT.filter(x=>x.editionQuarantined).map(x=>x.number),[7,8]);
 for(const [id,v] of Object.entries(GF_VERNACULAR)){
@@ -90,4 +90,12 @@ for(const [id,v] of Object.entries(GF_VERNACULAR)){
 }
 for(const id of ["GF-SOP-07-I","GF-SOP-07-P","GF-SOP-08-I","GF-SOP-08-P"])assert.equal(GF_VERNACULAR[id].method,"DIRECT_LATIN_EDITORIAL_DRAFT");
 assert.equal(goodFridayVernacular(rows.find(r=>r.speaker==="CHRONISTA"),"en"),null);
-console.log("PASS 23 exact Latin-bound bilingual editorial rows and edition firewall");
+console.log("PASS 41 exact Latin-bound bilingual editorial rows and edition firewall");
+
+const lessonRows=rows.filter(r=>/^GF-L[12]-(T|R)/.test(r.id));
+assert.equal(lessonRows.length,18);
+for(const r of lessonRows){assert.ok(GF_VERNACULAR[r.id]);assert.equal(GF_VERNACULAR[r.id].latin,r.latin);assert.ok(GF_VERNACULAR[r.id].provenance);}
+for(const id of ["GF-L1-T","GF-L2-T"]){const v=GF_VERNACULAR[id];assert.equal(v.method,"SCRIPTURE_WITNESS_LITURGICAL_ADAPTATION_REVIEW");for(const lang of ["en","fr"]){const w=JSON.parse(read(v.provenance[lang].path));assert.equal(w.sourceCommit,v.provenance[lang].sourceCommit);assert.equal(w.editionId,v.provenance[lang].edition);for(const [c,n] of v.provenance[lang].verses)assert.ok(w.verses.some(x=>x[0]===c&&x[1]===n));}}
+assert.equal(GF_VERNACULAR["GF-L1-T"].provenance.fr.verses[0][0],5);assert.equal(GF_VERNACULAR["GF-L1-T"].provenance.fr.verses[0][1],15);
+assert.ok(GF_VERNACULAR["GF-L2-T"].fr.includes("passage du Seigneur"));
+console.log("PASS 18 lesson/chant rows; scripture witness provenance and liturgical boundaries");

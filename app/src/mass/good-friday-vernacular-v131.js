@@ -160,6 +160,392 @@ export const GF_VERNACULAR = {
     "fr": "Souvenez-vous de vos miséricordes, Seigneur, et sanctifiez par une protection éternelle vos serviteurs, pour lesquels le Christ, votre Fils, a institué le mystère pascal par son Sang. Par le même Christ notre Seigneur. Ainsi soit-il.",
     "method": "DIRECT_LATIN_EDITORIAL_DRAFT",
     "status": "EDITORIAL_REVIEW_ONLY"
+  },
+  "GF-L1-T": {
+    "latin": "Haec dicit Dominus: In tribulatione sua mane consurgent ad me: Venite, et revertamur ad Dominum: quia ipse cepit, et sanabit nos: percutiet, et curabit nos. Vivificabit nos post duos dies: in die tertia suscitabit nos, et vivemus in conspectu eius. Sciemus, sequemurque, ut cognoscamus Dominum: quasi diluculum praeparatus est egressus eius, et veniet quasi imber nobis temporaneus, et serotinus terrae. Quid faciam tibi Ephraim? quid faciam tibi Iuda? Misericordia vestra quasi nubes matutina, et quasi ros mane pertransiens. Propter hoc dolavi in prophetis, occidi eos in verbis oris mei: et iudicia tua quasi lux egredientur. Quia misericordiam volui, et non sacrificium, et scientiam Dei plus quam holocausta.",
+    "en": "Thus saith the Lord: In their affliction they will rise early to me: Come, and let us return to the Lord. For he hath taken us, and he will heal us: he will strike, and he will cure us. He will revive us after two days: on the third day he will raise us up, and we shall live in his sight. We shall know, and we shall follow on, that we may know the Lord. His going forth is prepared as the morning light, and he will come to us as the early and the latter rain to the earth. What shall I do to thee, O Ephraim? what shall I do to thee, O Juda? your mercy is as a morning cloud, and as the dew that goeth away in the morning. For this reason have I hewed them by the prophets, I have slain them by the words of my mouth: and thy judgments shall go forth as the light. For I desired mercy, and not sacrifice: and the knowledge of God more than holocausts.",
+    "fr": "Ainsi parle le Seigneur : Dans leur détresse, ils me rechercheront. Venez et retournons à Yahweh; car c'est lui qui a déchiré, il nous guérira; il frappe mais il bandera nos plaies. Après deux jours, il nous fera revivre; le troisième jour, il nous relèvera, et nous vivrons devant lui. Connaissons, appliquons-nous à connaître Yahweh; son lever est certain comme celui de l'aurore; et il viendra à nous comme l'ondée, comme la pluie tardive qui arrose la terre. Que te ferai-je, Ephraïm? Que te ferai-je, Juda? Votre piété est comme une nuée du matin, comme la rosée matinale qui passe. C'est pourquoi je les ai taillés en pièces par les prophètes; je les ai tués par les paroles de ma bouche; ton jugement, c'est la lumière qui se lèvera. Car je prends plaisir à la piété, et non au sacrifice: à la connaissance de Dieu, plus qu'aux holocaustes.",
+    "method": "SCRIPTURE_WITNESS_LITURGICAL_ADAPTATION_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/Hosea.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            6
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/Hosea.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            5,
+            15
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            6
+          ]
+        ]
+      },
+      "adjustments": [
+        "English liturgical incipit added.",
+        "French liturgical incipit added; only final sentence of Hosea 5:15 retained to match Latin opening; corrected apparent transcription error je tes → je les (editorial, uncollated)."
+      ]
+    }
+  },
+  "GF-L2-T": {
+    "latin": "In diebus illis: Dixit Dominus ad Moysen et Aaron in terra Aegypti: Mensis iste vobis principium mensium: primus erit in mensibus anni. Loquimini ad universum coetum filiorum Israel, et dicite eis: Decima die mensis huius tollat unusquisque agnum per familias et domos suas. Sin autem minor est numerus, ut sufficere possit ad vescendum agnum, assumet vicinum suum qui iunctus est domui suae, iuxta numerum animarum quae sufficere possunt ad esum agni. Erit autem agnus absque macula, masculus, anniculus: iuxta quem ritum tolletis et haedum. Et servabitis eum usque ad quartamdecimam diem mensis huius: immolabitque eum universa multitudo filiorum Israel ad vesperam. Et sument de sanguine eius, ac ponent super utrumque postem, et in superliminaribus domorum, in quibus comedent illum. Et edent carnes nocte illa assas igni, et azymos panes cum lactucis agrestibus. Non comedetis ex eo crudum quid, nec coctum aqua, sed tantum assum igni: caput cum pedibus eius et intestinis vorabitis. Nec remanebit quidquam ex eo usque mane. Si quid residuum fuerit, igne comburetis. Sic autem comedetis illum: renes vestros accingetis, et calceamenta habebitis in pedibus, tenentes baculos in manibus, et comedetis festinanter: est enim Phase, id est transitus Domini.",
+    "en": "In those days: The Lord said to Moses and Aaron in the land of Egypt: This month shall be to you the beginning of months; it shall be the first in the months of the year. Speak ye to the whole assembly of the children of Israel, and say to them: On the tenth day of this month let every man take a lamb by their families and houses. But if the number be less than may suffice to eat the lamb, he shall take unto him his neighbour that joineth to his house, according to the number of souls which may be enough to eat the lamb. And it shall be a lamb without blemish, a male, of one year; according to which rite also you shall take a kid. And you shall keep it until the fourteenth day of this month; and the whole multitude of the children of Israel shall sacrifice it in the evening. And they shall take of the blood thereof, and put it upon both the side posts, and on the upper door posts of the houses, wherein they shall eat it. And they shall eat the flesh that night roasted at the fire, and unleavened bread with wild lettuce. You shall not eat thereof any thing raw, nor boiled in water, but only roasted at the fire; you shall eat the head with the feet and entrails thereof. Neither shall there remain any thing of it until morning. If there be any thing left, you shall burn it with fire. And thus you shall eat it: you shall gird your reins, and you shall have shoes on your feet, holding staves in your hands, and you shall eat in haste; for it is the Phase (that is the Passage) of the Lord.",
+    "fr": "En ces jours-là : le Seigneur dit à Moïse et à Aaron dans le pays d'Egypte: \" Que ce mois-ci soit pour vous le commencement des mois; il sera pour vous le premier des mois de l'année. Parlez à toute l'assemblée d'Israël, et dites: Le dixième jour de ce mois, que chacun prenne un agneau par famille, un agneau par maison. Si la maison est trop peu nombreuse pour un agneau, on le prendra en commun avec le voisin le plus proche, selon le nombre des personnes; vous compterez pour cet agneau d'après ce que chacun peut manger. Ce sera un agneau sans défaut, mâle, âgé d'un an; vous prendrez, soit un agneau, soit un chevreau. Vous le garderez jusqu'au quatorzième jour de ce mois, et toute l'assemblée d'Israël l'immolera entre les deux soirs. On prendra de son sang, et on en mettra sur les deux montants et sur le linteau de la porte, dans les maisons où on le mangera. On en mangera la chair cette nuit-là; on la mangera rôtie au feu, avec des pains sans levain et des herbes amères. Vous n'en mangerez rien cru ou bouilli dans l'eau, mais tout sera rôti au feu, tête, jambes et entrailles. Vous n'en laisserez rien jusqu'au matin, et, s'il en reste quelque chose, vous le brûlerez au feu. Vous le mangerez ainsi: les reins ceints, les sandales aux pieds, et le bâton à la main, et vous le mangerez à la hâte. C'est la Pâque, c’est-à-dire le passage du Seigneur.",
+    "method": "SCRIPTURE_WITNESS_LITURGICAL_ADAPTATION_REVIEW",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "en": {
+        "path": "data/scripture/witness/dr-challoner/Exodus.json",
+        "edition": "dr-challoner",
+        "sourceCommit": "efe1bd084d918a34ca22ffeef2ecf711c593b392",
+        "verses": [
+          [
+            12,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            12,
+            7
+          ],
+          [
+            12,
+            8
+          ],
+          [
+            12,
+            9
+          ],
+          [
+            12,
+            10
+          ],
+          [
+            12,
+            11
+          ]
+        ]
+      },
+      "fr": {
+        "path": "data/scripture/witness/crampon-1923/Exodus.json",
+        "edition": "crampon-1923",
+        "sourceCommit": "e1b254cef86d0e65b1a5d1a94b8b112d0f296a2c",
+        "verses": [
+          [
+            12,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            12,
+            7
+          ],
+          [
+            12,
+            8
+          ],
+          [
+            12,
+            9
+          ],
+          [
+            12,
+            10
+          ],
+          [
+            12,
+            11
+          ]
+        ]
+      },
+      "adjustments": [
+        "Liturgical incipits added; English initial conjunction removed; French Yahweh rendered le Seigneur; Latin explanatory Phase gloss restored in French."
+      ]
+    }
+  },
+  "GF-L1-R1": {
+    "latin": "Domine, audivi auditum tuum, et timui: consideravi opera tua, et expavi.",
+    "en": "O Lord, I have heard Thy report, and I feared: I considered Thy works, and I was afraid.",
+    "fr": "Seigneur, j’ai entendu votre annonce, et j’ai craint ; j’ai considéré vos œuvres, et j’ai tremblé.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Habacuc 3 · liturgical responsory",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 0
+    }
+  },
+  "GF-L1-R2": {
+    "latin": "In medio duorum animalium innotesceris: dum appropinquaverint anni cognosceris: dum advenerit tempus, ostenderis.",
+    "en": "In the midst of two living creatures Thou shalt be made known: as the years draw near Thou shalt be recognized; when the time comes Thou shalt manifest Thyself.",
+    "fr": "Au milieu de deux êtres vivants vous vous ferez connaître ; quand les années approcheront, vous serez reconnu ; quand le temps sera venu, vous vous manifesterez.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Habacuc 3 · liturgical responsory",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 1
+    }
+  },
+  "GF-L1-R3": {
+    "latin": "In eo, dum conturbata fuerit anima mea: in ira, misericordiae memor eris.",
+    "en": "Therein, when my soul is troubled, in wrath Thou shalt remember mercy.",
+    "fr": "Alors, lorsque mon âme sera troublée, dans votre colère vous vous souviendrez de votre miséricorde.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Habacuc 3 · liturgical responsory",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 2
+    }
+  },
+  "GF-L1-R4": {
+    "latin": "Deus a Libano veniet, et Sanctus de monte umbroso, et condenso.",
+    "en": "God shall come from Lebanon, and the Holy One from the shady and wooded mountain.",
+    "fr": "Dieu viendra du Liban, et le Saint viendra de la montagne ombragée et couverte de forêts.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Habacuc 3 · liturgical responsory",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 3
+    }
+  },
+  "GF-L1-R5": {
+    "latin": "Operuit caelos maiestas eius: et laudis eius plena est terra.",
+    "en": "His majesty covered the heavens, and the earth is full of His praise.",
+    "fr": "Sa majesté a couvert les cieux, et la terre est remplie de sa louange.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Habacuc 3 · liturgical responsory",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 4
+    }
+  },
+  "GF-L2-R1": {
+    "latin": "Eripe me, Domine, ab homine malo: a viro iniquo libera me.",
+    "en": "Deliver me, O Lord, from the evil man: rescue me from the unjust man.",
+    "fr": "Délivrez-moi, Seigneur, de l’homme méchant ; arrachez-moi à l’homme injuste.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Psalm 139 (Vulgate) · selected tract",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 0
+    }
+  },
+  "GF-L2-R2": {
+    "latin": "Qui cogitaverunt malitias in corde: tota die constituebant praelia.",
+    "en": "They have devised evil in their hearts: all the day they prepared battles.",
+    "fr": "Ils ont médité le mal dans leur cœur ; tout le jour ils préparaient des combats.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Psalm 139 (Vulgate) · selected tract",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 1
+    }
+  },
+  "GF-L2-R3": {
+    "latin": "Acuerunt linguas suas sicut serpentis: venenum aspidum sub labiis eorum.",
+    "en": "They have sharpened their tongues like a serpent: the venom of asps is under their lips.",
+    "fr": "Ils ont aiguisé leurs langues comme celle du serpent ; le venin des aspics est sous leurs lèvres.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Psalm 139 (Vulgate) · selected tract",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 2
+    }
+  },
+  "GF-L2-R4": {
+    "latin": "Custodi me, Domine, de manu peccatoris: et ab hominibus iniquis libera me.",
+    "en": "Keep me, O Lord, from the hand of the sinner: deliver me from unjust men.",
+    "fr": "Gardez-moi, Seigneur, de la main du pécheur ; délivrez-moi des hommes injustes.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Psalm 139 (Vulgate) · selected tract",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 3
+    }
+  },
+  "GF-L2-R5": {
+    "latin": "Qui cogitaverunt supplantare gressus meos: absconderunt superbi laqueum mihi.",
+    "en": "They have sought to overthrow my steps: the proud have hidden a snare for me.",
+    "fr": "Ils ont cherché à faire trébucher mes pas ; les orgueilleux m’ont caché un piège.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Psalm 139 (Vulgate) · selected tract",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 4
+    }
+  },
+  "GF-L2-R6": {
+    "latin": "Et funes extenderunt in laqueum pedibus meis, iuxta iter scandalum posuerunt mihi.",
+    "en": "And they have stretched cords as a snare for my feet: beside the way they have laid a stumbling block for me.",
+    "fr": "Ils ont tendu des cordes en piège à mes pieds ; le long du chemin ils ont placé un obstacle pour me faire tomber.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Psalm 139 (Vulgate) · selected tract",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 5
+    }
+  },
+  "GF-L2-R7": {
+    "latin": "Dixi Domino: Deus meus es tu: exaudi, Domine, vocem orationis meae.",
+    "en": "I said to the Lord: Thou art my God: hear, O Lord, the voice of my prayer.",
+    "fr": "J’ai dit au Seigneur : vous êtes mon Dieu ; écoutez, Seigneur, la voix de ma prière.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Psalm 139 (Vulgate) · selected tract",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 6
+    }
+  },
+  "GF-L2-R8": {
+    "latin": "Domine, Domine, virtus salutis meae: obumbra caput meum in die belli.",
+    "en": "O Lord, Lord, the strength of my salvation: overshadow my head in the day of battle.",
+    "fr": "Seigneur, Seigneur, force de mon salut, couvrez de votre ombre ma tête au jour du combat.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Psalm 139 (Vulgate) · selected tract",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 7
+    }
+  },
+  "GF-L2-R9": {
+    "latin": "Ne tradas me a desiderio meo peccatori: cogitaverunt adversus me: ne derelinquas me, ne unquam exaltentur.",
+    "en": "Deliver me not to the sinner according to my desire: they have plotted against me; forsake me not, lest they ever be exalted.",
+    "fr": "Ne me livrez pas au pécheur selon mon désir ; ils ont comploté contre moi ; ne m’abandonnez pas, de peur qu’ils ne s’élèvent.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Psalm 139 (Vulgate) · selected tract",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 8
+    }
+  },
+  "GF-L2-R10": {
+    "latin": "Caput circuitus eorum: labor labiorum ipsorum operiet eos.",
+    "en": "The head of those who surround them: the labour of their own lips.",
+    "fr": "La tête de ceux qui les entourent : le travail de leurs propres lèvres.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Psalm 139 (Vulgate) · selected tract",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 9,
+      "notes": "Fragment retained without supplementing from continuous psalm."
+    }
+  },
+  "GF-L2-R11": {
+    "latin": "Verumtamen iusti confitebuntur nomini tuo: et habitabunt recti cum vultu tuo.",
+    "en": "But the just shall give thanks to Thy name: and the upright shall dwell before Thy face.",
+    "fr": "Mais les justes rendront grâce à votre nom, et les hommes droits habiteront devant votre face.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "passage": "Psalm 139 (Vulgate) · selected tract",
+      "source": "data/presentation/reader-good-friday.v1.json",
+      "sourceIndex": 10
+    }
   }
 };
 export const GF_DONOR_AUDIT = [
