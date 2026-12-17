@@ -795,7 +795,7 @@ function printable(){
 function sheetPanel(){
   const pr=printable();
   const seg=(k,arr)=>`<div class="mr-seg" role="group">${arr.map(([v,l])=>`<button data-a="pr" data-k="${k}" data-v="${v}" class="${S.pr[k]===v?"on":""}" aria-pressed="${S.pr[k]===v}">${l}</button>`).join("")}</div>`;
-  const name=P?(S.lang==="fr"&&P.nameFr&&P.nameFr!==P.name?P.nameFr:P.name):"";
+  const name=P?printFeastName(P):"";
   openSheet(`<h2>${T("Mass sheet","Feuille de messe")}</h2><p class="mr-sub2">${esc(name)} · ${esc(fmtDate(S.date))}</p>
    <div class="mr-row"><span class="eyb">${T("CONTENTS","CONTENU")}</span>${seg("scope",[["proper",T("Proper only","Propre seul")],["full",T("Ordinary + Proper","Ordinaire + Propre")]])}</div>
    ${pr.ok?`<div class="mr-row"><span class="eyb">${T("TEXT","TEXTE")}</span>${seg("view",[["both",T("Both","Les deux")],["la","Latin"],["vern",T("English","Français")]])}</div>
@@ -812,21 +812,36 @@ function seasonalPrintBlock(x,path){
   if(path==="Tempora/Quad6-0r")return x.b.extra==="palm-rite"||/^X\.PALM\.(?:EP\.TAIL|PASSION\.\d+|DEATH|SHORT\.(?:DEATH|TAIL))$/.test(x.b.id)||["AO.SM.B094","AO.SM.B095"].includes(x.b.id);
   return false;
 }
+// Print-only editorial labels; do not modify generated liturgical text.
+const PRINT_FEAST_FR={"Sancti/11-02m1":"Commémoration de tous les fidèles défunts · Première messe","Sancti/11-02m2":"Commémoration de tous les fidèles défunts · Deuxième messe","Sancti/11-02m3":"Commémoration de tous les fidèles défunts · Troisième messe","Sancti/12-25m1":"Nativité de Notre Seigneur · Messe de minuit","Sancti/12-25m2":"Nativité de Notre Seigneur · Messe de l’aurore","Sancti/12-25m3":"Nativité de Notre Seigneur · Messe du jour","Tempora/Adv3-6":"Samedi des Quatre-Temps de l’Avent","Tempora/Adv1-0":"Ier dimanche de l’Avent","Tempora/Adv2-0":"IIe dimanche de l’Avent","Tempora/Adv3-0":"IIIe dimanche de l’Avent","Tempora/Adv4-0":"IVe dimanche de l’Avent"};
+const PRINT_ORDINARY_FR={"AO.SM.B003":"Judica me, Deus (psaume 42)","AO.SM.B005":"Confiteor du célébrant","AO.SM.B006":"Misereatur tui — réponse au célébrant","AO.SM.B007":"Confiteor des servants et des fidèles","AO.SM.B010":"Versets avant la montée à l’autel","AO.SM.B013":"Ab illo benedicaris · Encensement","AO.SM.B017":"Dominus vobiscum — avant la collecte","AO.SM.B018":"Oremus — avant la collecte","AO.SM.B024":"Dominus vobiscum — Évangile","AO.SM.B028":"Dominus vobiscum — Offertoire","AO.SM.B029":"Oremus — Offertoire","AO.SM.B036":"Per intercessionem beati Michaelis · Encensement","AO.SM.B037":"Lavabo inter innocentes (psaume 25)","AO.SM.B041":"Per omnia sæcula sæculorum — conclusion de la secrète","AO.SM.B042":"Dominus vobiscum — Préface","AO.SM.B048":"Memento, Domine — Les vivants","AO.SM.B052":"Qui pridie · Consécration de l’Hostie","AO.SM.B053":"Simili modo · Consécration du Calice","AO.SM.B057":"Memento etiam, Domine — Les défunts","AO.SM.B061":"Per omnia sæcula sæculorum — conclusion du Canon","AO.SM.B065":"Per omnia sæcula sæculorum — conclusion du Libera nos","AO.SM.B073":"Domine, non sum dignus — Célébrant","AO.SM.B074":"Communion du célébrant — Sainte Hostie","AO.SM.B076":"Communion du célébrant — Précieux Sang","AO.SM.B077":"Second Confiteor avant la communion — coutume locale facultative","AO.SM.B078":"Misereatur vestri — second Confiteor facultatif","AO.SM.B079":"Indulgentiam — second Confiteor facultatif","AO.SM.B081":"Domine, non sum dignus — Fidèles","AO.SM.B086":"Dominus vobiscum — avant la postcommunion","AO.SM.B087":"Oremus — avant la postcommunion","AO.SM.B089":"Dominus vobiscum — avant le renvoi","AO.SM.B093":"Dominus vobiscum — Dernier Évangile","AO.SM.B095":"In principio erat Verbum · Dernier Évangile","AO.SM.B096":"Sermon / Homélie"};
+const PRINT_COLOR_FR={White:"Blanc",Black:"Noir",Violet:"Violet",Purple:"Violet",Red:"Rouge",Green:"Vert",Rose:"Rose",Gold:"Or"};
+function printFeastName(p){
+ if(S.lang!=="fr")return p.name;
+ if(p.nameFr&&p.nameFr!==p.name)return p.nameFr;
+ return PRINT_FEAST_FR[p.sourcePath]||p.nameFr||p.name;
+}
+function printBlockTitle(x,seasonal){
+ const b=x.b;if(b.titleT)return b.titleT;
+ if(b.slot)return seasonal&&b.slot==="GOSPEL"&&b.title!==b.slot?b.title:T(...SLOT_L[b.slot]);
+ return S.lang==="fr"?(PRINT_ORDINARY_FR[b.id]||b.title):b.title;
+}
+const printAction=u=>/^\[[^\]]+\]$/.test(String(u.la||"").trim());
 let printReturn=null;
 function renderPrint(){
   buildSeq();document.documentElement.dataset.paper=S.pr.paper;document.documentElement.dataset.printInk=S.pr.ink;let ps=document.getElementById("mrPage");if(!ps){ps=document.createElement("style");ps.id="mrPage";document.head.appendChild(ps)}ps.textContent=`@page{size:${S.pr.paper==="a4"?"A4":"A5"};margin:${S.pr.paper==="a4"?"16mm 15mm":S.pr.paper==="book"?"12mm 10mm 14mm":"12mm 11mm"}}@page{@bottom-center{content:counter(page);font:9pt serif;color:#111}}`;root.classList.add("print");$("#nav").innerHTML="";if(!dock.hidden)dock.hidden=true;
   const pr=printable(),body=$("#body");
   $("#ttl").innerHTML=`<span class="eyb">${T("MASS SHEET","FEUILLE DE MESSE")}</span><b>${T("Print","Imprimer")}</b>`;
-  $("#bar").innerHTML=`<div class="mr-printbar"><button class="mr-done" data-a="doPrint">${T("Print or save as PDF","Imprimer ou enregistrer en PDF")}</button><button class="mr-link" data-a="exitPrint">${T("Back to the Mass","Retour à la messe")}</button></div>`;
+  $("#bar").innerHTML=`<div class="mr-printbar"><button class="mr-done" data-a="doPrint">${T("Print or save as PDF","Imprimer ou enregistrer en PDF")}</button><button class="mr-link" data-a="exitPrint">${T("Back to the Mass","Retour à la messe")}</button><span id="printStatus" role="status"></span></div>`;
   if(!pr.ok){body.innerHTML=`<p class="mr-note warn">${esc(pr.why)}</p>`;return}
-  const name=S.lang==="fr"&&P.nameFr&&P.nameFr!==P.name?P.nameFr:P.name;
+  const name=printFeastName(P);
   const full=S.pr.scope==="full";
   const blocks=SEQ.filter(x=>!x.omitted&&(full?x.b.extra!=="end"&&x.units.some(u=>u.la||u.v||u.rub||u.head||u.note):seasonalPrintBlock(x,P.sourcePath)));
   const seasonal=P.sourcePath==="Tempora/Quadp3-3"||P.sourcePath==="Tempora/Quad6-0r";
-  const col=(u)=>{if(u.note)return `<p class="ps-note">${esc(u.note)}</p>`;if(u.head)return `<h3>${esc(u.head)}</h3>`;if(u.rub)return `<p class="mr-rub">${esc(u.rub)}</p>`;const role=u.passionRole?`<small>${u.passionRole==="J"?T("Christ","Le Christ"):u.passionRole==="C"?T("Narrator","Le narrateur"):T("Other voices","Autres voix")}</small>`:"";const la=(S.view!=="vern"||!u.v)&&u.la?`<div lang="la"><p>${br(u.la)}</p></div>`:"";const v=S.view!=="la"&&u.v?`<div lang="${u.vLang}"><p>${br(u.v)}</p></div>`:"";return `${role}<div data-print-cue="${esc(u.c)}" class="ps-u${S.face==="side"&&la&&v?" side":""}">${la}${v}</div>`};
-  body.innerHTML=`<article class="ps" data-print-scope="${full?"full":"proper"}"><header><small>${esc(fmtDate(S.date))}</small><h1>${esc(name)}</h1><p>${esc(P.rank||"")} · ${esc(P.color||"")}</p>${P.commemorations?.length?`<p><i>${T("Commemorations","Commémoraisons")}: ${esc(P.commemorations.join("; "))}</i></p>`:""}</header>
+  const col=(u)=>{if(printAction(u))return `<p class="mr-rub" data-print-action="${esc(u.c)}" lang="${esc(u.vLang||S.lang)}">${esc(u.v||u.la)}</p>`;if(u.note)return `<p class="ps-note">${esc(u.note)}</p>`;if(u.head)return `<h3>${esc(u.head)}</h3>`;if(u.rub)return `<p class="mr-rub">${esc(u.rub)}</p>`;const role=u.passionRole?`<small>${u.passionRole==="J"?T("Christ","Le Christ"):u.passionRole==="C"?T("Narrator","Le narrateur"):T("Other voices","Autres voix")}</small>`:"";const la=(S.view!=="vern"||!u.v)&&u.la?`<div lang="la"><p>${br(u.la)}</p></div>`:"";const v=S.view!=="la"&&u.v?`<div lang="${u.vLang}"><p>${br(u.v)}</p></div>`:"";return `${role}<div data-print-cue="${esc(u.c)}" class="ps-u${S.face==="side"&&la&&v?" side":""}">${la}${v}</div>`};
+  body.innerHTML=`<article class="ps" data-print-scope="${full?"full":"proper"}"><header><small>${esc(fmtDate(S.date))}</small><h1>${esc(name)}</h1><p>${esc(S.lang==="fr"?String(P.rank||"").replace(/^I class$/,"Ire classe").replace(/^([IV]+) class$/,"$1e classe"):P.rank||"")} · ${esc(S.lang==="fr"?(PRINT_COLOR_FR[P.color]||P.color||""):P.color||"")}</p>${P.commemorations?.length?`<p><i>${T("Commemorations","Commémoraisons")}: ${esc(P.commemorations.join("; "))}</i></p>`:""}</header>
    ${(P.source?.reviewOnly||SEQ.some(x=>x.b.extra==="ash-rite"))?`<p class="mr-note warn">${T("Review candidate — textual and ceremonial approval pending.","Version de révision — validation textuelle et cérémonielle en attente.")}</p>`:""}
-   ${blocks.map(x=>`<section data-print-block="${esc(x.b.id)}"><h2>${esc(x.b.titleT|| (x.b.slot?(seasonal&&x.b.slot==="GOSPEL"&&x.b.title!==x.b.slot?x.b.title:T(...SLOT_L[x.b.slot])):x.b.title))}</h2>${x.units.filter(u=>u.la||u.v||(full||seasonal)&&(u.rub||u.head||full&&u.note)).map(col).join("")}</section>`).join("")}
+   ${blocks.map(x=>`<section data-print-block="${esc(x.b.id)}"><h2>${esc(printBlockTitle(x,seasonal))}</h2>${x.units.filter(u=>u.la||u.v||(full||seasonal)&&(u.rub||u.head||full&&u.note)).map(col).join("")}</section>`).join("")}
    <footer><p>${esc(full?T(...FULL_PRINT_NOTE):seasonal?T("Mass Proper with selected seasonal texts and notes; not the complete Ordinary or a full ceremonial manual.","Propre de la messe avec les textes et indications saisonniers sélectionnés ; ni l’Ordinaire intégral ni un cérémonial complet."):T(...PRINT_NOTE))}</p><p>Missale Romanum 1962 · ${esc(P.sourcePath||"")} · Ad Orientem</p></footer></article>`;
   body.scrollTop=0;
 }
@@ -878,11 +893,23 @@ document.addEventListener("click",async e=>{
     if(!printable().ok)return;closeSheet();
     printReturn={mode:S.mode,view:S.view,face:S.face,i:S.i,sch:S.sch,pin:S.pin,anchor:currentReaderAnchor()};
     S.print=true;S.mode="missal";S.view=S.pr.view;S.face=S.pr.face;
-    if(window.AO)AO.guard&&AO.guard({on:false});return render();
+    if(window.AO){AO.guard&&AO.guard({on:false});AO.inner&&AO.inner(true)}return render();
   }
-  if(a==="doPrint")return window.print();
+  if(a==="doPrint"){
+    if(!window.AO?.embedded)return window.print();
+    const article=$(".ps");if(!article)return;
+    const popup=window.open("","_blank");
+    if(!popup){$("#printStatus").textContent=T("Allow pop-ups to open the printable document.","Autorisez les fenêtres contextuelles pour ouvrir le document imprimable.");return}
+    const d=popup.document;
+    const css=[...document.querySelectorAll('link[rel="stylesheet"]')].map(n=>'<link rel="stylesheet" href="'+esc(n.href)+'">').join("");
+    d.open();d.write('<!doctype html><html lang="'+esc(S.lang)+'" data-paper="'+esc(S.pr.paper)+'" data-print-ink="'+esc(S.pr.ink)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(printFeastName(P))+'</title>'+css+'<style>'+$("#mrPage").textContent+'html,body{display:block!important;background:white!important;color:#111}.ps{max-width:900px;margin:0 auto;box-shadow:none}.print-tools{padding:12px;text-align:center;background:#eee}.print-tools button{padding:8px 18px;border:1px solid #888}@media print{.print-tools{display:none!important}.ps{max-width:none}}</style></head><body><div class="print-tools"><button id="printNow" disabled>'+esc(T("Print or save as PDF","Imprimer ou enregistrer en PDF"))+'</button></div>'+article.outerHTML+'</body></html>');d.close();
+    const button=d.getElementById("printNow");button.addEventListener("click",()=>popup.print());
+    const ready=()=>Promise.resolve(d.fonts?.ready).then(()=>{button.disabled=false;});
+    if(d.readyState==="complete")ready();else popup.addEventListener("load",ready,{once:true});
+    return;
+  }
   if(a==="exitPrint"){
-    if(printReturn){const saved=printReturn;printReturn=null;S.print=false;Object.assign(S,{mode:saved.mode,view:saved.view,face:saved.face,i:saved.i,sch:saved.sch,pin:saved.pin});root.classList.remove("print");delete document.documentElement.dataset.paper;delete document.documentElement.dataset.printInk;$("#mrPage")?.remove();return render(saved.anchor)}
+    if(printReturn){const saved=printReturn;printReturn=null;S.print=false;window.AO&&AO.inner&&AO.inner(!!S.scholaFocus);Object.assign(S,{mode:saved.mode,view:saved.view,face:saved.face,i:saved.i,sch:saved.sch,pin:saved.pin});root.classList.remove("print");delete document.documentElement.dataset.paper;delete document.documentElement.dataset.printInk;$("#mrPage")?.remove();return render(saved.anchor)}
     return window.AO&&AO.embedded?AO.back():(history.length>1?history.back():location.href="mass.html?"+new URLSearchParams({date:S.date,lang:S.lang,fi:S.fi??"",form:S.form==="LOW"?"low":S.solemn?"solemn":"cantata"}))
   }
   if(a==="schola"){closeSheet();return S.scholaFocus?exitScholaFocus():enterScholaFocus()}
@@ -891,7 +918,7 @@ document.addEventListener("click",async e=>{
 document.addEventListener("keydown",e=>{if(!P||S.mode==="missal"||sheet.classList.contains("on"))return;if(e.key==="ArrowRight"&&S.i<CARDS.length-1){S.formAnchor=null;S.i++;render()}if(e.key==="ArrowLeft"&&S.i>0){S.formAnchor=null;S.i--;render()}});
 let tx=null;$("#body").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 $("#body").addEventListener("touchend",e=>{if(tx==null||S.mode==="missal")return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70){if(dx<0&&S.i<CARDS.length-1)S.i++;else if(dx>0&&S.i>0)S.i--;else return;S.formAnchor=null;render()}},{passive:true});
-if(window.AO){AO.chrome({tabbar:false,screen:"mass"});AO.on(m=>{if(m.type==="settings"&&m.lang&&m.lang!==S.lang){S.lang=m.lang;render()}if(m.type==="back"){if(sheet.classList.contains("on"))closeSheet();else if(S.scholaFocus)exitScholaFocus()}});AO.ready&&AO.ready()}
+if(window.AO){AO.chrome({tabbar:false,screen:"mass"});AO.on(m=>{if(m.type==="settings"&&m.lang&&m.lang!==S.lang){S.lang=m.lang;render()}if(m.type==="back"){if(sheet.classList.contains("on"))closeSheet();else if(S.print&&printReturn)document.querySelector('[data-a="exitPrint"]')?.click();else if(S.scholaFocus)exitScholaFocus()}});AO.ready&&AO.ready()}
 await Promise.all([loadDay(),loadPS()]);render();
 if(Q.scholaFocus==="1"&&P&&S.form==="SUNG"&&!S.print)enterScholaFocus();
 if(P&&S.panel==="votive"&&!S.print)votivePanel();

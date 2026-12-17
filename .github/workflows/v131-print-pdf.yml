@@ -6,6 +6,7 @@ on:
       - 'app/src/mass/mass-reader.js'
       - 'app/src/mass/mass-reader.css'
       - 'tests/v13-print-pdf-browser.mjs'
+      - 'tests/v13-embedded-print-browser.mjs'
       - 'tests/v13-print-pdf-preflight.py'
       - 'scripts/impose_a5_booklet.py'
       - 'tests/v13-print-booklet-imposition.py'
@@ -30,9 +31,12 @@ jobs:
       - run: python3 tests/v13-print-pdf-preflight.py
       - run: python3 -m pip install 'PyMuPDF==1.26.7'
       - run: python3 tests/v13-print-booklet-imposition.py
+      - run: node tests/v13-embedded-print-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: v131-actual-pdf-review
-          path: artifacts/v13-print-pdf/
+          path: |
+            artifacts/v13-print-pdf/
+            artifacts/v13-embedded-print/
           retention-days: 7

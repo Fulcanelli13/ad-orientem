@@ -42,7 +42,7 @@ try{
    await p.goto(origin+"/mass.html?"+new URLSearchParams({fi:"0",mode:"live",asp:"0",leo:"0",dock:"0",incense:"1",...c}),{waitUntil:"domcontentloaded"});
    await p.waitForFunction(()=>window.__mass?.P&&window.__mass.CARDS.length);
    await p.locator('#nav [data-a="next"]').click();const before=await state(p);
-   const expected=await p.evaluate(()=>window.__mass.SEQ.filter(x=>!x.omitted&&x.b.extra!=="end").flatMap(x=>x.units.filter(u=>!u.head&&!u.rub&&!u.note&&(u.la||u.v)).map(u=>[u.c,u.la||"",u.v||""])));
+   const expected=await p.evaluate(()=>window.__mass.SEQ.filter(x=>!x.omitted&&x.b.extra!=="end").flatMap(x=>x.units.filter(u=>!u.head&&!u.rub&&!u.note&&!/^\[[^\]]+\]$/.test(String(u.la||"").trim())&&(u.la||u.v)).map(u=>[u.c,u.la||"",u.v||""])));
    await p.locator("#more").click();await p.locator('#sheet.on [data-a="sheetPanel"]').click();
    await p.locator('#sheet.on [data-k="scope"][data-v="full"]').click();
    await p.locator('#sheet.on [data-a="makeSheet"]').click();
