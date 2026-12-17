@@ -77,6 +77,9 @@ async function loadDay(){
  // A valid date alone does not establish the identity of a multi-formulary Mass.
  if(e.files.length>1&&P.formulary?.index!==k){P=null;S.unavailable="FORMULARY_IDENTITY_MISMATCH";return null}
  DAY=P;
+ if(P.sourcePath==='Tempora/Quad6-4r'&&P.special?.schema==='AO_HT_MASS_REVIEW_V1'){
+  if(S.form==='LOW'||S.votive){P=null;S.unavailable='HT_FORM_UNQUALIFIED';return null}
+ }
  if(S.votive){const v=await votiveFor(S.votive);if(v&&v.ok){VOT=v;P={...v.data,rank:DAY.rank,commemorations:[],showGloria:v.gloria,showCredo:false,preface:null}}else{VOT=v;}}
  return e;
 }
@@ -694,12 +697,12 @@ function render(anchor=null){
   document.documentElement.lang=S.lang;
   $("#back").setAttribute("aria-label",S.scholaFocus?T("Return to Mass","Revenir à la messe"):T("Back","Retour"));$("#more").setAttribute("aria-label",T("Reading options","Options de lecture"));
   $("#ttl").innerHTML=`<span class="eyb">MISSALE ROMANUM · 1962</span><b>${S.scholaFocus?"SCHOLA · LIVE":S.mode==="simple"?"Simple":S.mode==="live"?"LIVE":T("Missal","Missel")}</b>`;
-  $("#bar").innerHTML=`<div class="mr-seg" role="group" aria-label="${T("Form","Forme")}"><button data-a="form" data-v="LOW" class="${S.form==="LOW"?"on":""}" aria-pressed="${S.form==="LOW"}">${T("Low","Basse")}</button><button data-a="form" data-v="SUNG" class="${S.form==="SUNG"?"on":""}" aria-pressed="${S.form==="SUNG"}">${T("Sung","Chantée")}</button></div>
+  $("#bar").innerHTML=`<div class="mr-seg" role="group" aria-label="${T("Form","Forme")}">${P?.sourcePath==="Tempora/Quad6-4r"?"":`<button data-a="form" data-v="LOW" class="${S.form==="LOW"?"on":""}" aria-pressed="${S.form==="LOW"}">${T("Low","Basse")}</button>`}<button data-a="form" data-v="SUNG" class="${S.form==="SUNG"?"on":""}" aria-pressed="${S.form==="SUNG"}">${T("Sung","Chantée")}</button></div>
    <div class="mr-seg" role="group" aria-label="${T("Reading","Lecture")}"><button data-a="mode" data-v="simple" class="${S.mode==="simple"?"on":""}" aria-pressed="${S.mode==="simple"}">Simple</button><button data-a="mode" data-v="live" class="${S.mode==="live"?"on":""}" aria-pressed="${S.mode==="live"}">LIVE</button><button data-a="mode" data-v="missal" class="${S.mode==="missal"?"on":""}" aria-pressed="${S.mode==="missal"}">${T("Missal","Missel")}</button></div>`;
   root.dataset.size=S.size;root.dataset.mode=S.mode;root.classList.toggle("schola-focus",!!S.scholaFocus);
   if(!P){
    SEQ=[];CARDS=[];S.i=0;root.dataset.lc="";$("#bar").innerHTML="";$("#nav").innerHTML="";$("#dock").hidden=true;$("#more").hidden=true;
-   $("#body").innerHTML=`<div class="mr-day"><small>${esc(fmtDate(S.date))}</small><b>${T("Mass Proper unavailable","Propre de la messe indisponible")}</b><p class="mr-note warn">${T("The selected date or formulary is not available. No other Mass has been substituted.","La date ou le formulaire sélectionné n’est pas disponible. Aucune autre messe n’a été substituée.")}</p></div>`;
+   $("#body").innerHTML=`<div class="mr-day"><small>${esc(fmtDate(S.date))}</small><b>${T("Mass Proper unavailable","Propre de la messe indisponible")}</b><p class="mr-note warn">${S.unavailable==="HT_FORM_UNQUALIFIED"?T("This Holy Thursday review supports the sung evening Mass only. No Low or votive Mass has been substituted.","Cette version de révision du Jeudi saint ne comprend que la messe du soir chantée. Aucune messe basse ni votive n’a été substituée."):T("The selected date or formulary is not available. No other Mass has been substituted.","La date ou le formulaire sélectionné n’est pas disponible. Aucune autre messe n’a été substituée.")}</p></div>`;
    if(window.AO)AO.guard&&AO.guard({on:false});return;
   }
   $("#more").hidden=false;
@@ -824,7 +827,7 @@ function optionsSheet(){
    ${S.form==="SUNG"?`<div class="mr-row"><span class="eyb">${T("YOUR PART","VOTRE PART")}</span><p>${T("The schola sings the Proper. The people may sing the responses, and the Ordinary with the schola where that is the custom.","La schola chante le Propre. Les fidèles peuvent chanter les réponses, et l’Ordinaire avec la schola là où c’est l’usage.")}</p>${seg("sing",[["listen",T("Listen","Écouter")],["responses",T("Responses","Réponses")],["ordinary",T("+ Ordinary","+ Ordinaire")]])}</div>`:""}
    ${S.form==="SUNG"?`<div class="mr-row"><span class="eyb">SCHOLA</span><button class="mr-link" data-a="schola">${T(S.scholaFocus?"Return to Mass":"Open the Schola view",S.scholaFocus?"Revenir à la messe":"Ouvrir la vue de la schola")} ›</button></div>`:""}
    <div class="mr-row"><span class="eyb">${T("PRINT","IMPRIMER")}</span><button class="mr-link" data-a="sheetPanel">${T("Make a Mass sheet","Créer une feuille de messe")} ›</button></div>
-   <div class="mr-row"><span class="eyb">${T("VOTIVE MASS","MESSE VOTIVE")}</span><button class="mr-link" data-a="votivePanel">${T("Votive Masses","Messes votives")} ›</button></div>
+   ${P?.sourcePath==="Tempora/Quad6-4r"?"":`<div class="mr-row"><span class="eyb">${T("VOTIVE MASS","MESSE VOTIVE")}</span><button class="mr-link" data-a="votivePanel">${T("Votive Masses","Messes votives")} ›</button></div>`}
    <div class="mr-row"><span class="eyb">${T("SPECIAL RITES","RITES PARTICULIERS")}</span><div class="mr-rites">${RITES.map(([r,l])=>`<button class="mr-link" data-a="rite" data-v="${r}">${esc(T(...l))}</button>`).join("")}</div></div>`);
 }
 function jumpSheet(){
@@ -924,13 +927,13 @@ document.addEventListener("click",async e=>{
   if(a==="dcol"){S.dockCol=!S.dockCol;return drawDock()}
   if(a==="folio")return window.AO&&AO.go(el.dataset.k,{depth:v,lang:S.lang});
   if(a==="opt1"){S[el.dataset.k]=v==="true";return render()}
-  if(a==="form"){if(S.scholaFocus||S.form===v)return;const anchor=currentReaderAnchor();S.form=v;buildSeq();S.i=findFormAnchor(anchor);S.sch=null;S.pin=false;return render(anchor)}
+  if(a==="form"){if(S.scholaFocus||S.form===v||P?.sourcePath==="Tempora/Quad6-4r"&&v==="LOW")return;const anchor=currentReaderAnchor();S.form=v;buildSeq();S.i=findFormAnchor(anchor);S.sch=null;S.pin=false;return render(anchor)}
   if(a==="mode"){if(S.scholaFocus||S.mode===v||!["simple","live","missal"].includes(v))return;const anchor=currentReaderAnchor();switchReaderMode(v,anchor);return render(anchor)}
   if(a==="fi"){S.formAnchor=null;S.fi=+v;await loadDay();S.i=0;S.sch=null;S.pin=false;return render()}
   if(a==="ember"&&P?.sourcePath==="Tempora/Adv3-6"){S.formAnchor=null;S.emberShort=v==="short";S.i=0;S.sch=null;S.pin=false;return render()}
   if(a==="opt"){const k=el.dataset.k;const anchor=currentReaderAnchor();S[k]=v==="true"?true:v==="false"?false:v;savePrefs();if(k==="mandatum"||k==="mandatumParticipant"||k==="htJoining"){buildSeq();S.i=findFormAnchor(anchor);render(anchor)}else render();return optionsSheet()}
   if(a==="nota")return notaSheet(v);
-  if(a==="votiveOn"){S.votive=v;closeSheet();await loadDay();S.i=0;return render()}
+  if(a==="votiveOn"){if(P?.sourcePath==="Tempora/Quad6-4r")return;S.votive=v;closeSheet();await loadDay();S.i=0;return render()}
   if(a==="votiveOff"){S.votive=null;closeSheet();await loadDay();S.i=0;return render()}
   if(a==="showOmit"){S.shown.add(v);return render()}
   if(a==="catena"){const p=catenaPassage();if(!p)return;const m=await import("../scripture/catena-ui.js");m.ensureCatenaCss();return m.openCatenaDrawer(p,{lang:S.lang,tabbar:false})}

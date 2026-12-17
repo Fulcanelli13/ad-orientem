@@ -45,4 +45,10 @@ idx.dates.push({date,status:"READY",reviewOnly:true,name:mass.name,nameFr:mass.n
 idx.dates.sort((a,b)=>a.date.localeCompare(b.date));pack.files[file]=mass;
 put(base+file,mass);put(base+"index.json",idx);put(base+"pack-2027-03.json",pack);
 put(root+"native-review-pack.json",mass);
+// The actual shell has a generated availability mirror. Update only the
+// ephemeral checkout, leaving the tracked calendar readiness untouched.
+const ui="app/src/calendar/calendar-ordo-ui.js";
+const old=readFileSync(ui,"utf8"),match=old.match(/const MASS_READY_COUNTS=(\{[^\n]+\});/);
+assert.ok(match,"calendar readiness mirror missing");const counts=JSON.parse(match[1]);assert.equal(counts[date],undefined);
+counts[date]=1;writeFileSync(ui,old.replace(match[0],"const MASS_READY_COUNTS="+JSON.stringify(counts)+";"));
 console.log("PASS ephemeral exact Holy Thursday native pack generated; no tracked index promotion");

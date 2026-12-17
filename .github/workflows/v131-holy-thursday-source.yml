@@ -4,6 +4,8 @@ on:
     branches: [fix/v1.3.1-stabilization-20261215]
     paths:
       - 'app/src/mass/mass-reader.js'
+      - 'app/src/calendar/calendar-ordo-ui.js'
+      - 'tests/v13-holy-thursday-shell.mjs'
       - 'tests/v13-holy-thursday-native.mjs'
       - 'reviews/v1.3.1/holy-thursday-post-translations.json'
       - 'tests/v13-holy-thursday-materialize.mjs'
@@ -30,6 +32,10 @@ jobs:
       - run: node tests/v13-holy-thursday-source.mjs
       - run: node tests/v13-holy-thursday-materialize.mjs
       - run: node tests/v13-holy-thursday-native.mjs
+      - run: node tests/v13-holy-thursday-shell.mjs
+      - name: Export qualified pack for review-only promotion
+        run: |
+          node --input-type=module -e 'import{readFileSync}from"node:fs";import{createHash}from"node:crypto";const b=readFileSync("artifacts/v131-holy-thursday-source/native-review-pack.json");console.log("HT_PACK_SHA256="+createHash("sha256").update(b).digest("hex"));const v=b.toString("base64");for(let i=0;i<v.length;i+=4000)console.log("HT_PACK_CHUNK_"+String(i/4000).padStart(3,"0")+"="+v.slice(i,i+4000));'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -37,4 +43,5 @@ jobs:
           path: |
             artifacts/v131-holy-thursday-source/
             artifacts/v131-holy-thursday-native/
+            artifacts/v131-holy-thursday-shell/
           retention-days: 7
