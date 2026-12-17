@@ -181,7 +181,8 @@ function passionSeason(path){return /^Tempora\/Quad(?:5-[0-6]|6-[0-3]|6-0r)$/.te
 function effectiveIncense(){return S.form==="SUNG"&&(S.solemn||S.incense)}
 function buildSeq(){
   const req=!!P?.isRequiem,omit=new Set(req?O.requiem.omit:[]);
-  const passion=!req&&!VOT?.ok&&passionSeason(P?.sourcePath);
+  const ht=!req&&!VOT?.ok&&P?.sourcePath==="Tempora/Quad6-4r"&&P.special?.schema==="AO_HT_MASS_REVIEW_V1";
+  const passion=!req&&!VOT?.ok&&(passionSeason(P?.sourcePath)||ht);
   if(passion)for(const n of [4,5,6,7,8,9,10,11,12,13,126,127])omit.add("AO.SM.C"+String(n).padStart(4,"0"));
   const ash=!req&&!VOT?.ok&&P?.sourcePath==="Tempora/Quadp3-3"&&P.special?.superPopulum?.length===4&&P.special?.tractLast;
   const includeAshes=!!ash&&S.ashesRite===true&&P.special.ashRite?.schema==="AO_ASH_RITE_REVIEW_V1";
@@ -193,6 +194,7 @@ function buildSeq(){
   if(afterAshes||afterPalms)for(let n=1;n<=39;n++)omit.add("AO.SM.C"+String(n).padStart(4,"0"));
   const out=[];
   for(const b of O.forms[S.form]){
+    if(ht&&["AO.SM.B027","AO.SM.B069","AO.SM.B092","AO.SM.B093","AO.SM.B094","AO.SM.B095"].includes(b.id))continue;
     const omitted=(b.id==="AO.SM.B016"&&P&&!P.showGloria)||(b.id==="AO.SM.B027"&&P&&!P.showCredo);
     if(omitted&&!(S.mode==="missal"&&S.omit==="mark"&&!S.print))continue;
     if(palm&&!shortPalm&&["AO.SM.B024","AO.SM.B025"].includes(b.id))continue; // Passion has no Gospel greeting or Gloria tibi.
@@ -203,6 +205,7 @@ function buildSeq(){
     if(b.slot)units=injectDayPropers(b);
     else units=b.u.filter(u=>!omit.has(u.c)&&(u.la||u.en)).map(u=>{
       let la=u.la,v=S.lang==="fr"?u.fr:u.en,vLang=S.lang;
+      if(ht){const q=P.special.canon[u.c];if(q){la=q.lat;v=q[S.lang]}if(u.c==="AO.SM.C0224"){la="Agnus Dei, qui tollis peccáta mundi: miserére nobis.";v=T("Lamb of God, who takest away the sins of the world: have mercy on us.","Agneau de Dieu, qui enlevez les péchés du monde, ayez pitié de nous.")}if(u.c==="AO.SM.C0259"){la="℣. Benedicámus Dómino.";v=T("℣. Let us bless the Lord.","℣. Bénissons le Seigneur.")}}
       if(req&&O.requiem.agnus[u.c]){la=O.requiem.agnus[u.c].lat;v=O.requiem.agnus[u.c][S.lang]}
       if(req&&u.c==="AO.SM.C0124"){la="[ONLY THE CELEBRANT IS INCENSED AMONG THE PERSONS PRESENT]";v=T("[Only the celebrant is incensed among the persons present]","[Seul le célébrant est encensé parmi les personnes présentes]");}
       if(req&&O.requiem.dismissal[u.c]){la=O.requiem.dismissal[u.c].lat;v=O.requiem.dismissal[u.c][S.lang]}
@@ -256,7 +259,7 @@ function buildSeq(){
       }).join("\n");
       return {...u,la:omitLine(u.la,"la"),v:omitLine(u.v,u.vLang||S.lang)};
     });
-    const cw=!req&&canonWindow();
+    const cw=!req&&!ht&&canonWindow();
     if(cw&&b.id==="AO.SM.B049"){const pc=CP.communicantes[cw.k];const at=units.findIndex(u=>u.c==="AO.SM.C0157");
       if(at>=0&&pc){units=units.filter(u=>u.c!=="AO.SM.C0157"&&u.c!=="AO.SM.C0158");units.splice(at,0,{c:"AO.SM.B049.N",rub:T("Proper Communicantes of the day (RGMR 501).","Communicantes propre du jour (RGMR 501).")},{c:"AO.SM.C0157.PROPER",k:"PRIEST_PRIVATE",la:pc.la,v:S.lang==="fr"?pc.fr:pc.en,vLang:S.lang,proper:true})}}
     if(cw&&cw.hanc&&b.id==="AO.SM.B050"){const H=CP.hancIgitur;units=units.map(u=>u.c!=="AO.SM.C0161"?u:{...u,proper:true,
@@ -264,7 +267,7 @@ function buildSeq(){
       v:S.lang==="fr"?(u.v||"").replace("de votre famille entière, ","de votre famille entière, "+H.fr+" "):(u.v||"").replace("Thy whole household.","Thy whole household, "+H.en+".")});
       units.push({c:"AO.SM.B050.N",rub:T("Proper Hanc igitur of the Easter and Pentecost weeks (RGMR 501).","Hanc igitur propre des semaines de Pâques et de la Pentecôte (RGMR 501).")})}
     if((b.id==="AO.SM.B093"||b.id==="AO.SM.B094"||b.id==="AO.SM.B095")&&lastGospelOmitted()){if(b.id==="AO.SM.B093")out.push({b:{...b,title:T("Last Gospel","Dernier Évangile")},units:[{c:"AO.SM.B093.OMIT",rub:lastGospelOmitted()}]});continue}
-    const shown=palm&&!shortPalm&&b.id==="AO.SM.B026"?{...b,title:T("Passion","Passion")}:palm&&b.id==="AO.SM.B094"?{...b,title:"Sequentia sancti Evangelii secundum Matthaeum"}:palm&&b.id==="AO.SM.B095"?{...b,title:"Cum appropinquasset · "+T("Last Gospel","Dernier Évangile")}:b;
+    const shown=ht&&b.id==="AO.SM.B090"?{...b,title:"Benedicamus Domino"}:palm&&!shortPalm&&b.id==="AO.SM.B026"?{...b,title:T("Passion","Passion")}:palm&&b.id==="AO.SM.B094"?{...b,title:"Sequentia sancti Evangelii secundum Matthaeum"}:palm&&b.id==="AO.SM.B095"?{...b,title:"Cum appropinquasset · "+T("Last Gospel","Dernier Évangile")}:b;
     out.push(omitted?{b:shown,units,omitted:true}:{b:shown,units});
     if(b.id==="AO.SM.B027"||(b.id==="AO.SM.B026"&&P&&!P.showCredo)){/* sermon place */}
   }
@@ -330,7 +333,7 @@ function buildSeq(){
     });
     return {b:{id:c.id,extra:includeAshes?"ash-rite":"palm-rite",section:c.id,part:includeAshes?T("Ash Wednesday rites","Rites du mercredi des Cendres"):"Palm Sunday rites",title:c.title[0],titleT:T(...c.title),posture:c.posture,rite:includeAshes&&S.form==="LOW"?{...c,schola:false}:c},units};
   }):!afterPalms&&!afterAshes&&aspEligible()&&S.asp?aspergesSeq():[];
-  const post=[...(S.form==="LOW"&&P&&!P.isRequiem&&S.leo?leonineSeq():[]),...(P?.isRequiem&&S.abs?absolutionSeq():[]),...afterSeq()];
+  const post=[...(S.form==="LOW"&&P&&!P.isRequiem&&!ht&&S.leo?leonineSeq():[]),...(P?.isRequiem&&S.abs?absolutionSeq():[]),...afterSeq()];
   out.unshift(...pre);out.push(...post);
   SEQ=out;
   // cards
@@ -367,6 +370,7 @@ function buildSeq(){
     CARDS=CARDS.map(c=>({...c,items:c.items.filter(i=>liveBlockForCard(c,out[i])?.units.length)})).filter(c=>c.items.length);
     const chantTitle=properChantTitle(P?.sourcePath);if(chantTitle){for(const c of CARDS)if(c.items.some(i=>out[i].b.slot==="ALLELUIA_TRACT_SEQUENCE"))c.title=(c.items.some(i=>out[i].b.slot==="GRADUAL")?T("Gradual · ","Graduel · "):"")+T(...chantTitle)}
     if(passion||req){for(const c of CARDS){if(c.items.some(i=>out[i].b.id==="AO.SM.B001"))c.title=T("At the Foot of the Altar","Au pied de l’autel");}}
+    if(ht){const k=at.get("AO.SM.B090"),c=CARDS.find(c=>c.items.includes(k));if(c)c.title="Benedicamus Domino"}
     if(P?.isRequiem){const k=at.get("AO.SM.B090");const c=CARDS.find(c=>c.items.includes(k));if(c&&/Ite/.test(c.title))c.title=c.title.replace(/Ite,? missa est/,"Requiescant in pace")}
   }else{
     CARDS=[];let cur=null;
@@ -475,6 +479,7 @@ const ORD_BLOCK={"AO.SM.B015":"KYRIE","AO.SM.B016":"GLORIA","AO.SM.B027":"CREDO"
 const MVL={KYRIE:"Kyrie",GLORIA:"Gloria",CREDO:"Credo",SANCTUS_BENEDICTUS:"Sanctus",AGNUS_DEI:"Agnus Dei"};
 function chantChip(blockId){
   if(S.form!=="SUNG")return "";
+  if(P?.sourcePath==="Tempora/Quad6-4r"&&["AO.SM.B068","AO.SM.B090"].includes(blockId))return `<div class="mr-chant"><span>${T("Holy Thursday · text only","Jeudi saint · texte seul")}</span></div>`;
   if(blockId==="AO.SM.B090"&&!P?.isRequiem&&S.sel.KYRIE==="MASS_08"){const a=KY.approved[0];
     return `<div class="mr-chant ok"><span><b>Ite, missa est · VIII</b><small>${T("Approved notation","Notation approuvée")}</small></span><button data-a="nota" data-v="approved">${T("Notation","Notation")}</button></div>`}
   const mv=ORD_BLOCK[blockId];if(!mv)return "";
@@ -594,7 +599,7 @@ function endHTML(){
   return `<div class="mr-end"><p class="mr-note">${T("These are private prayers of thanksgiving, not part of the Mass rite.","Ces prières personnelles d’action de grâces ne font pas partie du rite de la messe.")}</p>
    <button class="mr-big" data-a="folio" data-k="thanksgiving" data-v="brief"><b>${T("Thanksgiving · brief","Action de grâces · brève")}</b><small>${esc(td.brief.map(x=>T(x.label.en,x.label.fr)).join(" · "))}</small></button>
    <button class="mr-big" data-a="folio" data-k="thanksgiving" data-v="full"><b>${T("Thanksgiving · full","Action de grâces · complète")}</b><small>${esc(td.full.map(x=>T(x.label.en,x.label.fr)).join(" · "))}</small></button>
-   ${S.form==="LOW"&&P&&!P.isRequiem&&!S.leo?`<button class="mr-link" data-a="opt1" data-k="leo" data-v="true">${T("Show the Leonine Prayers","Afficher les prières léonines")} ›</button>`:""}
+   ${S.form==="LOW"&&P&&!P.isRequiem&&P.sourcePath!=="Tempora/Quad6-4r"&&!S.leo?`<button class="mr-link" data-a="opt1" data-k="leo" data-v="true">${T("Show the Leonine Prayers","Afficher les prières léonines")} ›</button>`:""}
    ${P?.isRequiem&&!S.abs?`<button class="mr-link" data-a="opt1" data-k="abs" data-v="true">${T("Add the Absolution at the catafalque","Ajouter l’absoute au catafalque")} ›</button>`:""}</div>`;
 }
 function fmtDate(iso){return new Date(iso+"T12:00:00Z").toLocaleDateString(S.lang==="fr"?"fr-FR":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).toUpperCase()}
@@ -715,7 +720,7 @@ function dockModel(ci){
     for(const u of x.units)if((u.k==="SCHOLA_PUBLIC"||x.b.rite?.schola&&u.riteSpeaker==="ALL")&&u.la)units.push(u.la);
     if(x.b.slot&&PROPER_SUNG.has(x.b.slot)){x.units.filter(u=>u.la).forEach(u=>units.push(u.la));properScores(x.b.slot).forEach((r,k)=>scores.push(PS_KEY(x.b.slot,k)))}
     if(x.b.sung)x.units.filter(u=>u.la&&u.k!=="PRIEST_PUBLIC").forEach(u=>units.push(u.la));
-    const mv=ORD_BLOCK[x.b.id];if(mv&&!P?.isRequiem&&S.sel[mv]&&KY.research[mv+":"+S.sel[mv]])scores.push(mv+":"+S.sel[mv]);}
+    const mv=ORD_BLOCK[x.b.id];if(mv&&!(P?.sourcePath==="Tempora/Quad6-4r"&&mv==="AGNUS_DEI")&&!P?.isRequiem&&S.sel[mv]&&KY.research[mv+":"+S.sel[mv]])scores.push(mv+":"+S.sel[mv]);}
   return {units:[...new Set(units)],scores:[...new Set(scores)],title:c.title};
 }
 function drawDock(){

@@ -1,0 +1,55 @@
+// Browser qualification of the stabilization checkout, never the production Pages URL.
+import assert from "node:assert/strict";
+import {chromium} from "@playwright/test";
+import {createServer} from "node:http";
+import {createReadStream} from "node:fs";
+import {stat,mkdir,writeFile} from "node:fs/promises";
+import {resolve,extname,sep} from "node:path";
+const app=resolve("app"),out=resolve("artifacts/v131-holy-thursday-native");
+await mkdir(out,{recursive:true});
+const types={".html":"text/html",".js":"text/javascript",".mjs":"text/javascript",".css":"text/css",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".woff2":"font/woff2"};
+const server=createServer(async(req,res)=>{
+ try{const path=resolve(app,"."+decodeURIComponent(new URL(req.url,"http://localhost").pathname));
+  if(!path.startsWith(app+sep)){res.writeHead(403).end();return;}
+  const info=await stat(path);if(!info.isFile()){res.writeHead(404).end();return;}
+  res.writeHead(200,{"Content-Type":types[extname(path)]||"application/octet-stream","Cache-Control":"no-store"});createReadStream(path).pipe(res);
+ }catch{res.writeHead(404).end();}
+});
+await new Promise(r=>server.listen(0,"127.0.0.1",r));
+const origin="http://127.0.0.1:"+server.address().port;
+
+
+
+const cases=[];
+for(const lang of ["en","fr"])for(const [form,incense] of [["cantata","0"],["cantata","1"],["solemn","1"]])for(const mode of ["live","simple","missal"])cases.push({lang,form,incense,mode});
+const report={cases:[]};let browser;
+try{
+ browser=await chromium.launch({headless:true});
+ for(const [n,c] of cases.entries()){
+  const r={...c,pass:false,visited:0,errors:[]};report.cases.push(r);
+  const ctx=await browser.newContext({viewport:{width:[320,360,390][n%3],height:820},isMobile:true,hasTouch:true,serviceWorkers:"block"}),p=await ctx.newPage();
+  p.setDefaultTimeout(15000);p.on("pageerror",e=>r.errors.push(e.message));await p.route("**/*",x=>x.request().url().startsWith(origin+"/")?x.continue():x.abort());
+  try{
+   await p.goto(origin+"/mass.html?"+new URLSearchParams({date:"2027-03-25",fi:"0",asp:"1",leo:"1",dock:"0",...c}),{waitUntil:"domcontentloaded"});
+   await p.waitForFunction(()=>window.__mass?.P&&window.__mass.CARDS.length);
+   const q=await p.evaluate(()=>{const m=window.__mass;return {date:m.P.date,source:m.P.sourcePath,mode:m.S.mode,count:m.CARDS.length,blocks:m.SEQ.map(x=>x.b.id),units:m.SEQ.flatMap(x=>x.units.map(u=>({id:u.c,la:u.la,v:u.v})))}});assert.equal(q.date,"2027-03-25");assert.equal(q.source,"Tempora/Quad6-4r");assert.equal(q.mode,c.mode);
+   for(const id of ["AO.SM.B027","AO.SM.B069","AO.SM.B092","AO.SM.B093","AO.SM.B094","AO.SM.B095","X.LEO"])assert.ok(!q.blocks.includes(id),id);
+   const get=id=>q.units.find(u=>u.id===id);
+   for(const id of ["AO.SM.C0053","AO.SM.C0173","AO.SM.C0179","AO.SM.C0259","AO.SM.C0261"])assert.ok(get(id),id);
+   assert.match(get("AO.SM.C0157").la,/diem sacratíssimum/);assert.match(get("AO.SM.C0168").la,/hódie/);assert.match(get("AO.SM.C0224").la,/miserére nobis/);assert.match(get("AO.SM.C0259").la,/Benedicámus/);
+   const count=c.mode==="missal"?1:q.count,bells=[],seen=new Set();
+   for(let i=0;i<count;i++){
+    const a=await p.locator("#body").evaluate(el=>({bells:[...el.querySelectorAll("[data-bell-id]")].map(x=>x.dataset.bellId),cues:[...el.querySelectorAll("[data-cue]")].map(x=>x.dataset.cue)}));
+    bells.push(...a.bells);a.cues.forEach(x=>seen.add(x));r.visited++;
+    if(i<count-1)await p.locator('#nav [data-a="next"]').click();
+   }
+   // Only LIVE is required to expose the ceremonial reference rail.
+   if(c.mode==="live")assert.deepEqual(bells,["HT-GLORIA-BELLS"]);
+   else assert.ok(bells.every(b=>b==="HT-GLORIA-BELLS"));
+   assert.ok(!seen.has("AO.SM.C0264")&&!seen.has("AO.SM.C0271"));
+   if(c.mode!=="simple")for(const id of ["AO.SM.C0157","AO.SM.C0168","AO.SM.C0173","AO.SM.C0179","AO.SM.C0259"])assert.ok(seen.has(id),"missing rendered "+id);
+   assert.deepEqual(r.errors,[]);r.bells=bells;r.pass=true;await p.screenshot({path:resolve(out,n+"-last.png")});
+  }catch(e){r.failure=String(e.stack||e);await p.screenshot({path:resolve(out,n+"-failure.png")}).catch(()=>{})}finally{await ctx.close()}
+ }
+}finally{await browser?.close();await new Promise(r=>server.close(r));report.passed=report.cases.filter(c=>c.pass).length;report.visited=report.cases.reduce((n,c)=>n+c.visited,0);await writeFile(resolve(out,"report.json"),JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report,null,2))}
+assert.equal(report.passed,cases.length,"Holy Thursday native review failed");
