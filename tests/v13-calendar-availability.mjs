@@ -22,7 +22,7 @@ for(const e of idx.dates){
   ok(select(idx,e.date,i)===null,"invalid reader index");
  }
 }
-for(const date of ["2027-03-25","2027-03-26","2027-03-27","2027-03-29","2028-01-01"])ok(!cal.massReady(date)&&select(idx,date,0)===null,"no substitute "+date);
+for(const date of ["2027-03-26","2027-03-27","2027-03-29","2028-01-01"])ok(!cal.massReady(date)&&select(idx,date,0)===null,"no substitute "+date);
 for(const date of ["2027-02-10","2027-02-07","2027-02-14","2027-02-21","2027-02-28","2027-03-07","2027-03-14","2027-03-21"])ok(cal.massReady(date)&&D.days[date]&&select(idx,date,0)?.file===date+".json","new date qualified "+date);
 for(const date of ["2027-03-28","2027-04-04"])ok(cal.massReady(date)&&!D.days[date],"packed date reachable despite compact-only snapshot");
 ok(cal.lc("rv").en==="Red / Violet"&&cal.lc("bv").en==="Black / Violet"&&cal.lc("vw").en==="Violet / White","combined colours");
@@ -73,3 +73,5 @@ for(const name of ["begin","missal"])for(const palmsRite of [false,true])for(con
  riteDoor++;
 }console.log("PASS "+riteDoor+" actual calendar Palm rite handoff checks");
 ok(idx.dates.find(x=>x.date==="2027-03-21")?.reviewOnly===true&&D.days["2027-03-21"].reviewOnly===true,"review flag");
+
+ok(cal.massReady("2027-03-25")&&select(idx,"2027-03-25",0)?.file==="2027-03-25.json"&&idx.dates.find(x=>x.date==="2027-03-25")?.reviewOnly===true,"Holy Thursday exact review-only availability");

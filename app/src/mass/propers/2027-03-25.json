@@ -1,0 +1,974 @@
+{
+  "date": "2027-03-25",
+  "formulary": {
+    "index": 0,
+    "options": [
+      "Mass of the Lord's Supper"
+    ]
+  },
+  "name": "Holy Thursday · Mass of the Lord's Supper",
+  "nameFr": "Jeudi saint · Messe de la Cène du Seigneur",
+  "rank": "I class",
+  "color": "White",
+  "sourcePath": "Tempora/Quad6-4r",
+  "riteProfile": "ordinary_mass",
+  "isRequiem": false,
+  "showGloria": true,
+  "showCredo": false,
+  "ordoGloria": true,
+  "ordoCredo": false,
+  "commemorations": [],
+  "preface": {
+    "status": "MATCH",
+    "heading": "De Cruce",
+    "source": "Source rules Prefatio=Quad5"
+  },
+  "slots": {
+    "INTROIT": {
+      "status": {
+        "en": "READY",
+        "fr": "READY"
+      },
+      "reason": {
+        "en": null,
+        "fr": null
+      },
+      "paras": {
+        "LOW": [
+          {
+            "id": "INTROIT.1",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Gal 6:14.\n℣. Nos autem gloriári opórtet in Cruce Dómini nostri Jesu Christi: in quo est salus, vita et resurréctio nostra: per quem salváti et liberáti sumus\nPs 66:2\nDeus misereátur nostri, et benedícat nobis: illúminet vultum suum super nos, et misereátur nostri.\n℣. Nos autem gloriári opórtet in Cruce Dómini nostri Jesu Christi: in quo est salus, vita et resurréctio nostra: per quem salváti et liberáti sumus",
+            "en": "Gal 6:14.\n℣. But it behooves us to glory in the cross of Our Lord Jesus Christ: in Whom is our salvation, life, and resurrection; by whom we are saved and delivered.\nPs. 66. 2\nMay God have mercy on us, and bless us: may He cause the light of His countenance to shine upon us; and may He have mercy on us.\n℣. But it behooves us to glory in the cross of Our Lord Jesus Christ: in Whom is our salvation, life, and resurrection; by whom we are saved and delivered.",
+            "fr": "Gal 6:14.\n℣. Il faut que nous nous glorifions dans la croix de Notre-Seigneur Jésus-Christ ; en qui est notre salut, notre vie et notre résurrection, et par qui nous avons été sauvés et délivrés.\nPs 66:2\nQue Dieu ait pitié de nous, et nous bénisse; qu'Il fasse briller Son visage sur nous, et qu'Il ait pitié de nous.\n℣. Il faut que nous nous glorifions dans la croix de Notre-Seigneur Jésus-Christ ; en qui est notre salut, notre vie et notre résurrection, et par qui nous avons été sauvés et délivrés."
+          }
+        ],
+        "SUNG": [
+          {
+            "id": "INTROIT.1",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Gal 6:14.\n℣. Nos autem gloriári opórtet in Cruce Dómini nostri Jesu Christi: in quo est salus, vita et resurréctio nostra: per quem salváti et liberáti sumus\nPs 66:2\nDeus misereátur nostri, et benedícat nobis: illúminet vultum suum super nos, et misereátur nostri.\n℣. Nos autem gloriári opórtet in Cruce Dómini nostri Jesu Christi: in quo est salus, vita et resurréctio nostra: per quem salváti et liberáti sumus",
+            "en": "Gal 6:14.\n℣. But it behooves us to glory in the cross of Our Lord Jesus Christ: in Whom is our salvation, life, and resurrection; by whom we are saved and delivered.\nPs. 66. 2\nMay God have mercy on us, and bless us: may He cause the light of His countenance to shine upon us; and may He have mercy on us.\n℣. But it behooves us to glory in the cross of Our Lord Jesus Christ: in Whom is our salvation, life, and resurrection; by whom we are saved and delivered.",
+            "fr": "Gal 6:14.\n℣. Il faut que nous nous glorifions dans la croix de Notre-Seigneur Jésus-Christ ; en qui est notre salut, notre vie et notre résurrection, et par qui nous avons été sauvés et délivrés.\nPs 66:2\nQue Dieu ait pitié de nous, et nous bénisse; qu'Il fasse briller Son visage sur nous, et qu'Il ait pitié de nous.\n℣. Il faut que nous nous glorifions dans la croix de Notre-Seigneur Jésus-Christ ; en qui est notre salut, notre vie et notre résurrection, et par qui nous avons été sauvés et délivrés."
+          }
+        ]
+      }
+    },
+    "COLLECT_SET": {
+      "status": {
+        "en": "READY",
+        "fr": "READY"
+      },
+      "reason": {
+        "en": null,
+        "fr": null
+      },
+      "paras": {
+        "LOW": [
+          {
+            "id": "COLLECT_SET.1",
+            "kind": "TEXT",
+            "group": 1,
+            "speaker": "PRIEST",
+            "la": "Deus, a quo et Judas reatus sui poenam, et confessiónis suæ latro praemium sumpsit, concéde nobis tuæ propitiatiónis efféctum: ut, sicut in passióne sua Jesus Christus, Dóminus noster, diversa utrísque íntulit stipéndia meritórum; ita nobis, abláto vetustátis erróre, resurrectiónis suæ grátiam largiátur:\nQui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.",
+            "en": "O God, from whom Judas received the punishment of his guilt, and the thief the reward of his confession: grant unto us the full fruit of Thy clemency; that even as in His Passion, our Lord Jesus Christ gave to each a retribution according to his merits, so having taken away our old sins, He may bestow upon us the grace of His Resurrection. Who with Thee liveth and reigneth in the unity of the Holy Ghost, God, world without end.",
+            "fr": "Ô Dieu, qui avez puni la perfidie de Judas et récompensé la confession du larron, faites-nous ressentir l’effet de votre miséricorde, afin que Notre Seigneur Jésus-Christ, qui, dans sa Passion, les a traités tous deux selon leur mérite, détruise en nous les traces du vieil homme et nous accorde la grâce de sa résurrection.\nLui qui vit et règne avec vous dans l’unité du Saint-Esprit, Dieu, dans tous les siècles des siècles."
+          },
+          {
+            "id": "AO.SM.C0074",
+            "kind": "RESPONSE",
+            "group": null,
+            "speaker": "MINISTERS",
+            "la": "℟. Amen.",
+            "en": "℟. Amen.",
+            "fr": "℟. Amen."
+          }
+        ],
+        "SUNG": [
+          {
+            "id": "COLLECT_SET.1",
+            "kind": "TEXT",
+            "group": 1,
+            "speaker": "PRIEST",
+            "la": "Deus, a quo et Judas reatus sui poenam, et confessiónis suæ latro praemium sumpsit, concéde nobis tuæ propitiatiónis efféctum: ut, sicut in passióne sua Jesus Christus, Dóminus noster, diversa utrísque íntulit stipéndia meritórum; ita nobis, abláto vetustátis erróre, resurrectiónis suæ grátiam largiátur:\nQui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.",
+            "en": "O God, from whom Judas received the punishment of his guilt, and the thief the reward of his confession: grant unto us the full fruit of Thy clemency; that even as in His Passion, our Lord Jesus Christ gave to each a retribution according to his merits, so having taken away our old sins, He may bestow upon us the grace of His Resurrection. Who with Thee liveth and reigneth in the unity of the Holy Ghost, God, world without end.",
+            "fr": "Ô Dieu, qui avez puni la perfidie de Judas et récompensé la confession du larron, faites-nous ressentir l’effet de votre miséricorde, afin que Notre Seigneur Jésus-Christ, qui, dans sa Passion, les a traités tous deux selon leur mérite, détruise en nous les traces du vieil homme et nous accorde la grâce de sa résurrection.\nLui qui vit et règne avec vous dans l’unité du Saint-Esprit, Dieu, dans tous les siècles des siècles."
+          },
+          {
+            "id": "AO.SM.C0074",
+            "kind": "RESPONSE",
+            "group": null,
+            "speaker": "RESPONDERS",
+            "la": "℟. Amen.",
+            "en": "℟. Amen.",
+            "fr": "℟. Amen."
+          }
+        ]
+      }
+    },
+    "EPISTLE_OR_LESSON": {
+      "status": {
+        "en": "READY",
+        "fr": "READY"
+      },
+      "reason": {
+        "en": null,
+        "fr": null
+      },
+      "paras": {
+        "LOW": [
+          {
+            "id": "EPISTLE_OR_LESSON.1",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Léctio Epístolæ beáti Pauli Apóstoli ad Corínthios.\n1 Cor 11:20-32.\nFratres: Conveniéntibus vobis in unum, jam non est Domínicam coenam manducáre. Unusquísque enim suam cenam præsúmit ad manducándum. Et alius quidem ésurit: álius autem ébrius est. Numquid domos non habétis ad manducándum et bibéndum? aut ecclésiam Dei contémnitis, et confúnditis eos, qui non habent? Quid dicam vobis? Laudo vos? In hoc non laudo. Ego enim accépi a Dómino quod et trádidi vobis, quóniam Dóminus Jesus, in qua nocte tradebátur, accépit panem, et grátias agens fregit, et dixit: Accípite, et manducáte: hoc est corpus meum, quod pro vobis tradétur: hoc fácite in meam commemoratiónem. Simíliter et cálicem, postquam coenávit, dicens: Hic calix novum Testaméntum est in meo sánguine: hoc fácite, quotiescúmque bibétis, in meam commemoratiónem. Quotiescúmque enim manducábitis panem hunc et cálicem bibétis: mortem Dómini annuntiábitis, donec véniat. Itaque quicúmque manducáverit panem hunc vel bíberit cálicem Dómini indígne, reus erit córporis et sánguinis Dómini. Probet autem seípsum homo: et sic de pane illo edat et de cálice bibat. Qui enim mandúcat et bibit indígne, judícium sibi mandúcat et bibit: non dijúdicans corpus Dómini. Ideo inter vos multi infirmi et imbecílles, et dórmiunt multi. Quod si nosmetípsos dijudicarémus, non útique judicarémur. Dum judicámur autem, a Dómino corrípimur,ut non cum hoc mundo damnémur.",
+            "en": "Lesson from the first letter of blessed Paul the Apostle to the Corinthians\n1 Cor 11:20-32.\nBrethren, When you come therefore into one place, it is not now to eat the Lord's supper. For every one taketh before his own supper to eat. And one indeed is hungry and another is drunk. What, have you not houses to eat and to drink in? Or despise ye the church of God and put them to shame that have not? What shall I say to you? Do I praise you? In this I praise you not. For I have received of the Lord that which I also delivered unto you, that the Lord Jesus, the same night in which He was betrayed, took bread, and giving thanks, broke and said: Take ye and eat: This is My Body, which shall be delivered for you. This do for the commemoration of Me. In like manner also the chalice, after He had supped, saying: This chalice is the new testament in My Blood. This do ye, as often as you shall drink, for the commemoration of Me. For as often as you shall eat this bread and drink the chalice, you shall show the death of the Lord, until He come. Therefore, whosoever shall eat this bread, or drink the chalice of the Lord unworthily, shall be guilty of the Body and the Blood of the Lord. But let a man prove himself; and so let him eat of that bread and drink of the chalice. For he that eateth and drinketh unworthily eateth and drinketh judgment to himself, not discerning the Body of the Lord. Therefore are there many infirm and weak among you: and many sleep. But if we would judge ourselves, we should not be judged. But whilst we are judged, we are chastised by the Lord, that we be not condemned with this world.",
+            "fr": "Léctio Epístolæ beáti Pauli Apóstoli ad Corínthios.\n1 Cor 11:20-32.\nMes frères, lorsque vous vous assemblez comme vous faites, ce n’est plus manger le souper du Seigneur. Car chacun se hâte de prendre son repas à part. Et ainsi l’un n’a rien à manger tandis que l’autre fait des excès. N’avez-vous donc pas vos maisons pour y boire et pour y manger ? ou méprisez-vous l’Église de Dieu et voulez-vous faire honte à ceux qui n’ont rien ? Que vous dirai-je à ce sujet ? Faut-il vous louer ? Non, je ne vous en loue point. C’est du Seigneur même que j’ai appris ce que je vous ai enseigné à mon tour : à savoir, que le Seigneur Jésus, dans la nuit même où il fut livré, prit du pain et, ayant rendu grâces, le rompit et dit : Prenez et mangez, ceci est mon corps, qui sera livré pour vous ; faites ceci en mémoire de moi. Il prit de même le calice, après avoir soupe, et il dit : Ce calice est la nouvelle alliance en mon sang ; faites ceci en mémoire de moi, toutes les fois que vous le boirez. En effet, toutes les fois que vous mangerez de ce pain et que vous boirez de ce calice, vous annoncerez la mort du Seigneur jusqu’à ce qu’il vienne. Or, quiconque mangera de ce pain ou boira le calice du Seigneur indignement sera coupable du corps et du sang du Seigneur. Que l’homme donc s’éprouve soi-même et qu’ainsi il mange de ce pain et boive de ce calice. Car celui qui le mange et le boit indignement, mange et boit sa propre condamnation, ne faisant pas le discernement qu’il doit du corps du Seigneur. C’est pour cela que parmi vous beaucoup sont débiles et languissants et que plusieurs sont morts. Si nous nous examinions nous-mêmes, nous ne serions pas jugés de Dieu. Mais le Seigneur nous juge et nous châtie, afin que nous ne soyons pas condamnés avec ce monde."
+          },
+          {
+            "id": "AO.SM.C0076",
+            "kind": "RESPONSE",
+            "group": null,
+            "speaker": "MINISTERS",
+            "la": "℟. Deo grátias.",
+            "en": "℟. Thanks be to God.",
+            "fr": "℟. Nous rendons grâces à Dieu."
+          }
+        ],
+        "SUNG": [
+          {
+            "id": "EPISTLE_OR_LESSON.1",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Léctio Epístolæ beáti Pauli Apóstoli ad Corínthios.\n1 Cor 11:20-32.\nFratres: Conveniéntibus vobis in unum, jam non est Domínicam coenam manducáre. Unusquísque enim suam cenam præsúmit ad manducándum. Et alius quidem ésurit: álius autem ébrius est. Numquid domos non habétis ad manducándum et bibéndum? aut ecclésiam Dei contémnitis, et confúnditis eos, qui non habent? Quid dicam vobis? Laudo vos? In hoc non laudo. Ego enim accépi a Dómino quod et trádidi vobis, quóniam Dóminus Jesus, in qua nocte tradebátur, accépit panem, et grátias agens fregit, et dixit: Accípite, et manducáte: hoc est corpus meum, quod pro vobis tradétur: hoc fácite in meam commemoratiónem. Simíliter et cálicem, postquam coenávit, dicens: Hic calix novum Testaméntum est in meo sánguine: hoc fácite, quotiescúmque bibétis, in meam commemoratiónem. Quotiescúmque enim manducábitis panem hunc et cálicem bibétis: mortem Dómini annuntiábitis, donec véniat. Itaque quicúmque manducáverit panem hunc vel bíberit cálicem Dómini indígne, reus erit córporis et sánguinis Dómini. Probet autem seípsum homo: et sic de pane illo edat et de cálice bibat. Qui enim mandúcat et bibit indígne, judícium sibi mandúcat et bibit: non dijúdicans corpus Dómini. Ideo inter vos multi infirmi et imbecílles, et dórmiunt multi. Quod si nosmetípsos dijudicarémus, non útique judicarémur. Dum judicámur autem, a Dómino corrípimur,ut non cum hoc mundo damnémur.",
+            "en": "Lesson from the first letter of blessed Paul the Apostle to the Corinthians\n1 Cor 11:20-32.\nBrethren, When you come therefore into one place, it is not now to eat the Lord's supper. For every one taketh before his own supper to eat. And one indeed is hungry and another is drunk. What, have you not houses to eat and to drink in? Or despise ye the church of God and put them to shame that have not? What shall I say to you? Do I praise you? In this I praise you not. For I have received of the Lord that which I also delivered unto you, that the Lord Jesus, the same night in which He was betrayed, took bread, and giving thanks, broke and said: Take ye and eat: This is My Body, which shall be delivered for you. This do for the commemoration of Me. In like manner also the chalice, after He had supped, saying: This chalice is the new testament in My Blood. This do ye, as often as you shall drink, for the commemoration of Me. For as often as you shall eat this bread and drink the chalice, you shall show the death of the Lord, until He come. Therefore, whosoever shall eat this bread, or drink the chalice of the Lord unworthily, shall be guilty of the Body and the Blood of the Lord. But let a man prove himself; and so let him eat of that bread and drink of the chalice. For he that eateth and drinketh unworthily eateth and drinketh judgment to himself, not discerning the Body of the Lord. Therefore are there many infirm and weak among you: and many sleep. But if we would judge ourselves, we should not be judged. But whilst we are judged, we are chastised by the Lord, that we be not condemned with this world.",
+            "fr": "Léctio Epístolæ beáti Pauli Apóstoli ad Corínthios.\n1 Cor 11:20-32.\nMes frères, lorsque vous vous assemblez comme vous faites, ce n’est plus manger le souper du Seigneur. Car chacun se hâte de prendre son repas à part. Et ainsi l’un n’a rien à manger tandis que l’autre fait des excès. N’avez-vous donc pas vos maisons pour y boire et pour y manger ? ou méprisez-vous l’Église de Dieu et voulez-vous faire honte à ceux qui n’ont rien ? Que vous dirai-je à ce sujet ? Faut-il vous louer ? Non, je ne vous en loue point. C’est du Seigneur même que j’ai appris ce que je vous ai enseigné à mon tour : à savoir, que le Seigneur Jésus, dans la nuit même où il fut livré, prit du pain et, ayant rendu grâces, le rompit et dit : Prenez et mangez, ceci est mon corps, qui sera livré pour vous ; faites ceci en mémoire de moi. Il prit de même le calice, après avoir soupe, et il dit : Ce calice est la nouvelle alliance en mon sang ; faites ceci en mémoire de moi, toutes les fois que vous le boirez. En effet, toutes les fois que vous mangerez de ce pain et que vous boirez de ce calice, vous annoncerez la mort du Seigneur jusqu’à ce qu’il vienne. Or, quiconque mangera de ce pain ou boira le calice du Seigneur indignement sera coupable du corps et du sang du Seigneur. Que l’homme donc s’éprouve soi-même et qu’ainsi il mange de ce pain et boive de ce calice. Car celui qui le mange et le boit indignement, mange et boit sa propre condamnation, ne faisant pas le discernement qu’il doit du corps du Seigneur. C’est pour cela que parmi vous beaucoup sont débiles et languissants et que plusieurs sont morts. Si nous nous examinions nous-mêmes, nous ne serions pas jugés de Dieu. Mais le Seigneur nous juge et nous châtie, afin que nous ne soyons pas condamnés avec ce monde."
+          },
+          {
+            "id": "AO.SM.C0076",
+            "kind": "RESPONSE",
+            "group": null,
+            "speaker": "RESPONDERS",
+            "la": "℟. Deo grátias.",
+            "en": "℟. Thanks be to God.",
+            "fr": "℟. Nous rendons grâces à Dieu."
+          }
+        ]
+      }
+    },
+    "GRADUAL": {
+      "status": {
+        "en": "READY",
+        "fr": "READY"
+      },
+      "reason": {
+        "en": null,
+        "fr": null
+      },
+      "paras": {
+        "LOW": [
+          {
+            "id": "GRADUAL.1",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Phil 2:8-9\nChristus factus est pro nobis oboediens usque ad mortem, mortem autem crucis\n℣. Propter quod et Deus exaltávit illum: et dedit illi nomen, quod est super omne nomen.",
+            "en": "Phil 2:8-9\nChrist became obedient for us unto death, even to the death of the cross.\n℣. For which cause God also exalted Him and hath given Him a Name which is above all names.",
+            "fr": "Phil 2:8-9\nLe Christ, pour nous, s’est fait obéissant jusqu’à la mort, même jusqu’à la mort de la croix.\n℣. C’est pourquoi Dieu l’a exalté et lui a donné un nom qui est au-dessus de tout nom."
+          }
+        ],
+        "SUNG": [
+          {
+            "id": "GRADUAL.1",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Phil 2:8-9\nChristus factus est pro nobis oboediens usque ad mortem, mortem autem crucis\n℣. Propter quod et Deus exaltávit illum: et dedit illi nomen, quod est super omne nomen.",
+            "en": "Phil 2:8-9\nChrist became obedient for us unto death, even to the death of the cross.\n℣. For which cause God also exalted Him and hath given Him a Name which is above all names.",
+            "fr": "Phil 2:8-9\nLe Christ, pour nous, s’est fait obéissant jusqu’à la mort, même jusqu’à la mort de la croix.\n℣. C’est pourquoi Dieu l’a exalté et lui a donné un nom qui est au-dessus de tout nom."
+          }
+        ]
+      }
+    },
+    "ALLELUIA_TRACT_SEQUENCE": {
+      "status": {
+        "en": "NOT_APPLICABLE",
+        "fr": "NOT_APPLICABLE"
+      },
+      "reason": {
+        "en": "No separately sourced Alleluia/Tract or Sequence.",
+        "fr": "No separately sourced Alleluia/Tract or Sequence."
+      },
+      "paras": {
+        "LOW": [],
+        "SUNG": []
+      }
+    },
+    "GOSPEL": {
+      "status": {
+        "en": "READY",
+        "fr": "READY"
+      },
+      "reason": {
+        "en": null,
+        "fr": null
+      },
+      "paras": {
+        "LOW": [
+          {
+            "id": "GOSPEL.1",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Sequéntia ✠ sancti Evangélii secúndum Joánnem.\nJoann 13:1-15\nAnte diem festum Paschae, sciens Jesus, quia venit hora ejus, ut tránseat ex hoc mundo ad Patrem: cum dilexísset suos, qui erant in mundo, in finem diléxit eos. Et cena facta, cum diábolus jam misísset in cor, ut tráderet eum Judas Simónis Iscariótæ: sciens, quia ómnia dedit ei Pater in manus, et quia a Deo exivit, et ad Deum vadit: surgit a cena et ponit vestiménta sua: et cum accepísset línteum, præcínxit se. Deinde mittit aquam in pelvim, et coepit laváre pedes discipulórum, et extérgere línteo, quo erat præcínctus. Venit ergo ad Simónem Petrum. Et dicit ei Petrus: Dómine, tu mihi lavas pedes? Respóndit Jesus et dixit ei: Quod ego fácio, tu nescis modo, scies autem póstea. Dicit ei Petrus: Non lavábis mihi pedes in ætérnum. Respóndit ei Jesus: Si non lávero te, non habébis partem mecum. Dicit ei Simon Petrus: Dómine, non tantum pedes meos, sed et manus et caput. Dicit ei Jesus: Qui lotus est, non índiget nisi ut pedes lavet, sed est mundus totus. Et vos mundi estis, sed non omnes. Sciébat enim, quisnam esset, qui tráderet eum: proptérea dixit: Non estis mundi omnes. Postquam ergo lavit pedes eórum et accépit vestiménta sua: cum recubuísset íterum, dixit eis: Scitis, quid fécerim vobis? Vos vocátis me Magíster et Dómine: et bene dícitis: sum étenim. Si ergo ego lavi pedes vestros, Dóminus et Magíster: et vos debétis alter altérius laváre pedes. Exémplum enim dedi vobis, ut, quemádmodum ego feci vobis, ita et vos faciátis.",
+            "en": "Continuation ✠ of the holy Gospel according to John\nJoann 13:1-15\nBefore the festival-day of the Pasch, Jesus knowing that His hour was come, that He should pass out of this world to the Father, having loved His own who were in the world. He loved them unto the end. And when supper was done - the devil having now put into the heart of Judas, the son of Simon the Iscariot, to betray Him, - knowing that the Father had given Him all things into His hands and that He came from God and goeth to God: He riseth from supper and layeth aside His garments and, having taken a towel, girded Himself. After that, He putteth water into a basin and began to wash the feet of the disciples and to wipe them with the towel wherewith He was girded. He cometh therefore to Simon Peter. And Peter saith to Him: Lord, dost Thou wash my feet? Jesus answered and said to him: What I do, thou knowest not now: but thou shalt know hereafter. Peter saith to Him: Thou shalt never wash my feet. Jesus answered him: If I wash thee not, thou shalt have no part with Me. Simon Peter saith to Him: Lord, not only my feet, but also my hands and my head. Jesus saith to him: He that is washed needeth not but to wash his feet, but is clean wholly. And you are clean, but not all. For He knew who he was that would betray Him; therefore He said: You are not all clean. Then after He had washed their feet and taken His garments, being set down again, He said to them: Know you what I have done to you? You call Me Master and Lord. And you say well; for so I am. If then I being your Lord and Master, have washed your feet, you also ought to wash one another's feet. For I have given you an example, that as I have done to you, so you do also.",
+            "fr": "Sequéntia ✠ sancti Evangélii secúndum Joánnem.\nJoann 13:1-15\nAvant la fête de Pâque, Jésus sachant que son heure était venue de passer de ce monde à son Père, comme il avait aimé les siens qui étaient dans le monde, il les aima jusqu’à l’excès. Et après le souper, le démon ayant déjà mis dans le cœur de Judas Iscariote, fils de Simon, le dessein de le trahir, Jésus, qui savait que son Père lui avait donné tout pouvoir, qu’il était sorti de Dieu et qu’il retournait à Dieu, se leva de table, ôta son manteau et, ayant pris un linge, il s’en ceignit. Puis il versa de l’eau dans un bassin, il se mit à laver les pieds de ses disciples et à les essuyer avec le linge qu’il avait attaché autour de lui. Il vint donc à Simon-Pierre. Mais Pierre lui dit : « Quoi, Seigneur, vous me laveriez les pieds ! » Jésus lui répondit : « Vous ne comprenez pas maintenant ce que je fais, mais vous le saurez bientôt. » Pierre lui dit : « Jamais vous ne me laverez les pieds. » Jésus lui répondit : « Si je ne te lave, tu n’auras point de part avec moi. » Simon Pierre lui dit : « Seigneur, non seulement les pieds, mais aussi les mains et la tête. » Jésus lui dit : « Celui que le bain a déjà purifié n’a besoin que de se laver les pieds ; il est pur dans tout son corps ; pour vous, vous êtes purs, mais non pas tous. » Il connaissait celui qui le devait trahir, c’est pourquoi il dit : Vous n’êtes pas tous purs. Après donc qu’il leur eut lavé les pieds et qu’il eut repris son manteau, il se remit à table et leur dit : « Savez-vous ce que je viens de faire ? Vous m’appelez Maître et Seigneur, et vous dites bien, car je le suis. Si donc je vous ai lavé les pieds, moi, le Seigneur et le Maître, vous devez, vous aussi vous laver les pieds les uns aux autres. Car je vous ai donné l’exemple, afin que, comme je vous ai fait, vous fassiez aussi."
+          },
+          {
+            "id": "AO.SM.C0087",
+            "kind": "RESPONSE",
+            "group": null,
+            "speaker": "MINISTERS",
+            "la": "℟. Laus tibi, Christe.",
+            "en": "℟. Praise be to Thee, O Christ.",
+            "fr": "℟. Louange à vous, ô Christ."
+          },
+          {
+            "id": "AO.SM.C0088",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Per evangélica dicta deleántur nostra delícta.",
+            "en": "By the words of the Gospel may our sins be blotted out.",
+            "fr": "Que par les paroles de l’Évangile nos péchés soient effacés."
+          }
+        ],
+        "SUNG": [
+          {
+            "id": "GOSPEL.1",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Sequéntia ✠ sancti Evangélii secúndum Joánnem.\nJoann 13:1-15\nAnte diem festum Paschae, sciens Jesus, quia venit hora ejus, ut tránseat ex hoc mundo ad Patrem: cum dilexísset suos, qui erant in mundo, in finem diléxit eos. Et cena facta, cum diábolus jam misísset in cor, ut tráderet eum Judas Simónis Iscariótæ: sciens, quia ómnia dedit ei Pater in manus, et quia a Deo exivit, et ad Deum vadit: surgit a cena et ponit vestiménta sua: et cum accepísset línteum, præcínxit se. Deinde mittit aquam in pelvim, et coepit laváre pedes discipulórum, et extérgere línteo, quo erat præcínctus. Venit ergo ad Simónem Petrum. Et dicit ei Petrus: Dómine, tu mihi lavas pedes? Respóndit Jesus et dixit ei: Quod ego fácio, tu nescis modo, scies autem póstea. Dicit ei Petrus: Non lavábis mihi pedes in ætérnum. Respóndit ei Jesus: Si non lávero te, non habébis partem mecum. Dicit ei Simon Petrus: Dómine, non tantum pedes meos, sed et manus et caput. Dicit ei Jesus: Qui lotus est, non índiget nisi ut pedes lavet, sed est mundus totus. Et vos mundi estis, sed non omnes. Sciébat enim, quisnam esset, qui tráderet eum: proptérea dixit: Non estis mundi omnes. Postquam ergo lavit pedes eórum et accépit vestiménta sua: cum recubuísset íterum, dixit eis: Scitis, quid fécerim vobis? Vos vocátis me Magíster et Dómine: et bene dícitis: sum étenim. Si ergo ego lavi pedes vestros, Dóminus et Magíster: et vos debétis alter altérius laváre pedes. Exémplum enim dedi vobis, ut, quemádmodum ego feci vobis, ita et vos faciátis.",
+            "en": "Continuation ✠ of the holy Gospel according to John\nJoann 13:1-15\nBefore the festival-day of the Pasch, Jesus knowing that His hour was come, that He should pass out of this world to the Father, having loved His own who were in the world. He loved them unto the end. And when supper was done - the devil having now put into the heart of Judas, the son of Simon the Iscariot, to betray Him, - knowing that the Father had given Him all things into His hands and that He came from God and goeth to God: He riseth from supper and layeth aside His garments and, having taken a towel, girded Himself. After that, He putteth water into a basin and began to wash the feet of the disciples and to wipe them with the towel wherewith He was girded. He cometh therefore to Simon Peter. And Peter saith to Him: Lord, dost Thou wash my feet? Jesus answered and said to him: What I do, thou knowest not now: but thou shalt know hereafter. Peter saith to Him: Thou shalt never wash my feet. Jesus answered him: If I wash thee not, thou shalt have no part with Me. Simon Peter saith to Him: Lord, not only my feet, but also my hands and my head. Jesus saith to him: He that is washed needeth not but to wash his feet, but is clean wholly. And you are clean, but not all. For He knew who he was that would betray Him; therefore He said: You are not all clean. Then after He had washed their feet and taken His garments, being set down again, He said to them: Know you what I have done to you? You call Me Master and Lord. And you say well; for so I am. If then I being your Lord and Master, have washed your feet, you also ought to wash one another's feet. For I have given you an example, that as I have done to you, so you do also.",
+            "fr": "Sequéntia ✠ sancti Evangélii secúndum Joánnem.\nJoann 13:1-15\nAvant la fête de Pâque, Jésus sachant que son heure était venue de passer de ce monde à son Père, comme il avait aimé les siens qui étaient dans le monde, il les aima jusqu’à l’excès. Et après le souper, le démon ayant déjà mis dans le cœur de Judas Iscariote, fils de Simon, le dessein de le trahir, Jésus, qui savait que son Père lui avait donné tout pouvoir, qu’il était sorti de Dieu et qu’il retournait à Dieu, se leva de table, ôta son manteau et, ayant pris un linge, il s’en ceignit. Puis il versa de l’eau dans un bassin, il se mit à laver les pieds de ses disciples et à les essuyer avec le linge qu’il avait attaché autour de lui. Il vint donc à Simon-Pierre. Mais Pierre lui dit : « Quoi, Seigneur, vous me laveriez les pieds ! » Jésus lui répondit : « Vous ne comprenez pas maintenant ce que je fais, mais vous le saurez bientôt. » Pierre lui dit : « Jamais vous ne me laverez les pieds. » Jésus lui répondit : « Si je ne te lave, tu n’auras point de part avec moi. » Simon Pierre lui dit : « Seigneur, non seulement les pieds, mais aussi les mains et la tête. » Jésus lui dit : « Celui que le bain a déjà purifié n’a besoin que de se laver les pieds ; il est pur dans tout son corps ; pour vous, vous êtes purs, mais non pas tous. » Il connaissait celui qui le devait trahir, c’est pourquoi il dit : Vous n’êtes pas tous purs. Après donc qu’il leur eut lavé les pieds et qu’il eut repris son manteau, il se remit à table et leur dit : « Savez-vous ce que je viens de faire ? Vous m’appelez Maître et Seigneur, et vous dites bien, car je le suis. Si donc je vous ai lavé les pieds, moi, le Seigneur et le Maître, vous devez, vous aussi vous laver les pieds les uns aux autres. Car je vous ai donné l’exemple, afin que, comme je vous ai fait, vous fassiez aussi."
+          },
+          {
+            "id": "AO.SM.C0087",
+            "kind": "RESPONSE",
+            "group": null,
+            "speaker": "RESPONDERS",
+            "la": "℟. Laus tibi, Christe.",
+            "en": "℟. Praise be to Thee, O Christ.",
+            "fr": "℟. Louange à vous, ô Christ."
+          },
+          {
+            "id": "AO.SM.C0088",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Per evangélica dicta deleántur nostra delícta.",
+            "en": "By the words of the Gospel may our sins be blotted out.",
+            "fr": "Que par les paroles de l’Évangile nos péchés soient effacés."
+          }
+        ]
+      }
+    },
+    "OFFERTORY": {
+      "status": {
+        "en": "READY",
+        "fr": "READY"
+      },
+      "reason": {
+        "en": null,
+        "fr": null
+      },
+      "paras": {
+        "LOW": [
+          {
+            "id": "OFFERTORY.1",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Ps 117:16 et 17.\nDéxtera Dómini fecit virtútem, déxtera Dómini exaltávit me: non móriar, sed vivam, et narrábo ópera Dómini.",
+            "en": "Ps 117: 16, 17\nThe right hand of the Lord hath wrought strength: the right hand of the Lord hath exalted me. I shall not die, but live, and shall declare the works of the Lord.",
+            "fr": "Ps 117:16 et 17.\nLa droite du Seigneur a fait éclater Sa puissance, la droite du Seigneur m'a exalté; Je ne mourrai point, mais je vivrai, et je raconterai les œuvres du Seigneur."
+          }
+        ],
+        "SUNG": [
+          {
+            "id": "OFFERTORY.1",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Ps 117:16 et 17.\nDéxtera Dómini fecit virtútem, déxtera Dómini exaltávit me: non móriar, sed vivam, et narrábo ópera Dómini.",
+            "en": "Ps 117: 16, 17\nThe right hand of the Lord hath wrought strength: the right hand of the Lord hath exalted me. I shall not die, but live, and shall declare the works of the Lord.",
+            "fr": "Ps 117:16 et 17.\nLa droite du Seigneur a fait éclater Sa puissance, la droite du Seigneur m'a exalté; Je ne mourrai point, mais je vivrai, et je raconterai les œuvres du Seigneur."
+          }
+        ]
+      }
+    },
+    "SECRET_SET": {
+      "status": {
+        "en": "READY",
+        "fr": "READY"
+      },
+      "reason": {
+        "en": null,
+        "fr": null
+      },
+      "paras": {
+        "LOW": [
+          {
+            "id": "SECRET_SET.1",
+            "kind": "TEXT",
+            "group": 1,
+            "speaker": "PRIEST",
+            "la": "Ipse tibi, quǽsumus, Dómine sancte, Pater omnípotens, ætérne Deus, sacrifícium nostrum reddat accéptum, qui discípulis suis in sui commemoratiónem hoc fíeri hodiérna traditióne monstrávit, Jesus Christus, Fílius tuus, Dóminus noster:\nQui tecum vivit et regnat in unitáte Spíritus Sancti, Deus,",
+            "en": "We beseech Thee, O holy Lord, Father almighty, everlasting God, that He Himself may render our Sacrifice acceptable to Thee, Who, by the tradition of today, taught His disciples to do this in remembrance of Him, Jesus Christ, Thy Son, our Lord,\nWho liveth and reigneth with Thee in the unity of the Holy Ghost, God,",
+            "fr": "Seigneur saint, Père tout-puissant, Dieu éternel, nous vous demandons que notre sacrifice vous soit rendu agréable par Jésus-Christ, votre Fils, Notre Seigneur, qui l’instituant aujourd’hui, a commandé à ses disciples de le célébrer en mémoire de Lui.\nLui qui vit et règne avec vous dans l’unité du Saint-Esprit, Dieu,"
+          }
+        ],
+        "SUNG": [
+          {
+            "id": "SECRET_SET.1",
+            "kind": "TEXT",
+            "group": 1,
+            "speaker": "PRIEST",
+            "la": "Ipse tibi, quǽsumus, Dómine sancte, Pater omnípotens, ætérne Deus, sacrifícium nostrum reddat accéptum, qui discípulis suis in sui commemoratiónem hoc fíeri hodiérna traditióne monstrávit, Jesus Christus, Fílius tuus, Dóminus noster:\nQui tecum vivit et regnat in unitáte Spíritus Sancti, Deus,",
+            "en": "We beseech Thee, O holy Lord, Father almighty, everlasting God, that He Himself may render our Sacrifice acceptable to Thee, Who, by the tradition of today, taught His disciples to do this in remembrance of Him, Jesus Christ, Thy Son, our Lord,\nWho liveth and reigneth with Thee in the unity of the Holy Ghost, God,",
+            "fr": "Seigneur saint, Père tout-puissant, Dieu éternel, nous vous demandons que notre sacrifice vous soit rendu agréable par Jésus-Christ, votre Fils, Notre Seigneur, qui l’instituant aujourd’hui, a commandé à ses disciples de le célébrer en mémoire de Lui.\nLui qui vit et règne avec vous dans l’unité du Saint-Esprit, Dieu,"
+          }
+        ]
+      }
+    },
+    "PREFACE": {
+      "status": {
+        "en": "READY",
+        "fr": "READY"
+      },
+      "reason": {
+        "en": null,
+        "fr": null
+      },
+      "paras": {
+        "LOW": [
+          {
+            "id": "PREFACE.1",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Vere dignum et justum est, æquum et salutáre, nos tibi semper et ubíque grátias ágere: Dómine sancte, Pater omnípotens, ætérne Deus: Qui salútem humáni géneris in ligno Crucis constituísti: ut, unde mors oriebátur, inde vita resúrgeret: et, qui in ligno vincébat, in ligno quoque vincerétur: per Christum, Dóminum nostrum. Per quem majestátem tuam laudant Angeli, adórant Dominatiónes, tremunt Potestátes. Cæli cælorúmque Virtútes ac beáta Séraphim sócia exsultatióne concélebrant. Cum quibus et nostras voces ut admítti júbeas, deprecámur, súpplici confessióne dicéntes:",
+            "en": "It is truly meet and just, right and for our salvation, that we should at all times, and in all places, give thanks unto Thee, O holy Lord, Father almighty, everlasting God; Who didst establish the salvation of mankind on the tree of the Cross; that whence death came, thence also life might arise again, and that he, who overcame by the tree, by the tree also might be overcome: Through Christ our Lord. Through whom the Angels praise Thy Majesty, the Dominations worship it, the Powers stand in awe. The Heavens and the heavenly hosts together with the blessed Seraphim in triumphant chorus unite to celebrate it. Together with these we entreat Thee that Thou mayest bid our voices also to be admitted while we say with lowly praise:",
+            "fr": "Il est vraiment juste et nécessaire, c’est notre devoir et notre salut, de vous rendre grâces toujours et partout, Seigneur, Père saint, Dieu éternel et tout‑puissant. Vous avez établi le salut du genre humain dans le bois de la croix, afin que la vie rejaillît par où la mort avait surgi, et que celui qui triomphait sur un arbre fût aussi vaincu par le bois, par le Christ notre Seigneur. C’est par lui que les Anges louent votre majesté, que les Dominations l’adorent, que les Puissances la révèrent, que les Cieux et les Vertus des cieux, ainsi que les bienheureux Séraphins la célèbrent dans une même allégresse. À leurs chants nous vous supplions de laisser se joindre aussi nos voix, pour proclamer dans une unique louange…"
+          }
+        ],
+        "SUNG": [
+          {
+            "id": "PREFACE.1",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Vere dignum et justum est, æquum et salutáre, nos tibi semper et ubíque grátias ágere: Dómine sancte, Pater omnípotens, ætérne Deus: Qui salútem humáni géneris in ligno Crucis constituísti: ut, unde mors oriebátur, inde vita resúrgeret: et, qui in ligno vincébat, in ligno quoque vincerétur: per Christum, Dóminum nostrum. Per quem majestátem tuam laudant Angeli, adórant Dominatiónes, tremunt Potestátes. Cæli cælorúmque Virtútes ac beáta Séraphim sócia exsultatióne concélebrant. Cum quibus et nostras voces ut admítti júbeas, deprecámur, súpplici confessióne dicéntes:",
+            "en": "It is truly meet and just, right and for our salvation, that we should at all times, and in all places, give thanks unto Thee, O holy Lord, Father almighty, everlasting God; Who didst establish the salvation of mankind on the tree of the Cross; that whence death came, thence also life might arise again, and that he, who overcame by the tree, by the tree also might be overcome: Through Christ our Lord. Through whom the Angels praise Thy Majesty, the Dominations worship it, the Powers stand in awe. The Heavens and the heavenly hosts together with the blessed Seraphim in triumphant chorus unite to celebrate it. Together with these we entreat Thee that Thou mayest bid our voices also to be admitted while we say with lowly praise:",
+            "fr": "Il est vraiment juste et nécessaire, c’est notre devoir et notre salut, de vous rendre grâces toujours et partout, Seigneur, Père saint, Dieu éternel et tout‑puissant. Vous avez établi le salut du genre humain dans le bois de la croix, afin que la vie rejaillît par où la mort avait surgi, et que celui qui triomphait sur un arbre fût aussi vaincu par le bois, par le Christ notre Seigneur. C’est par lui que les Anges louent votre majesté, que les Dominations l’adorent, que les Puissances la révèrent, que les Cieux et les Vertus des cieux, ainsi que les bienheureux Séraphins la célèbrent dans une même allégresse. À leurs chants nous vous supplions de laisser se joindre aussi nos voix, pour proclamer dans une unique louange…"
+          }
+        ]
+      }
+    },
+    "COMMUNION": {
+      "status": {
+        "en": "READY",
+        "fr": "READY"
+      },
+      "reason": {
+        "en": null,
+        "fr": null
+      },
+      "paras": {
+        "LOW": [
+          {
+            "id": "COMMUNION.1",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Joann 13:12, 13 et 15.\nDóminus Jesus, postquam coenávit cum discípulis suis, lavit pedes eórum, et ait illis: Scitis, quid fécerim vobis ego, Dóminus et Magíster? Exemplum dedi vobis, ut et vos ita faciátis.",
+            "en": "Joann 13: 12, 13, 15\nThe Lord Jesus, after He had supped with His disciples, washed their feet, and said to them: Know you what I, your Lord and Master, have done to you? I gave you an example, that you also may do likewise.",
+            "fr": "Joann 13:12, 13 et 15.\nLe Seigneur Jésus, après la cène avec ses disciples, leur lava les pieds et leur dit : Savez-vous ce que je viens de faire, moi qui suis votre Seigneur et votre Maître ? Je vous ai donné l’exemple, afin que vous fassiez de même."
+          }
+        ],
+        "SUNG": [
+          {
+            "id": "COMMUNION.1",
+            "kind": "TEXT",
+            "group": null,
+            "speaker": "PRIEST",
+            "la": "Joann 13:12, 13 et 15.\nDóminus Jesus, postquam coenávit cum discípulis suis, lavit pedes eórum, et ait illis: Scitis, quid fécerim vobis ego, Dóminus et Magíster? Exemplum dedi vobis, ut et vos ita faciátis.",
+            "en": "Joann 13: 12, 13, 15\nThe Lord Jesus, after He had supped with His disciples, washed their feet, and said to them: Know you what I, your Lord and Master, have done to you? I gave you an example, that you also may do likewise.",
+            "fr": "Joann 13:12, 13 et 15.\nLe Seigneur Jésus, après la cène avec ses disciples, leur lava les pieds et leur dit : Savez-vous ce que je viens de faire, moi qui suis votre Seigneur et votre Maître ? Je vous ai donné l’exemple, afin que vous fassiez de même."
+          }
+        ]
+      }
+    },
+    "POSTCOMMUNION_SET": {
+      "status": {
+        "en": "READY",
+        "fr": "READY"
+      },
+      "reason": {
+        "en": null,
+        "fr": null
+      },
+      "paras": {
+        "LOW": [
+          {
+            "id": "POSTCOMMUNION_SET.1",
+            "kind": "TEXT",
+            "group": 1,
+            "speaker": "PRIEST",
+            "la": "Refécti vitálibus aliméntis, quǽsumus, Dómine, Deus noster: ut, quod témpore nostræ mortalitátis exséquimur, immortalitátis tuæ múnere consequámur.\nPer Dóminum nostrum Iesum Christum, Fílium tuum: Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.",
+            "en": "Strengthened with life-giving Food, we beseech Thee, O Lord, our God, that what we do in our mortal life may bring us to the reward of life immortal with Thee.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end.",
+            "fr": "Rassasiés, Seigneur, de cette nourriture de vie, faites, ô notre Dieu, que nous obtenions par votre grâce, dans l’immortalité, ce que nous célébrons pendant le cours de notre vie ici-bas.\nPar Notre-Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles."
+          },
+          {
+            "id": "AO.SM.C0255",
+            "kind": "RESPONSE",
+            "group": null,
+            "speaker": "MINISTERS",
+            "la": "℟. Amen.",
+            "en": "℟. Amen.",
+            "fr": "℟. Amen."
+          }
+        ],
+        "SUNG": [
+          {
+            "id": "POSTCOMMUNION_SET.1",
+            "kind": "TEXT",
+            "group": 1,
+            "speaker": "PRIEST",
+            "la": "Refécti vitálibus aliméntis, quǽsumus, Dómine, Deus noster: ut, quod témpore nostræ mortalitátis exséquimur, immortalitátis tuæ múnere consequámur.\nPer Dóminum nostrum Iesum Christum, Fílium tuum: Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.",
+            "en": "Strengthened with life-giving Food, we beseech Thee, O Lord, our God, that what we do in our mortal life may bring us to the reward of life immortal with Thee.\nThrough our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end.",
+            "fr": "Rassasiés, Seigneur, de cette nourriture de vie, faites, ô notre Dieu, que nous obtenions par votre grâce, dans l’immortalité, ce que nous célébrons pendant le cours de notre vie ici-bas.\nPar Notre-Seigneur Jésus-Christ, votre Fils, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles."
+          },
+          {
+            "id": "AO.SM.C0255",
+            "kind": "RESPONSE",
+            "group": null,
+            "speaker": "RESPONDERS",
+            "la": "℟. Amen.",
+            "en": "℟. Amen.",
+            "fr": "℟. Amen."
+          }
+        ]
+      }
+    }
+  },
+  "source": {
+    "reviewOnly": true,
+    "path": "Tempora/Quad6-4r",
+    "resolver": "AO_RUNTIME_V8 + recoverReaderProperOmissions + properToReaderSlots + composeProperReaderParagraphs; review artifact only",
+    "revisions": {
+      "missaleMeum": "f43359b7a79a5a299158651eedf75cdaf0e43c94",
+      "divinumOfficium": "126a07f91ede04664108abb6fb20ace3f4de14b9"
+    }
+  },
+  "special": {
+    "schema": "AO_HT_MASS_REVIEW_V1",
+    "canon": {
+      "AO.SM.C0157": {
+        "lat": "Communicántes, et diem sacratíssimum celebrántes, quo Dóminus noster Iesus Christus pro nobis est tráditus: sed et memóriam venerántes, in primis gloriósæ semper Vírginis Maríæ, Genetrícis eiúsdem Dei et Dómini nostri",
+        "en": "In communion with, and celebrating the most sacred day on which our Lord Jesus Christ was delivered up for us, and venerating the memory, first of the glorious ever-Virgin Mary, Mother of the same God and our Lord",
+        "fr": "Unis dans une même communion et célébrant le jour très saint où notre Seigneur Jésus-Christ fut livré pour nous, nous vénérons aussi la mémoire, d’abord de la glorieuse Marie toujours Vierge, Mère de ce même Dieu et de notre Seigneur"
+      },
+      "AO.SM.C0161": {
+        "lat": "Hanc ígitur oblatiónem servitútis nostræ, sed et cunctæ famíliæ tuæ, quam tibi offérimus ob diem, in qua Dóminus noster Iesus Christus trádidit discípulis suis Córporis et Sánguinis sui mystéria celebránda: quǽsumus, Dómine, ut placátus accípias: diésque nostros in tua pace dispónas, atque ab ætérna damnatióne nos éripi, et in electórum tuórum iúbeas grege numerári.",
+        "en": "This oblation of our service and of all Thy family, which we offer on the day on which our Lord Jesus Christ entrusted to His disciples the celebration of the mysteries of His Body and Blood, we beseech Thee, O Lord, graciously to accept; dispose our days in Thy peace, rescue us from eternal damnation and command us to be numbered in the flock of Thine elect.",
+        "fr": "Cette offrande de notre service et de toute votre famille, que nous vous présentons en ce jour où notre Seigneur Jésus-Christ a confié à ses disciples la célébration des mystères de son Corps et de son Sang, nous vous prions, Seigneur, de l’accepter avec bienveillance ; disposez nos jours dans votre paix, arrachez-nous à la damnation éternelle et daignez nous compter au nombre de vos élus."
+      },
+      "AO.SM.C0162": {
+        "lat": "Per eúndem Christum Dóminum nostrum. Amen.",
+        "en": "Through the same Christ our Lord. Amen.",
+        "fr": "Par le même Christ notre Seigneur. Ainsi soit-il."
+      },
+      "AO.SM.C0168": {
+        "lat": "Qui prídie, quam pro nostra omniúmque salúte paterétur, hoc est, hódie, accépit panem in sanctas ac venerábiles manus suas,",
+        "en": "Who, on the day before He suffered for our salvation and that of all, that is, today, took bread into His holy and venerable hands,",
+        "fr": "La veille du jour où il devait souffrir pour notre salut et celui de tous, c’est-à-dire aujourd’hui, il prit le pain dans ses mains saintes et vénérables,"
+      }
+    },
+    "mandatum": {
+      "schema": "AO_HT_MANDATUM_REVIEW_V1",
+      "events": [
+        {
+          "id": "SP-HT-MAND-010",
+          "phase": "MANDATUM",
+          "trigger_type": "SECTION_START",
+          "trigger_key": "MANDATUM_BEGINS",
+          "actor_scope": "CONGREGATION",
+          "posture_state": "SIT",
+          "action_state": null,
+          "object_state": null,
+          "personal_state": null,
+          "branch_condition": null,
+          "evidence_status": "MANUAL_LOCKED",
+          "source_locator": "1962 Holy Thursday ceremonial guidance",
+          "projection": {
+            "simple": "SHOW",
+            "follow": "SHOW",
+            "live": "SHOW"
+          },
+          "notes": ""
+        },
+        {
+          "id": "SP-HT-MAND-020",
+          "phase": "MANDATUM",
+          "trigger_type": "PERSONAL_STATE",
+          "trigger_key": "CELEBRANT_APPROACHES_SELECTED_PARTICIPANT",
+          "actor_scope": "MANDATUM_PARTICIPANT",
+          "posture_state": "SIT",
+          "action_state": "REMOVE_RIGHT_SHOE_AND_SOCK",
+          "object_state": null,
+          "personal_state": "READY_FOR_WASHING",
+          "branch_condition": null,
+          "evidence_status": "MANUAL_LOCKED",
+          "source_locator": "MR62 + McManus participant choreography",
+          "projection": {
+            "simple": "SHOW",
+            "follow": "SHOW",
+            "live": "SHOW"
+          },
+          "notes": ""
+        },
+        {
+          "id": "SP-HT-MAND-030",
+          "phase": "MANDATUM",
+          "trigger_type": "PERSONAL_STATE",
+          "trigger_key": "RIGHT_FOOT_WASHING",
+          "actor_scope": "MANDATUM_PARTICIPANT",
+          "posture_state": "SIT",
+          "action_state": "RIGHT_FOOT_WASHED_AND_DRIED",
+          "object_state": null,
+          "personal_state": "FOOT_WASHED",
+          "branch_condition": null,
+          "evidence_status": "MR62_EXPLICIT_ACTOR_SCOPED",
+          "source_locator": "MR62 Holy Thursday Mandatum",
+          "projection": {
+            "simple": "SHOW",
+            "follow": "SHOW",
+            "live": "SHOW"
+          },
+          "notes": ""
+        },
+        {
+          "id": "SP-HT-MAND-040",
+          "phase": "MANDATUM",
+          "trigger_type": "PERSONAL_STATE",
+          "trigger_key": "WASHING_COMPLETE",
+          "actor_scope": "MANDATUM_PARTICIPANT",
+          "posture_state": "SIT",
+          "action_state": "REPLACE_SOCK_AND_SHOE",
+          "object_state": null,
+          "personal_state": "COMPLETE",
+          "branch_condition": null,
+          "evidence_status": "MANUAL_LOCKED",
+          "source_locator": "McManus participant choreography",
+          "projection": {
+            "simple": "SHOW",
+            "follow": "SHOW",
+            "live": "SHOW"
+          },
+          "notes": ""
+        },
+        {
+          "id": "SP-HT-MAND-050",
+          "phase": "MANDATUM",
+          "trigger_type": "SECTION_TRANSITION",
+          "trigger_key": "CONCLUDING_VERSICLES_AND_PRAYER",
+          "actor_scope": "CONGREGATION",
+          "posture_state": "STAND",
+          "action_state": null,
+          "object_state": null,
+          "personal_state": null,
+          "branch_condition": null,
+          "evidence_status": "MANUAL_LOCKED",
+          "source_locator": "1962 Holy Thursday ceremonial guidance",
+          "projection": {
+            "simple": "SHOW",
+            "follow": "SHOW",
+            "live": "SHOW"
+          },
+          "notes": ""
+        },
+        {
+          "id": "SP-HT-MAND-060",
+          "phase": "MANDATUM",
+          "trigger_type": "GRAPH_HANDOFF",
+          "trigger_key": "MANDATUM_COMPLETE",
+          "actor_scope": "SYSTEM",
+          "posture_state": null,
+          "action_state": "RETURN_TO_MC",
+          "object_state": "MC_ENTRY=MC-0026",
+          "personal_state": null,
+          "branch_condition": null,
+          "evidence_status": "STRUCTURAL_LOCK",
+          "source_locator": "MR62 placement after sermon; Mass resumes",
+          "projection": {
+            "simple": "SHOW",
+            "follow": "SHOW",
+            "live": "SHOW"
+          },
+          "notes": ""
+        }
+      ],
+      "returnTarget": "MC-0026",
+      "texts": [
+        {
+          "id": "01",
+          "lat": "Mandátum novum do vobis: ut diligátis ínvicem, sicut diléxi vos, dicit Dóminus.",
+          "en": "A new commandment I give you: love one another as I have loved you, says the Lord.",
+          "fr": "Je vous donne un commandement nouveau : aimez-vous les uns les autres comme je vous ai aimés, dit le Seigneur."
+        },
+        {
+          "id": "02",
+          "lat": "Postquam surréxit Dóminus a cena, misit aquam in pelvim et cœpit laváre pedes discipulórum: hoc exémplum relíquit eis.",
+          "en": "After supper the Lord poured water into a basin and began to wash His disciples' feet, leaving them this example.",
+          "fr": "Après la Cène, le Seigneur versa de l'eau dans un bassin et commença à laver les pieds de ses disciples, leur laissant cet exemple."
+        },
+        {
+          "id": "03",
+          "lat": "In hoc cognóscent omnes quia discípuli mei estis, si dilectiónem habuéritis ad ínvicem.",
+          "en": "By this all shall know that you are My disciples, if you have love for one another.",
+          "fr": "Tous reconnaîtront que vous êtes mes disciples si vous vous aimez les uns les autres."
+        },
+        {
+          "id": "04",
+          "lat": "Ubi cáritas et amor, Deus ibi est. Congregávit nos in unum Christi amor. Exsultémus, et in ipso iucundémur. Timeámus, et amémus Deum vivum. Et ex corde diligámus nos sincéro.",
+          "en": "Where charity and love are, God is there. Christ's love has gathered us together; let us rejoice in Him, fear and love the living God, and sincerely love one another.",
+          "fr": "Où sont la charité et l'amour, Dieu est présent. L'amour du Christ nous a réunis ; réjouissons-nous en lui, craignons et aimons le Dieu vivant, et aimons-nous sincèrement."
+        },
+        {
+          "id": "05",
+          "lat": "Orémus. Adésto, Dómine, quǽsumus, offício servitútis nostræ: et, quia tu discípulis tuis pedes laváre dignátus es, ne despícias ópera mánuum tuárum, quæ nobis retinénda mandásti; ut, sicut hic nobis et a nobis exterióra abluúntur inquinaménta, sic a te ómnium nostrum interióra lavéntur peccáta. Quod ipse præstáre dignéris, qui vivis et regnas in sǽcula sæculórum. Amen.",
+          "en": "Let us pray. Be present, Lord, at this service. As Thou didst wash Thy disciples' feet, do not despise the work Thou hast commanded; as outward stains are washed away, cleanse our inward sins. Who livest and reignest forever. Amen.",
+          "fr": "Prions. Seigneur, assistez-nous en ce service. Puisque vous avez lavé les pieds de vos disciples, ne dédaignez pas ce geste que vous avez commandé ; tandis que sont effacées les souillures extérieures, purifiez nos péchés intérieurs. Vous qui vivez et régnez pour les siècles des siècles. Ainsi soit-il."
+        }
+      ],
+      "status": "SOURCE_LINKED_SELECTED_CHANTS_NOT_FULL_PRINTED_COLLATION"
+    },
+    "post": {
+      "schema": "AO_HT_POST_REVIEW_V1",
+      "cards": [
+        {
+          "id": "HT-R01",
+          "title": "Translation of the Blessed Sacrament",
+          "sourceRecordIds": [
+            "HT-TRN-010"
+          ],
+          "actorScope": "ALL_FAITHFUL",
+          "posture": "KNEEL",
+          "paragraphs": [
+            {
+              "id": "HT-R01-1",
+              "kind": "TEXT",
+              "latin": "Pange, língua, gloriósi Córporis mystérium, Sanguinísque pretiósi, quem in mundi prétium fructus ventris generósi Rex effúdit géntium.",
+              "sourceRecordId": "HT-TRN-010",
+              "en": "Sing, my tongue, the mystery of the glorious Body and of the Precious Blood which the King of nations, fruit of a noble womb, shed as the price of the world.",
+              "fr": "Chante, ô ma langue, le mystère du Corps glorieux et du Sang précieux que le Roi des nations, fruit d'un sein noble, a versé pour le rachat du monde."
+            },
+            {
+              "id": "HT-R01-2",
+              "kind": "TEXT",
+              "latin": "Nobis datus, nobis natus ex intácta Vírgine, et in mundo conversátus, sparso verbi sémine, sui moras incolátus miro clausit órdine.",
+              "sourceRecordId": "HT-TRN-010",
+              "en": "Given to us, born for us of an inviolate Virgin, and dwelling in the world, He scattered the seed of the word and ended His earthly sojourn in a wondrous manner.",
+              "fr": "Donné pour nous, né pour nous d'une Vierge intacte, ayant vécu dans le monde et répandu la semence de la parole, il acheva son séjour parmi nous d'une manière admirable."
+            },
+            {
+              "id": "HT-R01-3",
+              "kind": "TEXT",
+              "latin": "In suprémæ nocte cœnæ recúmbens cum frátribus, observáta lege plene cibis in legálibus, cibum turbæ duodénæ se dat suis mánibus.",
+              "sourceRecordId": "HT-TRN-010",
+              "en": "On the night of the Last Supper, reclining with His brethren, having fully observed the law in the prescribed foods, He gave Himself with His own hands as food to the company of twelve.",
+              "fr": "Dans la nuit de la dernière Cène, à table avec ses frères, après avoir pleinement observé la loi dans les mets prescrits, il se donne de ses propres mains en nourriture au groupe des Douze."
+            },
+            {
+              "id": "HT-R01-4",
+              "kind": "TEXT",
+              "latin": "Verbum caro, panem verum verbo carnem éfficit: fitque sanguis Christi merum, et, si sensus déficit, ad firmándum cor sincérum sola fides súfficit.",
+              "sourceRecordId": "HT-TRN-010",
+              "en": "The Word made flesh makes true bread flesh by His word, and wine becomes the Blood of Christ; and if the senses fail, faith alone suffices to strengthen a sincere heart.",
+              "fr": "Le Verbe fait chair change par sa parole le vrai pain en chair, et le vin devient le Sang du Christ ; si les sens font défaut, la foi seule suffit à affermir un cœur sincère."
+            }
+          ],
+          "guide": "Kneel as the Blessed Sacrament passes. Pange lingua accompanies the translation to the altar of repose."
+        },
+        {
+          "id": "HT-R02",
+          "title": "Follow to the Altar of Repose",
+          "sourceRecordIds": [
+            "HT-TRN-020"
+          ],
+          "actorScope": "FAITHFUL_JOINING",
+          "posture": "LOCAL_OR_INHERIT",
+          "paragraphs": [],
+          "joiningState": {
+            "WAITING": {
+              "posture": "KNEEL",
+              "action": "WAIT_WHILE_BLESSED_SACRAMENT_PASSES"
+            },
+            "JOINING": {
+              "posture": "STAND_WALK",
+              "action": "FOLLOW_BEHIND"
+            },
+            "NOT_JOINING": {
+              "posture": "LOCAL_OR_INHERIT",
+              "action": "REMAIN_LOCAL"
+            }
+          },
+          "guide": "If joining the procession, stand only after the Blessed Sacrament has passed and follow behind. Otherwise retain the local posture."
+        },
+        {
+          "id": "HT-R03",
+          "title": "At the Altar of Repose",
+          "sourceRecordIds": [
+            "HT-TRN-030"
+          ],
+          "actorScope": "ALL_FAITHFUL",
+          "posture": "KNEEL",
+          "paragraphs": [
+            {
+              "id": "HT-R03-1",
+              "kind": "TEXT",
+              "latin": "Tantum ergo Sacraméntum venerémur cérnui: et antíquum documéntum novo cedat rítui: præstet fides suppleméntum sénsuum deféctui.",
+              "sourceRecordId": "HT-TRN-030",
+              "en": "Let us therefore bow down in veneration before so great a Sacrament; let the ancient observance yield to the new rite; let faith supply what the senses cannot perceive.",
+              "fr": "Vénérons donc, prosternés, un si grand Sacrement ; que l'ancienne observance cède au rite nouveau ; que la foi supplée à la défaillance des sens."
+            },
+            {
+              "id": "HT-R03-2",
+              "kind": "TEXT",
+              "latin": "Genitóri, Genitóque laus et jubilátio, salus, honor, virtus quoque sit et benedíctio: procedénti ab utróque compar sit laudátio. Amen.",
+              "sourceRecordId": "HT-TRN-030",
+              "en": "To the Father and to the Son be praise and jubilation, salvation, honour, power and blessing; to Him who proceeds from both be equal praise. Amen.",
+              "fr": "Au Père et au Fils soient louange et jubilation, salut, honneur, puissance et bénédiction ; à Celui qui procède de l'un et de l'autre soit une égale louange. Ainsi soit-il."
+            }
+          ],
+          "guide": "At the altar of repose, kneel while Tantum ergo and Genitori are sung."
+        },
+        {
+          "id": "HT-R04",
+          "title": "After the Reservation",
+          "sourceRecordIds": [
+            "HT-TRN-040"
+          ],
+          "actorScope": "FAITHFUL_JOINING",
+          "posture": "LOCAL_OR_INHERIT",
+          "paragraphs": [],
+          "joiningState": {
+            "WAITING": {
+              "posture": "LOCAL_OR_INHERIT",
+              "action": null
+            },
+            "JOINING": {
+              "posture": "STAND_DOUBLE_KNEE_GENUFLECTION_STAND",
+              "action": "STAND_DOUBLE_KNEE_GENUFLECTION_STAND_RETURN"
+            },
+            "NOT_JOINING": {
+              "posture": "LOCAL_OR_INHERIT",
+              "action": null
+            }
+          },
+          "guide": "If you followed the procession, stand, make the appointed double-knee genuflection, and return. This is not imposed on those who did not join."
+        },
+        {
+          "id": "HT-R05",
+          "title": "Stripping of the Altars",
+          "sourceRecordIds": [
+            "HT-STRIP-010"
+          ],
+          "actorScope": "ALL_FAITHFUL",
+          "posture": "LOCAL_OR_INHERIT",
+          "paragraphs": [
+            {
+              "id": "HT-R05-A1",
+              "kind": "TEXT",
+              "latin": "Divídunt sibi vestiménta mea: et de veste mea mittunt sortem.",
+              "sourceRecordId": "HT-STRIP-010",
+              "en": "They divide my garments among themselves, and cast lots for my vesture.",
+              "fr": "Ils se partagent mes vêtements et tirent au sort ma tunique."
+            },
+            {
+              "id": "HT-R05-P1",
+              "kind": "TEXT",
+              "latin": "Deus meus, Deus meus, quare me dereliquísti? Longe abes a précibus, a verbis clamóris mei. Deus meus, clamo per diem, et non exáudis, et nocte, et non atténdis ad me.",
+              "sourceRecordId": "HT-STRIP-010",
+              "en": "My God, my God, why hast Thou forsaken me? Thou art far from my prayers, from the words of my cry. My God, I cry by day, and Thou hearest not, and by night, and Thou heedest me not.",
+              "fr": "Mon Dieu, mon Dieu, pourquoi m'avez-vous abandonné ? Vous êtes loin de mes prières, des paroles de mon cri. Mon Dieu, je crie le jour et vous ne m'exaucez pas, la nuit et vous ne prêtez pas attention à moi."
+            },
+            {
+              "id": "HT-R05-P2",
+              "kind": "TEXT",
+              "latin": "Tu autem in sanctuário hábitas, laus Israël. In te speravérunt patres nostri, speravérunt et liberásti eos. Ad te clamavérunt et salvi facti sunt, in te speravérunt et non sunt confúsi.",
+              "sourceRecordId": "HT-STRIP-010",
+              "en": "Yet Thou dwellest in the sanctuary, the praise of Israel. In Thee our fathers hoped; they hoped, and Thou didst deliver them. To Thee they cried and were saved; in Thee they hoped and were not put to shame.",
+              "fr": "Mais vous habitez dans le sanctuaire, vous qui êtes la louange d'Israël. En vous nos pères ont espéré ; ils ont espéré et vous les avez délivrés. Vers vous ils ont crié et ils ont été sauvés ; en vous ils ont espéré et n'ont pas été confondus."
+            },
+            {
+              "id": "HT-R05-P3",
+              "kind": "TEXT",
+              "latin": "Ego autem sum vermis et non homo, oppróbrium hóminum et despéctio plebis. Omnes vidéntes me derídent me, didúcunt lábia, ágitant caput: Confídit in Dómino: líberet eum, erípiat eum, si díligit eum.",
+              "sourceRecordId": "HT-STRIP-010",
+              "en": "But I am a worm and not a man, the reproach of men and the contempt of the people. All who see me mock me; they part their lips and shake their heads: He trusted in the Lord: let Him deliver him, let Him rescue him, if He loves him.",
+              "fr": "Mais moi, je suis un ver et non un homme, l'opprobre des hommes et le mépris du peuple. Tous ceux qui me voient se moquent de moi ; ils ouvrent les lèvres et secouent la tête : Il a mis sa confiance dans le Seigneur ; qu'il le délivre, qu'il l'arrache au danger, s'il l'aime."
+            },
+            {
+              "id": "HT-R05-P4",
+              "kind": "TEXT",
+              "latin": "Tu útique duxísti me inde ab útero; secúrum me fecísti ad úbera matris meæ. Tibi tráditus sum inde ab ortu, ab útero matris meæ Deus meus es tu. Ne longe stéteris a me, quóniam tríbulor; prope esto: quia non est adjútor.",
+              "sourceRecordId": "HT-STRIP-010",
+              "en": "Indeed, Thou didst bring me forth from the womb; Thou didst make me secure at my mother's breasts. To Thee I was entrusted from birth; from my mother's womb Thou art my God. Stand not far from me, for I am afflicted; be near, for there is none to help.",
+              "fr": "C'est vous qui m'avez tiré du sein maternel ; vous m'avez mis en sûreté sur la poitrine de ma mère. À vous j'ai été confié dès ma naissance ; dès le sein de ma mère vous êtes mon Dieu. Ne vous tenez pas loin de moi, car je suis dans la détresse ; soyez proche, car personne ne vient à mon aide."
+            },
+            {
+              "id": "HT-R05-P5",
+              "kind": "TEXT",
+              "latin": "Circúmstant me juvénci multi, tauri Basan cingunt me. Apériunt contra me os suum, sicut leo rapax et rúgiens. Sicut aqua effúsus sum, et disjúncta sunt ómnia ossa mea. Factum est cor meum tamquam cera, liquéscit in viscéribus meis.",
+              "sourceRecordId": "HT-STRIP-010",
+              "en": "Many young bulls surround me; the bulls of Bashan encircle me. They open their mouths against me, like a ravening and roaring lion. I am poured out like water, and all my bones are disjointed. My heart has become like wax; it melts within me.",
+              "fr": "De nombreux taureaux m'entourent ; les taureaux de Basan me cernent. Ils ouvrent contre moi leur gueule, comme un lion ravisseur et rugissant. Je suis répandu comme l'eau et tous mes os se disloquent. Mon cœur est devenu comme la cire ; il se liquéfie au-dedans de moi."
+            },
+            {
+              "id": "HT-R05-P6",
+              "kind": "TEXT",
+              "latin": "Áruit tamquam testa guttur meum, et lingua mea adhæret fáucibus meis, et in púlverem mortis deduxísti me. Étenim circúmstant me canes multi, catérva male agéntium cingit me. Fodérunt manus meas et pedes meos, dinumeráre possum ómnia ossa mea.",
+              "sourceRecordId": "HT-STRIP-010",
+              "en": "My throat is dried up like a potsherd, and my tongue clings to my jaws; Thou hast brought me down to the dust of death. For many dogs surround me; a band of evildoers encircles me. They have pierced my hands and my feet; I can count all my bones.",
+              "fr": "Mon gosier est desséché comme un tesson et ma langue s'attache à mes mâchoires ; vous m'avez conduit à la poussière de la mort. Car des chiens nombreux m'entourent ; une troupe de malfaiteurs me cerne. Ils ont percé mes mains et mes pieds ; je puis compter tous mes os."
+            },
+            {
+              "id": "HT-R05-P7",
+              "kind": "TEXT",
+              "latin": "Ipsi vero aspíciunt et vidéntes me lætántur; divídunt sibi induménta mea, et de veste mea mittunt sortem. Tu autem, Dómine, ne longe stéteris: auxílium meum, ad juvándum me festína.",
+              "sourceRecordId": "HT-STRIP-010",
+              "en": "But they look upon me and rejoice at the sight; they divide my garments among themselves, and cast lots for my vesture. But Thou, O Lord, stand not far away; O my help, hasten to aid me.",
+              "fr": "Eux, ils me regardent et se réjouissent de me voir ; ils se partagent mes vêtements et tirent au sort ma tunique. Mais vous, Seigneur, ne vous tenez pas loin ; ô mon secours, hâtez-vous de venir à mon aide."
+            },
+            {
+              "id": "HT-R05-P8",
+              "kind": "TEXT",
+              "latin": "Éripe a gládio ánimam meam, et de manu canis vitam meam; salva me ex ore leónis et me míserum a córnibus bubalórum. Enarrábo nomen tuum frátribus meis, in médio cœtu laudábo te.",
+              "sourceRecordId": "HT-STRIP-010",
+              "en": "Deliver my soul from the sword, and my life from the power of the dog; save me from the lion's mouth, and my wretched self from the horns of wild oxen. I will declare Thy name to my brethren; in the midst of the assembly I will praise Thee.",
+              "fr": "Délivrez mon âme de l'épée et ma vie du pouvoir du chien ; sauvez-moi de la gueule du lion, et moi, misérable, des cornes des buffles. J'annoncerai votre nom à mes frères ; au milieu de l'assemblée je vous louerai."
+            },
+            {
+              "id": "HT-R05-P9",
+              "kind": "TEXT",
+              "latin": "Qui timétis Dóminum, laudáte eum: univérsum semen Jacob, celebráte eum; timéte eum, omne semen Israël. Neque enim sprevit nec fastidívit míseriam míseri, neque abscóndit fáciem suam ab eo et, dum clamávit ad eum, audívit eum.",
+              "sourceRecordId": "HT-STRIP-010",
+              "en": "Ye who fear the Lord, praise Him; all ye offspring of Jacob, glorify Him; fear Him, all ye offspring of Israel. For He neither despised nor disdained the misery of the afflicted, nor hid His face from him; and when he cried to Him, He heard him.",
+              "fr": "Vous qui craignez le Seigneur, louez-le ; toute la descendance de Jacob, célébrez-le ; craignez-le, toute la descendance d'Israël. Car il n'a ni méprisé ni dédaigné la misère du malheureux, et n'a pas caché sa face devant lui ; quand celui-ci a crié vers lui, il l'a entendu."
+            },
+            {
+              "id": "HT-R05-P10",
+              "kind": "TEXT",
+              "latin": "A te venit laudátio mea in cœtu magno, vota mea reddam in conspéctu timéntium eum. Edent páuperes et saturabúntur; laudábunt Dóminum, qui quærunt eum: vivant corda vestra in sǽcula.",
+              "sourceRecordId": "HT-STRIP-010",
+              "en": "From Thee comes my praise in the great assembly; I will fulfil my vows in the sight of those who fear Him. The poor shall eat and be satisfied; those who seek the Lord shall praise Him; may your hearts live for ever.",
+              "fr": "De vous vient ma louange dans la grande assemblée ; j'accomplirai mes vœux en présence de ceux qui le craignent. Les pauvres mangeront et seront rassasiés ; ceux qui cherchent le Seigneur le loueront ; que vos cœurs vivent à jamais."
+            },
+            {
+              "id": "HT-R05-P11",
+              "kind": "TEXT",
+              "latin": "Recordabúntur et converténtur ad Dóminum univérsi fines terræ; et procúmbent in conspéctu ejus univérsæ famíliæ géntium. Quóniam Dómini est regnum, et ipse dominátor in géntibus.",
+              "sourceRecordId": "HT-STRIP-010",
+              "en": "All the ends of the earth shall remember and turn to the Lord; and all the families of the nations shall fall down before Him. For the kingdom is the Lord's, and He Himself rules over the nations.",
+              "fr": "Toutes les extrémités de la terre se souviendront et se convertiront au Seigneur ; toutes les familles des nations se prosterneront devant lui. Car la royauté appartient au Seigneur, et c'est lui qui domine les nations."
+            },
+            {
+              "id": "HT-R05-P12",
+              "kind": "TEXT",
+              "latin": "Eum solum adorábunt omnes qui dórmiunt in terra; coram eo curvabúntur omnes, qui descéndunt in púlverem. Et ánima mea ipsi vivet, semen meum sérviet ei.",
+              "sourceRecordId": "HT-STRIP-010",
+              "en": "All who sleep in the earth shall worship Him alone; before Him shall bow all who descend into the dust. And my soul shall live for Him; my offspring shall serve Him.",
+              "fr": "Tous ceux qui dorment dans la terre l'adoreront, lui seul ; devant lui s'inclineront tous ceux qui descendent dans la poussière. Et mon âme vivra pour lui ; ma descendance le servira."
+            },
+            {
+              "id": "HT-R05-P13",
+              "kind": "TEXT",
+              "latin": "Narrábit de Dómino generatióni ventúræ, et annuntiábunt justítiam ejus pópulo, qui nascétur: Hæc fecit Dóminus.",
+              "sourceRecordId": "HT-STRIP-010",
+              "en": "It shall tell of the Lord to the generation to come, and they shall proclaim His justice to a people yet to be born: the Lord has done these things.",
+              "fr": "Elle parlera du Seigneur à la génération à venir, et l'on annoncera sa justice au peuple qui naîtra : voilà ce qu'a fait le Seigneur."
+            },
+            {
+              "id": "HT-R05-A2",
+              "kind": "TEXT",
+              "latin": "Divídunt sibi vestiménta mea: et de veste mea mittunt sortem.",
+              "sourceRecordId": "HT-STRIP-010",
+              "en": "They divide my garments among themselves, and cast lots for my vesture.",
+              "fr": "Ils se partagent mes vêtements et tirent au sort ma tunique."
+            }
+          ],
+          "guide": "Observe and pray during the stripping of the altars. No universal faithful posture is imposed by the recovered 1962 source."
+        },
+        {
+          "id": "HT-R06",
+          "title": "Holy Thursday Rites Complete",
+          "sourceRecordIds": [
+            "HT-POST-900"
+          ],
+          "actorScope": "ALL",
+          "posture": "LOCAL_OR_INHERIT",
+          "paragraphs": [],
+          "handoff": "POST_MASS_LIFECYCLE",
+          "guide": "The post-Mass rite is complete. Continue to the post-Mass lifecycle."
+        }
+      ],
+      "source": {
+        "authority": "Missale Romanum 1962 — Feria V in Cena Domini post-Mass rites",
+        "primaryWitness": "https://propria.org/wp-content/uploads/2019/04/propers-for-holy-thursday-ps.-21-from-pian-psalter.pdf",
+        "scope": "Translation of the Blessed Sacrament to the altar of repose and stripping of the altars. Faithful posture semantics remain owned by the recovered HT_POST graph."
+      },
+      "translationStatus": "EDITORIAL_TRANSLATIONS_FROM_RETAINED_LATIN_NOT_INDEPENDENTLY_APPROVED",
+      "translationSource": "data/presentation/reader-holy-thursday-post.v1.json",
+      "latinRowSHA256": "783c86995a27474b1b30c51341821a583229d4353f05545b4424215e383058f6"
+    }
+  },
+  "editorialCorrections": [
+    {
+      "form": "LOW",
+      "cue": "COLLECT_SET.1",
+      "language": "en",
+      "reason": "Remove exact duplicate conclusion",
+      "source": "single Latin and French conclusion"
+    },
+    {
+      "form": "LOW",
+      "cue": "PREFACE.1",
+      "language": "fr",
+      "reason": "Restore missing clause from same Latin Preface",
+      "source": "2027-03-14.json"
+    },
+    {
+      "form": "SUNG",
+      "cue": "COLLECT_SET.1",
+      "language": "en",
+      "reason": "Remove exact duplicate conclusion",
+      "source": "single Latin and French conclusion"
+    },
+    {
+      "form": "SUNG",
+      "cue": "PREFACE.1",
+      "language": "fr",
+      "reason": "Restore missing clause from same Latin Preface",
+      "source": "2027-03-14.json"
+    }
+  ]
+}

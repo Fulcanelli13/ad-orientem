@@ -3,6 +3,9 @@ on:
   push:
     branches: [fix/v1.3.1-stabilization-20261215]
     paths:
+      - 'app/src/mass/propers/2027-03-25.json'
+      - 'app/src/mass/propers/pack-2027-03.json'
+      - 'app/src/mass/propers/index.json'
       - 'app/src/mass/mass-reader.js'
       - 'app/src/calendar/calendar-ordo-ui.js'
       - 'tests/v13-holy-thursday-shell.mjs'

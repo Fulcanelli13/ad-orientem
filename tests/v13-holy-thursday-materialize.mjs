@@ -40,15 +40,17 @@ assert.deepEqual(translation.rows["HT-R05-A1"],translation.rows["HT-R05-A2"]);
 const postCards=post.cards.map(c=>({...c,paragraphs:c.paragraphs.map(p=>{const v=translation.rows[p.id];assert.ok(v.en.trim()&&v.fr.trim());return {...p,...v}})}));
 const mass={date,formulary:{index:0,options:["Mass of the Lord's Supper"]},name:"Holy Thursday · Mass of the Lord's Supper",nameFr:"Jeudi saint · Messe de la Cène du Seigneur",rank:p.rank,color:p.color,sourcePath:p.sourcePath,riteProfile:"ordinary_mass",isRequiem:false,showGloria:true,showCredo:false,ordoGloria:true,ordoCredo:false,commemorations:[],preface:{status:"MATCH",heading:"De Cruce",source:"Source rules Prefatio=Quad5"},slots:x.slots,source:{reviewOnly:true,path:p.sourcePath,resolver:"AO_RUNTIME_V8 + recoverReaderProperOmissions + properToReaderSlots + composeProperReaderParagraphs; review artifact only",revisions:p.sourceRevisions},special:{schema:"AO_HT_MASS_REVIEW_V1",canon:HOLY_THURSDAY_CANON_1962.cueOverrides,mandatum:{schema:"AO_HT_MANDATUM_REVIEW_V1",events:source.events,returnTarget:source.return_target,texts:MANDATUM_1962.texts,status:MANDATUM_1962.status},post:{schema:"AO_HT_POST_REVIEW_V1",cards:postCards,source:postPayload.source,translationStatus:translation.status,translationSource:translation.latinSource,latinRowSHA256:translation.latinRowSHA256}},editorialCorrections:edits};
 const idx=get(base+"index.json"),pack=get(base+"pack-2027-03.json");
-assert.ok(!idx.dates.some(d=>d.date===date)&&!pack.files[file],"Do not overwrite existing Proper");
-idx.dates.push({date,status:"READY",reviewOnly:true,name:mass.name,nameFr:mass.nameFr,color:"White",requiem:false,files:[{file,label:mass.name}],defaultIndex:0});
-idx.dates.sort((a,b)=>a.date.localeCompare(b.date));pack.files[file]=mass;
-put(base+file,mass);put(base+"index.json",idx);put(base+"pack-2027-03.json",pack);
+// After review-only promotion, verify the committed copies against fresh source recovery.
+// Never overwrite a tracked pack or silently substitute a different Mass.
+const entry=idx.dates.find(d=>d.date===date);
+assert.ok(entry?.reviewOnly===true&&entry.status==="READY"&&entry.files.length===1&&entry.files[0].file===file);
+assert.deepEqual(get(base+file),mass,"Committed Holy Thursday file differs from source recovery");
+assert.deepEqual(pack.files[file],mass,"Committed Holy Thursday month pack differs from source recovery");
 put(root+"native-review-pack.json",mass);
 // The actual shell has a generated availability mirror. Update only the
 // ephemeral checkout, leaving the tracked calendar readiness untouched.
 const ui="app/src/calendar/calendar-ordo-ui.js";
 const old=readFileSync(ui,"utf8"),match=old.match(/const MASS_READY_COUNTS=(\{[^\n]+\});/);
-assert.ok(match,"calendar readiness mirror missing");const counts=JSON.parse(match[1]);assert.equal(counts[date],undefined);
-counts[date]=1;writeFileSync(ui,old.replace(match[0],"const MASS_READY_COUNTS="+JSON.stringify(counts)+";"));
-console.log("PASS ephemeral exact Holy Thursday native pack generated; no tracked index promotion");
+assert.ok(match,"calendar readiness mirror missing");const counts=JSON.parse(match[1]);assert.equal(counts[date],1);
+assert.equal(createHash("sha256").update(readFileSync(base+file)).digest("hex"),"e89e1033ed8a787cbdfe9c1ab998c4f31c1ad914955802dbb4f77ead3bc41a70","Qualified pack bytes changed");
+console.log("PASS committed review-only Holy Thursday pack matches exact recovery and availability mirror");
