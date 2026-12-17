@@ -2,6 +2,7 @@
 // The older year is evidence only; do not extend the branch's supported calendar.
 import assert from "node:assert/strict";
 import {readFileSync,writeFileSync} from "node:fs";
+import {buildHolyThursdayPostPayload} from "../src/mass/reader-holy-thursday-post.js";
 import {MANDATUM_1962} from "../src/mass/reader-holy-thursday-mandatum.js";
 import {validateMandatumSource} from "../src/mass/reader-holy-thursday-mandatum-events.js";
 import {HOLY_THURSDAY_CANON_1962} from "../src/mass/reader-holy-thursday-canon.js";
@@ -27,7 +28,10 @@ for(const form of ["LOW","SUNG"]){
  f.fr=w.fr;edits.push({form,cue:f.id,language:"fr",reason:"Restore missing clause from same Latin Preface",source:"2027-03-14.json"});
 }
 const source=get("data/mass/special-days-core.v1.1.json").optional_inserts.HOLY_THURSDAY_MANDATUM;validateMandatumSource(source);
-const mass={date,formulary:{index:0,options:["Mass of the Lord's Supper"]},name:"Holy Thursday · Mass of the Lord's Supper",nameFr:"Jeudi saint · Messe de la Cène du Seigneur",rank:p.rank,color:p.color,sourcePath:p.sourcePath,riteProfile:"ordinary_mass",isRequiem:false,showGloria:true,showCredo:false,ordoGloria:true,ordoCredo:false,commemorations:[],preface:{status:"MATCH",heading:"De Cruce",source:"Source rules Prefatio=Quad5"},slots:x.slots,source:{reviewOnly:true,path:p.sourcePath,resolver:"AO_RUNTIME_V8 + recoverReaderProperOmissions + properToReaderSlots + composeProperReaderParagraphs; review artifact only",revisions:p.sourceRevisions},special:{schema:"AO_HT_MASS_REVIEW_V1",canon:HOLY_THURSDAY_CANON_1962.cueOverrides,mandatum:{schema:"AO_HT_MANDATUM_REVIEW_V1",events:source.events,returnTarget:source.return_target,texts:MANDATUM_1962.texts,status:MANDATUM_1962.status}},editorialCorrections:edits};
+const postGraph=get("data/mass/special-days-extension.v1.3.json").graphs.HT_POST;
+const postPayload=get("data/presentation/reader-holy-thursday-post.v1.json");
+const post=buildHolyThursdayPostPayload({graph:postGraph,payload:postPayload});
+const mass={date,formulary:{index:0,options:["Mass of the Lord's Supper"]},name:"Holy Thursday · Mass of the Lord's Supper",nameFr:"Jeudi saint · Messe de la Cène du Seigneur",rank:p.rank,color:p.color,sourcePath:p.sourcePath,riteProfile:"ordinary_mass",isRequiem:false,showGloria:true,showCredo:false,ordoGloria:true,ordoCredo:false,commemorations:[],preface:{status:"MATCH",heading:"De Cruce",source:"Source rules Prefatio=Quad5"},slots:x.slots,source:{reviewOnly:true,path:p.sourcePath,resolver:"AO_RUNTIME_V8 + recoverReaderProperOmissions + properToReaderSlots + composeProperReaderParagraphs; review artifact only",revisions:p.sourceRevisions},special:{schema:"AO_HT_MASS_REVIEW_V1",canon:HOLY_THURSDAY_CANON_1962.cueOverrides,mandatum:{schema:"AO_HT_MANDATUM_REVIEW_V1",events:source.events,returnTarget:source.return_target,texts:MANDATUM_1962.texts,status:MANDATUM_1962.status},post:{schema:"AO_HT_POST_REVIEW_V1",cards:post.cards,source:postPayload.source,translationStatus:"LATIN_ONLY"}},editorialCorrections:edits};
 const idx=get(base+"index.json"),pack=get(base+"pack-2027-03.json");
 assert.ok(!idx.dates.some(d=>d.date===date)&&!pack.files[file],"Do not overwrite existing Proper");
 idx.dates.push({date,status:"READY",reviewOnly:true,name:mass.name,nameFr:mass.nameFr,color:"White",requiem:false,files:[{file,label:mass.name}],defaultIndex:0});

@@ -19,7 +19,7 @@ import {gospelRefFromLatin, catenaCovers} from "../scripture/catena-coverage.js"
 const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
 const FORM_OF={low:"LOW",cantata:"SUNG",sung:"SUNG",solemn:"SUNG",LOW:"LOW",SUNG:"SUNG"};
 const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form==="solemn",mode:normalizeReaderMode(Q.mode),
-  mandatum:Q.mandatum==="1",mandatumParticipant:Q.mandatumParticipant==="1",emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",ashesRite:Q.ashesRite==="1",afterPalms:Q.palms==="1",palmsRite:Q.palmsRite==="1",passionMinisters:Q.passionMinisters==="1",shortPalm:Q.shortPalm==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
+  htJoining:["WAITING","JOINING","NOT_JOINING"].includes(Q.htJoining)?Q.htJoining:"WAITING",mandatum:Q.mandatum==="1",mandatumParticipant:Q.mandatumParticipant==="1",emberShort:Q.ember==="short",afterAshes:Q.ashes==="1",ashesRite:Q.ashesRite==="1",afterPalms:Q.palms==="1",palmsRite:Q.palmsRite==="1",passionMinisters:Q.passionMinisters==="1",shortPalm:Q.shortPalm==="1",date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
   view:"both",dialogue:false,rubrics:true,incense:Q.incense==="1",sing:"responses",face:"stacked",
   asp:Q.asp!=="0",leo:Q.leo!=="0",abs:Q.abs==="1",body:Q.body==="1",proc:Q.proc==="1",th:Q.th==="full"?"full":"brief",
   sch:null,pin:false,dock:Q.dock!=="0",dockH:null,size:"m",omit:"mark",serve:false,shown:new Set(),print:Q.print==="1",panel:Q.panel||null,votive:Q.votive||null,pr:{scope:Q.scope==="full"?"full":"proper",ink:Q.ink==="mono"?"mono":"rubric",view:Q.view||"both",face:Q.face||"side",paper:["a5","book"].includes(Q.paper)?Q.paper:"a4"},
@@ -43,6 +43,7 @@ const GTYPE={SIGN_OF_CROSS:["Sign of the Cross","Signe de croix"],HEAD_BOW:["Bow
   GOSPEL_CROSSES:["Small crosses: forehead, lips, breast","Petites croix : front, lèvres, poitrine"],GENUFLECT:["Genuflect","Génuflexion"],RISE:["Rise","Levez-vous"],PROFOUND_BOW:["Profound bow","Inclinaison profonde"]};
 const PART={"Mass of the Catechumens":["Mass of the Catechumens","Messe des catéchumènes"],"Mass of the Faithful":["Mass of the Faithful","Messe des fidèles"],
   "Preparatory Rites":["Preparatory rites","Rites préparatoires"],"Canon":["The Canon","Le Canon"],"Communion Rite":["Communion rite","Rite de la communion"],"Conclusion":["Conclusion","Conclusion"],
+  "Holy Thursday post-Mass rites":["Holy Thursday post-Mass rites","Rites après la messe du Jeudi saint"],
   "Palm Sunday rites":["Palm Sunday rites","Rites des Rameaux"],"Mandatum":["Washing of Feet","Lavement des pieds"],
   "Asperges":["Before the principal Sunday Mass","Avant la grand-messe du dimanche"],"After Low Mass":["After Low Mass","Après la messe basse"],"Absolution":["Absolution at the catafalque","Absoute au catafalque"],"After Mass":["After Mass","Après la messe"]};
 const partL=p=>PART[p]?T(...PART[p]):p;
@@ -140,6 +141,28 @@ function absolutionSeq(){
     units:[{c:c.id+".G",rub:T(c.guide,c.guideFr||c.guide)},
       ...c.paragraphs.map(p=>p.kind==="RUBRIC"?{c:p.id,rub:T(p.english,p.french)}:
         {c:p.id,la:p.latin,v:null,laOnly:true,k:p.kind==="RESPONSE"?"USER_RESPONSE":(p.kind==="TEXT"&&p.latin.length>40&&!/^(Pater|In paradisum|Chorus)/.test(p.latin))?"PRIEST_PUBLIC":"PUBLIC_TEXT"})]}));
+}
+// Six source-owned post-Mass cards. Latin payload retained verbatim; no invented
+// English/French text or universal congregation posture for the procession.
+function holyThursdayPostSeq(post){
+ const ids=["HT-TRN-010","HT-TRN-020","HT-TRN-030","HT-TRN-040","HT-STRIP-010","HT-POST-900"];
+ if(post.cards.length!==6||post.cards.some((c,i)=>c.sourceRecordIds.length!==1||c.sourceRecordIds[0]!==ids[i]))throw Error("Holy Thursday post-Mass graph identity mismatch");
+ const titles=[["Translation of the Blessed Sacrament","Translation du Saint-Sacrement"],["Follow to the altar of repose","Vers le reposoir"],["At the altar of repose","Au reposoir"],["After the reservation","Après la déposition"],["Stripping of the altars","Dépouillement des autels"],["Holy Thursday rites complete","Fin des rites du Jeudi saint"]];
+ const guides=[
+ T("Kneel as the Blessed Sacrament passes. Pange lingua accompanies the procession.","Agenouillez-vous au passage du Saint-Sacrement. Le Pange lingua accompagne la procession."),
+ S.htJoining==="JOINING"?T("After the Blessed Sacrament has passed, stand and follow behind.","Après le passage du Saint-Sacrement, levez-vous et suivez la procession."):S.htJoining==="NOT_JOINING"?T("Remain in your place and follow the local posture.","Restez à votre place et suivez la posture locale."):T("Remain kneeling while the Blessed Sacrament passes. Follow only if joining the procession.","Restez à genoux pendant le passage du Saint-Sacrement. Ne suivez la procession que si vous y prenez part."),
+ T("At the altar of repose, kneel during Tantum ergo and Genitori. If elsewhere, follow the local practice.","Au reposoir, agenouillez-vous pendant le Tantum ergo et le Genitori. Ailleurs, suivez l’usage local."),
+ S.htJoining==="JOINING"?T("If you followed the procession, stand, make the appointed double-knee genuflection, and return.","Si vous avez suivi la procession, levez-vous, faites la double génuflexion prescrite et revenez."):T("No return movement is imposed on those who did not join. Follow the local posture.","Aucun déplacement de retour n’est imposé à ceux qui n’ont pas suivi la procession. Suivez la posture locale."),
+ T("Observe and pray during the stripping of the altars. No universal posture is imposed by the retained source.","Priez pendant le dépouillement des autels. La source conservée ne prescrit pas de posture universelle."),
+ T("The post-Mass ceremonies are complete. Private thanksgiving follows separately.","Les cérémonies après la messe sont terminées. L’action de grâces privée suit séparément.")];
+ return post.cards.map((c,i)=>{
+  const chant=i===0||i===2;
+  const posture=i===0?"KNEEL":i===1?(S.htJoining==="JOINING"?"STAND":S.htJoining==="WAITING"?"KNEEL":null):i===2&&S.htJoining!=="NOT_JOINING"?"KNEEL":null;
+  const units=[{c:c.id+".R",rub:guides[i]}];
+  if(c.paragraphs.length)units.push({c:c.id+".LANG",note:T("Latin source text; vernacular translation not yet qualified.","Texte latin de la source ; traduction non encore validée.")});
+  units.push(...c.paragraphs.map(p=>({c:p.id,la:p.latin,v:null,k:chant?"SCHOLA_PUBLIC":"PUBLIC_TEXT",riteSpeaker:chant?"SCHOLA":null})));
+  return {b:{id:"X.HT.POST."+c.id,extra:"ht-post",section:c.id,part:"Holy Thursday post-Mass rites",title:titles[i][0],titleT:T(...titles[i]),posture,postEvent:ids[i],actorScope:c.actorScope,rite:{title:titles[i],schola:chant}},units};
+ });
 }
 function afterSeq(){
   return [{b:{id:"X.END",extra:"end",part:"After Mass",section:"X.END",title:"After Mass",titleT:T("After Mass","Après la messe")},units:[{c:"X.END.U",end:true}]}];
@@ -334,7 +357,7 @@ function buildSeq(){
       const notice=i===0?T("Optional ceremony after the sermon. Selected source chants only, not the complete 1962 chant sequence.","Rite facultatif après le sermon. Chants sélectionnés de la source, et non l’intégralité des chants de 1962."):i===4?T("Follow the concluding prayers and local posture.","Suivez les prières finales et la posture locale."):i===5?T("The Mass resumes at the Offertory.","La messe reprend à l’Offertoire."):participant?personal[i]:observer;
       const texts=i===0?m.texts.slice(0,4):i===4?m.texts.slice(4):[];
       const units=[{c:e.id+".R",rub:notice},...texts.map(t=>({c:"AO.HT.MANDATUM."+t.id,la:t.lat,v:t[S.lang],vLang:S.lang,k:t.id==="05"?"PRIEST_PUBLIC":"SCHOLA_PUBLIC",speaker:t.id==="05"?"PRIEST":"SCHOLA",riteSpeaker:t.id==="05"?"PRIEST":"SCHOLA"}))];
-      return {b:{id:"X.HT.MAND."+e.id,extra:"ht-mandatum",section:e.id,part:"Mandatum",title:titles[i][0],titleT:T(...titles[i]),posture:participant?"SIT":null,mandatumEvent:e.id,actorScope:e.actor_scope,personalAction:participant?e.action_state:null,rite:{optional:true,schola:i===0}},units};
+      return {b:{id:"X.HT.MAND."+e.id,extra:"ht-mandatum",section:e.id,part:"Mandatum",title:titles[i][0],titleT:T(...titles[i]),posture:participant?"SIT":null,mandatumEvent:e.id,actorScope:e.actor_scope,personalAction:participant?e.action_state:null,rite:{optional:true,schola:i===0,title:titles[i]}},units};
     });
     out.splice(at,0,...cards);ashBlocks.push(...cards);
   }
@@ -351,7 +374,8 @@ function buildSeq(){
     });
     return {b:{id:c.id,extra:includeAshes?"ash-rite":"palm-rite",section:c.id,part:includeAshes?T("Ash Wednesday rites","Rites du mercredi des Cendres"):"Palm Sunday rites",title:c.title[0],titleT:T(...c.title),posture:c.posture,rite:includeAshes&&S.form==="LOW"?{...c,schola:false}:c},units};
   }):!afterPalms&&!afterAshes&&aspEligible()&&S.asp?aspergesSeq():[];
-  const post=[...(S.form==="LOW"&&P&&!P.isRequiem&&!ht&&S.leo?leonineSeq():[]),...(P?.isRequiem&&S.abs?absolutionSeq():[]),...afterSeq()];
+  const htPost=ht&&S.form==="SUNG"&&P.special.post?.schema==="AO_HT_POST_REVIEW_V1"?holyThursdayPostSeq(P.special.post):[];
+  const post=[...htPost,...(S.form==="LOW"&&P&&!P.isRequiem&&!ht&&S.leo?leonineSeq():[]),...(P?.isRequiem&&S.abs?absolutionSeq():[]),...afterSeq()];
   out.unshift(...pre);out.push(...post);
   SEQ=out;
   // cards
@@ -591,7 +615,7 @@ function blockHTML(x,pm,gm,{head=true,simple=false}={}){
   if(!simple)h+=chantChip(x.b.id)+properChip(x.b.slot);
   const sing=S.form==="SUNG"&&S.sing==="ordinary"&&ORD_BLOCK[x.b.id];
   const cat=x.b.slot==="GOSPEL"&&catenaPassage()?`<button class="mr-link mr-catena" data-a="catena"><i aria-hidden="true">✠</i> ${T("Fathers of the Church · Catena Aurea","Pères de l’Église · Catena Aurea")} ›</button>`:"";
-  return `<section class="mr-blk${sing?" sing":""}"${x.b.mandatumEvent?` data-ht-stage="${esc(x.b.mandatumEvent)}" data-actor-scope="${esc(x.b.actorScope)}"${x.b.personalAction?` data-personal-action="${esc(x.b.personalAction)}"`:""}`:""}>${sing?`<span class="mr-who">${T("SING WITH THE SCHOLA","CHANTEZ AVEC LA SCHOLA")}</span>`:""}${h}${x.units.map(u=>simple?simpleUnitHTML(u,pm,gm):unitHTML(u,pm,gm)).join("")}${simple?"":cat}</section>`;
+  return `<section class="mr-blk${sing?" sing":""}"${x.b.mandatumEvent?` data-ht-stage="${esc(x.b.mandatumEvent)}" data-actor-scope="${esc(x.b.actorScope)}"${x.b.personalAction?` data-personal-action="${esc(x.b.personalAction)}"`:""}`:x.b.postEvent?` data-ht-post-stage="${esc(x.b.postEvent)}" data-actor-scope="${esc(x.b.actorScope)}"`:""}>${sing?`<span class="mr-who">${T("SING WITH THE SCHOLA","CHANTEZ AVEC LA SCHOLA")}</span>`:""}${h}${x.units.map(u=>simple?simpleUnitHTML(u,pm,gm):unitHTML(u,pm,gm)).join("")}${simple?"":cat}</section>`;
 }
 function dayHeader(){
   if(!P)return `<p class="mr-note warn">${T("No Mass Proper is available for this day from the source.","Aucun propre de la messe n’est disponible pour ce jour dans la source.")}</p>`;
@@ -624,7 +648,7 @@ function fmtDate(iso){return new Date(iso+"T12:00:00Z").toLocaleDateString(S.lan
 function ceremonialReferenceHTML(c){
  const rite=c.items.map(i=>SEQ[i]?.b.rite).find(Boolean);
  if(rite){
-  const lines=[rite.station?[T("Celebrant · position","Célébrant · position"),T(...rite.station)]:null,rite.voice?[T("Celebrant · voice","Célébrant · voix"),T(...rite.voice)]:null,rite.schola?[T("Expected chant","Chant attendu"),rite.title[S.lang==="fr"?1:0]]:null].filter(Boolean);
+  const lines=[rite.station?[T("Celebrant · position","Célébrant · position"),T(...rite.station)]:null,rite.voice?[T("Celebrant · voice","Célébrant · voix"),T(...rite.voice)]:null,rite.schola?[T("Expected chant","Chant attendu"),Array.isArray(rite.title)?T(...rite.title):c.title]:null].filter(Boolean);
   return lines.length?`<aside class="mr-ref"><div class="mr-ref-cap">${T("EXPECTED · NOT OBSERVED","ATTENDU · NON OBSERVÉ")}</div>${lines.map(([k,v])=>`<div class="mr-ref-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</aside>`:"";
  }
  const ctx={form:S.form,solemn:S.form==="SUNG"&&S.solemn,incense:effectiveIncense(),requiem:!!P?.isRequiem,sourcePath:P?.sourcePath||"",lang:S.lang};
@@ -711,7 +735,7 @@ let dEng=null,dKey=null;
 // Retained authority: AO.MUS.ASP.ME/VIDI/DIALOGUE, AO.MUS.REQ.LIBERA/IN_PARADISUM.
 function specialDockModel(c){
   const blocks=c.items.map(i=>liveBlockForCard(c,SEQ[i]));
-  if(!blocks.length||!blocks.every(x=>["asp","abs","ash-rite","palm-rite","ht-mandatum"].includes(x.b.extra)))return null;
+  if(!blocks.length||!blocks.every(x=>["asp","abs","ash-rite","palm-rite","ht-mandatum","ht-post"].includes(x.b.extra)))return null;
   const units=[];let responses=false,chant=false;
   for(const x of blocks){
     const id=x.b.id;
@@ -791,6 +815,7 @@ function optionsSheet(){
    ${P?.sourcePath==="Tempora/Quad6-4r"&&P.special?.mandatum&&S.form==="SUNG"?`<div class="mr-row"><span class="eyb">${T("WASHING OF FEET","LAVEMENT DES PIEDS")}</span>${seg("mandatum",[[false,T("Not included","Non inclus")],[true,T("Included","Inclus")]])}${S.mandatum?`<p>${T("Choose participant only if you were selected for the ceremony.","Choisissez participant uniquement si vous avez été désigné pour le rite.")}</p>${seg("mandatumParticipant",[[false,T("Congregation","Fidèles")],[true,T("Selected participant","Participant désigné")]])}`:""}</div>`:""}
    ${aspEligible()?`<div class="mr-row"><span class="eyb">${T("SUNDAY ASPERGES","ASPERGES DU DIMANCHE")}</span>${seg("asp",[[true,T("Shown","Affiché")],[false,T("Omitted","Omis")]])}</div>`:""}
    ${S.form==="LOW"&&P&&!P.isRequiem?`<div class="mr-row"><span class="eyb">${T("LEONINE PRAYERS","PRIÈRES LÉONINES")}</span>${seg("leo",[[true,T("Shown","Affichées")],[false,T("Hidden","Masquées")]])}</div>`:""}
+   ${P?.sourcePath==="Tempora/Quad6-4r"&&P.special?.post&&S.form==="SUNG"?`<div class="mr-row"><span class="eyb">${T("PROCESSION TO THE ALTAR OF REPOSE","PROCESSION VERS LE REPOSOIR")}</span>${seg("htJoining",[["WAITING",T("Waiting","En attente")],["JOINING",T("Joining","Je suis la procession")],["NOT_JOINING",T("Remaining","Je reste")]])}</div>`:""}
    ${P?.isRequiem?`<div class="mr-row"><span class="eyb">${T("ABSOLUTION AT THE CATAFALQUE","ABSOUTE AU CATAFALQUE")}</span>${seg("abs",[[false,T("None","Aucune")],[true,T("Follows the Mass","Suit la messe")]])}
      ${S.abs?`<p>${T("Body present (adds Non intres)","Corps présent (ajoute Non intres)")}</p>${seg("body",[[false,T("Absent","Absent")],[true,T("Present","Présent")]])}<p>${T("Procession to burial (In paradisum)","Procession vers l’inhumation (In paradisum)")}</p>${seg("proc",[[false,T("No","Non")],[true,T("Yes","Oui")]])}`:""}</div>`:""}
    ${S.form==="SUNG"?`<div class="mr-row"><span class="eyb">${T("SCHOLA PANE IN LIVE","VOLET DE LA SCHOLA EN DIRECT")}</span>${seg("dock",[[true,T("Shown","Affiché")],[false,T("Hidden","Masqué")]])}</div>`:""}
@@ -903,7 +928,7 @@ document.addEventListener("click",async e=>{
   if(a==="mode"){if(S.scholaFocus||S.mode===v||!["simple","live","missal"].includes(v))return;const anchor=currentReaderAnchor();switchReaderMode(v,anchor);return render(anchor)}
   if(a==="fi"){S.formAnchor=null;S.fi=+v;await loadDay();S.i=0;S.sch=null;S.pin=false;return render()}
   if(a==="ember"&&P?.sourcePath==="Tempora/Adv3-6"){S.formAnchor=null;S.emberShort=v==="short";S.i=0;S.sch=null;S.pin=false;return render()}
-  if(a==="opt"){const k=el.dataset.k;const anchor=currentReaderAnchor();S[k]=v==="true"?true:v==="false"?false:v;savePrefs();if(k==="mandatum"||k==="mandatumParticipant"){buildSeq();S.i=findFormAnchor(anchor);render(anchor)}else render();return optionsSheet()}
+  if(a==="opt"){const k=el.dataset.k;const anchor=currentReaderAnchor();S[k]=v==="true"?true:v==="false"?false:v;savePrefs();if(k==="mandatum"||k==="mandatumParticipant"||k==="htJoining"){buildSeq();S.i=findFormAnchor(anchor);render(anchor)}else render();return optionsSheet()}
   if(a==="nota")return notaSheet(v);
   if(a==="votiveOn"){S.votive=v;closeSheet();await loadDay();S.i=0;return render()}
   if(a==="votiveOff"){S.votive=null;closeSheet();await loadDay();S.i=0;return render()}
