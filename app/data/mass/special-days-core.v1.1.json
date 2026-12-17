@@ -1,0 +1,1126 @@
+{
+  "graphs": {
+    "GF": [
+      {
+        "id": "GF-OPEN-010",
+        "phase": "OPENING",
+        "trigger_type": "RITE_STATE",
+        "trigger_key": "GOOD_FRIDAY_BEGINS",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MANUAL_LOCKED",
+        "source_locator": "1962-era Good Friday ceremonial manual",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-OPEN-020",
+        "phase": "OPENING",
+        "trigger_type": "MINISTER_POSITION",
+        "trigger_key": "MINISTERS_AT_ALTAR_PROSTRATE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL_PROFOUND_BOW",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday opening prostration",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-OPEN-030",
+        "phase": "OPENING",
+        "trigger_type": "MINISTER_ACTION",
+        "trigger_key": "MINISTERS_RISE_FROM_PROSTRATION",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL_UPRIGHT",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday opening prostration",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-OPEN-040",
+        "phase": "OPENING",
+        "trigger_type": "PRAYER_COMPLETE",
+        "trigger_key": "OPENING_COLLECT_COMPLETE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MANUAL_LOCKED",
+        "source_locator": "1962-era Good Friday ceremonial manual",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-LESS-110",
+        "phase": "LESSONS",
+        "trigger_type": "SECTION_START",
+        "trigger_key": "FIRST_LESSON",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "SIT",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday first lesson",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-LESS-120",
+        "phase": "LESSONS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "OREMUS_AFTER_FIRST_LESSON",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday lesson/oration rubric",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-LESS-130",
+        "phase": "LESSONS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "FLECTAMUS_GENUA_AFTER_FIRST_LESSON",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": "SILENT_PRAYER",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62/RG60 Flectamus genua rubric",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-LESS-140",
+        "phase": "LESSONS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "LEVATE_AFTER_FIRST_LESSON",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62/RG60 Levate rubric",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-LESS-210",
+        "phase": "LESSONS",
+        "trigger_type": "SECTION_START",
+        "trigger_key": "SECOND_LESSON",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "SIT",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday second lesson",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-PASS-310",
+        "phase": "PASSION",
+        "trigger_type": "SECTION_START",
+        "trigger_key": "PASSION_PROCLAMATION",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MANUAL_LOCKED",
+        "source_locator": "1962-era Good Friday ceremonial manual",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-PASS-320",
+        "phase": "PASSION",
+        "trigger_type": "TEXT_RUBRIC",
+        "trigger_key": "TRADIDIT_SPIRITUM_COMPLETED",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": "PAUSE_BRIEFLY",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Passion rubric at tradidit spiritum",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": "Text trigger is legitimate because the rubric itself attaches the kneeling pause to this text."
+      },
+      {
+        "id": "GF-PASS-330",
+        "phase": "PASSION",
+        "trigger_type": "RITE_STATE",
+        "trigger_key": "PASSION_NARRATIVE_RESUMES",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "DERIVED_STATE_TRANSITION",
+        "source_locator": "Derived restoration of pre-pause Passion posture",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-400",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "SECTION_TRANSITION",
+        "trigger_key": "PASSION_CONCLUDED_PRAYERS_PREPARE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "SIT",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MANUAL_LOCKED",
+        "source_locator": "1962-era Good Friday ceremonial manual",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-410",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "SECTION_START",
+        "trigger_key": "SOLEMN_PRAYERS_BEGIN",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MANUAL_LOCKED",
+        "source_locator": "1962-era Good Friday ceremonial manual",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-01-K",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "HOLY_CHURCH:FLECTAMUS_GENUA",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": "SILENT_PRAYER",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-01-R",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "HOLY_CHURCH:LEVATE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-02-K",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "SUPREME_PONTIFF:FLECTAMUS_GENUA",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": "SILENT_PRAYER",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-02-R",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "SUPREME_PONTIFF:LEVATE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-03-K",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "ALL_ORDERS_AND_DEGREES:FLECTAMUS_GENUA",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": "SILENT_PRAYER",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-03-R",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "ALL_ORDERS_AND_DEGREES:LEVATE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-04-K",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "PUBLIC_OFFICIALS:FLECTAMUS_GENUA",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": "SILENT_PRAYER",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-04-R",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "PUBLIC_OFFICIALS:LEVATE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-05-K",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "CATECHUMENS:FLECTAMUS_GENUA",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": "SILENT_PRAYER",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-05-R",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "CATECHUMENS:LEVATE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-06-K",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "NEEDS_OF_FAITHFUL:FLECTAMUS_GENUA",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": "SILENT_PRAYER",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-06-R",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "NEEDS_OF_FAITHFUL:LEVATE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-07-K",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "HERETICS_AND_SCHISMATICS:FLECTAMUS_GENUA",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": "SILENT_PRAYER",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-07-R",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "HERETICS_AND_SCHISMATICS:LEVATE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-08-K",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "CONVERSION_OF_JEWS:FLECTAMUS_GENUA",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": "SILENT_PRAYER",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-08-R",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "CONVERSION_OF_JEWS:LEVATE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-09-K",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "CONVERSION_OF_PAGANS:FLECTAMUS_GENUA",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": "SILENT_PRAYER",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-SOP-09-R",
+        "phase": "SOLEMN_PRAYERS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "CONVERSION_OF_PAGANS:LEVATE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Solemn Prayers",
+        "projection": {
+          "simple": "GROUP:SOLEMN_PRAYERS",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-XPREP-500",
+        "phase": "CROSS",
+        "trigger_type": "SECTION_TRANSITION",
+        "trigger_key": "SOLEMN_PRAYERS_COMPLETE_CROSS_PREP",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "SIT",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MANUAL_LOCKED",
+        "source_locator": "1962-era Good Friday ceremonial manual",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-X-510",
+        "phase": "CROSS",
+        "trigger_type": "OBJECT_MOVEMENT",
+        "trigger_key": "CROSS_ENTERS_OR_UNVEILING_BEGINS",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Cross unveiling",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-X-521",
+        "phase": "CROSS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "VENITE_ADOREMUS_1_COMPLETED",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": "BRIEF_SILENT_ADORATION",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Cross unveiling",
+        "projection": {
+          "simple": "GROUP:UNVEILING",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-X-531",
+        "phase": "CROSS",
+        "trigger_type": "RITE_STATE",
+        "trigger_key": "UNVEILING_ADORATION_1_COMPLETE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "CEREMONIAL_STATE",
+        "source_locator": "1962 Good Friday ceremonial implementation",
+        "projection": {
+          "simple": "GROUP:UNVEILING",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-X-522",
+        "phase": "CROSS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "VENITE_ADOREMUS_2_COMPLETED",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": "BRIEF_SILENT_ADORATION",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Cross unveiling",
+        "projection": {
+          "simple": "GROUP:UNVEILING",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-X-532",
+        "phase": "CROSS",
+        "trigger_type": "RITE_STATE",
+        "trigger_key": "UNVEILING_ADORATION_2_COMPLETE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "CEREMONIAL_STATE",
+        "source_locator": "1962 Good Friday ceremonial implementation",
+        "projection": {
+          "simple": "GROUP:UNVEILING",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-X-523",
+        "phase": "CROSS",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "VENITE_ADOREMUS_3_COMPLETED",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": "BRIEF_SILENT_ADORATION",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Cross unveiling",
+        "projection": {
+          "simple": "GROUP:UNVEILING",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-X-533",
+        "phase": "CROSS",
+        "trigger_type": "RITE_STATE",
+        "trigger_key": "UNVEILING_ADORATION_3_COMPLETE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "CEREMONIAL_STATE",
+        "source_locator": "1962 Good Friday ceremonial implementation",
+        "projection": {
+          "simple": "GROUP:UNVEILING",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-VEN-600",
+        "phase": "CROSS_VENERATION",
+        "trigger_type": "PERSONAL_STATE",
+        "trigger_key": "WAITING_FOR_PERSONAL_TURN",
+        "actor_scope": "ORDINARY_FAITHFUL",
+        "posture_state": "SIT",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": "WAITING",
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday Cross veneration",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": "Improperia soundtrack position is not a trigger."
+      },
+      {
+        "id": "GF-VEN-610",
+        "phase": "CROSS_VENERATION",
+        "trigger_type": "PERSONAL_STATE",
+        "trigger_key": "PERSONAL_TURN_BEGINS",
+        "actor_scope": "ORDINARY_FAITHFUL",
+        "posture_state": null,
+        "action_state": "APPROACH_CROSS",
+        "object_state": null,
+        "personal_state": "APPROACHING",
+        "branch_condition": null,
+        "evidence_status": "MANUAL_LOCKED",
+        "source_locator": "1962 ceremonial guides; faithful veneration",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-VEN-620",
+        "phase": "CROSS_VENERATION",
+        "trigger_type": "PERSONAL_POSITION",
+        "trigger_key": "AT_CROSS_IMMEDIATELY_BEFORE_VENERATION",
+        "actor_scope": "ORDINARY_FAITHFUL",
+        "posture_state": null,
+        "action_state": "ONE_SIMPLE_GENUFLECTION",
+        "object_state": null,
+        "personal_state": "GENUFLECTING",
+        "branch_condition": null,
+        "evidence_status": "MANUAL_LOCKED",
+        "source_locator": "Fortescue pp. 294/299; O’Connell p. 46",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": "Never inherit the ministers’ three-genuflection approach."
+      },
+      {
+        "id": "GF-VEN-630",
+        "phase": "CROSS_VENERATION",
+        "trigger_type": "PERSONAL_STATE",
+        "trigger_key": "GENUFLECTION_COMPLETE",
+        "actor_scope": "ORDINARY_FAITHFUL",
+        "posture_state": null,
+        "action_state": "KISS_OR_VENERATE_CROSS",
+        "object_state": null,
+        "personal_state": "VENERATING",
+        "branch_condition": null,
+        "evidence_status": "MR62_AND_MANUAL",
+        "source_locator": "MR62 + 1962 ceremonial manuals",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-VEN-640",
+        "phase": "CROSS_VENERATION",
+        "trigger_type": "PERSONAL_STATE",
+        "trigger_key": "PERSONAL_VENERATION_COMPLETE",
+        "actor_scope": "ORDINARY_FAITHFUL",
+        "posture_state": "SIT",
+        "action_state": "RETURN_TO_PLACE",
+        "object_state": null,
+        "personal_state": "COMPLETE",
+        "branch_condition": null,
+        "evidence_status": "MANUAL_LOCKED",
+        "source_locator": "1962 ceremonial guides",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-VEN-650",
+        "phase": "CROSS_VENERATION",
+        "trigger_type": "BRANCH",
+        "trigger_key": "CORPORATE_SILENT_VENERATION_SELECTED",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": null,
+        "action_state": "SILENT_ADORATION_FROM_PLACE",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": "CROSS_VENERATION_MODE=CORPORATE_SILENT",
+        "evidence_status": "MR62_BRANCH",
+        "source_locator": "MR62 Good Friday large-crowd veneration branch",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": "Does not inherit personal one-genuflection sequence."
+      },
+      {
+        "id": "GF-X-700",
+        "phase": "CROSS",
+        "trigger_type": "OBJECT_MOVEMENT",
+        "trigger_key": "CROSS_REPLACED_ON_ALTAR",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MANUAL_LOCKED",
+        "source_locator": "Restored Holy Week ceremonial witness",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-COM-800",
+        "phase": "PRESANCTIFIED_COMMUNION",
+        "trigger_type": "SECTION_TRANSITION",
+        "trigger_key": "COMMUNION_PREPARATION_BEGINS",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "SIT",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MANUAL_LOCKED",
+        "source_locator": "1962-era Good Friday ceremonial manual",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-COM-810",
+        "phase": "PRESANCTIFIED_COMMUNION",
+        "trigger_type": "SACRAMENTAL_STATE",
+        "trigger_key": "BLESSED_SACRAMENT_RETURNING_TO_HIGH_ALTAR",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": null,
+        "object_state": "BLESSED_SACRAMENT_RETURNING",
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday return of Blessed Sacrament",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": "Never bind to an accompanying antiphon."
+      },
+      {
+        "id": "GF-COM-820",
+        "phase": "PRESANCTIFIED_COMMUNION",
+        "trigger_type": "SACRAMENTAL_STATE",
+        "trigger_key": "BLESSED_SACRAMENT_AT_ALTAR_PATER_PREP",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": "BLESSED_SACRAMENT_AT_ALTAR",
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MANUAL_LOCKED",
+        "source_locator": "1962-era ceremonial witness",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-COM-830",
+        "phase": "PRESANCTIFIED_COMMUNION",
+        "trigger_type": "LITURGICAL_FORMULA",
+        "trigger_key": "PRAECEPTIS_PATER_NOSTER",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": "RECITE_PATER",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "LOCKED_1962",
+        "source_locator": "Restored Holy Week liturgical book + 1962-era ceremonial witness",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-COM-840",
+        "phase": "PRESANCTIFIED_COMMUNION",
+        "trigger_type": "RITE_STATE",
+        "trigger_key": "IMMEDIATE_COMMUNION_PREPARATION",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "KNEEL",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MANUAL_LOCKED",
+        "source_locator": "1962-era ceremonial witness",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-COM-850",
+        "phase": "PRESANCTIFIED_COMMUNION",
+        "trigger_type": "PERSONAL_STATE",
+        "trigger_key": "PERSONAL_COMMUNION",
+        "actor_scope": "COMMUNICANT",
+        "posture_state": "KNEEL",
+        "action_state": "RECEIVE_COMMUNION",
+        "object_state": null,
+        "personal_state": "RECEIVING_COMMUNION",
+        "branch_condition": null,
+        "evidence_status": "MANUAL_LOCKED",
+        "source_locator": "1962-era Communion discipline",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-COM-860",
+        "phase": "PRESANCTIFIED_COMMUNION",
+        "trigger_type": "SACRAMENTAL_STATE",
+        "trigger_key": "COMMUNION_AND_RESERVATION_COMPLETE",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MANUAL_LOCKED",
+        "source_locator": "1962-era ceremonial witness",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-END-900",
+        "phase": "CONCLUSION",
+        "trigger_type": "SECTION_START",
+        "trigger_key": "THREE_CONCLUDING_PRAYERS",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": "RESPOND_AMEN",
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "MR62_EXPLICIT",
+        "source_locator": "MR62 Good Friday concluding prayers",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      },
+      {
+        "id": "GF-END-910",
+        "phase": "CONCLUSION",
+        "trigger_type": "RITE_STATE",
+        "trigger_key": "MINISTERS_DEPART",
+        "actor_scope": "ALL_FAITHFUL",
+        "posture_state": "STAND",
+        "action_state": null,
+        "object_state": null,
+        "personal_state": null,
+        "branch_condition": null,
+        "evidence_status": "STATE_CONTINUATION",
+        "source_locator": "State continuation from concluding prayers",
+        "projection": {
+          "simple": "SHOW",
+          "follow": "SHOW",
+          "live": "SHOW"
+        },
+        "notes": ""
+      }
+    ]
+  }
+}

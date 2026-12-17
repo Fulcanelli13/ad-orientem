@@ -1,0 +1,3 @@
+# 15B-1/2 — opening and Passion review
+
+Standalone branch-only review page `app/good-friday-review.html?date=2027-03-26`. Native reader chrome; exact canonical engine, graph and payload verified by parity test. 17 cards, 12 event identities; separate posture changes; Passion paginated at original source block boundaries. Opening collect after ministers rise; separate text-free death pause. LIVE, Simple disclosure, continuous Missal. Interface EN/FR; liturgical Latin only. No new route or calendar readiness, no Ordinary or Schola bridge. Remaining rite, vernacular, Schola, cinematics, calendar handoff and offline qualification outstanding. Browser workflow added; no deployment.

@@ -1,0 +1,31 @@
+name: v1.3.1 Good Friday opening review
+on:
+  push:
+    branches: [fix/v1.3.1-stabilization-20261215]
+    paths:
+      - 'app/good-friday-review.html'
+      - 'app/src/mass/*good-friday*'
+      - 'app/data/mass/special-days-core.v1.1.json'
+      - 'app/data/presentation/reader-good-friday.v1.json'
+      - 'tests/v13-good-friday-*'
+      - 'src/mass/reader-good-friday.js'
+      - 'data/presentation/reader-good-friday.v1.json'
+      - 'data/mass/special-days-core.v1.1.json'
+      - '.github/workflows/v131-good-friday-opening.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.ref == 'refs/heads/fix/v1.3.1-stabilization-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/v13-good-friday-opening.mjs
+      - run: npm install --no-audit --no-fund --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/v13-good-friday-opening-browser.mjs
