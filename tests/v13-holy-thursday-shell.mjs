@@ -114,6 +114,7 @@ try{
    assert.equal(await f.locator('#sheet.on [data-v="mandatum"] .sw2.on').count(),c.mandatum?1:0);
    assert.equal(await f.locator('#sheet.on [data-v="mandatumParticipant"] .sw2.on').count(),c.mandatumParticipant?1:0);
    assert.equal(await f.locator('#sheet.on [data-k="htJoining"].on').getAttribute("data-v"),c.htJoining);
+   r.checks.push("Mandatum and procession state restored from shell stack");
    await f.locator('#sheet.on .shf [data-a="closeSheet"]').click();await snap("restored-door");
    await f.locator('#door.on [data-a="back"]').click();await f.locator('#cal.on [data-a="openDoor"][data-v="'+c.date+'"]').waitFor();
    r.checks.push("leave guard and preserved entrance, return to selected calendar date");assert.deepEqual(r.errors,[]);r.pass=true;

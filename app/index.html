@@ -128,7 +128,7 @@ window.addEventListener('message',e=>{const m=e.data;if(!m||!m.ao)return;
   // Preserve the Mass entrance in the shell stack, rather than returning to an unrelated Home day.
   if(m.route==='mass'&&['today','massdoor'].includes(S.route)&&m.params?.returnDoor){
    const p=m.params;
-   NAV.params={...NAV.params,date:p.date,door:'1',returnDoor:p.returnDoor,fi:p.fi,form:p.form,mode:p.mode,lang:p.lang,asp:p.asp,incense:p.incense,ashes:p.ashes,ashesRite:p.ashesRite,palms:p.palms,palmsRite:p.palmsRite,passionMinisters:p.passionMinisters,shortPalm:p.shortPalm};
+   NAV.params={...NAV.params,date:p.date,door:'1',returnDoor:p.returnDoor,fi:p.fi,form:p.form,mode:p.mode,lang:p.lang,asp:p.asp,incense:p.incense,ashes:p.ashes,ashesRite:p.ashesRite,palms:p.palms,palmsRite:p.palmsRite,passionMinisters:p.passionMinisters,shortPalm:p.shortPalm,mandatum:p.mandatum,mandatumParticipant:p.mandatumParticipant,htJoining:p.htJoining};
   }
   go(m.route,m.params||{});
  }

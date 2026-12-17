@@ -71,8 +71,24 @@ const ui=read("app/src/calendar/calendar-ordo-ui.js"),begin=ui.split("\n").find(
 let doorChecks=0;
 for(const follow of ["simple","live","pace",undefined])for(const available of [false,true]){
  let out=null;const AO={go:(r,p)=>out=p},S={date:"2027-02-10",doorDate:"2027-02-10",door:{follow,form:"cantata",which:0,trans:"fr",ashesRite:true}};
- new Function("S","ordinaryState","prof","window","AO","formularyReady","return ({"+begin+"}).begin")(S,()=>({sel:{}}),()=>({}),{AO},AO,()=>available)();
+ new Function("S","ordinaryState","prof","window","AO","formularyReady","holyThursdayReview","return ({"+begin+"}).begin")(S,()=>({sel:{}}),()=>({}),{AO},AO,()=>available,id=>id==="2027-03-25"&&available)();
  if(!available?out!==null:out?.mode!==(follow==="simple"?"simple":follow==="pace"?"missal":"live")||out?.ashesRite!==1)throw Error("entry mode and rite handoff");
  doorChecks++;
 }
 console.log("PASS "+doorChecks+" entrance mode and availability checks");
+
+const missal=ui.split("\n").find(l=>l.trim().startsWith("missal(){"));
+let htChecks=0;
+for(const entry of [begin,missal])for(const date of ["2027-03-25","2027-03-21"])for(const available of [true,false])for(const mandatum of [true,false])for(const htJoining of ["WAITING","JOINING","NOT_JOINING"]){
+ const S={date,doorDate:date,fromCal:true,door:{form:"solemn",follow:"simple",which:0,trans:"fr",mandatum,mandatumParticipant:true,htJoining}};
+ let out=null;const AO={go:(r,p)=>out=p};
+ const name=entry===begin?"begin":"missal";
+ new Function("S","ordinaryState","prof","window","AO","formularyReady","holyThursdayReview","return ({"+entry+"})."+name)(S,()=>({sel:{}}),()=>({}),{AO},AO,()=>available,id=>id==="2027-03-25"&&available)();
+ if(!available){if(out!==null)throw Error("Unavailable Holy Thursday entry");}
+ else{
+  const ht=date==="2027-03-25";
+  if(out.date!==date||out.mode!==(name==="begin"?"simple":"missal")||out.mandatum!==Number(ht&&mandatum)||out.mandatumParticipant!==Number(ht&&mandatum)||out.htJoining!==(ht?htJoining:"WAITING"))throw Error("Holy Thursday entry state isolation");
+ }
+ htChecks++;
+}
+console.log("PASS "+htChecks+" Holy Thursday entrance transfer and date isolation checks");
