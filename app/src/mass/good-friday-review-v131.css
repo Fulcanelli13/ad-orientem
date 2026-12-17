@@ -1,1 +1,3 @@
 .gf-progress{flex:1;min-width:0;height:5px;accent-color:var(--ao-gold)}.gf-disclosure{margin:18px 0}.gf-disclosure summary{min-height:44px;color:var(--ao-gold2);cursor:pointer}.gf-row{margin-top:14px;overflow-wrap:anywhere}.gf-row[data-speaker="CHRISTUS"] .mr-who{color:#e5c48d}#mr[data-mode="missal"] .mr-card{border-bottom:1px solid var(--ao-line2);padding-bottom:18px;margin-bottom:20px}#mr #more[hidden]{display:none}
+
+.gf-cross-state{margin:12px 0;color:var(--ao-gold2);font:500 16px var(--ao-serif)}.gf-cross-state>div{display:flex;gap:5px;margin-top:6px}.gf-cross-state i{height:4px;flex:1;background:var(--ao-line2, #34302c);border-radius:3px}.gf-cross-state i.on{background:var(--ao-gold,#c9ad78)}

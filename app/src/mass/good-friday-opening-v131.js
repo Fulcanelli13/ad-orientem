@@ -1,9 +1,9 @@
-// 15B-3: presentation adapter through the nine solemn orations.
+// 15B-4/5: presentation adapter through the adoration of the Cross.
 import {buildGoodFridayReader} from "./reader-good-friday.js";
-export function projectGoodFridayOpening({graph,payload}){
- const source=buildGoodFridayReader({graph,payload,jewishPrayerVariant:"PRINTED_1962"}),cards=[];
+export function projectGoodFridayOpening({graph,payload,venerationMode="PERSONAL"}){
+ const source=buildGoodFridayReader({graph,payload,jewishPrayerVariant:"PRINTED_1962",venerationMode}),cards=[];
  const get=id=>{const s=source.steps.find(x=>x.recordId===id);if(!s)throw Error("Missing event "+id);return s};
- const add=(id,rows=[],suffix="")=>{const s=get(id);cards.push({id:id+suffix,eventId:id,phase:s.phase,posture:s.posture,action:s.action,title:s.title,rows})};
+ const add=(id,rows=[],suffix="")=>{const s=get(id);cards.push({id:id+suffix,eventId:id,phase:s.phase,posture:s.posture,action:s.action,title:s.title,personalState:s.personalState,personalOnly:s.personalOnly,rows})};
  add("GF-OPEN-010");add("GF-OPEN-020");add("GF-OPEN-030",get("GF-OPEN-030").paragraphs);add("GF-OPEN-040");
  add("GF-LESS-110",get("GF-LESS-110").paragraphs);
  const oration=get("GF-LESS-120").paragraphs;
@@ -29,7 +29,25 @@ export function projectGoodFridayOpening({graph,payload}){
   add(r.recordId,select("-R","-P"));
   Object.assign(cards.at(-1),{prayerNumber:n,prayerTitle,stage:"PRAYER"});
  }
+ // Proclamation precedes each response-completed kneel; no fourth formula.
+ add("GF-XPREP-500",get("GF-XPREP-500").paragraphs);
+ Object.assign(cards.at(-1),{crossStage:0,crossAction:"PREP"});
+ for(let n=1;n<=3;n++){
+  const standing=n===1?"GF-X-510":"GF-X-53"+(n-1),k=get("GF-X-52"+n),r=get("GF-X-53"+n);
+  add(standing,k.paragraphs.filter(x=>x.kind!=="RUBRIC"),"-UNVEIL-"+n);
+  Object.assign(cards.at(-1),{crossStage:n,crossAction:"PROCLAIM",inheritedPosture:n>1,expected:["Ecce lignum Crucis","Venite adoremus"]});
+  add(k.recordId,k.paragraphs.filter(x=>x.kind==="RUBRIC"));
+  Object.assign(cards.at(-1),{crossStage:n,crossAction:"ADORATION"});
+  add(r.recordId);Object.assign(cards.at(-1),{crossStage:n,crossAction:"RISE"});
+ }
+ // Chant text is informational; never a trigger for personal movement.
+ const venIds=venerationMode==="PERSONAL"?["GF-VEN-600","GF-VEN-610","GF-VEN-620","GF-VEN-630","GF-VEN-640"]:["GF-VEN-650"];
+ for(const [i,id] of venIds.entries()){
+  add(id,i===0?get(id).paragraphs:[]);
+  Object.assign(cards.at(-1),{crossStage:3,crossAction:"VENERATION",expected:i===0?["Improperia","Crucem tuam","Crux fidelis"]:[]});
+ }
+ add("GF-X-700",get("GF-X-700").paragraphs);Object.assign(cards.at(-1),{crossStage:3,crossAction:"REPLACED"});
  const ids=cards.flatMap(c=>c.rows.map(r=>r.id));
  if(ids.length!==new Set(ids).size)throw Error("Duplicate liturgical row");
- return {schema:"AO_GF_OPENING_REVIEW_V1",ordinaryMassGraphActive:false,sourceRecordCount:source.sourceRecordCount,jewishPrayerVariant:source.jewishPrayerVariant,cards,completeRite:false};
+ return {schema:"AO_GF_OPENING_REVIEW_V1",ordinaryMassGraphActive:false,sourceRecordCount:source.sourceRecordCount,jewishPrayerVariant:source.jewishPrayerVariant,venerationMode:source.venerationMode,cards,completeRite:false};
 }

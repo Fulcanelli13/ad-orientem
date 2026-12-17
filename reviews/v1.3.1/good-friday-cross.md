@@ -1,0 +1,3 @@
+# 15B-4/5 — unveiling and veneration
+
+Previous 45-card browser workflow 49987106111 succeeded. Three standing proclamations, distinct response-completed kneel states and rising cards retain the canonical graph. No fourth Ecce lignum. Separate personal and corporate branches; faithful single genuflection only in personal branch. All 28 source chant paragraphs displayed once per branch; expected chant labels are informational and do not trigger posture or progression. Progressive textual and bar state, not approved crucifix cinematics. No musical notation or complete Schola synchronization claimed. Latin texts unchanged; short formula glosses only. No Calendar promotion, offline regeneration or deployment. Communion and conclusion next.
