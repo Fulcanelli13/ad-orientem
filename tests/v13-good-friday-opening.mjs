@@ -80,17 +80,17 @@ for(const venerationMode of ["PERSONAL","CORPORATE_SILENT"])for(const willReceiv
 }
 console.log("PASS complete rite, 73/74 personal and 69/70 corporate cards, all four participation configurations");
 
-assert.equal(Object.keys(GF_VERNACULAR).length,157);
+assert.equal(Object.keys(GF_VERNACULAR).length,251);
 assert.equal(GF_DONOR_AUDIT.filter(x=>x.intentionNormalizedMatch).length,6);
 assert.deepEqual(GF_DONOR_AUDIT.filter(x=>x.editionQuarantined).map(x=>x.number),[7,8]);
 for(const [id,v] of Object.entries(GF_VERNACULAR)){
- const r=rows.find(x=>x.id===id);assert.equal(r.latin,v.latin);assert.equal(v.status,"EDITORIAL_REVIEW_ONLY");
+ const r=projectGoodFridayOpening({graph,payload,willReceiveCommunion:true}).cards.flatMap(c=>c.rows).find(x=>x.id===id);assert.equal(r.latin,v.latin);assert.equal(v.status,"EDITORIAL_REVIEW_ONLY");
  for(const lang of ["en","fr"]){assert.equal(goodFridayVernacular(r,lang),v[lang]);assert.ok(v[lang].trim());assert.equal(goodFridayVernacular({...r,latin:r.latin+" altered"},lang),null)}
  assert.equal(goodFridayVernacular(r,"es"),null);
 }
 for(const id of ["GF-SOP-07-I","GF-SOP-07-P","GF-SOP-08-I","GF-SOP-08-P"])assert.equal(GF_VERNACULAR[id].method,"DIRECT_LATIN_EDITORIAL_DRAFT");
 assert.ok(goodFridayVernacular(rows.find(r=>r.speaker==="CHRONISTA"),"en"));
-console.log("PASS 157 exact Latin-bound bilingual editorial rows and edition firewall");
+console.log("PASS 251 exact Latin-bound bilingual editorial rows and edition firewall");
 
 const lessonRows=rows.filter(r=>/^GF-L[12]-(T|R)/.test(r.id));
 assert.equal(lessonRows.length,18);
@@ -111,3 +111,13 @@ assert.equal(GF_VERNACULAR["GF-PASS-A24-V05"].en,"And bowing his head, he gave u
 assert.ok(GF_VERNACULAR["GF-PASS-A24-V05"].fr.includes("rendit l'esprit"));
 assert.equal(goodFridayVernacular({id:"GF-PASS-A2-V02",latin:"wrong Latin"},"en"),null);
 console.log("PASS 116 bilingual vocal turns; 28 source windows, exact row identity and speaker parity");
+
+for(const venerationMode of ["PERSONAL","CORPORATE_SILENT"])for(const willReceiveCommunion of [false,true]){
+ const m=projectGoodFridayOpening({graph,payload,venerationMode,willReceiveCommunion});const rr=m.cards.flatMap(c=>c.rows);
+ for(const r of rr){assert.equal(GF_VERNACULAR[r.id].latin,r.latin);assert.ok(goodFridayVernacular(r,"en"));assert.ok(goodFridayVernacular(r,"fr"));}
+ assert.equal(rr.length,Object.keys(GF_VERNACULAR).length-(willReceiveCommunion?0:1));
+}
+assert.equal(GF_VERNACULAR["GF-CRUCEM-1"].en,GF_VERNACULAR["GF-CRUCEM-3"].en);assert.equal(GF_VERNACULAR["GF-CRUCEM-1"].fr,GF_VERNACULAR["GF-CRUCEM-3"].fr);
+assert.equal(GF_VERNACULAR["GF-COM-DNSD"].en,GF_VERNACULAR["GF-COM-FDNSD"].en);assert.equal(GF_VERNACULAR["GF-COM-DNSD"].fr,GF_VERNACULAR["GF-COM-FDNSD"].fr);
+for(const [i,p] of payload.communion.deaconConfiteor.parts.entries())assert.equal(GF_VERNACULAR["GF-COM-CONF-"+(i+1)].en,p.english);
+console.log("PASS every canonical rendered row has EN/FR in all four configurations");

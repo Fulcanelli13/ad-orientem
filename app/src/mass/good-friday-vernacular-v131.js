@@ -6434,6 +6434,952 @@ export const GF_VERNACULAR = {
         ]
       }
     }
+  },
+  "GF-IMP-1": {
+    "latin": "Popule meus, quid feci tibi? aut in quo contristavi te? Responde mihi.",
+    "en": "O My people, what have I done to thee? Or wherein have I grieved thee? Answer Me.",
+    "fr": "Ô mon peuple, que t’ai-je fait ? En quoi t’ai-je affligé ? Réponds-moi.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-IMP-2": {
+    "latin": "Quia eduxi te de terra Aegypti, parasti crucem Salvatori tuo.",
+    "en": "Because I brought thee out of the land of Egypt, thou hast prepared a Cross for thy Saviour.",
+    "fr": "Parce que je t’ai fait sortir du pays d’Égypte, tu as préparé une Croix à ton Sauveur.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-IMP-3": {
+    "latin": "Agios o Theos! Sanctus Deus! Agios ischyros! Sanctus fortis! Agios athanatos, eleison imas. Sanctus immortalis, miserere nobis.",
+    "en": "Holy God! Holy God! Holy Mighty One! Holy Mighty One! Holy Immortal One, have mercy on us. Holy Immortal One, have mercy on us.",
+    "fr": "Dieu saint ! Dieu saint ! Saint Fort ! Saint Fort ! Saint Immortel, ayez pitié de nous. Saint Immortel, ayez pitié de nous.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-IMP-4": {
+    "latin": "Quia eduxi te per desertum quadraginta annis, et manna cibavi te, et introduxi te in terram satis bonam: parasti Crucem Salvatori tuo.",
+    "en": "Because I led thee through the desert for forty years, fed thee with manna, and brought thee into a goodly land, thou hast prepared a Cross for thy Saviour.",
+    "fr": "Parce que je t’ai conduit au désert pendant quarante ans, que je t’ai nourri de la manne et introduit dans une terre fort bonne, tu as préparé une Croix à ton Sauveur.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-IMP-5": {
+    "latin": "Quid ultra debui facere tibi, et non feci? Ego quidem plantavi te vineam meam speciosissimam: et tu facta es mihi nimis amara: aceto namque sitim meam potasti: et lancea perforasti latus Salvatori tuo.",
+    "en": "What more ought I to have done for thee that I have not done? I planted thee as My most beautiful vineyard, and thou hast become exceedingly bitter to Me: for thou hast given Me vinegar to drink in My thirst, and pierced thy Saviour’s side with a lance.",
+    "fr": "Qu’aurais-je dû faire de plus pour toi que je n’aie fait ? Je t’avais planté comme ma vigne la plus belle, et tu es devenue pour moi fort amère : tu m’as donné du vinaigre à boire dans ma soif et tu as percé d’une lance le côté de ton Sauveur.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-IMP-6": {
+    "latin": "Ego propter te flagellavi Aegyptum cum primogenitis suis: et tu me flagellatum tradidisti.",
+    "en": "For thy sake I scourged Egypt with its firstborn, and thou hast delivered Me up to be scourged.",
+    "fr": "Pour toi, j’ai frappé l’Égypte avec ses premiers-nés, et tu m’as livré à la flagellation.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-IMP-7": {
+    "latin": "Ego eduxi te de Aegypto, demerso Pharaone in Mare Rubrum: et tu me tradidisti principibus sacerdotum.",
+    "en": "I brought thee out of Egypt, drowning Pharaoh in the Red Sea, and thou hast delivered Me to the chief priests.",
+    "fr": "Je t’ai fait sortir d’Égypte, après avoir englouti Pharaon dans la mer Rouge, et tu m’as livré aux princes des prêtres.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-IMP-8": {
+    "latin": "Ego ante te aperui mare: et tu aperuisti lancea latus meum.",
+    "en": "I opened the sea before thee, and thou hast opened My side with a lance.",
+    "fr": "J’ai ouvert la mer devant toi, et tu as ouvert mon côté d’une lance.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-IMP-9": {
+    "latin": "Ego ante te praeivi in columna nubis: et tu me duxisti ad praetorium Pilati.",
+    "en": "I went before thee in a pillar of cloud, and thou hast led Me to Pilate’s praetorium.",
+    "fr": "Je t’ai précédé dans une colonne de nuée, et tu m’as conduit au prétoire de Pilate.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-IMP-10": {
+    "latin": "Ego te pavi manna per desertum: et tu me cecidisti alapis et flagellis.",
+    "en": "I fed thee with manna in the desert, and thou hast struck Me with blows and scourges.",
+    "fr": "Je t’ai nourri de manne au désert, et tu m’as frappé de soufflets et de fouets.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-IMP-11": {
+    "latin": "Ego te potavi aqua salutis de petra: et tu me potasti felle et aceto.",
+    "en": "I gave thee saving water to drink from the rock, and thou hast given Me gall and vinegar to drink.",
+    "fr": "Je t’ai donné à boire l’eau du salut jaillie du rocher, et tu m’as donné à boire du fiel et du vinaigre.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-IMP-12": {
+    "latin": "Ego propter te Chananaeorum reges percussi: et tu percussisti arundine caput meum.",
+    "en": "For thy sake I struck down the kings of the Chanaanites, and thou hast struck My head with a reed.",
+    "fr": "Pour toi, j’ai frappé les rois des Chananéens, et tu as frappé ma tête avec un roseau.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-IMP-13": {
+    "latin": "Ego dedi tibi sceptrum regale: et tu dedisti capiti meo spineam coronam.",
+    "en": "I gave thee a royal sceptre, and thou hast given My head a crown of thorns.",
+    "fr": "Je t’ai donné un sceptre royal, et tu as donné à ma tête une couronne d’épines.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-IMP-14": {
+    "latin": "Ego te exaltavi magna virtute: et tu me suspendisti in patibulo Crucis.",
+    "en": "I exalted thee with great power, and thou hast hung Me upon the gibbet of the Cross.",
+    "fr": "Je t’ai exalté avec une grande puissance, et tu m’as suspendu au gibet de la Croix.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-CRUCEM-1": {
+    "latin": "Crucem tuam adoramus, Domine: et sanctam resurrectionem tuam laudamus, et glorificamus: ecce enim propter lignum venit gaudium in universo mundo.",
+    "en": "We adore Thy Cross, O Lord, and praise and glorify Thy holy Resurrection: for behold, through the wood joy has come into the whole world.",
+    "fr": "Nous adorons votre Croix, Seigneur, et nous louons et glorifions votre sainte Résurrection : voici que par le bois la joie est venue dans le monde entier.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-CRUCEM-2": {
+    "latin": "Deus misereatur nostri, et benedicat nobis. Illuminet vultum suum super nos, et misereatur nostri.",
+    "en": "May God have mercy on us and bless us. May He cause His face to shine upon us and have mercy on us.",
+    "fr": "Que Dieu ait pitié de nous et nous bénisse. Qu’il fasse luire sa face sur nous et ait pitié de nous.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-CRUCEM-3": {
+    "latin": "Crucem tuam adoramus, Domine: et sanctam resurrectionem tuam laudamus, et glorificamus: ecce enim propter lignum venit gaudium in universo mundo.",
+    "en": "We adore Thy Cross, O Lord, and praise and glorify Thy holy Resurrection: for behold, through the wood joy has come into the whole world.",
+    "fr": "Nous adorons votre Croix, Seigneur, et nous louons et glorifions votre sainte Résurrection : voici que par le bois la joie est venue dans le monde entier.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-CRUX-1": {
+    "latin": "Crux fidelis, inter omnes Arbor una nobilis! Nulla silva talem profert, fronde, flore, germine. Dulce lignum, dulces clavos, dulce pondus sustinet.",
+    "en": "Faithful Cross, among all trees the one noble tree! No forest brings forth thy like in leaf, flower or fruit. Sweet wood, sweet nails, bearing a sweet burden.",
+    "fr": "Croix fidèle, entre tous les arbres, seul arbre noble ! Aucune forêt n’en produit de semblable, en feuillage, en fleur ou en fruit. Doux bois, doux clous, qui portent un doux fardeau.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-CRUX-2": {
+    "latin": "Pange, lingua, gloriosi lauream certaminis, et super crucis trophaeo dic triumphum nobilem: qualiter Redemptor orbis immolatus vicerit.",
+    "en": "Sing, O tongue, the laurel of the glorious contest, and proclaim over the trophy of the Cross the noble triumph: how the Redeemer of the world, being sacrificed, conquered.",
+    "fr": "Chante, ô langue, le laurier du glorieux combat, et proclame sur le trophée de la Croix le noble triomphe : comment le Rédempteur du monde a vaincu en s’immolant.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-CRUX-3": {
+    "latin": "De parentis protoplasti fraude Factor condolens, quando pomi noxialis in necem morsu ruit: ipse lignum tunc notavit, damna ligni ut solveret.",
+    "en": "The Creator, grieving over the deception of our first parent, when he fell into death by biting the harmful fruit, then marked out the wood that should repair the harm wrought by wood.",
+    "fr": "Le Créateur, affligé de la tromperie dont fut victime notre premier père, lorsque celui-ci tomba dans la mort en mordant le fruit funeste, désigna alors le bois qui devait réparer les dommages causés par le bois.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-CRUX-4": {
+    "latin": "Hoc opus nostrae salutis ordo depoposcerat: multiformis proditoris ars ut artem falleret: et medelam ferret inde, hostis unde laeserat.",
+    "en": "The plan of our salvation demanded this work: that art might foil the art of the cunning betrayer, and bring healing from the very source whence the enemy had wounded us.",
+    "fr": "L’ordre de notre salut exigeait cette œuvre : que l’art déjouât l’art du perfide trompeur aux multiples ruses, et apportât le remède d’où l’ennemi avait porté la blessure.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-CRUX-5": {
+    "latin": "Quando venit ergo sacri plenitudo temporis, missus est ab arce Patris natus, orbis Conditor: atque ventre virginali carne amictus prodiit.",
+    "en": "When therefore the fullness of the sacred time had come, the Son, Creator of the world, was sent from the Father’s dwelling, and came forth clothed in flesh from the Virgin’s womb.",
+    "fr": "Quand donc arriva la plénitude du temps sacré, le Fils, Créateur du monde, fut envoyé de la demeure du Père et sortit du sein virginal, revêtu de chair.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-CRUX-6": {
+    "latin": "Vagit infans inter arcta conditus praesepia: membra pannis involuta Virgo Mater alligat: et Dei manus, pedesque stricta cingit fascia.",
+    "en": "The Infant cries, laid within the narrow manger; the Virgin Mother binds His limbs wrapped in swaddling clothes, and a tight band encircles the hands and feet of God.",
+    "fr": "L’Enfant vagit, couché dans l’étroite crèche ; la Vierge Mère lie ses membres enveloppés de langes, et une bande serrée entoure les mains et les pieds de Dieu.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-CRUX-7": {
+    "latin": "Lustra sex qui iam peregit, tempus implens corporis, sponte libera Redemptor passioni deditus, Agnus in Crucis levatur immolandus stipite.",
+    "en": "Having completed six periods of five years, fulfilling the time of His bodily life, the Redeemer freely surrendered Himself to the Passion, the Lamb raised on the wood of the Cross to be sacrificed.",
+    "fr": "Ayant accompli six lustres et achevé le temps de sa vie corporelle, le Rédempteur se livre librement à la Passion, Agneau élevé sur le bois de la Croix pour être immolé.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-CRUX-8": {
+    "latin": "Felle potus ecce languet: spina, clavi, lancea, mite corpus perforarunt, unda manat et cruor: terra, pontus, astra, mundus, quo lavantur flumine.",
+    "en": "Behold, He languishes, given gall to drink: thorn, nails and lance have pierced His gentle body; water and blood flow forth, a stream in which earth, sea, stars and world are washed.",
+    "fr": "Voici qu’il languit, abreuvé de fiel : l’épine, les clous et la lance ont percé son doux corps ; l’eau et le sang coulent, fleuve où se lavent la terre, la mer, les astres et le monde.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-CRUX-9": {
+    "latin": "Flecte ramos, arbor alta, tensa laxa viscera, et rigor lentescat ille, quem dedit nativitas: et superni membra Regis tende miti stipite.",
+    "en": "Bend thy branches, lofty tree; relax thy taut fibres, and let the stiffness which nature gave thee soften; stretch out the limbs of the heavenly King upon gentle wood.",
+    "fr": "Incline tes branches, arbre élevé ; détends tes fibres tendues, que s’amollisse la raideur que t’a donnée ta nature, et étends les membres du Roi céleste sur un bois adouci.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-CRUX-10": {
+    "latin": "Sola digna tu fuisti ferre mundi victimam: atque portum praeparare arca mundo naufrago: quam sacer cruor perunxit, fusus Agni corpore.",
+    "en": "Thou alone wast worthy to bear the Victim of the world, and as an ark to prepare a haven for the shipwrecked world, anointed with the sacred Blood poured forth from the Lamb’s body.",
+    "fr": "Toi seul fus digne de porter la Victime du monde et de préparer, comme une arche, un port au monde naufragé, toi qu’a oint le Sang sacré répandu du corps de l’Agneau.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-CRUX-11": {
+    "latin": "Sempiterna sit beatae Trinitati gloria: aequa Patri, Filioque; par decus Paraclito: unius Trinique nomen laudet universitas. Amen.",
+    "en": "Everlasting glory be to the blessed Trinity: equal to the Father and the Son, equal honour to the Paraclete; may the whole universe praise the name of the One and Three. Amen.",
+    "fr": "Gloire éternelle à la bienheureuse Trinité : gloire égale au Père et au Fils, pareil honneur au Paraclet ; que l’univers entier loue le nom du Dieu un et trine. Ainsi soit-il.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-810-1": {
+    "latin": "Adoramus te, Christe, et benedicimus tibi, quia per Crucem tuam redemisti mundum.",
+    "en": "We adore Thee, O Christ, and we bless Thee, because by Thy Cross Thou hast redeemed the world.",
+    "fr": "Nous vous adorons, ô Christ, et nous vous bénissons, parce que par votre Croix vous avez racheté le monde.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-810-2": {
+    "latin": "Per lignum servi facti sumus, et per sanctam Crucem liberati sumus: fructus arboris seduxit nos, Filius Dei redemit nos.",
+    "en": "Through a tree we became slaves, and through the holy Cross we have been set free: the fruit of the tree deceived us; the Son of God redeemed us.",
+    "fr": "Par le bois nous sommes devenus esclaves, et par la sainte Croix nous avons été libérés : le fruit de l’arbre nous a séduits, le Fils de Dieu nous a rachetés.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-810-3": {
+    "latin": "Salvator mundi, salva nos: qui per Crucem et Sanguinem tuum redemisti nos, auxiliare nobis, te deprecamur, Deus noster.",
+    "en": "Saviour of the world, save us: Thou Who hast redeemed us by Thy Cross and Blood, help us, we beseech Thee, O our God.",
+    "fr": "Sauveur du monde, sauvez-nous : vous qui nous avez rachetés par votre Croix et votre Sang, venez à notre secours, nous vous en supplions, ô notre Dieu.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-P-I": {
+    "latin": "Praeceptis salutaribus moniti, et divina institutione formati, audemus dicere:",
+    "en": "Admonished by saving precepts and formed by divine institution, we dare to say:",
+    "fr": "Instruits par les préceptes salutaires et formés par l’institution divine, nous osons dire :",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-P": {
+    "latin": "Pater noster, qui es in caelis, sanctificetur nomen tuum. Adveniat regnum tuum. Fiat voluntas tua, sicut in caelo et in terra. Panem nostrum quotidianum da nobis hodie: et dimitte nobis debita nostra, sicut et nos dimittimus debitoribus nostris. Et ne nos inducas in tentationem; sed libera nos a malo. Amen.",
+    "en": "Our Father, Who art in heaven, hallowed be Thy name. Thy kingdom come. Thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us. And lead us not into temptation; but deliver us from evil. Amen.",
+    "fr": "Notre Père, qui êtes aux cieux, que votre nom soit sanctifié. Que votre règne arrive. Que votre volonté soit faite sur la terre comme au ciel. Donnez-nous aujourd’hui notre pain quotidien ; et pardonnez-nous nos offenses, comme nous pardonnons à ceux qui nous ont offensés. Et ne nous laissez pas succomber à la tentation ; mais délivrez-nous du mal. Ainsi soit-il.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-L": {
+    "latin": "Libera nos, quaesumus, Domine, ab omnibus malis, praeteritis, praesentibus, et futuris: et intercedente beata et gloriosa semper Virgine Dei Genetrice Maria, cum beatis Apostolis tuis Petro et Paulo, atque Andrea, et omnibus Sanctis, da propitius pacem in diebus nostris: ut ope misericordiae tuae adiuti, et a peccato simus semper liberi, et ab omni perturbatione securi. Per eundem Christum Dominum nostrum Iesum Christum Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
+    "en": "Deliver us, we beseech Thee, O Lord, from all evils, past, present and to come; and by the intercession of the blessed and glorious ever Virgin Mary, Mother of God, with Thy blessed Apostles Peter and Paul, and Andrew, and all the Saints, graciously grant peace in our days: that, aided by the help of Thy mercy, we may be always free from sin and secure from all disturbance. Through the same Christ our Lord Jesus Christ, Thy Son, Who liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end.",
+    "fr": "Délivrez-nous, nous vous en supplions, Seigneur, de tous les maux, passés, présents et futurs ; et par l’intercession de la bienheureuse et glorieuse Marie, toujours Vierge, Mère de Dieu, avec vos bienheureux Apôtres Pierre et Paul, André et tous les Saints, accordez-nous dans votre bonté la paix en nos jours, afin que, soutenus par votre miséricorde, nous soyons toujours libres du péché et à l’abri de tout trouble. Par le même Christ notre Seigneur Jésus-Christ, votre Fils, qui vit et règne avec vous dans l’unité du Saint-Esprit, Dieu, pour les siècles des siècles.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-PER": {
+    "latin": "Perceptio Corporis tui, Domine Iesu Christe, quod ego indignus sumere praesumo, non mihi proveniat in iudicium et condemnationem: sed pro tua pietate prosit mihi ad tutamentum mentis et corporis, et ad medelam percipiendam. Qui vivis et regnas cum Deo Patre in unitate Spiritus Sancti Deus, per omnia saecula saeculorum. Amen.",
+    "en": "May the receiving of Thy Body, O Lord Jesus Christ, which I, unworthy, presume to receive, not turn to my judgment and condemnation; but through Thy goodness may it avail me for the protection of mind and body and for obtaining healing. Who livest and reignest with God the Father in the unity of the Holy Ghost, God, world without end. Amen.",
+    "fr": "Que la réception de votre Corps, Seigneur Jésus-Christ, que j’ose recevoir malgré mon indignité, ne tourne pas à mon jugement et à ma condamnation ; mais que, par votre bonté, elle me serve de protection de l’âme et du corps et de remède salutaire. Vous qui vivez et régnez avec Dieu le Père dans l’unité du Saint-Esprit, Dieu, pour les siècles des siècles. Ainsi soit-il.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-DNSD": {
+    "latin": "Domine, non sum dignus, ut intres sub tectum meum: sed tantum dic verbo, et sanabitur anima mea.",
+    "en": "Lord, I am not worthy that Thou shouldst enter under my roof; but only say the word, and my soul shall be healed.",
+    "fr": "Seigneur, je ne suis pas digne que vous entriez sous mon toit ; mais dites seulement une parole, et mon âme sera guérie.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-CORP": {
+    "latin": "Corpus Domini nostri Iesu Christi custodiat animam meam in vitam aeternam. Amen.",
+    "en": "May the Body of our Lord Jesus Christ preserve my soul unto life everlasting. Amen.",
+    "fr": "Que le Corps de notre Seigneur Jésus-Christ garde mon âme pour la vie éternelle. Ainsi soit-il.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-MIS": {
+    "latin": "Misereatur vestri omnipotens Deus, et, dimissis peccatis vestris, perducat vos ad vitam aeternam.",
+    "en": "May Almighty God have mercy upon you, forgive you your sins, and bring you to life everlasting.",
+    "fr": "Que Dieu tout-puissant ait pitié de vous, qu’il vous pardonne vos péchés et vous conduise à la vie éternelle.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-IND": {
+    "latin": "Indulgentiam, absolutionem et remissionem peccatorum vestrorum tribuat vobis omnipotens et misericors Dominus.",
+    "en": "May the almighty and merciful Lord grant you pardon, absolution and remission of your sins.",
+    "fr": "Que le Seigneur tout-puissant et miséricordieux vous accorde le pardon, l’absolution et la rémission de vos péchés.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-ECCE": {
+    "latin": "Ecce Agnus Dei, ecce qui tollit peccata mundi.",
+    "en": "Behold the Lamb of God, behold Him Who taketh away the sins of the world.",
+    "fr": "Voici l’Agneau de Dieu, voici celui qui ôte les péchés du monde.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-FDNSD": {
+    "latin": "Domine, non sum dignus, ut intres sub tectum meum: sed tantum dic verbo, et sanabitur anima mea.",
+    "en": "Lord, I am not worthy that Thou shouldst enter under my roof; but only say the word, and my soul shall be healed.",
+    "fr": "Seigneur, je ne suis pas digne que vous entriez sous mon toit ; mais dites seulement une parole, et mon âme sera guérie.",
+    "method": "DIRECT_LITURGICAL_LATIN_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-CONF-1": {
+    "latin": "Confíteor Deo omnipoténti, beátæ Maríæ semper Vírgini, beáto Michaéli Archángelo, beáto Ioánni Baptístæ, sanctis Apóstolis Petro et Paulo, ómnibus Sanctis, et tibi, pater: quia peccávi nimis cogitatióne, verbo et opere:",
+    "en": "I confess to Almighty God, to blessed Mary ever Virgin, to blessed Michael the Archangel, to blessed John the Baptist, to the holy Apostles Peter and Paul, to all the Saints, and to you Father, that I have sinned exceedingly, in thought, word and deed:",
+    "fr": "Je confesse à Dieu tout-puissant, à la bienheureuse Marie toujours Vierge, à saint Michel Archange, à saint Jean-Baptiste, aux saints Apôtres Pierre et Paul, à tous les Saints et à vous, mon père, que j’ai beaucoup péché par pensée, par parole et par action :",
+    "method": "CANONICAL_ENGLISH_FRENCH_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-text-sung.v1.json#AO.SM.B007",
+      "cueId": "AO.SM.C0021",
+      "notes": "English reused verbatim from embedded canonical source; French newly drafted."
+    }
+  },
+  "GF-COM-CONF-2": {
+    "latin": "mea culpa, mea culpa, mea máxima culpa.",
+    "en": "through my fault, through my fault, through my most grievous fault.",
+    "fr": "c’est ma faute, c’est ma faute, c’est ma très grande faute.",
+    "method": "CANONICAL_ENGLISH_FRENCH_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-text-sung.v1.json#AO.SM.B007",
+      "cueId": "AO.SM.C0022",
+      "notes": "English reused verbatim from embedded canonical source; French newly drafted."
+    }
+  },
+  "GF-COM-CONF-3": {
+    "latin": "Ideo precor beátam Maríam semper Vírginem, beátum Michaélem Archángelum, beátum Ioánnem Baptístam, sanctos Apóstolos Petrum et Paulum, omnes Sanctos, et te, pater, oráre pro me ad Dóminum, Deum nostrum.",
+    "en": "Therefore I beseech blessed Mary ever Virgin, blessed Michael the Archangel, blessed John the Baptist, the holy Apostles Peter and Paul, all the Saints, and thee Father, to pray to the Lord our God for me.",
+    "fr": "C’est pourquoi je supplie la bienheureuse Marie toujours Vierge, saint Michel Archange, saint Jean-Baptiste, les saints Apôtres Pierre et Paul, tous les Saints et vous, mon père, de prier pour moi le Seigneur notre Dieu.",
+    "method": "CANONICAL_ENGLISH_FRENCH_EDITORIAL_DRAFT",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-text-sung.v1.json#AO.SM.B007",
+      "cueId": "AO.SM.C0023",
+      "notes": "English reused verbatim from embedded canonical source; French newly drafted."
+    }
+  },
+  "GF-L1-O": {
+    "latin": "Oremus.",
+    "en": "Let us pray.",
+    "fr": "Prions.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-L1-K": {
+    "latin": "Flectamus genua.",
+    "en": "Let us kneel.",
+    "fr": "Fléchissons les genoux.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-L1-L": {
+    "latin": "Levate.",
+    "en": "Arise.",
+    "fr": "Levez-vous.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-PREP": {
+    "latin": "Orationes solemnes.",
+    "en": "The solemn prayers.",
+    "fr": "Les oraisons solennelles.",
+    "method": "RUBRIC_EDITORIAL_TRANSLATION",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-01-O": {
+    "latin": "Oremus.",
+    "en": "Let us pray.",
+    "fr": "Prions.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-01-K": {
+    "latin": "Flectamus genua.",
+    "en": "Let us kneel.",
+    "fr": "Fléchissons les genoux.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-01-R": {
+    "latin": "Levate.",
+    "en": "Arise.",
+    "fr": "Levez-vous.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-02-O": {
+    "latin": "Oremus.",
+    "en": "Let us pray.",
+    "fr": "Prions.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-02-K": {
+    "latin": "Flectamus genua.",
+    "en": "Let us kneel.",
+    "fr": "Fléchissons les genoux.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-02-R": {
+    "latin": "Levate.",
+    "en": "Arise.",
+    "fr": "Levez-vous.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-03-O": {
+    "latin": "Oremus.",
+    "en": "Let us pray.",
+    "fr": "Prions.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-03-K": {
+    "latin": "Flectamus genua.",
+    "en": "Let us kneel.",
+    "fr": "Fléchissons les genoux.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-03-R": {
+    "latin": "Levate.",
+    "en": "Arise.",
+    "fr": "Levez-vous.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-04-O": {
+    "latin": "Oremus.",
+    "en": "Let us pray.",
+    "fr": "Prions.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-04-K": {
+    "latin": "Flectamus genua.",
+    "en": "Let us kneel.",
+    "fr": "Fléchissons les genoux.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-04-R": {
+    "latin": "Levate.",
+    "en": "Arise.",
+    "fr": "Levez-vous.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-05-O": {
+    "latin": "Oremus.",
+    "en": "Let us pray.",
+    "fr": "Prions.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-05-K": {
+    "latin": "Flectamus genua.",
+    "en": "Let us kneel.",
+    "fr": "Fléchissons les genoux.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-05-R": {
+    "latin": "Levate.",
+    "en": "Arise.",
+    "fr": "Levez-vous.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-06-O": {
+    "latin": "Oremus.",
+    "en": "Let us pray.",
+    "fr": "Prions.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-06-K": {
+    "latin": "Flectamus genua.",
+    "en": "Let us kneel.",
+    "fr": "Fléchissons les genoux.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-06-R": {
+    "latin": "Levate.",
+    "en": "Arise.",
+    "fr": "Levez-vous.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-07-O": {
+    "latin": "Oremus.",
+    "en": "Let us pray.",
+    "fr": "Prions.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-07-K": {
+    "latin": "Flectamus genua.",
+    "en": "Let us kneel.",
+    "fr": "Fléchissons les genoux.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-07-R": {
+    "latin": "Levate.",
+    "en": "Arise.",
+    "fr": "Levez-vous.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-08-O": {
+    "latin": "Oremus.",
+    "en": "Let us pray.",
+    "fr": "Prions.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-08-K": {
+    "latin": "Flectamus genua.",
+    "en": "Let us kneel.",
+    "fr": "Fléchissons les genoux.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-08-R": {
+    "latin": "Levate.",
+    "en": "Arise.",
+    "fr": "Levez-vous.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-09-O": {
+    "latin": "Oremus.",
+    "en": "Let us pray.",
+    "fr": "Prions.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-09-K": {
+    "latin": "Flectamus genua.",
+    "en": "Let us kneel.",
+    "fr": "Fléchissons les genoux.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-SOP-09-R": {
+    "latin": "Levate.",
+    "en": "Arise.",
+    "fr": "Levez-vous.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-XPREP": {
+    "latin": "The Cross is prepared for the solemn unveiling.",
+    "en": "The Cross is prepared for the solemn unveiling.",
+    "fr": "On prépare la Croix pour le dévoilement solennel.",
+    "method": "RUBRIC_EDITORIAL_TRANSLATION",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-X-1-V": {
+    "latin": "Ecce lignum Crucis, in quo salus mundi pependit.",
+    "en": "Behold the wood of the Cross, on which hung the salvation of the world.",
+    "fr": "Voici le bois de la Croix, auquel fut suspendu le salut du monde.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-X-1-R": {
+    "latin": "Venite, adoremus.",
+    "en": "Come, let us adore.",
+    "fr": "Venez, adorons.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-X-1-S": {
+    "latin": "Adoratio in silentio.",
+    "en": "Silent adoration.",
+    "fr": "Adoration silencieuse.",
+    "method": "RUBRIC_EDITORIAL_TRANSLATION",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-X-2-V": {
+    "latin": "Ecce lignum Crucis, in quo salus mundi pependit.",
+    "en": "Behold the wood of the Cross, on which hung the salvation of the world.",
+    "fr": "Voici le bois de la Croix, auquel fut suspendu le salut du monde.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-X-2-R": {
+    "latin": "Venite, adoremus.",
+    "en": "Come, let us adore.",
+    "fr": "Venez, adorons.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-X-2-S": {
+    "latin": "Adoratio in silentio.",
+    "en": "Silent adoration.",
+    "fr": "Adoration silencieuse.",
+    "method": "RUBRIC_EDITORIAL_TRANSLATION",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-X-3-V": {
+    "latin": "Ecce lignum Crucis, in quo salus mundi pependit.",
+    "en": "Behold the wood of the Cross, on which hung the salvation of the world.",
+    "fr": "Voici le bois de la Croix, auquel fut suspendu le salut du monde.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-X-3-R": {
+    "latin": "Venite, adoremus.",
+    "en": "Come, let us adore.",
+    "fr": "Venez, adorons.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-X-3-S": {
+    "latin": "Adoratio in silentio.",
+    "en": "Silent adoration.",
+    "fr": "Adoration silencieuse.",
+    "method": "RUBRIC_EDITORIAL_TRANSLATION",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-X-700-T": {
+    "latin": "Crux super altare collocatur.",
+    "en": "The Cross is placed on the altar.",
+    "fr": "La Croix est placée sur l’autel.",
+    "method": "RUBRIC_EDITORIAL_TRANSLATION",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-800-T": {
+    "latin": "Praeparatio ad Communionem.",
+    "en": "Preparation for Communion.",
+    "fr": "Préparation à la communion.",
+    "method": "RUBRIC_EDITORIAL_TRANSLATION",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-A": {
+    "latin": "Amen.",
+    "en": "Amen.",
+    "fr": "Ainsi soit-il.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-CONF": {
+    "latin": "Et continuo diaconus facit confessionem.",
+    "en": "And immediately the deacon makes his confession.",
+    "fr": "Et aussitôt le diacre fait sa confession.",
+    "method": "RUBRIC_EDITORIAL_TRANSLATION",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-MIS-R": {
+    "latin": "Amen.",
+    "en": "Amen.",
+    "fr": "Ainsi soit-il.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-IND-R": {
+    "latin": "Amen.",
+    "en": "Amen.",
+    "fr": "Ainsi soit-il.",
+    "method": "LITURGICAL_FORMULA_EDITORIAL_GLOSS",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-850-T": {
+    "latin": "Et procedit ad distributionem Communionis.",
+    "en": "And he proceeds to distribute Communion.",
+    "fr": "Et il procède à la distribution de la communion.",
+    "method": "RUBRIC_EDITORIAL_TRANSLATION",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-COM-860-T": {
+    "latin": "Communio expleta.",
+    "en": "Communion completed.",
+    "fr": "La communion est achevée.",
+    "method": "RUBRIC_EDITORIAL_TRANSLATION",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
+  },
+  "GF-END-910-T": {
+    "latin": "Ministri discedunt in silentio.",
+    "en": "The ministers depart in silence.",
+    "fr": "Les ministres se retirent en silence.",
+    "method": "RUBRIC_EDITORIAL_TRANSLATION",
+    "status": "EDITORIAL_REVIEW_ONLY",
+    "provenance": {
+      "source": "data/presentation/reader-good-friday.v1.json"
+    }
   }
 };
 export const GF_DONOR_AUDIT = [
