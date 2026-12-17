@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {projectGoodFridayOpening} from "../app/src/mass/good-friday-opening-v131.js";
+import {GF_VERNACULAR,GF_DONOR_AUDIT,goodFridayVernacular} from "../app/src/mass/good-friday-vernacular-v131.js";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const graph=JSON.parse(read("data/mass/special-days-core.v1.1.json")).graphs.GF;
 const payload=JSON.parse(read("data/presentation/reader-good-friday.v1.json"));
@@ -78,3 +79,15 @@ for(const venerationMode of ["PERSONAL","CORPORATE_SILENT"])for(const willReceiv
  assert.equal(cs.at(-1).eventId,"GF-END-910");
 }
 console.log("PASS complete rite, 73/74 personal and 69/70 corporate cards, all four participation configurations");
+
+assert.equal(Object.keys(GF_VERNACULAR).length,23);
+assert.equal(GF_DONOR_AUDIT.filter(x=>x.intentionNormalizedMatch).length,6);
+assert.deepEqual(GF_DONOR_AUDIT.filter(x=>x.editionQuarantined).map(x=>x.number),[7,8]);
+for(const [id,v] of Object.entries(GF_VERNACULAR)){
+ const r=rows.find(x=>x.id===id);assert.equal(r.latin,v.latin);assert.equal(v.status,"EDITORIAL_REVIEW_ONLY");
+ for(const lang of ["en","fr"]){assert.equal(goodFridayVernacular(r,lang),v[lang]);assert.ok(v[lang].trim());assert.equal(goodFridayVernacular({...r,latin:r.latin+" altered"},lang),null)}
+ assert.equal(goodFridayVernacular(r,"es"),null);
+}
+for(const id of ["GF-SOP-07-I","GF-SOP-07-P","GF-SOP-08-I","GF-SOP-08-P"])assert.equal(GF_VERNACULAR[id].method,"DIRECT_LATIN_EDITORIAL_DRAFT");
+assert.equal(goodFridayVernacular(rows.find(r=>r.speaker==="CHRONISTA"),"en"),null);
+console.log("PASS 23 exact Latin-bound bilingual editorial rows and edition firewall");

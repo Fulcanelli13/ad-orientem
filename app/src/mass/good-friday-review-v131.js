@@ -1,5 +1,6 @@
 import {loadGoodFridayReaderData} from "./reader-good-friday.js";
 import {projectGoodFridayOpening} from "./good-friday-opening-v131.js";
+import {goodFridayVernacular} from "./good-friday-vernacular-v131.js";
 const Q=window.AO?.params||Object.fromEntries(new URLSearchParams(location.search));
 const lang=Q.lang==="fr"?"fr":"en",T=(en,fr)=>lang==="fr"?fr:en;
 document.documentElement.lang=lang;
@@ -24,7 +25,12 @@ function heading(c){if(c.eventId==="GF-SOP-400")return T("The Solemn Prayers","L
  return T(...(endTitles[c.eventId]||titles[c.eventId]))}
 const cueGloss={"Oremus.":["Let us pray.","Prions."],"Flectamus genua.":["Let us kneel.","Fléchissons les genoux."],"Levate.":["Arise.","Levez-vous."],"Ecce lignum Crucis, in quo salus mundi pependit.":["Behold the wood of the Cross, on which hung the salvation of the world.","Voici le bois de la Croix, auquel fut suspendu le salut du monde."],"Venite, adoremus.":["Come, let us adore.","Venez, adorons."]};
 const actions={SILENT_PRAYER:["Pray in silence","Priez en silence"],PAUSE_BRIEFLY:["Remain kneeling briefly","Restez à genoux un instant"],BRIEF_SILENT_ADORATION:["Adore in silence","Adorez en silence"],APPROACH_CROSS:["Approach the Cross","Approchez de la Croix"],ONE_SIMPLE_GENUFLECTION:["Make one simple genuflection","Faites une simple génuflexion"],KISS_OR_VENERATE_CROSS:["Kiss or venerate the Cross","Baisez ou vénérez la Croix"],RETURN_TO_PLACE:["Return to your place","Retournez à votre place"],SILENT_ADORATION_FROM_PLACE:["Adore silently from your place","Adorez en silence depuis votre place"],RECITE_PATER:["Recite the Pater noster with the celebrant","Récitez le Pater noster avec le célébrant"],RECEIVE_COMMUNION:["Receive Holy Communion","Recevez la sainte communion"],RESPOND_AMEN:["Respond Amen","Répondez Amen"]};
-function row(r){return '<div class="mr-u gf-row" data-gf-row="'+esc(r.id)+'"'+(r.speaker?' data-speaker="'+esc(r.speaker)+'"':'')+'>'+(speaker(r)?'<span class="mr-who">'+esc(speaker(r))+'</span>':'')+'<p class="la" lang="la">'+esc(r.latin)+'</p>'+(r.repetitions>1?'<span class="mr-note" data-repetitions="'+r.repetitions+'">'+T("Repeat","Répéter")+' × '+r.repetitions+'</span>':"")+(cueGloss[r.latin]?'<p class="vn">'+esc(T(...cueGloss[r.latin]))+'</p>':'')+'</div>'}
+function row(r){const v=goodFridayVernacular(r,lang),gloss=cueGloss[r.latin],vn=v||(gloss?T(...gloss):null),side=state.mode==="missal"&&vn;
+ return '<div class="mr-u gf-row'+(side?' side':'')+'" data-gf-row="'+esc(r.id)+'"'+(r.speaker?' data-speaker="'+esc(r.speaker)+'"':'')+'>'+(speaker(r)?'<span class="mr-who">'+esc(speaker(r))+'</span>':'')+
+ (v?'<small class="gf-review-label">'+T("Translation for review","Traduction à vérifier")+'</small>':'')+
+ (side?'<div class="mr-face">':'')+'<p class="la" lang="la">'+esc(r.latin)+'</p>'+(vn?'<p class="vn" lang="'+lang+'" data-vn-status="'+(v?"EDITORIAL_REVIEW_ONLY":"CUE_GLOSS")+'">'+esc(vn)+'</p>':'')+(side?'</div>':'')+
+ (r.repetitions>1?'<span class="mr-note" data-repetitions="'+r.repetitions+'">'+T("Repeat","Répéter")+' × '+r.repetitions+'</span>':'')+'</div>'}
+
 const crossLabels=[["Veiled Cross","Croix voilée"],["First unveiling","Premier dévoilement"],["Second unveiling","Deuxième dévoilement"],["Fully unveiled","Croix entièrement dévoilée"]];
 function crossInfo(c){if(c.crossStage==null)return "";const stage=c.crossStage;return '<div class="gf-cross-state" data-cross-stage="'+stage+'" aria-label="'+esc(T(...crossLabels[stage]))+'"><span>'+esc(T(...crossLabels[stage]))+'</span><div aria-hidden="true">'+[1,2,3].map(n=>'<i class="'+(n<=stage?"on":"")+'"></i>').join("")+'</div></div>'+(c.expected?.length?'<aside class="mr-note" data-expected-chant>'+T("Expected chants · follow the ceremony","Chants attendus · suivez la cérémonie")+'<br>'+esc(c.expected.join(" · "))+'</aside>':"")}
 function venerationChoice(c){if(c.crossAction!=="PREP")return "";return '<div class="mr-row"><span class="eyb">'+T("Veneration according to the local ceremony","Vénération selon la cérémonie locale")+'</span><div class="mr-seg">'+[["PERSONAL",T("Personal","Personnelle")],["CORPORATE_SILENT",T("Corporate","Collective")]].map(([v,label])=>'<button data-veneration="'+v+'" aria-pressed="'+(state.model.venerationMode===v)+'" class="'+(state.model.venerationMode===v?"on":"")+'">'+label+'</button>').join("")+'</div></div>'}
@@ -34,7 +40,7 @@ function card(c,mode){const action=actions[c.action],text=c.rows.map(row).join("
 function render(){const cards=state.model.cards,mode=state.mode,c=cards[state.i];mr.dataset.mode=mode;mr.classList.toggle("missal",mode==="missal");
  $("#ttl").innerHTML='<span class="eyb">'+T("1962 · Review","1962 · Révision")+'</span><b>'+T("Good Friday","Vendredi saint")+'</b>';
  $("#bar").innerHTML='<div class="mr-seg">'+["live","simple","missal"].map(m=>'<button data-mode-choice="'+m+'" aria-pressed="'+(m===mode)+'" class="'+(m===mode?"on":"")+'">'+({live:"LIVE",simple:"Simple",missal:T("Missal","Missel")}[m])+'</button>').join("")+'</div>';
- const note='<p class="mr-note warn">'+T("Review: complete ceremonial sequence. Latin source text; full translations pending.","Révision : séquence cérémonielle complète. Texte latin ; traductions intégrales en attente.")+'</p>';
+ const note='<p class="mr-note warn">'+T("Review: complete ceremonial sequence. Partial English/French editorial translations; remaining texts in Latin.","Révision : séquence cérémonielle complète. Traductions de travail partielles ; autres textes en latin.")+'</p>';
  const end='<p class="mr-note warn" data-review-end>'+T("Good Friday rite complete. Depart in silence.","Rite du Vendredi saint achevé. Sortez en silence.")+'</p>';
  body.innerHTML=note+(mode==="missal"?cards.map(x=>card(x,mode)).join("")+end:card(c,mode)+(state.i===cards.length-1?end:""));body.scrollTop=0;
  if(mode==="missal"&&state.i>0)body.querySelector('[data-gf-card="'+c.id+'"]')?.scrollIntoView({block:"start"});
