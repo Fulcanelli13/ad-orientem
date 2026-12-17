@@ -1,0 +1,32 @@
+name: v1.3.1 Holy Thursday source recovery
+on:
+  push:
+    branches: [fix/v1.3.1-stabilization-20261215]
+    paths:
+      - 'tests/v13-holy-thursday-source.mjs'
+      - 'tests/v13-holy-thursday-review-adapter.mjs'
+      - 'reviews/v1.3.1/holy-thursday-review-adapter.mjs'
+      - '.github/workflows/v131-holy-thursday-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/fix/v1.3.1-stabilization-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/v13-holy-thursday-review-adapter.mjs
+      - run: npm install --no-audit --no-fund --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/v13-holy-thursday-source.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v131-holy-thursday-source-review
+          path: artifacts/v131-holy-thursday-source/
+          retention-days: 7
