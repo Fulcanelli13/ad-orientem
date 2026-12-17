@@ -13,6 +13,8 @@ on:
       - 'app/src/mass/mass-reader.js'
       - 'app/src/mass/mass-reader.css'
       - 'tests/v13-requiem-schola-runtime.mjs'
+      - 'tests/v13-calendar-availability.mjs'
+      - 'tests/v13-simple-mode-runtime.mjs'
       - 'app/src/calendar/calendar-ordo-ui.js'
       - 'app/src/app/door-router.js'
   workflow_dispatch:
@@ -35,6 +37,7 @@ jobs:
         run: |
           node tests/v13-simple-mode-runtime.mjs
           node tests/v13-requiem-schola-runtime.mjs
+          node tests/v13-calendar-availability.mjs
       - run: npm install --no-audit --no-fund --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - name: Native Calendar, Mass entrance and return navigation

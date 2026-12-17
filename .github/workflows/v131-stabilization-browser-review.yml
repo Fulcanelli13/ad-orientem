@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/v131-stabilization-browser-review.yml'
       - 'tests/v13-simple-browser.mjs'
+      - 'tests/v13-simple-mode-runtime.mjs'
       - 'app/src/mass/mass-reader.js'
       - 'app/src/mass/mass-reader.css'
   workflow_dispatch:

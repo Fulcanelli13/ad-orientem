@@ -14,10 +14,10 @@ for(const date of ["2026-11-02","2026-12-25"])for(const fi of [0,1,2])for(const 
 }
 const begin=ui.split("\n").find(l=>l.trim().startsWith("begin(){")),missal=ui.split("\n").find(l=>l.trim().startsWith("missal(){"));
 const readyCode=ui.slice(ui.indexOf("const MASS_READY_COUNTS="),ui.indexOf("function massAvailabilityLabel("));
-const ready=new Function(readyCode+";return formularyReady")();
+const {formularyReady:ready,holyThursdayReview}=new Function(readyCode+";return {formularyReady,holyThursdayReview}")();
 for(const fi of [0,1,2])for(const form of ["low","cantata","solemn"])for(const lang of ["en","fr"])for(const follow of ["simple","live","pace"])for(const action of ["begin","missal"]){
  let out=null;const AO={go:(r,p)=>out={r,...p}},S={date:"2026-12-15",doorDate:"2026-11-02",fromCal:true,door:{which:fi,form,trans:lang,follow,asp:false}};
- const fn=new Function("S","ordinaryState","prof","window","AO","formularyReady","return ({"+(action==="begin"?begin:missal)+"})."+action)(S,()=>({sel:{}}),()=>({}),{AO},AO,ready);fn();
+ const fn=new Function("S","ordinaryState","prof","window","AO","formularyReady","holyThursdayReview","return ({"+(action==="begin"?begin:missal)+"})."+action)(S,()=>({sel:{}}),()=>({}),{AO},AO,ready,holyThursdayReview);fn();
  ok(out?.r==="mass"&&out.date==="2026-11-02"&&out.fi===fi,"AO-24 entrance retains exact date/index");
  ok(out.lang===lang&&out.form===form&&out.returnDoor==="calendar","AO-26 entrance context");
  ok(out.mode===(action==="missal"||follow==="pace"?"missal":follow),"reader mode");doorChecks++;
