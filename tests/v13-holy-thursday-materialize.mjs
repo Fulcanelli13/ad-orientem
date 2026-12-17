@@ -2,6 +2,8 @@
 // The older year is evidence only; do not extend the branch's supported calendar.
 import assert from "node:assert/strict";
 import {readFileSync,writeFileSync} from "node:fs";
+import {MANDATUM_1962} from "../src/mass/reader-holy-thursday-mandatum.js";
+import {validateMandatumSource} from "../src/mass/reader-holy-thursday-mandatum-events.js";
 import {HOLY_THURSDAY_CANON_1962} from "../src/mass/reader-holy-thursday-canon.js";
 const root="artifacts/v131-holy-thursday-source/",base="app/src/mass/propers/",date="2027-03-25",file=date+".json";
 const get=p=>JSON.parse(readFileSync(p,"utf8")),put=(p,d)=>writeFileSync(p,JSON.stringify(d,null,2)+"\n");
@@ -11,7 +13,21 @@ assert.equal(x.principal,"tempora:Quad6-4r:1:w");assert.equal(p.sourcePath,"Temp
 assert.equal(p.showGloria,true);assert.equal(p.showCredo,false);assert.equal(p.rank,"I class");assert.equal(p.color,"White");
 assert.equal(x.slots.ALLELUIA_TRACT_SEQUENCE.status.en,"NOT_APPLICABLE");
 assert.match(x.slots.PREFACE.paras.SUNG[0].la,/in ligno Crucis/);
-const mass={date,formulary:{index:0,options:["Mass of the Lord's Supper"]},name:"Holy Thursday · Mass of the Lord's Supper",nameFr:"Jeudi saint · Messe de la Cène du Seigneur",rank:p.rank,color:p.color,sourcePath:p.sourcePath,riteProfile:"ordinary_mass",isRequiem:false,showGloria:true,showCredo:false,ordoGloria:true,ordoCredo:false,commemorations:[],preface:{status:"MATCH",heading:"De Cruce",source:"Source rules Prefatio=Quad5"},slots:x.slots,source:{reviewOnly:true,path:p.sourcePath,resolver:"AO_RUNTIME_V8 + recoverReaderProperOmissions + properToReaderSlots + composeProperReaderParagraphs; review artifact only",revisions:p.sourceRevisions},special:{schema:"AO_HT_MASS_REVIEW_V1",canon:HOLY_THURSDAY_CANON_1962.cueOverrides}};
+// Exact source-backed display corrections; retain the downloaded raw source unchanged.
+const passion=get(base+"2027-03-14.json");
+const edits=[];
+for(const form of ["LOW","SUNG"]){
+ const c=x.slots.COLLECT_SET.paras[form][0],suffix="\nWho liveth and reigneth with Thee in the unity of the Holy Ghost, God, world without end.";
+ const first="Who with Thee liveth and reigneth in the unity of the Holy Ghost, God, world without end.";
+ assert.ok(c.en.endsWith(first+suffix),"English duplicate ending source shape changed");
+ c.en=c.en.slice(0,-suffix.length);edits.push({form,cue:c.id,language:"en",reason:"Remove exact duplicate conclusion",source:"single Latin and French conclusion"});
+ const f=x.slots.PREFACE.paras[form][0],w=passion.slots.PREFACE.paras[form][0];
+ assert.equal(f.la,w.la,"Holy Cross Preface Latin must match in full");assert.equal(f.en,w.en,"English witness must match in full");
+ assert.ok(f.fr.includes("et que celui qui triomphait sur un arbre par le Christ notre Seigneur.")&&w.fr.includes("fût aussi vaincu par le bois, par le Christ notre Seigneur."),"French omission witness changed");
+ f.fr=w.fr;edits.push({form,cue:f.id,language:"fr",reason:"Restore missing clause from same Latin Preface",source:"2027-03-14.json"});
+}
+const source=get("data/mass/special-days-core.v1.1.json").optional_inserts.HOLY_THURSDAY_MANDATUM;validateMandatumSource(source);
+const mass={date,formulary:{index:0,options:["Mass of the Lord's Supper"]},name:"Holy Thursday · Mass of the Lord's Supper",nameFr:"Jeudi saint · Messe de la Cène du Seigneur",rank:p.rank,color:p.color,sourcePath:p.sourcePath,riteProfile:"ordinary_mass",isRequiem:false,showGloria:true,showCredo:false,ordoGloria:true,ordoCredo:false,commemorations:[],preface:{status:"MATCH",heading:"De Cruce",source:"Source rules Prefatio=Quad5"},slots:x.slots,source:{reviewOnly:true,path:p.sourcePath,resolver:"AO_RUNTIME_V8 + recoverReaderProperOmissions + properToReaderSlots + composeProperReaderParagraphs; review artifact only",revisions:p.sourceRevisions},special:{schema:"AO_HT_MASS_REVIEW_V1",canon:HOLY_THURSDAY_CANON_1962.cueOverrides,mandatum:{schema:"AO_HT_MANDATUM_REVIEW_V1",events:source.events,returnTarget:source.return_target,texts:MANDATUM_1962.texts,status:MANDATUM_1962.status}},editorialCorrections:edits};
 const idx=get(base+"index.json"),pack=get(base+"pack-2027-03.json");
 assert.ok(!idx.dates.some(d=>d.date===date)&&!pack.files[file],"Do not overwrite existing Proper");
 idx.dates.push({date,status:"READY",reviewOnly:true,name:mass.name,nameFr:mass.nameFr,color:"White",requiem:false,files:[{file,label:mass.name}],defaultIndex:0});

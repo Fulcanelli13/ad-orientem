@@ -22,6 +22,7 @@ const origin="http://127.0.0.1:"+server.address().port;
 
 const cases=[];
 for(const lang of ["en","fr"])for(const [form,incense] of [["cantata","0"],["cantata","1"],["solemn","1"]])for(const mode of ["live","simple","missal"])cases.push({lang,form,incense,mode});
+for(const lang of ["en","fr"])for(const mode of ["live","simple","missal"])for(const participant of ["0","1"])cases.push({lang,form:"solemn",incense:"1",mode,mandatum:"1",mandatumParticipant:participant});
 const report={cases:[]};let browser;
 try{
  browser=await chromium.launch({headless:true});
@@ -32,11 +33,21 @@ try{
   try{
    await p.goto(origin+"/mass.html?"+new URLSearchParams({date:"2027-03-25",fi:"0",asp:"1",leo:"1",dock:"0",...c}),{waitUntil:"domcontentloaded"});
    await p.waitForFunction(()=>window.__mass?.P&&window.__mass.CARDS.length);
-   const q=await p.evaluate(()=>{const m=window.__mass;return {date:m.P.date,source:m.P.sourcePath,mode:m.S.mode,count:m.CARDS.length,blocks:m.SEQ.map(x=>x.b.id),units:m.SEQ.flatMap(x=>x.units.map(u=>({id:u.c,la:u.la,v:u.v})))}});assert.equal(q.date,"2027-03-25");assert.equal(q.source,"Tempora/Quad6-4r");assert.equal(q.mode,c.mode);
+   const q=await p.evaluate(()=>{const m=window.__mass;return {date:m.P.date,source:m.P.sourcePath,mode:m.S.mode,count:m.CARDS.length,blocks:m.SEQ.map(x=>x.b.id),stages:m.SEQ.filter(x=>x.b.mandatumEvent).map(x=>({id:x.b.mandatumEvent,actor:x.b.actorScope,action:x.b.personalAction,units:x.units})),units:m.SEQ.flatMap(x=>x.units.map(u=>({id:u.c,la:u.la,v:u.v})))}});assert.equal(q.date,"2027-03-25");assert.equal(q.source,"Tempora/Quad6-4r");assert.equal(q.mode,c.mode);
    for(const id of ["AO.SM.B027","AO.SM.B069","AO.SM.B092","AO.SM.B093","AO.SM.B094","AO.SM.B095","X.LEO"])assert.ok(!q.blocks.includes(id),id);
    const get=id=>q.units.find(u=>u.id===id);
    for(const id of ["AO.SM.C0053","AO.SM.C0173","AO.SM.C0179","AO.SM.C0259","AO.SM.C0261"])assert.ok(get(id),id);
    assert.match(get("AO.SM.C0157").la,/diem sacratíssimum/);assert.match(get("AO.SM.C0168").la,/hódie/);assert.match(get("AO.SM.C0224").la,/miserére nobis/);assert.match(get("AO.SM.C0259").la,/Benedicámus/);
+   assert.equal(q.stages.length,c.mandatum==="1"?6:0);
+   if(c.mandatum==="1"){
+    assert.deepEqual(q.stages.map(x=>x.id),Array.from({length:6},(_,i)=>"SP-HT-MAND-"+String((i+1)*10).padStart(3,"0")));
+    assert.equal(q.stages.filter(x=>x.action).length,c.mandatumParticipant==="1"?3:0);
+    const first=q.blocks.indexOf("X.HT.MAND.SP-HT-MAND-010"),last=q.blocks.indexOf("X.HT.MAND.SP-HT-MAND-060");
+    assert.ok(first>q.blocks.indexOf("AO.SM.B096")&&last<q.blocks.indexOf("AO.SM.B028"));
+    assert.equal(q.units.filter(u=>u.id?.startsWith("AO.HT.MANDATUM.")).length,5);
+   }
+   if(c.lang==="en")assert.ok(!get("COLLECT_SET.1").v.includes("\nWho liveth and reigneth with Thee"));
+   if(c.lang==="fr")assert.match(get("PREFACE.1").v,/fût aussi vaincu par le bois/);
    const count=c.mode==="missal"?1:q.count,bells=[],seen=new Set();
    for(let i=0;i<count;i++){
     const a=await p.locator("#body").evaluate(el=>({bells:[...el.querySelectorAll("[data-bell-id]")].map(x=>x.dataset.bellId),cues:[...el.querySelectorAll("[data-cue]")].map(x=>x.dataset.cue)}));
