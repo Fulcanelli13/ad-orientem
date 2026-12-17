@@ -10,11 +10,17 @@ let browser,passed=0;
 try{browser=await chromium.launch();for(const width of [320,360,390])for(const lang of ["en","fr"]){const page=await browser.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true,reducedMotion:"reduce"});const errors=[];page.on("pageerror",e=>errors.push(String(e)));await page.route("**/*",r=>r.request().url().startsWith(origin+"/")?r.continue():r.abort());
  await page.goto(origin+"/good-friday-review.html?date=2027-03-26&mode=live&lang="+lang);await page.waitForFunction(()=>window.__goodFridayReview);
  const state=()=>page.evaluate(()=>({i:window.__goodFridayReview.i,mode:window.__goodFridayReview.mode,count:window.__goodFridayReview.model.cards.length}));
- assert.equal((await state()).count,17);const rows=[];
- for(let i=0;i<17;i++){assert.equal((await state()).i,i);rows.push(...await page.locator("[data-gf-row]").evaluateAll(els=>els.map(e=>e.dataset.gfRow)));if(i<16)await page.locator('[data-step="next"]').click()}
+ assert.equal((await state()).count,45);const rows=[];
+ for(let i=0;i<45;i++){assert.equal((await state()).i,i);rows.push(...await page.locator("[data-gf-row]").evaluateAll(els=>els.map(e=>e.dataset.gfRow)));if(i<44)await page.locator('[data-step="next"]').click()}
  assert.equal(rows.length,new Set(rows).size);assert.equal(await page.locator("[data-review-end]").count(),1);assert.equal(await page.locator('[data-step="next"]').isDisabled(),true);
- await page.locator('[data-mode-choice="missal"]').click();assert.equal(await page.locator("[data-gf-card]").count(),17);assert.deepEqual(await page.locator("[data-gf-row]").evaluateAll(els=>els.map(e=>e.dataset.gfRow)),rows);assert.equal(await page.locator("[data-speaker]").count(),116);
- await page.locator('[data-mode-choice="simple"]').click();assert.equal((await state()).mode,"simple");assert.equal(await page.locator("details").count(),1);await page.locator("summary").click();assert.equal(await page.locator("details[open]").count(),1);
+ await page.locator('[data-mode-choice="missal"]').click();assert.equal(await page.locator("[data-gf-card]").count(),45);assert.deepEqual(await page.locator("[data-gf-row]").evaluateAll(els=>els.map(e=>e.dataset.gfRow)),rows);assert.equal(await page.locator('[data-speaker="CHRONISTA"],[data-speaker="CHRISTUS"],[data-speaker="SYNAGOGA"]').count(),116);
+ assert.equal(await page.locator('[data-speaker="CELEBRANT"]').count(),45);
+ for(let n=1;n<=9;n++){const num=String(n).padStart(2,"0");for(const [suffix,posture] of [["K","KNEEL"],["R","STAND"]]){const c=page.locator('[data-gf-card="GF-SOP-'+num+'-'+suffix+'"]');assert.equal(await c.getAttribute("data-posture"),posture);assert.equal(await c.locator('[data-gf-row="GF-SOP-'+num+'-'+suffix+'"]').count(),1);}}
+ await page.locator('[data-gf-card="GF-PASS-330"]').scrollIntoViewIfNeeded();
+ await page.locator('[data-mode-choice="simple"]').click();assert.equal((await state()).mode,"simple");
+ // Go back to the first text card deterministically; retain expandable Simple text.
+ for(let i=(await state()).i;i>2;i--)await page.locator('[data-step="prev"]').click();
+ assert.equal(await page.locator("details").count(),1);await page.locator("summary").click();assert.equal(await page.locator("details[open]").count(),1);
  assert.deepEqual(errors,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.close();passed++}
  console.log("PASS "+passed+" native review browser configurations");
 }finally{await browser?.close();await new Promise(r=>server.close(r))}
