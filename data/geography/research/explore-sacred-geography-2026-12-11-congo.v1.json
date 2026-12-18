@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-11",
+  "publication": "research-only",
+  "baseline": {
+    "places": 530,
+    "queue": 750,
+    "registrySha": "5c59fb8ebd4e0f57387485d9b0c008ef9c36a703",
+    "queueSha": "8ac474ec724251da87313e51e8581634f2b1a015",
+    "previousLedgerSha": "dc2c9e8753af100dffea4608faa20a1626e6a129"
+  },
+  "limitations": [
+    "No canonical IDs assigned; direct name scan only, Boma aliases and cathedral identity need reconciliation",
+    "Philippines checkpoint not independently revalidated",
+    "Relic inventories, exact entrances, routine access and patronal schedules unverified; no coordinates or routes"
+  ],
+  "records": [
+    {
+      "name": "Sainte Marie Mère et Reine, Kavimvira",
+      "status": "corroborated; access unverified",
+      "facts": [
+        "Uvira, South Kivu; sanctuary documented since 1974",
+        "New sanctuary inaugurated by March 27 2025 after lake flooding damaged previous sanctuary",
+        "Marian youth gathering August 27–30 2026",
+        "Bishop Danilo Catarzi reinterred November 23 2022; not authenticated saint relics"
+      ],
+      "en": "The Marian sanctuary of Kavimvira in Uvira, also known as Our Lady of Lake Tanganyika, dates to 1974. Rebuilt after flooding, it continues to host Marian gatherings.",
+      "fr": "Le sanctuaire marial de Kavimvira à Uvira, également appelé Notre-Dame du lac Tanganyika, remonte à 1974. Reconstruit après des inondations, il accueille toujours des rassemblements marials.",
+      "sources": [
+        "https://centro-documentazione.saveriani.org/images/archivio/campagnolo_marco/Le-sanctuaire-de-Kavimvira.pdf",
+        "https://acp.cd/province/uvira-le-diocese-remercie-les-contributeurs-pour-la-realisation-dun-sanctuaire-a-uvira/",
+        "https://diacenco.net/diocese-duvira-les-journees-mariales-des-jeunes/",
+        "https://centro-documentazione.saveriani.org/images/archivio/2023.03/XIV.7935.pdf"
+      ]
+    },
+    {
+      "name": "Mater Dei, Kimbondo",
+      "status": "corroborated; history incomplete",
+      "facts": [
+        "Diocese of Kisantu, Mont-Ngafula, Kinshasa, route de Matadi near Mitendi",
+        "Marian month opening May 3 2026; Mass and confirmation"
+      ],
+      "en": "Mater Dei parish sanctuary at Kimbondo is a Marian centre of the Diocese of Kisantu, with documented diocesan worship in May 2026.",
+      "fr": "La paroisse-sanctuaire Mater Dei de Kimbondo est un centre marial du diocèse de Kisantu, où une célébration diocésaine est attestée en mai 2026.",
+      "sources": [
+        "https://diacenco.net/diocese-de-kisantu-ouverture-du-mois-marial-et-sacrement-confirmation-a-la-paroisse-sanctuaire-mater-dei-de-kimbondo/",
+        "https://www.assomption-kin.org/communaut%C3%A9s-1"
+      ]
+    },
+    {
+      "name": "Bienheureuse Anuarite, Lovo",
+      "en": "Blessed Anuarite sanctuary at Lovo is officially designated by the Diocese of Boma.",
+      "fr": "Le sanctuaire de la bienheureuse Anuarite à Lovo est officiellement reconnu par le diocèse de Boma.",
+      "status": "official designation corroborated; detailed dossier provisional",
+      "sources": [
+        "https://www.dioceseboma.org/fr/sanctuairespelerinages"
+      ]
+    },
+    {
+      "name": "Notre Dame Mère des Croyants, Kangu",
+      "en": "The Diocese of Boma designates the sanctuary of Our Lady Mother of Believers at Sainte-Marie parish in Kangu, where diocesan gatherings are documented.",
+      "fr": "Le diocèse de Boma désigne le sanctuaire Notre-Dame-Mère-des-Croyants à la paroisse Sainte-Marie de Kangu, où des rassemblements diocésains sont attestés.",
+      "status": "official designation corroborated; detailed dossier provisional",
+      "sources": [
+        "https://www.dioceseboma.org/fr/sanctuairespelerinages"
+      ]
+    },
+    {
+      "name": "Notre Dame de l’Assomption Reine de la Paix, Boma",
+      "en": "The Diocese of Boma identifies its cathedral parish as the sanctuary of Our Lady of the Assumption, Queen of Peace.",
+      "fr": "Le diocèse de Boma identifie sa paroisse cathédrale comme sanctuaire Notre-Dame-de-l’Assomption, Reine de la Paix.",
+      "status": "official designation corroborated; detailed dossier provisional",
+      "sources": [
+        "https://www.dioceseboma.org/fr/sanctuairespelerinages"
+      ]
+    },
+    {
+      "name": "Notre Dame des Grâces, Muanda",
+      "en": "The Diocese of Boma officially lists the sanctuary of Our Lady of Graces in Muanda town.",
+      "fr": "Le diocèse de Boma répertorie officiellement le sanctuaire Notre-Dame-des-Grâces à Muanda-Ville.",
+      "status": "official designation corroborated; detailed dossier provisional",
+      "sources": [
+        "https://www.dioceseboma.org/fr/sanctuairespelerinages"
+      ]
+    }
+  ],
+  "next": [
+    "Boma cathedral deduplication and parish histories",
+    "Kinlao and Tseke-Temba pilgrimage sites",
+    "Kianjasoa Catholic identity",
+    "Tronchay exact location",
+    "Kavimvira current access and post-reconstruction site identity"
+  ]
+}

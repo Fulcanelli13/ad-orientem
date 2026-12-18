@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-07",
+  "research_only": true,
+  "baseline": {
+    "places": 530,
+    "queue": 750,
+    "registry_sha": "5c59fb8ebd4e0f57387485d9b0c008ef9c36a703",
+    "queue_sha": "8ac474ec724251da87313e51e8581634f2b1a015"
+  },
+  "records": [
+    {
+      "canonical_place_id": "place:RW:sanctuaire-kibeho",
+      "candidate_id": "SG-INV-0708",
+      "status": "enrichment",
+      "en": "The bishop of Gikongoro recognized the apparitions to three initial witnesses on 29 June 2001. The shrine was inaugurated on 31 May 2003; the anniversary pilgrimage on 28 November is documented by Fides.",
+      "fr": "L’évêque de Gikongoro reconnut les apparitions aux trois premières voyantes le 29 juin 2001. Le sanctuaire fut inauguré le 31 mai 2003 ; le pèlerinage anniversaire du 28 novembre est attesté par Fides.",
+      "sources": [
+        "https://www.ewtn.com/catholicism/library/declaration-apparitions-of-kibeho-21169",
+        "https://fides.org/en/news/10928-AFRICA_RWANDA_Jubilee_Year_for_the_25th_anniversary_of_the_apparitions_in_Kibeho_presided_by_Cardinal_Ivan_Dias_and_a_report_on_Rwanda_s_ecclesial_situation"
+      ]
+    },
+    {
+      "canonical_place_id": "place:MG:immaculate-conception-cathedral-andohalo",
+      "status": "enrichment",
+      "en": "Pope Francis confirmed in 2019 that the remains of Blessed Victoire Rasoamanarivo rest in a chapel beside the cathedral.",
+      "fr": "Le pape François confirma en 2019 que les restes de la bienheureuse Victoire Rasoamanarivo reposent dans une chapelle voisine de la cathédrale.",
+      "sources": [
+        "https://www.vatican.va/content/francesco/fr/speeches/2019/september/documents/papa-francesco_20190907_vescovi-madagascar.html"
+      ]
+    },
+    {
+      "status": "provisional_candidate_no_id",
+      "en": "The church dedicated to Blessed Victoire Rasoamanarivo at Ampahateza Ambohipo was inaugurated on 7 December 2025 by the archbishop of Antananarivo.",
+      "fr": "L’église dédiée à la bienheureuse Victoire Rasoamanarivo à Ampahateza Ambohipo fut inaugurée le 7 décembre 2025 par l’archevêque d’Antananarivo.",
+      "sources": [
+        "https://www.eglisecatholique.mg/index.php?action=VoirBlogDetails&id=3015&slug=70eme-anniversaire-du-diocese-et-inauguration-de-la-paroisse-victoire-rasoamanarivo"
+      ],
+      "held": [
+        "formal shrine status",
+        "visitor access",
+        "coordinates",
+        "relic custody"
+      ]
+    }
+  ],
+  "limitations": [
+    "Direct name checks only; complete branch history and historical Philippines checkpoint not revalidated",
+    "No new IDs or routes"
+  ],
+  "next": [
+    "Musha identity",
+    "Madagascar pilgrimage sites",
+    "Andohalo chapel access"
+  ]
+}

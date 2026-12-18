@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-19",
+  "publication": false,
+  "baseline": {
+    "places": 530,
+    "queue": 750,
+    "registry_sha": "5c59fb8ebd4e0f57387485d9b0c008ef9c36a703",
+    "queue_sha": "8ac474ec724251da87313e51e8581634f2b1a015",
+    "prior_sha": "e6775886c122e049245aa9e0b06b75c7bff205c6"
+  },
+  "records": [
+    {
+      "candidate_id": "SG-INV-0638",
+      "canonical_place_id": "place:PH:p42-sg-inv-0638",
+      "disposition": "corroborated existing match",
+      "evidence": "Canonical source AO-P42-SITE-SG-INV-0638; New Manila, Quezon City, Diocese of Cubao; Carmelite centre established 1953, cornerstone 1954-12-30, municipal account dates basilica status 2018-11-30. Marian statue documented by CBCP News. July 16 feast association; current visitor hours and relics unverified.",
+      "en": "The Carmelite basilica in New Manila honours Our Lady of Mount Carmel and traces its origins to the Irish Carmelite foundation of 1953.",
+      "fr": "La basilique carmélitaine de New Manila honore Notre-Dame du Mont-Carmel et remonte à la fondation des carmes irlandais en 1953.",
+      "sources": [
+        "https://quezoncity.gov.ph/place/national-shrine-of-our-lady-of-mount-carmel-parish/",
+        "https://cbcpnews.net/cbcpnews/in-everlasting-bloom-our-lady-of-mount-carmel-the-flower-of-carmel/"
+      ]
+    },
+    {
+      "candidate_id": "SG-INV-0649",
+      "canonical_place_id": "place:PH:quiapo-national-shrine-jesus-nazareno",
+      "disposition": "corroborated existing match; not new enrichment count",
+      "evidence": "Parish founded 1588; basilica decree 1987-12-11, rites 1988-02-01; national shrine solemn declaration 2024-01-29; official title decree 2024-10-03; January 9 Philippine feast, Friday devotion, Good Friday procession documented 2026-04-03. Historic transfer date uncertain per shrine historian; image not relic. Routine hours unverified.",
+      "en": "Quiapo's national shrine venerates Jesus carrying the Cross, with Friday devotions and the annual January feast.",
+      "fr": "Le sanctuaire national de Quiapo vénère Jésus portant sa croix, notamment lors des dévotions du vendredi et de la fête annuelle de janvier.",
+      "sources": [
+        "https://quiapochurch.com.ph/2024/11/29/history-of-the-minor-basilica-and-national-shrine-of-jesus-nazareno/",
+        "https://rcam.org/quiapo-church-officially-declared-as-national-shrine/",
+        "https://quiapochurch.com.ph/news/traditional-nazareno-procession-draws-500000-devotees-on-good-friday/"
+      ]
+    },
+    {
+      "candidate_id": "SG-INV-0654",
+      "canonical_place_id": "place:PH:monasterio-de-tarlac-risen-christ-chapel",
+      "disposition": "probable same chapel; no separate Holy Cross church established",
+      "evidence": "Lubigan, San Jose, Diocese of Tarlac; Servants of Risen Christ; chapel blessed 2004 per Radio Veritas Asia; reported True Cross fragment enshrined 2007-01-30 in Church of Risen Christ per tourism department, corroborated by Catholic media 2024-06-24. September 14 veneration reported. Authentication certificate not inspected; foundation dates and schedules conflict. Hold exact alternate dedication and relic authentication.",
+      "en": "The Risen Christ chapel at Monasterio de Tarlac receives pilgrims venerating a relic traditionally identified as a fragment of the True Cross.",
+      "fr": "La chapelle du Christ ressuscité du Monasterio de Tarlac accueille des pèlerins venus vénérer une relique traditionnellement identifiée comme un fragment de la Vraie Croix.",
+      "sources": [
+        "https://www.visitmyphilippines.com/index_title_Religious_func_all_pid_4380_tbl_0.html",
+        "https://www.rvasia.org/feature-story/philippines-monasterio-de-tarlac-draws-pilgrims-fragment-christs-cross-inbox",
+        "https://risenchristcommunity.weebly.com/contact-us.html",
+        "https://gcatholic.org/churches/asia-east/63859"
+      ]
+    }
+  ],
+  "limitations": [
+    "Original Philippines checkpoint not recovered; branch name search returned no matches.",
+    "No canonical or queue edits; no new IDs or coordinates."
+  ],
+  "next": [
+    "Resolve Tarlac alternate dedication and relic certificate",
+    "Check Old Penafrancia Shrine against registry",
+    "Investigate Antipolo and La Naval against R70 and registry",
+    "Recover original Philippines checkpoint"
+  ]
+}
