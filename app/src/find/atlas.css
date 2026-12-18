@@ -12,16 +12,18 @@ html.ao-embed .AT{--tb:84px}
 html:not(.ao-embed) body{display:grid;place-items:center;min-height:100vh;background:#020407}
 html:not(.ao-embed) .AT{width:min(100vw,390px);height:min(100dvh,844px)}
 
-/* ---- map ---- */
+/* ---- map (WebGL MapLibre GL + offline Natural Earth fallback) ---- */
 .at-map{position:absolute;inset:0;touch-action:none;cursor:grab;z-index:0}
 .at-map:active{cursor:grabbing}
-.sm-vp{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.sm-root,.sm-fb,.sm-ml,.sm-vp{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.sm-fb{z-index:1;transition:opacity .28s ease}
+.sm-fb.hidden{opacity:0;pointer-events:none}
+.sm-ml{z-index:2;opacity:0;pointer-events:none;transition:opacity .32s ease}
+.sm-ml.ready{opacity:1;pointer-events:auto}
+.sm-ml .maplibregl-map,.sm-ml .maplibregl-canvas{width:100%;height:100%;outline:0}
+.sm-ml .maplibregl-ctrl-attrib,.sm-ml .maplibregl-ctrl-logo{display:none!important}
 .sm-stage{position:absolute;inset:0;will-change:transform}
-.sm-land,.sm-tiles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.sm-tiles{overflow:hidden}
-.sm-tile{position:absolute;left:0;top:0;opacity:0;transition:opacity .22s ease;filter:brightness(.92) contrast(1.06) sepia(.12);pointer-events:none}
-.sm-tile.ok{opacity:.82}
-.sm-tile.err{display:none}
+.sm-land{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .at-svg{position:absolute;inset:0;display:block}
 .at-svg .land{fill:rgba(201,173,120,.075);stroke:rgba(234,214,166,.55);stroke-width:1.1;stroke-linejoin:round}
 .at-svg .grat{fill:none;stroke:rgba(255,255,255,.045);stroke-width:1}
