@@ -187,31 +187,19 @@ span.mr-ib{width:44px;height:44px}
 .mr-voff{padding:10px 0;opacity:.72}
 .mr-vk{display:block;font-size:12px;letter-spacing:.14em;color:var(--ao-gold,#c9a45c);margin:2px 0}
 .mr-catena{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:16px}.mr-catena i{font-style:normal;color:var(--ao-gold)}
-/* ---------- LIVE Visual Sanctuary Stage & Smooth Card Transitions ---------- */
-.mr-stage{margin:4px 0 12px;border-radius:16px;border:1px solid rgba(var(--lc-rgb,201,173,120),.32);background:radial-gradient(90% 95% at 50% 10%,rgba(var(--lc-rgb,201,173,120),.14),rgba(10,14,22,.92) 72%);overflow:hidden}
-.mr-stage.sacred{border-color:rgba(234,214,166,.58);box-shadow:0 8px 28px rgba(201,173,120,.14)}
-.mr-st-vis{padding:6px 10px 0}
-.mr-sanc{display:block;width:100%;height:78px}
-.mr-sanc .st-steps{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.2}
-.mr-sanc .st-mensa{fill:rgba(237,230,215,.12);stroke:rgba(234,214,166,.45);stroke-width:1.1}
-.mr-sanc .st-pred{fill:rgba(201,173,120,.08);stroke:rgba(255,255,255,.12);stroke-width:.9}
-.mr-sanc .st-cross{fill:none;stroke:var(--ao-gold2,#ead6a6);stroke-width:1.6;stroke-linecap:round}
-.mr-sanc .st-cand line{stroke:rgba(237,230,215,.45);stroke-width:1.1}
-.mr-sanc .st-cand circle{fill:#f3d28a;opacity:.85}
-.mr-sanc .st-missal{fill:rgba(201,173,120,.55)}
-.mr-sanc .st-halo{fill:rgba(var(--lc-rgb,201,173,120),.22);stroke:rgba(234,214,166,.45);stroke-width:1}
-.mr-sanc .st-me{fill:var(--ao-gold2,#ead6a6)}
-.mr-st-meta{padding:6px 12px 10px;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:7px}
-.mr-st-loc{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 10.5px var(--ao-cap);letter-spacing:1.1px;text-transform:uppercase;color:var(--ao-gold2)}
-.mr-st-loc em{font:italic 12.5px var(--ao-serif);letter-spacing:0;text-transform:none;color:var(--ao-mu)}
-.mr-st-cues{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.mr-st-pos{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 6px;border-radius:999px;background:rgba(201,173,120,.16);border:1px solid rgba(201,173,120,.45);font:600 11px var(--ao-cap);letter-spacing:1px;color:var(--ao-ink)}
-.mr-st-pos img{filter:invert(90%) sepia(18%) saturate(500%) hue-rotate(5deg)}
-.mr-st-gest{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);font:400 12.5px var(--ao-serif);color:var(--ao-mu)}
-.mr-st-gest img{filter:invert(64%) sepia(31%) saturate(560%) hue-rotate(320deg)}
-.mr-st-gest i{font-style:normal;color:var(--ao-rubric,#d9826c)}
+/* ---------- Real Claude LIVE Band (Sanctuary · Timeline · Wheel) ---------- */
+.mr-liveband{flex:none;display:flex;flex-direction:column;height:225px;min-height:108px;max-height:46dvh;border-top:1px solid rgba(201,173,120,.18);border-bottom:1px solid rgba(201,173,120,.32);background:linear-gradient(145deg,#0f171a,#131d21 55%,#0c1216);position:relative;overflow:hidden;transition:height .24s var(--ao-ease)}
+.mr-liveband[hidden]{display:none}
+.mr-lb-view{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;overflow:hidden;position:relative}
+.mr-lb-view>*{width:100%;height:100%}
+.mr-lb-view .ao-lb-plan,.mr-lb-view svg{max-width:100%;max-height:100%}
+.mr-lb-view .ao-claude-original-plan{width:100%;height:100%}
+.mr-lb-tabs{flex:none;height:36px;display:flex;align-items:center;gap:4px;padding:0 10px;border-top:1px solid rgba(255,255,255,.07);background:rgba(7,11,17,.88)}
+.mr-lb-tabs button{flex:1;min-height:36px;font:600 10.5px var(--ao-cap);letter-spacing:1.1px;text-transform:uppercase;color:var(--ao-mu2);border-radius:999px;text-align:center}
+.mr-lb-tabs button.on{color:var(--ao-gold2);background:rgba(201,173,120,.14)}
+.mr-lb-tabs .mr-lb-sz{flex:none;width:40px;font-size:15px;color:var(--ao-mu)}
 .mr-card.mr-in-r{animation:mrInR .26s var(--ao-ease)}
 .mr-card.mr-in-l{animation:mrInL .26s var(--ao-ease)}
 @keyframes mrInR{from{opacity:.35;transform:translateX(20px)}to{opacity:1;transform:none}}
 @keyframes mrInL{from{opacity:.35;transform:translateX(-20px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.mr-card.mr-in-r,.mr-card.mr-in-l,.mr-ps i{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.mr-card.mr-in-r,.mr-card.mr-in-l,.mr-ps i,.mr-liveband{animation:none;transition:none}}

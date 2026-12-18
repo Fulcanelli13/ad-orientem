@@ -13,11 +13,19 @@ import {createOfflineChantEngraver} from "./reader-chant-engraver.js";
 import {MASS_EXTRAS as X} from "./mass-extras.data.js";
 import {CANON_PROPERS as CP} from "./canon-propers.data.js";
 import {gospelRefFromLatin, catenaCovers} from "../scripture/catena-coverage.js"; /* v1.3A */
+import {renderClaudeNativeSanctuary} from "./reader-live-handoff-claude-sanctuary.js";
+import {claudeWheelRender, claudeTimelineRender, CLAUDE_PORT_CSS} from "./reader-live-handoff-claude-stage-d.js";
+
+if(!document.getElementById("ao-claude-port-css")){
+  const st=document.createElement("style");st.id="ao-claude-port-css";
+  st.textContent=CLAUDE_PORT_CSS.join("\n");document.head.appendChild(st);
+}
 
 const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
 const FORM_OF={low:"LOW",cantata:"SUNG",sung:"SUNG",solemn:"SUNG",LOW:"LOW",SUNG:"SUNG"};
 const S={lang:Q.lang==="fr"?"fr":"en",form:FORM_OF[Q.form]||"SUNG",solemn:Q.form==="solemn",mode:Q.mode==="missal"?"missal":"live",
-  date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),
+  date:/^\d{4}-\d{2}-\d{2}$/.test(Q.date||"")?Q.date:null,fi:Q.fi!=null?+Q.fi:null,i:Math.max(0,(+Q.card||1)-1),dir:0,
+  lbPage:0,lbSize:1,tlSpan:8,
   view:"both",dialogue:false,rubrics:true,incense:Q.incense==="1",sing:"responses",face:"stacked",
   asp:Q.asp!=="0",leo:Q.leo!=="0",abs:Q.abs==="1",body:Q.body==="1",proc:Q.proc==="1",th:Q.th==="full"?"full":"brief",
   sch:null,pin:false,dock:Q.dock!=="0",dockH:null,size:"m",omit:"mark",serve:false,shown:new Set(),print:Q.print==="1",panel:Q.panel||null,votive:Q.votive||null,pr:{view:Q.view||"both",face:Q.face||"side",paper:["a5","book"].includes(Q.paper)?Q.paper:"a4"},
@@ -57,62 +65,72 @@ function progressRailHTML(){
     ${PROG_PARTS.map((p,idx)=>`<span class="mr-ps${idx===activeIdx?" on":idx<activeIdx?" done":""}"><i></i><b>${esc(T(p.en,p.fr))}</b></span>`).join("")}
   </button>`;
 }
-function sanctuaryPos(c){
-  const ids=c.items.map(i=>SEQ[i]?.b?.id||"");
-  const slots=c.items.map(i=>SEQ[i]?.b?.slot||"");
-  const t=(c.title||"").toLowerCase();
-  if(c.extra==="asp")return {zone:"foot",en:"Sprinkling of Holy Water · Procession",fr:"Aspersion d’eau bénite · Procession"};
-  if(c.extra==="leo")return {zone:"foot",en:"Foot of the Altar · Kneeling",fr:"Au bas de l’autel · À genoux"};
-  if(c.extra==="abs")return {zone:"foot",en:"At the Catafalque",fr:"Au catafalque"};
-  if(c.part==="Preparatory Rites"||ids.some(x=>/^AO\.SM\.B00[1-9]$|^AO\.SM\.B01[0-2]$/.test(x)))return {zone:"foot",en:"Foot of the Altar",fr:"Au bas de l’autel"};
-  if(slots.includes("GOSPEL")||ids.some(x=>/^AO\.SM\.B0(25|26|93|94|95)$/.test(x)))return {zone:"gospel",en:"Gospel Side of the Altar",fr:"Côté de l’Évangile"};
-  if(c.part==="Canon"||ids.some(x=>/^AO\.SM\.B0(4[6-9]|5\d)$/.test(x)))return {zone:"canon",en:"Center of the Altar · The Roman Canon",fr:"Milieu de l’autel · Canon romain",sacred:true};
-  if(c.part==="Communion Rite"||ids.some(x=>/^AO\.SM\.B06[0-9]|^AO\.SM\.B07\d$/.test(x))){
-    if(slots.includes("COMMUNION")||ids.includes("AO.SM.B082"))return {zone:"epistle",en:"Epistle Side · Ablutions & Communion",fr:"Côté de l’Épître · Ablutions et Communion"};
-    return {zone:"rail",en:"Center / Communion Rail",fr:"Milieu · Sainte Table",sacred:/ecce|domine|communion/i.test(t)};
-  }
-  if(slots.some(s=>["INTROIT","COLLECT_SET","EPISTLE_OR_LESSON","GRADUAL","ALLELUIA_TRACT_SEQUENCE","POSTCOMMUNION_SET"].includes(s))||/lavabo|epistle|secret/.test(t)){
-    return {zone:"epistle",en:"Epistle Side of the Altar",fr:"Côté de l’Épître"};
-  }
-  return {zone:"center",en:"Center of the Altar",fr:"Milieu de l’autel"};
+function claudeCardRef(ci){
+  const c=CARDS[ci];
+  if(c?.n!=null)return "C"+String(c.n+1).padStart(2,"0");
+  const pct=CARDS.length>1?ci/(CARDS.length-1):0;
+  return "C"+String(Math.max(1,Math.min(65,Math.round(1+pct*64)))).padStart(2,"0");
 }
-function sanctuaryStageHTML(c,pos,gm){
-  const loc=sanctuaryPos(c);
-  const posPts={foot:[110,80],epistle:[154,48],gospel:[66,48],center:[110,50],canon:[110,44],rail:[110,74]};
-  const [px,py]=posPts[loc.zone]||[110,50];
-  const gests=[];const seenG=new Set();
-  for(const i of c.items)for(const u of (SEQ[i]?.units||[])){
-    for(const g of (gm.get(u.c)||[])){
-      const k=g.type||g.label;if(!seenG.has(k)){seenG.add(k);gests.push(g)}
-    }
-  }
-  const hasQuiet=c.items.some(i=>(SEQ[i]?.units||[]).some(u=>u.k==="PRIEST_PRIVATE"));
-  const pLab=pos?(POSTURE[pos.posture]?T(...POSTURE[pos.posture]):pos.posture):null;
-  const pIcon=pos?O.postureIcons[pos.posture]:null;
-  return `<section class="mr-stage${loc.sacred?" sacred":""}" aria-label="${esc(T("Sanctuary & posture","Sanctuaire et posture"))}">
-    <div class="mr-st-vis">
-      <svg class="mr-sanc" viewBox="0 0 220 92" aria-hidden="true">
-        <defs><radialGradient id="sancGlow" cx="50%" cy="38%" r="55%"><stop offset="0%" stop-color="rgba(234,214,166,.35)"/><stop offset="100%" stop-color="rgba(234,214,166,0)"/></radialGradient></defs>
-        <rect x="0" y="0" width="220" height="92" fill="url(#sancGlow)" opacity="${loc.sacred?"0.95":"0.45"}"/>
-        <path class="st-steps" d="M26 62h168M18 70h184M12 78h196"/>
-        <rect class="st-mensa" x="48" y="34" width="124" height="12" rx="2"/>
-        <rect class="st-pred" x="36" y="46" width="148" height="9" rx="2"/>
-        <path class="st-cross" d="M110 10v18M104 16h12"/>
-        <g class="st-cand">${[62,76,90,130,144,158].map(x=>`<line x1="${x}" y1="22" x2="${x}" y2="33"/><circle cx="${x}" cy="20" r="1.7"/>`).join("")}</g>
-        <rect class="st-missal" x="${loc.zone==="gospel"?58:146}" y="30" width="15" height="6" rx="1"/>
-        <circle class="st-halo" cx="${px}" cy="${py}" r="11"/>
-        <circle class="st-me" cx="${px}" cy="${py}" r="4.5"/>
-      </svg>
-    </div>
-    <div class="mr-st-meta">
-      <div class="mr-st-loc"><span>${esc(T(loc.en,loc.fr))}</span>${hasQuiet?`<em>${esc(T("Quiet voice at altar","À voix basse"))}</em>`:""}</div>
-      <div class="mr-st-cues">
-        ${pLab?`<span class="mr-st-pos">${pIcon?`<img src="${esc(pIcon)}" alt="" width="24" height="24">`:""}<b>${esc(pLab)}</b></span>`:""}
-        ${gests.slice(0,3).map(g=>`<span class="mr-st-gest" title="${esc(g.type&&GTYPE[g.type]?T(...GTYPE[g.type]):g.label)}">${g.icon?`<img src="${esc(g.icon.src)}" alt="" width="18" height="18">`:`<i>✠</i>`}<span>${esc(g.type&&GTYPE[g.type]?T(...GTYPE[g.type]):g.label)}</span></span>`).join("")}
-      </div>
-    </div>
-  </section>`;
+function claudeSceneForCard(ci,pos){
+  const c=CARDS[ci]||{items:[]},ids=c.items.map(i=>SEQ[i]?.b?.id||""),slots=c.items.map(i=>SEQ[i]?.b?.slot||"");
+  const units=c.items.flatMap(i=>SEQ[i]?.units||[]);
+  const t=(c.title||"").toLowerCase(),laAll=units.map(u=>u.la||"").join(" ").toLowerCase();
+  let station="CENTER";
+  if(c.part==="Preparatory Rites"||c.extra==="asp"||c.extra==="leo"||c.extra==="abs"||ids.some(x=>/^AO\.SM\.B00[1-9]$|^AO\.SM\.B01[0-2]$/.test(x)))station="FOOT";
+  else if(slots.includes("GOSPEL")||ids.some(x=>/^AO\.SM\.B0(25|26|93|94|95)$/.test(x)))station="GOSPEL";
+  else if(c.part==="Canon"||ids.some(x=>/^AO\.SM\.B0(4[6-9]|5\d)$/.test(x)))station="CENTER";
+  else if(c.part==="Communion Rite"&&!(slots.includes("COMMUNION")||ids.includes("AO.SM.B082"))&&/ecce|domine non sum|corpus|communion/.test(t))station="RAIL";
+  else if(slots.some(s=>["INTROIT","COLLECT_SET","EPISTLE_OR_LESSON","GRADUAL","ALLELUIA_TRACT_SEQUENCE","COMMUNION","POSTCOMMUNION_SET"].includes(s))||/lavabo|epistle|secret|ablution/.test(t))station="EPISTLE";
+  const facing=/dominus vobiscum|orate fratres|ite,? missa est|benedicat vos|ecce agnus/.test(laAll+" "+t)?"PEOPLE":"ALTAR";
+  const hasQuiet=units.some(u=>u.k==="PRIEST_PRIVATE");
+  const hasAloud=units.some(u=>u.k==="PRIEST_PUBLIC"||u.k==="PUBLIC_TEXT");
+  const priestCue=S.form==="SUNG"&&hasAloud&&!hasQuiet?"SUNG":hasQuiet&&!hasAloud?"QUIET":hasAloud?"ALOUD":null;
+  const hasResp=units.some(u=>u.k==="USER_RESPONSE"||u.k==="MINISTER_RESPONSE");
+  const hasBell=/sanctus|consecrat|elevat|domine,?\s+non sum dignus|hanc igitur/.test(t+" "+laAll);
+  const colourMap={White:"WHITE",Red:"RED",Green:"GREEN",Violet:"VIOLET",Purple:"VIOLET",Rose:"ROSE",Black:"BLACK",Gold:"GOLD"};
+  const colour=P?.isRequiem?"BLACK":(colourMap[P?.color]||"GREEN");
+  const choir=S.form==="SUNG"&&dockModel(ci).units.length>0?"SOURCE_VERIFIED_SCHOLA_ACTIVE":null;
+  return {
+    colour,requiem:!!P?.isRequiem,candles:S.form==="LOW"?2:6,form:S.solemn?"SOLEMN":S.form,
+    faithful:{posture:pos?.posture||null},
+    priest:{station,facing},
+    server:{scope:"REFERENCE_PRESENCE_ONLY",pose:"stand"},
+    choir,
+    signs:{source:"CURRENT_NATIVE_SOURCE_CUE_EXPECTED_NOT_OBSERVED",priest:priestCue,response:hasResp,bell:hasBell}
+  };
 }
+function drawLiveBand(pos){
+  const lb=$("#liveband");if(!lb)return;
+  if(S.mode!=="live"){lb.hidden=true;lb.innerHTML="";return}
+  lb.hidden=false;
+  const scene=claudeSceneForCard(S.i,pos);
+  const stationMap={CENTER:"ALTAR_CENTER",EPISTLE:"ALTAR_EPISTLE_MISSAL",GOSPEL:"ALTAR_GOSPEL_MISSAL",RAIL:"COMMUNION_RAIL",FOOT:"ALTAR_CENTER"};
+  const nativeState={priestPosition:{station:stationMap[scene.priest.station]||"ALTAR_CENTER"}};
+  const cards=CARDS.map((c,idx)=>({index:idx,referenceId:claudeCardRef(idx),current:idx===S.i}));
+  const timeline={
+    ok:true,position:S.i+1,cards,
+    lanes:[
+      {id:"PRIEST",location:S.i,text:scene.priest.station},
+      {id:"FAITHFUL",location:S.i,text:pos?.posture||""},
+      {id:"BELLS",location:scene.signs.bell?S.i:null,text:scene.signs.bell?"BELL":""},
+      {id:"SCHOLA",location:scene.choir?S.i:null,text:scene.choir?"SCHOLA":""}
+    ]
+  };
+  const wheel={ok:true,current:cards[S.i],segments:cards};
+  const heights=[108,225,310];
+  const h=heights[S.lbSize]??225;
+  lb.style.height=h+"px";
+  const pageHtml=S.lbPage===0?renderClaudeNativeSanctuary(scene)
+    :S.lbPage===1?claudeTimelineRender(timeline,{span:S.tlSpan,width:Math.max(300,lb.clientWidth||390),height:Math.max(96,h-40)})
+    :claudeWheelRender(wheel,timeline,nativeState);
+  const tabs=[[0,T("Sanctuary","Sanctuaire")],[1,T("Timeline","Chronologie")],[2,T("Wheel","Roue")]];
+  lb.innerHTML=`<div class="mr-lb-view">${pageHtml}</div>
+    <div class="mr-lb-tabs">
+      ${tabs.map(([id,lab])=>`<button class="${S.lbPage===id?"on":""}" data-a="lbPage" data-v="${id}" aria-pressed="${S.lbPage===id}">${esc(lab)}</button>`).join("")}
+      <button class="mr-lb-sz" data-a="lbSize" aria-label="${esc(T("Resize view","Redimensionner"))}">${S.lbSize===2?"▾":S.lbSize===0?"▴":"⇅"}</button>
+    </div>`;
+}
+function sanctuaryStageHTML(){return "";}
 const PART={"Mass of the Catechumens":["Mass of the Catechumens","Messe des catéchumènes"],"Mass of the Faithful":["Mass of the Faithful","Messe des fidèles"],
   "Preparatory Rites":["Preparatory rites","Rites préparatoires"],"Canon":["The Canon","Le Canon"],"Communion Rite":["Communion rite","Rite de la communion"],"Conclusion":["Conclusion","Conclusion"],
   "Asperges":["Before the principal Sunday Mass","Avant la grand-messe du dimanche"],"After Low Mass":["After Low Mass","Après la messe basse"],"Absolution":["Absolution at the catafalque","Absoute au catafalque"],"After Mass":["After Mass","Après la messe"]};
@@ -432,14 +450,16 @@ function render(){
   const pm=postureMap(),gm=gestMap();
   const body=$("#body");
   if(S.mode==="missal"){
+    drawLiveBand(null);
     let h=dayHeader(),lastPart=null;
     for(const x of SEQ){if(x.b.part!==lastPart){h+=`<h2 class="mr-part">${esc(partL(x.b.part))}</h2>`;lastPart=x.b.part}h+=blockHTML(x,pm,gm)}
     body.innerHTML=h+footer();$("#nav").innerHTML="";root.classList.add("missal");
   }else{
     root.classList.remove("missal");
     const c=CARDS[S.i],pos=postureAtCard(S.i);
+    drawLiveBand(pos);
     const animCls=S.dir>0?" mr-in-r":S.dir<0?" mr-in-l":"";S.dir=0;
-    body.innerHTML=`<div class="mr-card${animCls}">${sanctuaryStageHTML(c,pos,gm)}${(S.i===0?dayHeader():"")}<div class="mr-ch"><span class="eyb">${esc(partL(c.part))}</span><h2>${esc(c.title)}</h2>${pos?postureChip(pos):""}</div>
+    body.innerHTML=`<div class="mr-card${animCls}">${(S.i===0?dayHeader():"")}<div class="mr-ch"><span class="eyb">${esc(partL(c.part))}</span><h2>${esc(c.title)}</h2>${pos?postureChip(pos):""}</div>
       ${c.items.map((i,k)=>blockHTML(SEQ[i],pm,gm,{head:c.items.length>1||!!SEQ[i].b.slot})).join("")}</div>${S.i===CARDS.length-1?footer():""}`;
     $("#nav").innerHTML=`<button class="ao-icb" data-a="prev" ${S.i===0?"disabled":""} aria-label="${T("Previous","Précédent")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="mr-pg" data-a="jump" aria-label="${T("Go to a part of the Mass","Aller à une partie de la messe")}"><b>${S.i+1}</b> / ${CARDS.length}</button>
@@ -578,10 +598,16 @@ async function votivePanel(){
 
 /* ---------- events ---------- */
 document.addEventListener("click",async e=>{
+  const zm=e.target.closest("[data-claude-zoom]");
+  if(zm){S.tlSpan=Math.max(4,Math.min(24,(S.tlSpan||8)+(+zm.dataset.claudeZoom>0?3:-3)));return drawLiveBand(postureAtCard(S.i))}
+  const seg=e.target.closest("[data-wheel-segment]");
+  if(seg){const k=(+seg.dataset.wheelSegment)-1;if(k>=0&&k<CARDS.length){S.i=k;return render()}return}
   const el=e.target.closest("[data-a],#back,#more");if(!el)return;
   if(el.id==="back"){if(sheet.classList.contains("on"))return closeSheet();return window.AO?AO.back():history.back()}
   if(el.id==="more")return optionsSheet();
   const a=el.dataset.a,v=el.dataset.v;
+  if(a==="lbPage"){S.lbPage=+v;return drawLiveBand(postureAtCard(S.i))}
+  if(a==="lbSize"){S.lbSize=(S.lbSize+1)%3;return drawLiveBand(postureAtCard(S.i))}
   if(a==="close")return closeSheet();
   if(a==="next"&&S.i<CARDS.length-1){S.i++;S.dir=1;return render()}
   if(a==="prev"&&S.i>0){S.i--;S.dir=-1;return render()}

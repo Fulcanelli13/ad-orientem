@@ -1,7 +1,8 @@
 /* Ad Orientem · v1.3A · The Three Guides (Formation › route "guides").
-   St Pius X (Catechism & Doctrine) · Monsieur le Chanoine (Moral & Sexual Ethics) · The Sacristan (Liturgy, Mass & Rubrics).
-   Interactive chat-thread UI over strictly repo-owned records (guides-pius.json, guides-chanoine.json, guides-sacristan.json).
-   Nothing is generated: every reply comes verbatim from the documented exchanges, citations, or verified app destinations. */
+   Visual-novel stage rebuilt faithfully after PR #1551 (SPX_Study_Standalone_20261021.html):
+   full-bleed atmospheric backdrop + standing character portrait + floating translucent dialogue panel
+   with beat-by-beat segments, branching .choice buttons, inline citation pills, and slide-over Library/Search.
+   Strictly backed by repo records (guides-pius.json, guides-chanoine.json, guides-sacristan.json); zero fabricated prose. */
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const Q = (window.AO && AO.params) || Object.fromEntries(new URLSearchParams(location.search));
@@ -11,34 +12,49 @@ const pick = o => o ? (o[lang] ?? o.en ?? "") : "";
 const SPR = (c, p) => `assets/living-church/sprites/${c}-${p}.webp`;
 const IC = {
   x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-  send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
-  list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
-  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>'
 };
 
 const GUIDES = {
   pius: {
-    sprite: "pius",
-    name: ["St Pius X", "Saint Pie X"],
+    sprite: "pius", name: ["St Pius X", "Saint Pie X"],
     dom: ["Catechism & Doctrine", "Catéchisme et doctrine"],
+    eyebrow: ["THE PAPAL STUDY", "LE CABINET PONTIFICAL"],
+    pill: "1903—1908",
+    title: ["Restore All Things in Christ", "Tout restaurer dans le Christ"],
+    welcome: ["Enter the papal study to question St Pius X on catechesis, priestly holiness, and the renewal of Christian life — grounded sentence by sentence in Acerbo nimis, E supremi, and Haerent animo.",
+      "Entrez dans le cabinet pontifical pour interroger saint Pie X sur la catéchèse, la sainteté sacerdotale et la vie chrétienne — fondé phrase par phrase sur Acerbo nimis, E supremi et Haerent animo."],
     sub: ["34 exchanges adapted from three of his documents", "34 échanges adaptés de trois de ses documents"],
-    pill: ["Editorial adaptation · Review", "Adaptation éditoriale · Relecture"],
+    badge: ["Editorial adaptation · Review", "Adaptation éditoriale · Relecture"],
+    startTurn: "SPX.BENCH.E_SUPREMI.T1",
     data: "guides-pius"
   },
   canon: {
-    sprite: "canon",
-    name: ["Monsieur le Chanoine", "Monsieur le Chanoine"],
+    sprite: "canon", name: ["Monsieur le Chanoine", "Monsieur le Chanoine"],
     dom: ["Moral & Sexual Ethics", "Morale et éthique sexuelle"],
+    eyebrow: ["THE RECTORY LIBRARY", "LA BIBLIOTHÈQUE DU PRESBYTÈRE"],
+    pill: ["147 Formation Q&As", "147 Q&R Formation"],
+    title: ["Reason, Virtue & Chastity", "Raison, vertu et chasteté"],
+    welcome: ["Converse with Monsieur le Chanoine across 147 documented questions and 55 curated debate follow-ups drawn verbatim from Catholic moral theology and Formation sources.",
+      "Échangez avec Monsieur le Chanoine à travers 147 questions documentées et 55 suites choisies, tirées fidèlement des fiches de morale de la Formation."],
     sub: ["147 Formation Q&As, 55 with follow-up dialogue", "147 questions de Formation, 55 avec suite"],
-    pill: ["Formation Q&A · Review", "Q&R Formation · Relecture"],
+    badge: ["Formation Q&A · Review", "Q&R Formation · Relecture"],
+    startTurn: "CSE001",
     data: "guides-chanoine"
   },
   sacristan: {
-    sprite: "sacristan",
-    name: ["The Sacristan", "Le Sacristain"],
+    sprite: "sacristan", name: ["The Sacristan", "Le Sacristain"],
     dom: ["Liturgy, Mass & Rubrics", "Liturgie, messe et rubriques"],
+    eyebrow: ["THE VESTRY & SACRISTY", "LA SACRISTIE"],
+    pill: ["Liturgy & Ceremonies", "Liturgie et cérémonies"],
+    title: ["Preparing for the Altar", "Se préparer à l’autel"],
+    welcome: ["Step into the sacristy to explore the Roman Missal, Low Mass serving, the ceremonies of the liturgical year, Latin, and the sacred glossary — every link opens the verified module directly.",
+      "Entrez dans la sacristie pour découvrir le Missel romain, le service de la messe basse, les cérémonies de l’année, le latin et le glossaire — chaque lien ouvre directement le module vérifié."],
     sub: ["Guides you to the Missal, ceremonies, serving and glossary", "Vous oriente vers le missel, cérémonies, service et glossaire"],
-    pill: ["App Referrals", "Renvois internes"],
+    badge: ["App Referrals only", "Renvois internes"],
+    startTurn: "mass",
     data: "guides-sacristan"
   }
 };
@@ -58,45 +74,30 @@ function rank(items, q, textOf) {
     const h = norm(textOf(it)); let s = 0;
     for (const w of t) if (h.includes(w)) s += w.length > 5 ? 2 : 1;
     return [s, it];
-  }).filter(x => x[0] >= Math.min(2, t.length)).sort((a, b) => b[0] - a[0]).slice(0, 8).map(x => x[1]);
+  }).filter(x => x[0] >= Math.min(2, t.length)).sort((a, b) => b[0] - a[0]).slice(0, 14).map(x => x[1]);
 }
 
 /* ---------- state & persistence ---------- */
-const S = {
-  guide: GUIDES[Q.guide] ? Q.guide : null,
-  q: Q.q || "",
-  doc: null,
-  group: null,
-  threads: {pius: [], canon: [], sacristan: []},
-  stack: []
-};
-const snap = () => ({guide: S.guide, doc: S.doc, group: S.group});
+const S = {guide: GUIDES[Q.guide] ? Q.guide : null, id: Q.id || null, step: 0, seg: 0, q: Q.q || "", doc: null, group: null, sacTopic: null, stack: []};
+const snap = () => ({guide: S.guide, id: S.id, step: S.step, seg: S.seg, doc: S.doc, group: S.group, sacTopic: S.sacTopic});
 const inner = () => window.AO?.inner?.(!!S.guide || S.stack.length > 0);
 function go(next) { S.stack.push(snap()); Object.assign(S, next); inner(); render(true); }
 function back() {
   if (!$("#sheet").hidden) { closeSheet(); return; }
   const p = S.stack.pop();
   if (p) { Object.assign(S, p); inner(); return render(true); }
-  if (S.guide) { S.guide = null; inner(); return render(true); }
+  if (S.guide) { S.guide = null; S.id = null; inner(); return render(true); }
   return window.AO?.embedded ? AO.back() : history.back();
 }
 
-const RET = "ao.ret.guides.v2";
-function keep() {
-  try {
-    sessionStorage.setItem(RET, JSON.stringify({t: Date.now(), s: snap(), threads: S.threads, q: S.q, stack: S.stack}));
-  } catch {}
-}
+const RET = "ao.ret.guides.vn1";
+function keep() { try { sessionStorage.setItem(RET, JSON.stringify({t: Date.now(), s: snap(), q: S.q, stack: S.stack})); } catch {} }
 (function restore() {
   try {
-    const r = JSON.parse(sessionStorage.getItem(RET) || "null");
-    if (r && Date.now() - r.t < 18e5) {
-      if (r.threads) Object.assign(S.threads, r.threads);
-      if (!Q.guide && !Q.id && r.s) { Object.assign(S, r.s); S.q = r.q || ""; S.stack = r.stack || []; }
-    }
+    const r = JSON.parse(sessionStorage.getItem(RET) || "null"); sessionStorage.removeItem(RET);
+    if (r && Date.now() - r.t < 9e5 && !Q.guide && !Q.id) { Object.assign(S, r.s); S.q = r.q || ""; S.stack = r.stack || []; }
   } catch {}
 })();
-
 function openRoute(route, params = {}) {
   keep();
   const p = {...params, lang};
@@ -104,57 +105,9 @@ function openRoute(route, params = {}) {
   location.href = window.AO?.href ? AO.href(route, p) : route + ".html";
 }
 
-/* ---------- shared UI chrome ---------- */
-const ttl = (e, b) => { $("#ttl").innerHTML = `<span class="eyb">${esc(e)}</span><b>${esc(b)}</b>`; };
-function stage(g, p) {
-  const G = GUIDES[g];
-  const bg = g === "pius" ? "assets/living-church/backgrounds/pius-x-papal-study.webp" : null;
-  return `<div class="gd-stage" data-stage data-bg="${g}">
-    ${bg ? `<img class="bg" data-art src="${bg}" alt="" aria-hidden="true">` : `<div class="gd-arch" aria-hidden="true"></div>`}
-    <img class="sp" src="${SPR(G.sprite, p)}" alt="${esc(T("Illustrative portrait of ", "Portrait illustratif : ") + T(...G.name))}">
-    <div class="gd-stact">
-      <button class="gd-ic" data-a="info" aria-label="${esc(T("Source & review status", "Sources et statut de relecture"))}">${IC.info}</button>
-      <button class="gd-ic" data-a="browse" aria-label="${esc(T("Browse topics and documents", "Parcourir les sujets et documents"))}">${IC.list}</button>
-    </div>
-    <div class="nm">
-      <span class="eyb">${esc(T(...G.dom))}</span>
-      <b>${esc(T(...G.name))}</b>
-      <span class="gd-pill">${esc(T(...G.pill))}</span>
-    </div>
-  </div>`;
-}
-function fitArt() {
-  document.querySelectorAll("[data-stage] img[data-art]").forEach(img => {
-    const f = () => {
-      const fr = img.parentElement, rf = fr.clientWidth / fr.clientHeight, ri = img.naturalWidth / img.naturalHeight;
-      if (!ri) return;
-      const k = Math.max(rf, ri) / Math.min(rf, ri);
-      if (k > 1.38 && !img.dataset.fit) { img.dataset.fit = "1"; img.className = "bgc"; const b = img.cloneNode(); b.className = "bgb"; b.removeAttribute("data-art"); fr.insertBefore(b, img); }
-    };
-    img.complete ? f() : img.addEventListener("load", f, {once: true});
-  });
-}
-
-/* ---------- hub ---------- */
-function hub() {
-  $("#lf").classList.remove("in-chat");
-  ttl(T("Formation", "Formation"), T("The Three Guides", "Les trois guides"));
-  return `<span class="eyb">${esc(T("Formation · Ask", "Formation · Demander"))}</span><h1 class="lf-h">${esc(T("The Three Guides", "Les trois guides"))}</h1>
-  <p class="lf-intro">${esc(T("Converse with three illustrated guides grounded strictly in the repository’s verified documents, Formation Q&As, and liturgical routes.",
-    "Échangez avec trois guides illustrés s’appuyant strictement sur les documents vérifiés du dépôt, la Formation et la liturgie."))}</p>
-  <div class="gd-cards">${Object.entries(GUIDES).map(([k, G]) => `<button class="gd-card" data-a="guide" data-v="${k}">
-    <span class="pt"><img src="${SPR(G.sprite, k === "sacristan" ? "welcoming" : "neutral")}" alt=""></span>
-    <span class="tx"><span class="eyb">${esc(T(...G.dom))}</span><b>${esc(T(...G.name))}</b><small>${esc(T(...G.sub))}</small>
-    <span class="gd-tags"><span class="gd-badge${k === "sacristan" ? " mu" : ""}">${esc(T(...G.pill))}</span></span></span>
-    <span class="ch" aria-hidden="true">›</span></button>`).join("")}</div>
-  <p class="gd-warn">${esc(T("Nothing is generated outside recorded sources. Tap ⓘ inside any conversation to inspect exact provenance.",
-    "Rien n’est inventé hors des sources enregistrées. Touchez ⓘ dans chaque discussion pour voir les références."))}</p>`;
-}
-
 /* ---------- corpus helpers ---------- */
 const turns = () => D.pius.docs.flatMap(d => d.turns.map(t => ({...t, doc: d})));
 const turnById = id => turns().find(t => t.id === id);
-
 const CER = [["tenebrae", "Tenebrae", "Ténèbres"], ["candlemas", "Candlemas", "Chandeleur"], ["ashes", "Ash Wednesday", "Mercredi des Cendres"], ["palms", "Palm Sunday", "Rameaux"], ["holythursday", "Holy Thursday", "Jeudi saint"], ["goodfriday", "Good Friday", "Vendredi saint"], ["vigil", "Easter Vigil", "Vigile pascale"], ["corpus", "Corpus Christi", "Fête-Dieu"], ["forty", "Forty Hours", "Quarante-Heures"], ["rogations", "Rogations", "Rogations"], ["absolution", "Absolution", "Absoute"]];
 const TARGET = {
   "learn.mass_explorer": ["study", {c: "massstudy"}, "Understand the Mass", "Comprendre la messe", "Eight source-backed stages", "Huit étapes sourcées"],
@@ -164,7 +117,20 @@ const TARGET = {
   "apostolate:DV01": ["apostolate", {id: "DV01"}, "Bringing someone to a first traditional Mass", "Accompagner quelqu’un à sa première messe traditionnelle", "Apostolate · Introduce a devotion", "Apostolat · Introduire une dévotion"]
 };
 const OBJ = {mass: ["Understand the Mass", "Comprendre la messe"], latin: ["Latin of the liturgy", "Le latin de la liturgie"], first_mass: ["Preparing for a first traditional Mass", "Préparer une première messe traditionnelle"]};
-
+const SAC_TOPICS = {
+  mass: {title: ["Understanding the Mass", "Comprendre la messe"], sub: ["Shape of the Mass, Missal & Sacraments", "Structure de la messe, Missel et Sacrements"],
+    say: ["Choose a study stage or open the whole 1962 Ordinary side by side in the Missal reader.", "Choisissez une étape d’étude ou ouvrez tout l’ordinaire de 1962 dans le missel."],
+    items: ["m:MF01", "m:MF02", "m:MF04", "m:MF05", "x:missal"]},
+  serving: {title: ["Serving at the Altar", "Servir à l’autel"], sub: ["Low Mass responses & preparation", "Répons de la messe basse et préparation"],
+    say: ["Here are the Low Mass server’s responses, preparation prayers before Mass, and vestments glossary.", "Voici les répons du servant à la messe basse, les prières préparatoires et le glossaire des ornements."],
+    items: ["x:serving", "x:prepare", "g:G228", "g:G200"]},
+  ceremonies: {title: ["Ceremonies of the Year", "Cérémonies de l’année"], sub: ["Holy Week, Candlemas, Corpus Christi", "Semaine sainte, Chandeleur, Fête-Dieu"],
+    say: ["Select a liturgical ceremony to walk through its rites, postures, and source-backed rubrics.", "Sélectionnez une cérémonie liturgique pour parcourir ses rites et rubriques."],
+    items: ["c:holythursday", "c:goodfriday", "c:vigil", "c:tenebrae", "c:corpus"]},
+  latin: {title: ["Latin & Sacred Glossary", "Latin et glossaire sacré"], sub: ["40 lessons & 450 liturgical terms", "40 leçons et 450 termes liturgiques"],
+    say: ["Study ecclesiastical Latin in 40 structured lessons or look up any liturgical term in the Glossary.", "Étudiez le latin liturgique en 40 leçons ou consultez le glossaire sacré."],
+    items: ["x:latin", "x:glossary", "g:G281", "g:G282"]}
+};
 function sacPool() {
   const X = D.sacristan;
   return [
@@ -173,246 +139,259 @@ function sacPool() {
     ...X.tradlife.map(m => ({k: "t", id: m.id, t: m.title, r: "study", p: {c: "tradlife", id: m.id}, s: T("Traditional Catholic life", "La vie catholique traditionnelle")})),
     ...CER.map(c => ({k: "c", id: c[0], t: {en: c[1], fr: c[2]}, r: c[0], p: {}, s: T("Ceremonies of the year", "Cérémonies de l’année")})),
     {k: "x", id: "serving", t: {en: "Serving Low Mass · responses", fr: "Servir la messe basse · répons"}, r: "study", p: {c: "tradlife", id: "LMR"}, s: T("Altar server", "Servant d’autel")},
+    {k: "x", id: "missal", t: {en: "The Mass, part by part (Missal)", fr: "La messe, partie par partie (Missel)"}, r: "missal", p: {form: "low"}, s: T("1962 Missal", "Missel 1962")},
     {k: "x", id: "prepare", t: {en: "Before Mass · preparation prayers", fr: "Avant la messe · prières de préparation"}, r: "prepare", p: {}, s: T("Mass preparation", "Préparation à la messe")},
-    {k: "x", id: "latin", t: {en: "Latin for the Missal · 40 lessons", fr: "Le latin du missel · 40 leçons"}, r: "latin", p: {}, s: T("Latin course", "Cours de latin")}
+    {k: "x", id: "latin", t: {en: "Latin for the Missal · 40 lessons", fr: "Le latin du missel · 40 leçons"}, r: "latin", p: {}, s: T("Latin course", "Cours de latin")},
+    {k: "x", id: "glossary", t: {en: "Sacred Glossary · 450 terms", fr: "Glossaire sacré · 450 termes"}, r: "glossary", p: {}, s: T("Glossary", "Glossaire")}
   ];
 }
-
 function docLinks(d) {
   const L = {en: "English", fr: "Français", la: "Latina", it: "Italiano"};
   return `<ul class="gd-refs">${Object.entries(d.urls).map(([k, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(d.title)} · ${L[k] || k} · vatican.va ↗</a></li>`).join("")}</ul>`;
 }
 
-/* ---------- reply & bubble builders ---------- */
-function latestPose() {
-  const th = S.threads[S.guide] || [];
-  if (!th.length) return "welcoming";
-  const last = th[th.length - 1];
-  if (S.guide === "pius") { const t = turnById(last.id); return t?.pose || "explaining"; }
+/* ---------- hub ---------- */
+const ttl = (e, b) => { $("#ttl").innerHTML = `<span class="eyb">${esc(e)}</span><b>${esc(b)}</b>`; };
+function hub() {
+  $("#lf").classList.remove("in-vn");
+  ttl(T("Formation", "Formation"), T("The Three Guides", "Les trois guides"));
+  return `<span class="eyb">${esc(T("Formation · Living Church", "Formation · Église vivante"))}</span><h1 class="lf-h">${esc(T("The Three Guides", "Les trois guides"))}</h1>
+  <p class="lf-intro">${esc(T("Enter each character’s study for guided dialogue grounded strictly in documented sources and liturgical routes.",
+    "Entrez dans le cabinet de chaque guide pour un dialogue fidèle aux sources documentées et aux parcours liturgiques."))}</p>
+  <div class="gd-cards">${Object.entries(GUIDES).map(([k, G]) => `<button class="gd-card" data-a="guide" data-v="${k}">
+    <span class="pt"><img src="${SPR(G.sprite, k === "sacristan" ? "welcoming" : "neutral")}" alt=""></span>
+    <span class="tx"><span class="eyb">${esc(T(...G.dom))}</span><b>${esc(T(...G.name))}</b><small>${esc(T(...G.sub))}</small>
+    <span class="gd-tags"><span class="gd-badge${k === "sacristan" ? " mu" : ""}">${esc(T(...G.badge))}</span></span></span>
+    <span class="ch" aria-hidden="true">›</span></button>`).join("")}</div>
+  <p class="gd-warn">${esc(T("Nothing is generated outside recorded sources. Source provenance is accessible inside every scene.",
+    "Rien n’est inventé hors des sources enregistrées. Les références exactes sont accessibles dans chaque scène."))}</p>`;
+}
+
+/* ---------- PR #1551 Visual-Novel Stage ---------- */
+function activePose() {
+  if (!S.id) return "welcoming";
+  if (S.guide === "pius") return turnById(S.id)?.pose || "explaining";
   if (S.guide === "canon") {
-    const r = D.canon.records.find(x => x.id === last.id);
+    const r = D.canon.records.find(x => x.id === S.id);
     if (!r || r.access !== "PUBLIC_READER") return "neutral";
-    const ex = r.exchanges[Math.min(last.step || 0, r.exchanges.length - 1)];
-    return pose(ex?.visitor?.en || "");
+    return pose(r.exchanges[S.step || 0]?.visitor?.en || "");
   }
   return "explaining";
 }
 
-function renderPiusMsg(entry, idx, isLast) {
-  const t = turnById(entry.id); if (!t) return "";
-  const segHtml = t.segments.map(s => `<p>${esc(pick(s))} ${s.claims.map(c => `<button class="gd-cl" data-a="claim" data-v="${esc(s.id)}" aria-label="${esc(T("Source for this sentence", "Source de cette phrase"))} ${esc(c.locus)}"><span>${esc(c.locus)}</span></button>`).join("")}</p>`).join("");
-  const relHtml = isLast && t.related?.length ? `<div class="gd-rel"><span>${esc(T("Continue asking", "Continuer l’échange"))}</span>${t.related.map(id => {
-    const r = turnById(id); return r ? `<button class="gd-chip" data-a="askTurn" data-v="${esc(id)}">${esc(pick(r.question))}</button>` : "";
-  }).join("")}</div>` : "";
-  return `<div class="gd-msg-u"><small>${esc(T("YOU", "VOUS"))}</small><p>${esc(pick(t.question))}</p></div>
-  <div class="gd-msg-g">
-    <small>ST PIUS X · <i>${esc(t.doc.title)}</i> ${esc(t.sections.join(", "))}</small>
-    ${segHtml}
-    ${t.qualification ? `<p class="gd-note" lang="en">${esc(t.qualification)}</p>` : ""}
-    <details class="gd-det"><summary>${esc(T("Source & vatican.va", "Source et vatican.va"))}</summary>
-      ${!t.doc.urls[lang] ? `<p class="gd-warn" lang="en">${esc(t.doc.warning)}</p>` : ""}
-      <p class="gd-warn">${esc(T("Original audience: ", "Destinataires : "))}<span lang="en">${esc(t.doc.originalAudience)}</span></p>
-      ${docLinks(t.doc)}
-    </details>
-    ${relHtml}
-  </div>`;
+function piusVN() {
+  const G = GUIDES.pius;
+  if (!S.id) {
+    ttl(T("The Three Guides", "Les trois guides"), T(...G.name));
+    const featured = D.pius.docs.map(d => d.turns[0]);
+    return {
+      crumb: T(...G.eyebrow),
+      body: `<div class="vn-head"><span class="vn-speaker">${esc(T(...G.name))}</span><span class="vn-pill">${esc(G.pill)}</span></div>
+        <p class="vn-eyb">${esc(T(...G.eyebrow))}</p>
+        <h1 class="vn-title">${esc(T(...G.title))}</h1>
+        <p class="vn-text">${esc(T(...G.welcome))}</p>
+        <div class="vn-cta">
+          <button class="vn-pri" data-a="turn" data-v="${esc(G.startTurn)}">${esc(T("Begin conversation ›", "Commencer l’entretien ›"))}</button>
+          <button class="vn-sec" data-a="library">${esc(T("Explore library", "Bibliothèque"))}</button>
+        </div>
+        <div class="vn-choices">${featured.map(t => `<button class="vn-choice" data-a="turn" data-v="${esc(t.id)}">${esc(pick(t.question))}<small>${esc(t.doc.title)} · ${esc(t.sections.join(", "))}</small></button>`).join("")}</div>`
+    };
+  }
+  const t = turnById(S.id); if (!t) { S.id = null; return piusVN(); }
+  ttl(T("St Pius X", "Saint Pie X"), t.doc.title);
+  const segs = t.segments || [];
+  const idx = Math.max(0, Math.min(S.seg || 0, segs.length - 1));
+  const seg = segs[idx];
+  const hasMore = idx < segs.length - 1;
+  const rel = (t.related || []).map(turnById).filter(Boolean);
+  return {
+    crumb: `${esc(t.doc.title.toUpperCase())} · ${esc(t.sections.join(", "))}`,
+    body: `<div class="vn-head"><span class="vn-speaker">${esc(T(...G.name))}</span><span class="vn-pill">${esc(t.doc.title)} · ${esc(t.sections.join(", "))}</span></div>
+      <div class="vn-q">${esc(pick(t.question))}</div>
+      <div class="vn-say">
+        <p class="vn-text">${esc(pick(seg))} ${seg.claims.map(c => `<button class="gd-cl" data-a="claim" data-v="${esc(seg.id)}" aria-label="${esc(T("Source for this sentence", "Source de cette phrase"))} ${esc(c.locus)}"><span>${esc(c.locus)}</span></button>`).join("")}</p>
+        ${segs.length > 1 ? `<div class="vn-beats">
+          <span>${esc(T(`Part ${idx + 1} of ${segs.length}`, `Partie ${idx + 1} sur ${segs.length}`))}</span>
+          <div class="vn-beatbtns">
+            ${idx > 0 ? `<button class="vn-bmini" data-a="segPrev">${esc(T("‹ Prev", "‹ Préc."))}</button>` : ""}
+            ${hasMore ? `<button class="vn-bmini pri" data-a="segNext">${esc(T("Continue ›", "Suite ›"))}</button>` : ""}
+          </div>
+        </div>` : ""}
+      </div>
+      ${t.qualification ? `<p class="vn-qual" lang="en">${esc(t.qualification)}</p>` : ""}
+      ${!hasMore && rel.length ? `<div class="vn-choices"><span class="vn-chlabel">${esc(T("Continue dialogue", "Poursuivre le dialogue"))}</span>${rel.map(r => `<button class="vn-choice" data-a="turn" data-v="${esc(r.id)}">${esc(pick(r.question))}<small>${esc(r.doc.title)} · ${esc(r.sections.join(", "))}</small></button>`).join("")}</div>` : ""}
+      <div class="vn-foot"><button class="vn-link" data-a="library">${esc(T("All 34 exchanges & search ›", "Les 34 échanges et recherche ›"))}</button><button class="vn-link" data-a="sourceDoc">${esc(T("Read encyclical ›", "Lire l’encyclique ›"))}</button></div>`
+  };
 }
 
-function renderCanonMsg(entry, idx, isLast) {
-  const C = D.canon, r = C.records.find(x => x.id === entry.id); if (!r) return "";
+function canonVN() {
+  const G = GUIDES.canon, C = D.canon;
+  if (!S.id) {
+    ttl(T("The Three Guides", "Les trois guides"), G.name[0]);
+    const featured = ["CSE001", "CSE006", "CSE011", "CSE016"].map(id => C.records.find(r => r.id === id)).filter(Boolean);
+    return {
+      crumb: T(...G.eyebrow),
+      body: `<div class="vn-head"><span class="vn-speaker">${esc(G.name[0])}</span><span class="vn-pill">${esc(T(...G.pill))}</span></div>
+        <p class="vn-eyb">${esc(T(...G.eyebrow))}</p>
+        <h1 class="vn-title">${esc(T(...G.title))}</h1>
+        <p class="vn-text">${esc(T(...G.welcome))}</p>
+        <div class="vn-cta">
+          <button class="vn-pri" data-a="rec" data-v="${esc(G.startTurn)}">${esc(T("Begin dialogue ›", "Commencer l’entretien ›"))}</button>
+          <button class="vn-sec" data-a="library">${esc(T("Browse 15 topics", "15 thèmes"))}</button>
+        </div>
+        <div class="vn-choices">${featured.map(r => `<button class="vn-choice" data-a="rec" data-v="${esc(r.id)}">${esc(pick(r.exchanges[0].visitor))}<small>${esc(r.id)}${r.exchanges.length > 1 ? " · " + T("2-turn debate", "dialogue en 2 temps") : ""}</small></button>`).join("")}</div>`
+    };
+  }
+  const r = C.records.find(x => x.id === S.id); if (!r) { S.id = null; return canonVN(); }
+  ttl("Monsieur le Chanoine", r.id);
   if (r.access !== "PUBLIC_READER") {
-    return `<div class="gd-msg-g"><small>MONSIEUR LE CHANOINE</small><p>${esc(T("This question is kept in the editorial archive and is not displayed.", "Cette question est conservée dans l’archive éditoriale et n’est pas affichée."))}</p>
-      ${r.redirect ? `<button class="gd-chip" data-a="askRec" data-v="${esc(r.redirect)}">${esc(T("See related question", "Voir la question liée"))} · ${esc(r.redirect)} ›</button>` : ""}</div>`;
+    return {
+      crumb: `${esc(r.id)} · ARCHIVE`,
+      body: `<div class="vn-head"><span class="vn-speaker">Monsieur le Chanoine</span><span class="vn-pill">${esc(r.id)}</span></div>
+        <p class="vn-text">${esc(T("This question is kept in the editorial archive and is not shown here.", "Cette question est conservée dans l’archive éditoriale et n’est pas affichée ici."))}</p>
+        ${r.redirect ? `<div class="vn-choices"><button class="vn-choice" data-a="rec" data-v="${esc(r.redirect)}">${esc(T("See related question", "Voir la question liée"))} · ${esc(r.redirect)}</button></div>` : ""}`
+    };
   }
-  const ex = r.exchanges[entry.step || 0] || r.exchanges[0];
-  const next = r.exchanges[(entry.step || 0) + 1];
-  const nextHtml = isLast && next ? `<div class="gd-rel"><span>${esc(T("Recorded follow-up", "Suite enregistrée"))}</span><button class="gd-chip" data-a="askRecStep" data-v="${esc(r.id)}" data-step="${(entry.step || 0) + 1}">${esc(pick(next.visitor))} ›</button></div>` : "";
-  return `<div class="gd-msg-u"><small>${esc(ex.turn === "main" ? T("YOU", "VOUS") : T("YOU · FOLLOW-UP", "VOUS · SUITE"))}</small><p>${esc(pick(ex.visitor))}</p></div>
-  <div class="gd-msg-g">
-    <small>MONSIEUR LE CHANOINE · ${esc(r.id)}</small>
-    <p>${esc(pick(ex.chanoine))}</p>
-    <div class="gd-acts">
-      <button class="gd-actb" data-a="route" data-v="study" data-p='${esc(JSON.stringify({c: "ethics", id: r.id}))}'>${esc(T("Open in Formation ›", "Ouvrir dans Formation ›"))}</button>
+  const ex = r.exchanges[Math.min(S.step || 0, r.exchanges.length - 1)];
+  const next = r.exchanges[(S.step || 0) + 1];
+  const sameGroup = C.records.filter(x => x.access === "PUBLIC_READER" && x.group === r.group && x.id !== r.id).slice(0, 2);
+  return {
+    crumb: `${esc(r.id)} · ${esc((C.groups.find(g => g.id === r.group)?.title?.[lang] || r.group).toUpperCase())}`,
+    body: `<div class="vn-head"><span class="vn-speaker">Monsieur le Chanoine</span><span class="vn-pill">${esc(r.id)}</span></div>
+      <div class="vn-q">${esc(pick(ex.visitor))}</div>
+      <div class="vn-say"><p class="vn-text">${esc(pick(ex.chanoine))}</p></div>
+      <div class="vn-choices">
+        ${next ? `<button class="vn-choice pri" data-a="recStep">${esc(pick(next.visitor))}<small>${esc(T("Curated follow-up ›", "Suite choisie ›"))}</small></button>` : ""}
+        ${sameGroup.map(g => `<button class="vn-choice" data-a="rec" data-v="${esc(g.id)}">${esc(pick(g.exchanges[0].visitor))}<small>${esc(g.id)}</small></button>`).join("")}
+      </div>
+      <div class="vn-foot">
+        <button class="vn-link" data-a="route" data-v="study" data-p='${esc(JSON.stringify({c: "ethics", id: r.id}))}'>${esc(T("Full Formation answer ›", "Réponse Formation ›"))}</button>
+        <button class="vn-link" data-a="canonRefs">${esc(T(`Citations (${r.refs.length}) ›`, `Références (${r.refs.length}) ›`))}</button>
+        <button class="vn-link" data-a="library">${esc(T("Search & topics ›", "Recherche ›"))}</button>
+      </div>`
+  };
+}
+
+function sacVN() {
+  const G = GUIDES.sacristan, pool = sacPool();
+  if (!S.id) {
+    ttl(T("The Three Guides", "Les trois guides"), T(...G.name));
+    return {
+      crumb: T(...G.eyebrow),
+      body: `<div class="vn-head"><span class="vn-speaker">${esc(T(...G.name))}</span><span class="vn-pill">${esc(T(...G.pill))}</span></div>
+        <p class="vn-eyb">${esc(T(...G.eyebrow))}</p>
+        <h1 class="vn-title">${esc(T(...G.title))}</h1>
+        <p class="vn-text">${esc(T(...G.welcome))}</p>
+        <div class="vn-cta">
+          <button class="vn-pri" data-a="sacTopic" data-v="mass">${esc(T("Enter the Sacristy ›", "Entrer dans la sacristie ›"))}</button>
+          <button class="vn-sec" data-a="library">${esc(T("Search Glossary & Rites", "Glossaire & rites"))}</button>
+        </div>
+        <div class="vn-choices">${Object.entries(SAC_TOPICS).map(([k, v]) => `<button class="vn-choice" data-a="sacTopic" data-v="${k}">${esc(T(...v.title))}<small>${esc(T(...v.sub))}</small></button>`).join("")}</div>`
+    };
+  }
+  const tp = SAC_TOPICS[S.id] || SAC_TOPICS.mass;
+  ttl(T(...G.name), T(...tp.title));
+  const items = tp.items.map(key => pool.find(x => (x.k + ":" + x.id) === key)).filter(Boolean);
+  return {
+    crumb: T(...tp.title).toUpperCase(),
+    body: `<div class="vn-head"><span class="vn-speaker">${esc(T(...G.name))}</span><span class="vn-pill">${esc(T(...tp.title))}</span></div>
+      <div class="vn-say"><p class="vn-text">${esc(T(...tp.say))}</p></div>
+      <div class="vn-choices">${items.map(x => `<button class="vn-choice pri" data-a="route" data-v="${esc(x.r)}" data-p='${esc(JSON.stringify(x.p))}'>${esc(pick(x.t))}${x.t.la ? ` <i lang="la">${esc(x.t.la)}</i>` : ""}<small>${esc(x.s)} ›</small></button>`).join("")}</div>
+      <div class="vn-foot">
+        <button class="vn-link" data-a="library">${esc(T("Search 450 glossary terms & ceremonies ›", "Chercher 450 termes et cérémonies ›"))}</button>
+        <button class="vn-link" data-a="sacHome">${esc(T("Other topics ›", "Autres thèmes ›"))}</button>
+      </div>`
+  };
+}
+
+function sceneHTML() {
+  $("#lf").classList.add("in-vn");
+  const G = GUIDES[S.guide];
+  const vm = S.guide === "pius" ? piusVN() : S.guide === "canon" ? canonVN() : sacVN();
+  const bg = S.guide === "pius" ? `background-image:url("assets/living-church/backgrounds/pius-x-papal-study.webp")` : "";
+  return `<div class="gd-vn" data-bg="${S.guide}">
+    <div id="study" style="${bg}"></div>
+    <div id="shadow"></div>
+    <div class="grain"></div>
+    <img id="portrait" src="${SPR(G.sprite, activePose())}" alt="${esc(T("Illustrative portrait of ", "Portrait illustratif : ") + T(...G.name))}">
+    <div class="vn-top">
+      <span class="vn-crumb">${vm.crumb}</span>
+      <div class="vn-tacts">
+        <button class="vn-ib" data-a="info" aria-label="${esc(T("Provenance & review", "Provenance et relecture"))}">${IC.info}</button>
+        <button class="vn-ib" data-a="library" aria-label="${esc(T("Library & Search", "Bibliothèque et recherche"))}">${IC.book}</button>
+      </div>
     </div>
-    <details class="gd-det"><summary>${esc(T(`Citations (${r.refs.length})`, `Références (${r.refs.length})`))}</summary>
-      <ul class="gd-refs">${r.refs.map(x => { const s = C.sources[x.registry_key]; return `<li>${s ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a>` : esc(x.registry_key)}<span>${esc(x.locator)}</span></li>`; }).join("")}</ul>
-    </details>
-    ${nextHtml}
+    <section class="vn-panel" id="vnPanel">${vm.body}</section>
   </div>`;
 }
 
-function renderSacMsg(entry) {
-  const pool = sacPool();
-  const hits = (entry.items || []).map(k => pool.find(x => (x.k + ":" + x.id) === k)).filter(Boolean);
-  return `<div class="gd-msg-u"><small>${esc(T("YOU", "VOUS"))}</small><p>${esc(entry.q)}</p></div>
-  <div class="gd-msg-g">
-    <small>${esc(T("THE SACRISTAN · REFERRALS", "LE SACRISTAIN · RENVOIS"))}</small>
-    <p>${esc(hits.length ? T("Here are the verified pages in the app for that question:", "Voici les pages vérifiées de l’application pour cette question :")
-      : T("I only refer you to the app’s verified pages; nothing matched those words.", "Je vous oriente uniquement vers les pages de l’application ; aucun résultat pour ces mots."))}</p>
-    <div class="gd-saclist">${hits.map(x => `<button class="gd-sacbtn" data-a="route" data-v="${esc(x.r)}" data-p='${esc(JSON.stringify(x.p))}'>
-      <span><b>${esc(pick(x.t))}${x.t.la ? ` <i lang="la">${esc(x.t.la)}</i>` : ""}</b><small>${esc(x.s)}</small></span>
-      <span aria-hidden="true">›</span></button>`).join("")}</div>
-  </div>`;
-}
-
-function starters() {
-  if (S.guide === "pius") {
-    return D.pius.docs.map(d => ({a: "askTurn", v: d.turns[0].id, label: pick(d.turns[0].question)}));
-  }
-  if (S.guide === "canon") {
-    const ids = ["CSE001", "CSE006", "CSE011", "CSE016"];
-    return ids.map(id => D.canon.records.find(r => r.id === id)).filter(Boolean)
-      .map(r => ({a: "askRec", v: r.id, label: pick(r.exchanges[0].visitor)}));
-  }
-  return [
-    {a: "sacPreset", v: "mass", label: T("Help me understand the Mass", "Comprendre la messe")},
-    {a: "sacPreset", v: "serving", label: T("Serving Low Mass & altar responses", "Servir la messe basse")},
-    {a: "sacPreset", v: "ceremonies", label: T("Holy Week & special ceremonies", "Semaine sainte et cérémonies")},
-    {a: "sacPreset", v: "latin", label: T("Learn liturgical Latin", "Apprendre le latin liturgique")}
-  ];
-}
-
-function chatView() {
-  $("#lf").classList.add("in-chat");
-  const G = GUIDES[S.guide], th = S.threads[S.guide] || [];
-  ttl(T("The Three Guides", "Les trois guides"), T(...G.name));
-
-  const greeting = S.guide === "pius"
-    ? T("Welcome. Choose one of the questions below or type a topic from Acerbo nimis, E supremi, or Haerent animo to begin.",
-        "Bienvenue. Choisissez une question ci-dessous ou saisissez un thème tiré d’Acerbo nimis, E supremi ou Haerent animo.")
-    : S.guide === "canon"
-    ? T("Ask about moral foundations, conscience, marriage, or chastity. I reply using the Formation’s documented answers and citations.",
-        "Posez une question sur les fondements moraux, la conscience, le mariage ou la chasteté. Je réponds avec les fiches et références de la Formation.")
-    : T("Ask for any liturgical term, part of the Mass, altar server response, or ceremony — I will open the right page for you.",
-        "Demandez un terme liturgique, une partie de la messe, les répons du servant ou une cérémonie — j’ouvrirai la page correspondante.");
-
-  const stHtml = `<div class="gd-msg-g gd-greet">
-    <small>${esc(T(...G.name).toUpperCase())}</small>
-    <p>${esc(greeting)}</p>
-    <div class="gd-rel">${starters().map(s => `<button class="gd-chip" data-a="${s.a}" data-v="${esc(s.v)}">${esc(s.label)}</button>`).join("")}</div>
-  </div>`;
-
-  const msgsHtml = th.map((entry, idx) => {
-    const isLast = idx === th.length - 1;
-    if (S.guide === "pius") return renderPiusMsg(entry, idx, isLast);
-    if (S.guide === "canon") return renderCanonMsg(entry, idx, isLast);
-    return renderSacMsg(entry);
-  }).join("");
-
-  const ph = S.guide === "pius" ? T("Ask St Pius X a documented topic…", "Poser une question à saint Pie X…")
-    : S.guide === "canon" ? T("Ask Monsieur le Chanoine…", "Interroger Monsieur le Chanoine…")
-    : T("Ask for a Mass part, vestment or ceremony…", "Chercher un terme, la messe, une cérémonie…");
-
-  return `<div class="gd-chat">
-    ${stage(S.guide, latestPose())}
-    <div class="gd-thread" id="thread">
-      ${th.length ? `<div class="gd-tbar"><span>${esc(T(`${th.length} exchange${th.length > 1 ? "s" : ""}`, `${th.length} échange${th.length > 1 ? "s" : ""}`))}</span><button data-a="clearThread">${esc(T("New conversation", "Nouvelle discussion"))}</button></div>` : ""}
-      ${th.length ? msgsHtml : stHtml}
-    </div>
-    <div class="gd-compose">
-      <div class="gd-sug" id="sug" hidden></div>
-      <form class="gd-bar" data-a="askForm" role="search">
-        <button type="button" class="gd-brbtn" data-a="browse" aria-label="${esc(T("Browse all questions", "Parcourir les questions"))}">${IC.list}</button>
-        <input id="gq" type="search" value="${esc(S.q)}" placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="send" aria-label="${esc(ph)}">
-        <button type="submit" class="gd-send" aria-label="${esc(T("Send", "Envoyer"))}">${IC.send}</button>
-      </form>
-    </div>
-  </div>`;
-}
-
-/* ---------- live suggestion matcher (never invents answers) ---------- */
-function matchesFor(q) {
-  if (!q || !S.guide || !D[S.guide]) return [];
-  if (S.guide === "pius") {
-    return rank(turns(), q, t => `${t.question.en} ${t.question.fr} ${t.doc.title} ${t.segments.map(s => s.en + " " + s.fr).join(" ")}`)
-      .map(t => ({a: "askTurn", v: t.id, title: pick(t.question), sub: `${t.doc.title} · ${t.sections.join(", ")}`}));
-  }
-  if (S.guide === "canon") {
-    const pub = D.canon.records.filter(r => r.access === "PUBLIC_READER");
-    return rank(pub, q, r => `${r.title} ${r.exchanges.map(x => x.visitor.en + " " + x.visitor.fr).join(" ")}`)
-      .map(r => ({a: "askRec", v: r.id, title: pick(r.exchanges[0].visitor), sub: r.id + (r.exchanges.length > 1 ? " · " + T("with follow-up", "avec suite") : "")}));
-  }
-  return rank(sacPool(), q, x => `${x.t.en} ${x.t.fr} ${x.t.la || ""} ${x.s}`)
-    .map(x => ({a: "sacItem", v: `${x.k}:${x.id}`, q: pick(x.t), title: pick(x.t), sub: x.s}));
-}
-
-function updateSuggestions(showMiss = false) {
-  const box = $("#sug"); if (!box) return;
-  const q = S.q.trim();
-  if (!q) { box.hidden = true; box.innerHTML = ""; return; }
-  const hits = matchesFor(q);
-  if (!hits.length) {
-    if (!showMiss) { box.hidden = true; box.innerHTML = ""; return; }
-    box.hidden = false;
-    box.innerHTML = `<div class="gd-sug-miss">${esc(T(`No documented question matched “${q}”. Try another keyword or tap ☰ to browse.`,
-      `Aucune fiche documentée ne correspond à « ${q} ». Essayez un autre mot ou touchez ☰.`))}</div>`;
-    return;
-  }
-  box.hidden = false;
-  box.innerHTML = `<div class="gd-sug-h">${esc(T("Matching documented questions · tap to ask", "Questions documentées · touchez pour poser"))}</div>`
-    + hits.slice(0, 5).map(h => `<button type="button" class="gd-sug-item" data-a="${h.a}" data-v="${esc(h.v)}" ${h.q ? `data-q="${esc(h.q)}"` : ""}>
-      <b>${esc(h.title)}</b><small>${esc(h.sub)}</small></button>`).join("");
-}
-
-/* ---------- sheets (citations, provenance ⓘ, browse ☰) ---------- */
+/* ---------- sheets (claims, source doc, provenance ⓘ, library/search ☰) ---------- */
 function claimSheet(segId) {
   const t = turns().find(x => x.segments.some(s => s.id === segId)); if (!t) return;
   const s = t.segments.find(x => x.id === segId);
   sheet(T("Source of this sentence", "Source de cette phrase"), `<i>${esc(t.doc.title)}</i>`, `<p>${esc(pick(s))}</p>
     ${s.claims.map(c => `<dl class="gd-kv"><dt>${esc(T("Passage", "Passage"))}</dt><dd>${esc(c.locus)}</dd><dt>${esc(T("Claim", "Affirmation"))}</dt><dd lang="en">${esc(c.meaning)}</dd>${s.secondaryAuthority ? `<dt>${esc(T("Also cites", "Cite aussi"))}</dt><dd lang="en">${esc(s.secondaryAuthority)}</dd>` : ""}<dt>${esc(T("Record", "Fiche"))}</dt><dd>${esc(c.id)} · ${esc(s.id)}</dd></dl>`).join("")}
-    <p class="gd-warn" lang="en">${esc(t.doc.warning)}</p>${docLinks(t.doc)}
-    <p class="gd-warn">${esc(T("Claim notes summarize the research record; the editorial adaptation above is not a verbatim quotation.",
-      "Les notes d’affirmation résument la fiche de recherche ; l’adaptation ci-dessus n’est pas une citation littérale."))}</p>`);
+    <p class="gd-warn" lang="en">${esc(t.doc.warning)}</p>${docLinks(t.doc)}`);
 }
 
 function infoSheet() {
   if (S.guide === "pius") {
     const P = D.pius;
     sheet(T("Provenance", "Provenance"), T("St Pius X · Review status", "Saint Pie X · Statut"),
-      `<p>${esc(T("St Pius X is represented by an illustrative avatar. Every answer adapts the cited passage from Acerbo nimis, E supremi, or Haerent animo.",
-        "Saint Pie X est représenté par une illustration. Chaque réponse adapte le passage cité d’Acerbo nimis, E supremi ou Haerent animo."))}</p>
-       <p class="gd-warn" lang="en">${esc(P.provenance.dataStatus)} · ${esc(P.provenance.artStatus)}</p>
-       ${P.docs.map(d => `<h3 class="gd-h">${esc(d.title)}</h3><p class="gd-warn" lang="en">${esc(d.warning)}</p>${docLinks(d)}`).join("")}`);
+      `<p>${esc(T("St Pius X is represented by an illustrative avatar. Every reply adapts a passage from Acerbo nimis, E supremi, or Haerent animo.",
+        "Saint Pie X est représenté par une illustration. Chaque réponse adapte un passage d’Acerbo nimis, E supremi ou Haerent animo."))}</p>
+       <p class="gd-warn" lang="en">${esc(P.provenance.dataStatus)} · ${esc(P.provenance.artStatus)}</p>`);
   } else if (S.guide === "canon") {
-    const C = D.canon;
     sheet(T("Provenance", "Provenance"), T("Monsieur le Chanoine · Review status", "Monsieur le Chanoine · Statut"),
-      `<p>${esc(T("Monsieur le Chanoine is a fictional priest. His replies reproduce the Formation’s moral & sexual ethics Q&As and debate notes verbatim; they are not personal moral, legal or medical direction.",
-        "Monsieur le Chanoine est un prêtre fictif. Ses réponses reprennent mot pour mot les fiches de Formation ; ce ne sont pas des directives personnelles, morales, juridiques ou médicales."))}</p>
-       <p class="gd-warn" lang="en">${esc(C.editorialNote)}</p>`);
+      `<p>${esc(T("Monsieur le Chanoine is an illustrated fictional priest reproducing Formation moral & sexual ethics Q&As verbatim; not personal moral, legal, or medical direction.",
+        "Monsieur le Chanoine est un prêtre fictif reproduisant fidèlement les fiches de Formation ; ce ne sont pas des directives personnelles, morales, juridiques ou médicales."))}</p>
+       <p class="gd-warn" lang="en">${esc(D.canon.editorialNote)}</p>`);
   } else {
     sheet(T("Provenance", "Provenance"), T("The Sacristan", "Le Sacristain"),
-      `<p>${esc(T("The Sacristan never composes prose of his own. He matches your terms to verified pages of Ad Orientem (Missal, Understand the Mass, Ceremonies, Glossary, Latin) and opens them directly.",
-        "Le Sacristain ne rédige aucun texte propre. Il vous oriente uniquement vers les pages vérifiées d’Ad Orientem (Missel, Comprendre la messe, Cérémonies, Glossaire, Latin)."))}</p>`);
+      `<p>${esc(T("The Sacristan never composes prose of his own; every item opens the owning module in Ad Orientem.",
+        "Le Sacristain ne rédige aucun texte propre ; chaque élément ouvre le module correspondant dans Ad Orientem."))}</p>`);
   }
 }
 
-function browseSheet() {
+function librarySheet() {
+  const searchBar = `<form class="lf-search" data-a="libSearch" role="search"><input id="gq" type="search" value="${esc(S.q)}" placeholder="${esc(T("Search documented questions…", "Chercher une question documentée…"))}" aria-label="${esc(T("Search", "Rechercher"))}"><button class="lf-ib" style="border:1px solid rgba(255,255,255,.18)" aria-label="${esc(T("Search", "Rechercher"))}">${IC.search}</button></form>`;
   if (S.guide === "pius") {
-    const d = S.doc ? D.pius.docs.find(x => x.id === S.doc) : null;
-    const html = d
-      ? `<button class="gd-actb" data-a="bDoc" data-v="">‹ ${esc(T("All documents", "Tous les documents"))}</button>
-         <p class="gd-warn" lang="en">${esc(d.warning)}</p>
-         ${d.turns.map(t => `<button class="lf-mod" data-a="askTurn" data-v="${esc(t.id)}"><span class="tx"><b>${esc(pick(t.question))}</b><small>${esc(t.sections.join(", "))}</small></span><span class="ch">›</span></button>`).join("")}`
-      : D.pius.docs.map(x => `<button class="lf-mod" data-a="bDoc" data-v="${esc(x.id)}"><span class="tx"><b><i>${esc(x.title)}</i></b><small>${esc(T(`${x.turns.length} documented exchanges`, `${x.turns.length} échanges documentés`))}</small></span><span class="ch">›</span></button>`).join("");
-    sheet(T("Browse", "Parcourir"), d ? d.title : T("Documents", "Documents"), html);
-  } else if (S.guide === "canon") {
-    const C = D.canon, pub = C.records.filter(r => r.access === "PUBLIC_READER");
-    const list = S.group ? pub.filter(r => r.group === S.group) : pub.slice(0, 40);
-    const chips = `<div class="lf-chips">${[`<button data-a="bGroup" data-v="" class="${S.group ? "" : "on"}">${esc(T("Featured (40)", "Sélection (40)"))}</button>`,
-      ...C.groups.map(g => `<button data-a="bGroup" data-v="${esc(g.id)}" class="${S.group === g.id ? "on" : ""}">${esc(pick(g.title))}</button>`)].join("")}</div>`;
-    sheet(T("Browse topics", "Parcourir les thèmes"), "Monsieur le Chanoine", chips + list.map(r =>
-      `<button class="lf-mod" data-a="askRec" data-v="${esc(r.id)}"><span class="tx"><b>${esc(pick(r.exchanges[0].visitor))}</b><small>${esc(r.id)}${r.exchanges.length > 1 ? " · " + T("with follow-up", "avec suite") : ""}</small></span><span class="ch">›</span></button>`).join(""));
-  } else {
-    const X = D.sacristan;
-    const tgt = id => { const t = TARGET[id]; return t ? `<button class="lf-mod" data-a="route" data-v="${t[0]}" data-p='${esc(JSON.stringify(t[1]))}'><span class="tx"><b>${esc(T(t[2], t[3]))}</b><small>${esc(T(t[4], t[5]))}</small></span><span class="ch">›</span></button>` : ""; };
-    let html = "";
-    for (const o of X.objectives) for (const p of o.paths) html += `<div class="gd-h">${esc(T(...OBJ[p.id]))}</div>${p.targets.map(tgt).join("")}`;
-    html += `<div class="gd-h">${esc(T("Serving at the altar", "Servir à l’autel"))}</div>
-      <button class="lf-mod" data-a="route" data-v="study" data-p='${esc(JSON.stringify({c: "tradlife", id: "LMR"}))}'><span class="tx"><b>${esc(T("Serving Low Mass", "Servir la messe basse"))}</b><small>${esc(T("Server responses, Latin & translation", "Répons du servant, latin et traduction"))}</small></span><span class="ch">›</span></button>
-      <button class="lf-mod" data-a="route" data-v="prepare"><span class="tx"><b>${esc(T("Before Mass · preparation", "Avant la messe · préparation"))}</b></span><span class="ch">›</span></button>
-      <div class="gd-h">${esc(T("Ceremonies of the year", "Cérémonies de l’année"))}</div><div class="lf-grid">${CER.map(([r, en, fr]) => `<button class="lf-chipb" data-a="route" data-v="${r}">${esc(T(en, fr))}</button>`).join("")}</div>`;
-    sheet(T("Destinations", "Destinations"), T("The Sacristan", "Le Sacristain"), html);
+    let body = searchBar;
+    if (S.q) {
+      const hits = rank(turns(), S.q, t => `${t.question.en} ${t.question.fr} ${t.doc.title} ${t.segments.map(s => s.en + " " + s.fr).join(" ")}`);
+      body += hits.length ? hits.map(t => `<button class="lf-mod" data-a="turn" data-v="${esc(t.id)}"><span class="tx"><b>${esc(pick(t.question))}</b><small>${esc(t.doc.title)} · ${esc(t.sections.join(", "))}</small></span><span class="ch">›</span></button>`).join("")
+        : `<p class="gd-empty">${esc(T("No documented question matches.", "Aucune question documentée ne correspond."))}</p>`;
+    } else {
+      const d = S.doc ? D.pius.docs.find(x => x.id === S.doc) : null;
+      body += d
+        ? `<button class="vn-link" data-a="bDoc" data-v="" style="min-height:44px">‹ ${esc(T("All documents", "Tous les documents"))}</button>
+           <p class="gd-warn" lang="en">${esc(d.warning)}</p>
+           ${d.turns.map(t => `<button class="lf-mod" data-a="turn" data-v="${esc(t.id)}"><span class="tx"><b>${esc(pick(t.question))}</b><small>${esc(t.sections.join(", "))}</small></span><span class="ch">›</span></button>`).join("")}`
+        : D.pius.docs.map(x => `<button class="lf-mod" data-a="bDoc" data-v="${esc(x.id)}"><span class="tx"><b><i>${esc(x.title)}</i></b><small>${esc(T(`${x.turns.length} documented exchanges`, `${x.turns.length} échanges documentés`))}</small></span><span class="ch">›</span></button>`).join("");
+    }
+    return sheet(T("Library", "Bibliothèque"), "St Pius X", body);
   }
+  if (S.guide === "canon") {
+    const C = D.canon, pub = C.records.filter(r => r.access === "PUBLIC_READER");
+    const list = S.q ? rank(pub, S.q, r => `${r.title} ${r.exchanges.map(x => x.visitor.en + " " + x.visitor.fr).join(" ")}`)
+      : (S.group ? pub.filter(r => r.group === S.group) : pub.slice(0, 40));
+    const chips = `<div class="lf-chips"><button data-a="bGroup" data-v="" class="${S.group ? "" : "on"}">${esc(T("Featured (40)", "Sélection (40)"))}</button>${C.groups.map(g => `<button data-a="bGroup" data-v="${esc(g.id)}" class="${S.group === g.id ? "on" : ""}">${esc(pick(g.title))}</button>`).join("")}</div>`;
+    return sheet(T("Library", "Bibliothèque"), "Monsieur le Chanoine", searchBar + chips + (list.length ? list.map(r =>
+      `<button class="lf-mod" data-a="rec" data-v="${esc(r.id)}"><span class="tx"><b>${esc(pick(r.exchanges[0].visitor))}</b><small>${esc(r.id)}${r.exchanges.length > 1 ? " · " + T("follow-up", "suite") : ""}</small></span><span class="ch">›</span></button>`).join("")
+      : `<p class="gd-empty">${esc(T("No documented question matches.", "Aucune question ne correspond."))}</p>`));
+  }
+  const X = D.sacristan;
+  let body = searchBar;
+  if (S.q) {
+    const hits = rank(sacPool(), S.q, x => `${x.t.en} ${x.t.fr} ${x.t.la || ""} ${x.s}`);
+    body += hits.length ? hits.map(x => `<button class="lf-mod" data-a="route" data-v="${esc(x.r)}" data-p='${esc(JSON.stringify(x.p))}'><span class="tx"><b>${esc(pick(x.t))}${x.t.la ? ` <i lang="la">${esc(x.t.la)}</i>` : ""}</b><small>${esc(x.s)}</small></span><span class="ch">›</span></button>`).join("")
+      : `<p class="gd-empty">${esc(T("Nothing matches in the glossary or ceremonies.", "Rien ne correspond dans le glossaire ou les cérémonies."))}</p>`;
+  } else {
+    const tgt = id => { const t = TARGET[id]; return t ? `<button class="lf-mod" data-a="route" data-v="${t[0]}" data-p='${esc(JSON.stringify(t[1]))}'><span class="tx"><b>${esc(T(t[2], t[3]))}</b><small>${esc(T(t[4], t[5]))}</small></span><span class="ch">›</span></button>` : ""; };
+    for (const o of X.objectives) for (const p of o.paths) body += `<div class="gd-h">${esc(T(...OBJ[p.id]))}</div>${p.targets.map(tgt).join("")}`;
+    body += `<div class="gd-h">${esc(T("Ceremonies of the year", "Cérémonies de l’année"))}</div><div class="lf-grid">${CER.map(([r, en, fr]) => `<button class="lf-chipb" data-a="route" data-v="${r}">${esc(T(en, fr))}</button>`).join("")}</div>`;
+  }
+  sheet(T("Sacristy Index", "Index de la sacristie"), T("The Sacristan", "Le Sacristain"), body);
 }
 
 function sheet(eyb, title, body) {
@@ -426,7 +405,7 @@ function closeSheet() {
 }
 
 /* ---------- render & events ---------- */
-async function render(scrollBottom = false) {
+async function render(scrollPanel = false) {
   document.documentElement.lang = lang;
   $("#back").setAttribute("aria-label", T("Back", "Retour"));
   const body = $("#body");
@@ -439,72 +418,37 @@ async function render(scrollBottom = false) {
       return;
     }
   }
-  if (Q.id && !(S.threads[S.guide] || []).length) {
-    if (S.guide === "pius" && turnById(Q.id)) S.threads.pius.push({id: Q.id});
-    if (S.guide === "canon" && D.canon.records.find(r => r.id === Q.id)) S.threads.canon.push({id: Q.id, step: 0});
-  }
-  body.innerHTML = chatView();
-  fitArt();
-  const thEl = $("#thread");
-  if (thEl && scrollBottom) requestAnimationFrame(() => { thEl.scrollTop = thEl.scrollHeight; });
+  body.innerHTML = sceneHTML();
+  if (scrollPanel) { const pn = $("#vnPanel"); if (pn) pn.scrollTop = 0; }
 }
-
-function pushExchange(entry) {
-  S.threads[S.guide].push(entry);
-  S.q = "";
-  keep();
-  closeSheet();
-  render(true);
-}
-
-document.addEventListener("input", e => {
-  if (e.target.id === "gq") { S.q = e.target.value; updateSuggestions(false); }
-});
 
 document.addEventListener("submit", e => {
-  if (!e.target.matches('[data-a="askForm"]')) return;
-  e.preventDefault();
-  const q = S.q.trim();
-  if (!q) return browseSheet();
-  const hits = matchesFor(q);
-  if (S.guide === "sacristan") {
-    const items = hits.map(h => h.v);
-    return pushExchange({q, items});
+  if (e.target.matches('[data-a="libSearch"]')) {
+    e.preventDefault(); S.q = $("#gq")?.value.trim() || ""; librarySheet();
   }
-  if (!hits.length) return updateSuggestions(true);
-  const top = hits[0];
-  if (top.a === "askTurn") return pushExchange({id: top.v});
-  if (top.a === "askRec") return pushExchange({id: top.v, step: 0});
 });
-
 document.addEventListener("click", e => {
   const el = e.target.closest("[data-a],#back"); if (!el) return;
   if (el.id === "back") return back();
   const a = el.dataset.a, v = el.dataset.v;
   if (a === "closeSheet") return closeSheet();
-  if (a === "guide") return go({guide: v, q: "", doc: null, group: null});
-  if (a === "clearThread") { S.threads[S.guide] = []; S.q = ""; keep(); return render(true); }
+  if (a === "guide") return go({guide: v, id: null, q: "", step: 0, seg: 0, doc: null, group: null});
+  if (a === "turn") { closeSheet(); return go({id: v, seg: 0}); }
+  if (a === "segNext") { S.seg++; return render(true); }
+  if (a === "segPrev") { S.seg = Math.max(0, S.seg - 1); return render(true); }
+  if (a === "rec") { closeSheet(); return go({id: v, step: 0}); }
+  if (a === "recStep") { S.step++; return render(true); }
+  if (a === "sacTopic") { closeSheet(); return go({id: v}); }
+  if (a === "sacHome") return go({id: null});
+  if (a === "library") return librarySheet();
+  if (a === "bDoc") { S.doc = v || null; S.q = ""; return librarySheet(); }
+  if (a === "bGroup") { S.group = v || null; S.q = ""; return librarySheet(); }
   if (a === "info") return infoSheet();
-  if (a === "browse") return browseSheet();
-  if (a === "bDoc") { S.doc = v || null; return browseSheet(); }
-  if (a === "bGroup") { S.group = v || null; return browseSheet(); }
-  if (a === "askTurn") return pushExchange({id: v});
-  if (a === "askRec") return pushExchange({id: v, step: 0});
-  if (a === "askRecStep") return pushExchange({id: v, step: +(el.dataset.step || 1)});
-  if (a === "sacItem") return pushExchange({q: el.dataset.q || v, items: [v]});
-  if (a === "sacPreset") {
-    const presets = {
-      mass: {q: T("Help me understand the Mass", "Comprendre la messe"), items: ["m:MF01", "m:MF02", "g:G050", "g:G061"]},
-      serving: {q: T("Serving Low Mass & altar responses", "Servir la messe basse"), items: ["x:serving", "x:prepare", "g:G228"]},
-      ceremonies: {q: T("Holy Week & special ceremonies", "Semaine sainte et cérémonies"), items: ["c:holythursday", "c:goodfriday", "c:vigil", "c:tenebrae"]},
-      latin: {q: T("Learn liturgical Latin", "Apprendre le latin liturgique"), items: ["x:latin", "g:G281", "g:G282"]}
-    };
-    return pushExchange(presets[v] || {q: v, items: []});
-  }
   if (a === "claim") return claimSheet(v);
+  if (a === "sourceDoc") { const t = turnById(S.id); if (t) sheet(T("Source text", "Texte source"), t.doc.title, `<p class="gd-warn" lang="en">${esc(t.doc.warning)}</p>${docLinks(t.doc)}`); return; }
+  if (a === "canonRefs") { const C = D.canon, r = C.records.find(x => x.id === S.id); if (r) sheet(T("Citations", "Références"), r.id, `<ul class="gd-refs">${r.refs.map(x => { const s = C.sources[x.registry_key]; return `<li>${s ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a>` : esc(x.registry_key)}<span>${esc(x.locator)}</span></li>`; }).join("")}</ul>`); return; }
   if (a === "route") return openRoute(v, el.dataset.p ? JSON.parse(el.dataset.p) : {});
 });
-
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sheet").hidden) closeSheet(); });
 if (window.AO) {
   AO.on(m => {
