@@ -20,8 +20,13 @@ self.addEventListener("install", e => {
     const m = await manifest();
     const core = m.packs.find(p => p.id === "core");
     const c = await caches.open(CORE + m.version);
-    // add in small batches so one slow file does not fail the whole install
-    for (let i = 0; i < core.files.length; i += 12) await c.addAll(core.files.slice(i, i + 12));
+    // add in small batches bypassing HTTP cache so updated assets replace stale cached copies
+    for (let i = 0; i < core.files.length; i += 12) {
+      await Promise.all(core.files.slice(i, i + 12).map(async f => {
+        const res = await fetch(f, { cache: "no-store" });
+        if (res.ok) await c.put(f, res);
+      }));
+    }
     await c.put(MANIFEST, new Response(JSON.stringify(m), { headers: { "content-type": "application/json" } }));
     await self.skipWaiting();
   })());

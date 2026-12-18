@@ -14,6 +14,14 @@ html:not(.ao-embed) .AT{width:min(100vw,390px);height:min(100dvh,844px)}
 
 /* ---- map ---- */
 .at-map{position:absolute;inset:0;touch-action:none;cursor:grab;z-index:0}
+.at-map:active{cursor:grabbing}
+.sm-vp{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.sm-stage{position:absolute;inset:0;will-change:transform}
+.sm-land,.sm-tiles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sm-tiles{overflow:hidden}
+.sm-tile{position:absolute;left:0;top:0;opacity:0;transition:opacity .22s ease;filter:brightness(.92) contrast(1.06) sepia(.12);pointer-events:none}
+.sm-tile.ok{opacity:.82}
+.sm-tile.err{display:none}
 .at-svg{position:absolute;inset:0;display:block}
 .at-svg .land{fill:rgba(201,173,120,.075);stroke:rgba(234,214,166,.55);stroke-width:1.1;stroke-linejoin:round}
 .at-svg .grat{fill:none;stroke:rgba(255,255,255,.045);stroke-width:1}
