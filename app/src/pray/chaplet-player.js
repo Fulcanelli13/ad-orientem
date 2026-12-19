@@ -56,7 +56,7 @@ function strand(c,st){
 }
 
 /* ---------- player ---------- */
-function credit(r){if(r?.image&&r.credit)return `${r.credit.artist} · ${r.credit.title}`;const w=r?.approvedWork;return w?T(`Painting to come · ${w.artist}`,`Peinture à venir · ${w.artist}`):T("No approved painting for this chaplet yet","Pas encore de peinture approuvée pour ce chapelet")}
+function credit(r){if(r?.image&&r.credit)return `${r.credit.artist} · ${r.credit.title}`;const w=r?.approvedWork,lbl=w&&(w.artist||w.title);return lbl?T(`Painting to come · ${lbl}`,`Peinture à venir · ${lbl}`):T("No approved painting for this chaplet yet","Pas encore de peinture approuvée pour ce chapelet")}
 function renderPlay(){
  const c=CHAPLETS[S.c];root.className="CH"+(S.view?" view":"");
  $("#ttl").innerHTML=`<span class="eyb">${T("CHAPLET","CHAPELET")}</span><b>${esc(L(c.title))}</b>`;

@@ -7,7 +7,7 @@ const BASE = new URL(self.registration.scope);
 const CORE = "ao-core-";
 const PACK = "ao-pack-";
 const MANIFEST = "offline-packs.json";
-const VERSION="v1.3AB-integrated-1"; // rev: real-engines-v1 · rewritten by tools/build_offline_packs.py so every release re-installs the worker
+const VERSION="v1.3AB-integrated-1"; // rev: sw-network-first-code-v2 · rewritten by tools/build-web-preview.mjs so every release re-installs the worker
 
 async function manifest() {
   const r = await fetch(MANIFEST, { cache: "no-store" });
@@ -45,6 +45,7 @@ self.addEventListener("activate", e => {
 });
 
 const isPage = req => req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
+const isCode = p => /\.(?:js|mjs|css)$/i.test(p);
 
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
@@ -59,6 +60,23 @@ self.addEventListener("fetch", e => {
         return r;
       } catch (err) {
         return (await caches.match(req, { ignoreSearch: true })) || (await caches.match("./")) || Response.error();
+      }
+    })());
+    return;
+  }
+  if (isCode(url.pathname)) {
+    // scripts and stylesheets: network first so releases never run stale JS/CSS, cached copy when offline
+    e.respondWith((async () => {
+      try {
+        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 2500);
+        const r = await fetch(req, { signal: ctl.signal }); clearTimeout(t);
+        if (r && r.ok) {
+          const c = await caches.open(CORE + VERSION);
+          c.put(req, r.clone()).catch(() => {});
+        }
+        return r;
+      } catch (err) {
+        return (await caches.match(req, { ignoreSearch: true })) || Response.error();
       }
     })());
     return;

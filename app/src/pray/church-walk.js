@@ -145,7 +145,7 @@ function buildChurch(){OUT=[];LIGHT=[0,3.4,4];const H=9.5,HS=8.2,NZ=22;
    chapter). BOOK, REG, LOC come from the build.
    ===================================================================== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const Q=(window.AO&&AO.params)||{};
+const Q=Object.assign(Object.fromEntries(new URLSearchParams(location.search)),(window.AO&&AO.params)||{});
 let LG=Q.lang==='fr'?'fr':'en';
 const T=(a)=>Array.isArray(a)?(LG==='fr'?(a[1]||a[0]):a[0]):a;
 const W={
@@ -495,7 +495,7 @@ function renderGallery(dir){const g=S.gal;if(!g)return;const H=LOC[g.key],c=BOOK
 /* ---------- boot ---------- */
 function boot(){document.body.insertAdjacentHTML('beforeend',FDEFS);renderHead();renderChurchUI();
  const op=Q.open||(Q.family==='rosary'?'item:pray.rosary':'');
- if(Q.mode!=='keep'){S.view='church'}
+ if(Q.mode==='book'){S.view='book'}else if(Q.mode!=='keep'){S.view='church'}
  if(op){const [kind,a]=op.split(':');const id=kind==='item'?op.slice(5):null;const ci=id&&IX[id]?IX[id].ci:(kind==='ch'||kind==='sec')?+a:-9;
   const key=ORDER.find(k=>LOC[k].ch===ci&&LOC[k].sec==null)||ORDER.find(k=>LOC[k].ch===ci);
   if(key&&kind!=='tab'){S.gal={key,id:id&&!IX[id].it.mod?id:null,gi:0};S.view='gallery';if(id&&IX[id].it.mod)setTimeout(()=>openMod(id),300)}

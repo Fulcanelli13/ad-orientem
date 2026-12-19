@@ -31,7 +31,7 @@
     officedead:   r("a3.html", "pray", "reader", { doc: "office" }),
     psalms:       r("a3.html", "pray", "reader", { doc: "psalms" }),
     novena:       r("prayers.html", "pray", "reader", { mode: "book", open: "item:novena:christmas" }), // Format 4
-    journey:      r("journey.html", "pray", "reader"),                                  // Format 4 · multi-stage
+    journey:      r("prayers.html", "pray", "reader", { mode: "book" }),                    // Format 4 · multi-stage
     benediction:  r("devotions.html", "pray", "reader", { rite: "ben" }),               // Format 5 · R4
     stations:     r("devotions.html", "pray", "reader", { rite: "woc" }),
     confession:   r("devotions.html", "pray", "reader", { rite: "conf" }),
