@@ -18,7 +18,8 @@ import {claudeWheelRender, claudeTimelineRender, CLAUDE_PORT_CSS} from "./reader
 
 if(!document.getElementById("ao-claude-port-css")){
   const st=document.createElement("style");st.id="ao-claude-port-css";
-  st.textContent=CLAUDE_PORT_CSS.join("\n");document.head.appendChild(st);
+  st.textContent=Array.isArray(CLAUDE_PORT_CSS)?CLAUDE_PORT_CSS.join("\n"):String(CLAUDE_PORT_CSS||"");
+  document.head.appendChild(st);
 }
 
 const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
@@ -52,9 +53,9 @@ const GTYPE={SIGN_OF_CROSS:["Sign of the Cross","Signe de croix"],HEAD_BOW:["Bow
 const PROG_PARTS=[
   {id:"prep",en:"Prep",fr:"Prép.",parts:new Set(["Asperges","Preparatory Rites"])},
   {id:"cat",en:"Word",fr:"Parole",parts:new Set(["Mass of the Catechumens"])},
-  {id:"off",en:"Offertory",fr:"Offertoire",parts:new Set(["Mass of the Faithful"])},
+  {id:"off",en:"Offert.",fr:"Offert.",parts:new Set(["Mass of the Faithful"])},
   {id:"can",en:"Canon",fr:"Canon",parts:new Set(["Canon"])},
-  {id:"com",en:"Communion",fr:"Communion",parts:new Set(["Communion Rite"])},
+  {id:"com",en:"Comm.",fr:"Comm.",parts:new Set(["Communion Rite"])},
   {id:"end",en:"End",fr:"Fin",parts:new Set(["Conclusion","After Low Mass","Absolution","After Mass"])}
 ];
 function progressRailHTML(){

@@ -281,6 +281,8 @@ export function smoothMapAdapter(el,cb){
         }
         mlEl.classList.add("ready");
         mlEl.removeAttribute("aria-hidden");
+        const attr=document.getElementById("attr");
+        if(attr)attr.textContent="© OpenFreeMap · © OpenMapTiles · © OpenStreetMap · pins: repo sources";
         setTimeout(()=>{if(!destroyed&&mapReady)fbEl.classList.add("hidden")},280);
       });
 
