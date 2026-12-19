@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="assets/ao.css"><script src="assets/ao-embed.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="assets/ao.css"><script src="assets/ao-embed.js"></script><script>if(/[?&]review=1(?:&|$)/.test(location.search))document.documentElement.classList.add("ao-review");</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ad Orientem · Benediction and the Way of the Cross, animated</title><link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/ao-icon-192.png">
 
 <style>
@@ -336,12 +336,12 @@ textarea{width:100%;background:#101720;border:1px solid var(--bd);border-radius:
  .scr .ao-live-rail-item svg{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){.scr #vp,.scr .sheet,.scr #pip,.scr .ao-live-rail-item{transition:none!important}}
 </style><style id="ao-harmony">/* ---- shell embedding: the module fills the shell's screen ---- */
-html.ao-embed,html.ao-embed body{width:100%;height:100%;margin:0;background:var(--ao-bg);overflow:hidden}
-html.ao-embed .stage{display:block!important;padding:0!important;margin:0!important;min-height:0!important;width:100%!important;height:100%!important}
-html.ao-embed .side,html.ao-embed .notes{display:none!important}
-html.ao-embed .phone{width:100%!important;height:100%!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;position:relative!important;top:0!important;margin:0!important;background:var(--ao-bg)!important}
-html.ao-embed .scr{border-radius:0!important;width:100%!important;height:100%!important}
-html.ao-embed .notch,html.ao-embed .sb{display:none!important}
+html:not(.ao-review),html:not(.ao-review) body{width:100%;height:100%;margin:0;background:var(--ao-bg);overflow:hidden}
+html:not(.ao-review) .stage{display:block!important;padding:0!important;margin:0!important;min-height:0!important;width:100%!important;height:100%!important}
+html:not(.ao-review) .side,html:not(.ao-review) .notes{display:none!important}
+html:not(.ao-review) .phone{width:100%!important;height:100%!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;position:relative!important;top:0!important;margin:0!important;background:var(--ao-bg)!important}
+html:not(.ao-review) .scr{border-radius:0!important;width:100%!important;height:100%!important}
+html:not(.ao-review) .notch,html:not(.ao-review) .sb{display:none!important}
 
 /* Benediction & Way of the Cross: the church, camera and LIVE rail are untouched; chrome follows the system */
 html.ao-embed .top .ic{cursor:pointer}
@@ -416,12 +416,17 @@ html.ao-embed #prog i.on,html.ao-embed #prog .on{background:var(--lc-ink)!import
   <div id="viewer"></div>
  </div></div>
 </div>
-<script src="src/pray/r4-stage.data.js"></script><script src="src/pray/r4-stage.js"></script><script id="ao-harmony-js">(function(){if(!window.AO||!AO.embedded)return;
- var q=AO.params,ch=false;
+<script src="src/pray/r4-stage.data.js"></script><script src="src/pray/r4-stage.js"></script><script id="ao-harmony-js">(function(){
+ var q=Object.assign(Object.fromEntries(new URLSearchParams(location.search)),(window.AO&&AO.params)||{});
+ var ch=false;
  if(q.rite&&S.rite!==q.rite){S.rite=q.rite;S.i=0;if(S.rite==='ben'&&S.p==='4')S.p='3';ch=true}
  if(q.lang&&S.lang!==q.lang){S.lang=q.lang;ch=true}
  if(ch){try{save()}catch(e){}side();mount(true)}
  if(q.lc)document.documentElement.dataset.lc=q.lc;
+ if(!window.AO||!AO.embedded){
+  document.addEventListener('click',function(e){var b=e.target.closest('.top .ic');if(b&&b===document.querySelector('.top .ic')){e.stopImmediatePropagation();e.preventDefault();history.length>1?history.back():(location.href='prayers.html?mode=church&lang='+encodeURIComponent(S.lang))}},true);
+  return;
+ }
  document.addEventListener('click',function(e){var b=e.target.closest('.top .ic');if(b&&b===document.querySelector('.top .ic')){e.stopImmediatePropagation();e.preventDefault();AO.back()}},true);
  AO.on(function(m){if(m.type==='settings'){if(m.lang&&m.lang!==S.lang){S.lang=m.lang;try{save()}catch(e){}mount(true)}if(m.lc)document.documentElement.dataset.lc=m.lc}});
  AO.chrome({tabbar:false});AO.ready({module:'devotions'});

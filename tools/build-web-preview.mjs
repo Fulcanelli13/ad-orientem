@@ -1,4 +1,5 @@
 import {cp, readdir, rm, mkdir, writeFile, stat, access, readFile} from "node:fs/promises";
+import {execSync} from "node:child_process";
 import {resolve, dirname, join, basename} from "node:path";
 import {fileURLToPath} from "node:url";
 
@@ -78,6 +79,15 @@ await cp(join(root,"index.html"),join(output,"legacy.html"));
 await cp(join(root,"app"),output,{recursive:true,force:true});
 await mkdir(join(output,"app"),{recursive:true});
 await writeFile(join(output,"app","index.html"),'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><title>Ad Orientem</title><p>Redirecting to <a href="../">Ad Orientem</a>…</p>\n');
+// Stamp the build revision into dist/web-preview/sw.js so every release triggers a fresh SW install.
+{
+ let rev=(process.env.GITHUB_SHA||"").slice(0,12);
+ if(!rev){try{rev=execSync("git rev-parse --short=12 HEAD",{cwd:root,encoding:"utf8"}).trim();}catch{rev=Date.now().toString(36);}}
+ const swPath=join(output,"sw.js");
+ const swSrc=await readFile(swPath,"utf8");
+ const swStamped=swSrc.replace(/\/\/ rev: [^\r\n·]+/,"// rev: "+rev+" ");
+ if(swStamped!==swSrc)await writeFile(swPath,swStamped);
+}
 for(const relativePath of excludedResearchPaths){
  await rm(join(output,relativePath),{recursive:true,force:true});
 }

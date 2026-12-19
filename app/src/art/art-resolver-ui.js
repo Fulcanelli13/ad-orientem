@@ -108,7 +108,7 @@ const pref=()=>document.documentElement.getAttribute("data-ao-sacred-art-v1")||"
 export function monogramHTML(r,lang="en",{label}={}){
   const L=(en,fr)=>lang==="fr"?fr:en,w=r?.approvedWork;
   const line=w?(r.hold?L("Editorial hold · no painting chosen","En attente éditoriale · aucune peinture retenue")
-    :L("Approved: ","Approuvée : ")+w.artist+" · "+w.title+" — "+L("photograph pending","photographie en attente"))
+    :L("Approved: ","Approuvée : ")+[w.artist,w.title].filter(Boolean).join(" · ")+" — "+L("photograph pending","photographie en attente"))
     :L("No approved painting yet","Pas encore de peinture approuvée");
   return `<div class="aoArtMono" role="img" aria-label="${esc(label||line)}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width=".8" opacity=".5"/><path d="M32 12v40M20 24h24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="1.5 3" opacity=".55"/></svg>
     <b>${esc(label||L("PAINTING TO COME","PEINTURE À VENIR"))}</b><small>${esc(line)}</small></div>`;

@@ -292,7 +292,7 @@ function render(){
   $("#attr").textContent=T("Land: Natural Earth · pins: repo sources on each card","Terres : Natural Earth · repères : sources du dépôt sur chaque fiche");
   root.dataset.lens=S.lens;drawPanel();drawList();refreshMarkers();placeLegend();
 }
-function placeLegend(){const lg=$("#legend");const b=panel.hidden?$("#lens"):panel;lg.style.top=(b.offsetTop+b.offsetHeight+8)+"px"}
+function placeLegend(){const lg=$("#legend");if(S.lens==="mass"||S.lens==="shrines"){lg.style.top="";return}const b=panel.hidden?$("#lens"):panel;lg.style.top=(b.offsetTop+b.offsetHeight+8)+"px"}
 root.addEventListener("change",e=>{if(e.target.id==="region"){const v=e.target.value;if(v.startsWith("CC:"))return;S.region=v;S.country=null;S.sel=null;sheet.hidden=true;drawPanel();drawList();refreshMarkers();fitRegion()}});
 root.addEventListener("submit",e=>{if(e.target.id!=="manual")return;e.preventDefault();const q=norm($("#mq").value.trim());if(!q)return;
   const hits=(VENUES||[]).filter(v=>norm(v.loc+" "+v.t).includes(q)||norm(v.q).includes(q));
