@@ -183,7 +183,7 @@ function piusVN() {
   const G = GUIDES.pius;
   if (!S.id) {
     ttl(T("The Three Guides", "Les trois guides"), T(...G.name));
-    const featured = D.pius.docs.map(d => d.turns[0]);
+    const featured = D.pius.docs.map(d => ({...d.turns[0], doc: d}));
     return {
       crumb: T(...G.eyebrow),
       body: `<div class="vn-head"><span class="vn-speaker">${esc(T(...G.name))}</span><span class="vn-pill">${esc(G.pill)}</span></div>
@@ -308,7 +308,7 @@ function sceneHTML() {
   $("#lf").classList.add("in-vn");
   const G = GUIDES[S.guide];
   const vm = S.guide === "pius" ? piusVN() : S.guide === "canon" ? canonVN() : sacVN();
-  const bg = S.guide === "pius" ? `background-image:url("assets/living-church/backgrounds/pius-x-papal-study.webp")` : "";
+  const bg = S.guide === "pius" ? `background-image:url('assets/living-church/backgrounds/pius-x-papal-study.webp')` : "";
   return `<div class="gd-vn" data-bg="${S.guide}">
     <div id="study" style="${bg}"></div>
     <div id="shadow"></div>

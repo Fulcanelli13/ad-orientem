@@ -19,13 +19,15 @@ html:not(.ao-embed) .mr-top{padding-top:12px}
 .mr-ps i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.12);transition:background .25s}
 .mr-ps.done i{background:rgba(201,173,120,.55)}
 .mr-ps.on i{background:rgb(var(--lc-rgb,201,173,120));box-shadow:0 0 10px rgba(var(--lc-rgb,201,173,120),.6)}
-.mr-ps b{font:600 9.5px/1 var(--ao-cap);letter-spacing:.7px;text-transform:uppercase;color:var(--ao-mu2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-ps b{font:600 8.5px/1 var(--ao-cap);letter-spacing:.35px;text-transform:uppercase;color:var(--ao-mu2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mr-ps.on b{color:var(--ao-gold2)}.mr-ps.done b{color:var(--ao-mu)}
 .mr-seg{display:flex;border:1px solid var(--ao-line2,rgba(255,255,255,.14));border-radius:999px;padding:2px;gap:2px}
 .mr-seg button{flex:1;min-height:44px;border-radius:999px;font:500 15px var(--ao-serif);color:var(--ao-mu);padding:0 8px;white-space:nowrap}
 .mr-seg button.on{background:rgba(201,173,120,.18);color:var(--ao-ink)}
 .mr-body{flex:1;min-height:0;overflow-y:auto;padding:4px 18px 24px;overscroll-behavior:contain;scrollbar-width:none}
 .mr-body::-webkit-scrollbar{display:none}
+.mr-dock,.mr-dock *{scrollbar-width:none}
+.mr-dock::-webkit-scrollbar,.mr-dock *::-webkit-scrollbar{display:none}
 .mr-day{text-align:center;padding:8px 0 14px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:8px}
 .mr-day small{display:block;font:600 11px var(--ao-cap);letter-spacing:1.4px;color:var(--ao-gold)}
 .mr-day b{display:block;font:500 25px/1.15 var(--ao-corm);margin:4px 0}

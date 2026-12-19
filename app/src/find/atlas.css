@@ -52,7 +52,7 @@ html:not(.ao-embed) .at-lens{top:70px}
 .at-lens button{min-height:44px;font-size:16px;white-space:normal;line-height:1.1}
 .at-zoom{position:absolute;right:12px;bottom:calc(var(--tb) + 36px);display:flex;flex-direction:column;gap:8px;z-index:20}
 .at-zoom button{width:44px;height:44px;border-radius:50%;background:rgba(9,13,19,.62);border:1px solid var(--ao-line2);font:400 24px/1 var(--ao-serif);color:var(--ao-ink);backdrop-filter:blur(10px)}
-.at-legend{position:absolute;left:12px;top:160px;display:flex;flex-direction:column;gap:6px;z-index:10;pointer-events:none;font:400 13px/1.2 var(--ao-serif);color:var(--ao-mu)}
+.at-legend{position:absolute;left:12px;top:160px;display:flex;flex-direction:column;gap:6px;z-index:10;pointer-events:none;font:400 13px/1.2 var(--ao-serif);color:var(--ao-mu);background:rgba(9,13,19,.74);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:6px 10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 html:not(.ao-embed) .at-legend{top:130px}
 .at-legend span{display:flex;align-items:center;gap:8px}
 .lg{width:11px;height:11px;border-radius:50%;border:2px solid var(--ao-gold);display:inline-block}
@@ -227,7 +227,7 @@ html:not(.ao-embed) .AT:before{height:130px}
 /* Wave 2 · places panel, regions, venue identity, schedule badges, cross-doors */
 .at-region{position:relative;flex:none}
 .at-region .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.at-region select{min-height:44px;max-width:150px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(10,14,20,.9);color:var(--ao-ink);font:500 15px var(--ao-serif);padding:0 30px 0 12px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 20px,calc(100% - 11px) 20px;background-size:5px 5px;background-repeat:no-repeat}
+.at-region select{min-height:44px;max-width:150px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(10,14,20,.9);color:var(--ao-ink);font:500 15px var(--ao-serif);line-height:44px;padding:0 14px;-webkit-appearance:none;appearance:none}
 .at-row2{display:flex;gap:8px;margin:6px 0 0}
 .at-manual{margin:8px 0 0}
 .at-manual label{display:block;font:italic 14px var(--ao-serif);color:var(--ao-mu);margin-bottom:4px}
