@@ -252,9 +252,10 @@ body.lay-dash .dash{display:flex}body.lay-dash .sizeb{display:none}
 .mbox .mhd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;color:var(--mu);padding:0 4px 4px;min-height:20px}
 .mbox .mhd b{font-weight:500;color:var(--tx)}.mbox .mhd .k{font:600 9.5px var(--cap);letter-spacing:1.2px;color:#9fbbe0;margin-right:6px}
 .mbox #pg{font:600 10.5px var(--cap);color:var(--mu2);white-space:nowrap}
-.mscr{height:104px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;border-radius:10px;background:#0b1016;transition:height .35s ease,opacity .3s}
-.mscr::-webkit-scrollbar{display:none}.mtrack{display:flex;align-items:flex-start;width:max-content}
-.mbox .phead{position:absolute;left:30%;top:30px;height:104px;width:1.5px;background:var(--gold);box-shadow:0 0 8px var(--gold);pointer-events:none;transition:opacity .3s}
+.mscr{height:112px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;border-radius:10px;background:#f4ecdc;border:1px solid rgba(201,173,120,.38);box-shadow:inset 0 1px 6px rgba(0,0,0,.22);transition:height .35s ease,opacity .3s}
+.mscr::-webkit-scrollbar{display:none}.mtrack{display:flex;align-items:center;width:max-content;height:100%}
+.mtrack svg{flex:none;display:block;height:104px;width:auto}
+.mbox .phead{position:absolute;left:30%;top:auto;bottom:17px;height:112px;width:2px;background:#b02a22;box-shadow:0 0 6px rgba(176,42,34,.45);pointer-events:none;transition:opacity .3s;z-index:2}
 .mbox.quiet .mscr{height:0;opacity:0}.mbox.quiet .phead{opacity:0}
 .mbox .pl{height:3px;margin:6px 4px 0!important}
 .rh{position:absolute;left:0;right:0;bottom:-7px;height:18px;z-index:9;cursor:ns-resize;display:grid;place-items:center;touch-action:none}
@@ -264,7 +265,8 @@ body.lay-land .scr{grid-template-columns:46% 54%;grid-template-rows:1fr auto}
 body.lay-land .stage{grid-template-columns:250px auto}body.lay-land .notes{display:none}
 body.lay-land .band{grid-row:1}body.lay-land .dockx{grid-column:1;grid-row:2;margin:0 8px 8px}
 body.lay-land .txtw{grid-column:2;grid-row:1/3}body.lay-land .rh{display:none}
-body.lay-land .mscr{height:84px}body.lay-land .mbox .phead{height:84px}
+body.lay-land .mscr{height:92px}body.lay-land .mbox .phead{height:92px}
+body.lay-land .mtrack svg{height:84px}
 
 .hstatic{flex:none;position:relative;z-index:7;border-bottom:1px solid var(--bd);background:#0a0e13}
 .hstatic .ovh{position:static!important;display:grid;grid-template-columns:34px 1fr 34px;gap:8px;align-items:center;padding:0 10px 6px}
@@ -545,7 +547,48 @@ body.ao-low-mass #mbox,body.ao-schola-quiet #mbox{padding:6px 10px 8px!important
 .ao-catena-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:42px;margin:10px 0 8px;padding:0 12px;border-radius:12px;border:1px solid rgba(201,173,120,.45);background:rgba(201,173,120,.09);color:var(--gold);font:600 12px var(--cap);letter-spacing:.6px;cursor:pointer}
 .ao-schola-badge{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font:600 9px var(--cap);letter-spacing:.7px;text-transform:uppercase;border:1px solid rgba(201,173,120,.45);color:var(--gold)}
 .ao-schola-badge.ok{border-color:rgba(120,190,140,.55);color:#9fd3ad}
-.ao-schola-empty{display:flex;align-items:center;justify-content:center;height:100%;padding:0 14px;font:italic 13px var(--serif);color:var(--mu2)}
+.ao-schola-empty{display:flex;align-items:center;justify-content:center;height:100%;padding:0 14px;font:italic 13px var(--serif);color:#5b4d37}
+/* Exsurge parchment ribbon, dual-timeline pin/sync, sub-chant toggle & expandable music sheet */
+.ao-schola-tools{display:inline-flex;align-items:center;gap:4px;flex:none}
+.ao-schola-sync,.ao-schola-exp,.ao-schola-sub{min-height:28px;border-radius:999px;border:1px solid rgba(201,173,120,.42);background:rgba(201,173,120,.1);color:var(--gold);font:600 10.5px/1 var(--cap);letter-spacing:.6px;padding:0 8px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+.ao-schola-sync{border-color:rgba(196,86,74,.65);background:rgba(176,42,34,.18);color:#f3c4be}
+.ao-schola-sync.pinned-idle{border-color:rgba(201,173,120,.55);background:rgba(201,173,120,.14);color:#ecd8a6}
+.ao-schola-exp{width:30px;padding:0;justify-content:center;font-size:14px}
+.ao-schola-sub{border-color:rgba(159,187,224,.38);background:rgba(159,187,224,.09);color:#bfd3ee;padding:0 7px}
+.ao-schola-sub.on{border-color:#9fbbe0;background:rgba(159,187,224,.24);color:#eef4fc}
+.ao-schola-badge.pin{border-color:rgba(196,86,74,.65);color:#f3c4be;background:rgba(176,42,34,.18)}
+.ao-schola-live-lbl{font:italic 12px var(--serif);color:var(--mu2);margin-left:4px}
+.mscr.is-pinned{border-color:rgba(196,86,74,.65);box-shadow:inset 0 1px 8px rgba(0,0,0,.22),0 0 0 1px rgba(196,86,74,.25)}
+.mbox .phead.is-pinned{background:rgba(122,106,82,.55);box-shadow:none}
+.mbox .mhd{flex-wrap:wrap!important;row-gap:5px!important}
+.ao-schola-tools{display:inline-flex;align-items:center;gap:5px;flex:1 0 100%;order:3;min-width:0;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.ao-schola-tools::-webkit-scrollbar{display:none}
+.ao-schola-tools:empty{display:none!important}
+.ao-schola-tools .ao-schola-exp{margin-left:auto;width:30px;min-width:30px;height:28px;border-radius:8px}
+.ao-cs-body{flex:1;min-height:0;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(201,173,120,.35) transparent}
+.ao-cs-body::-webkit-scrollbar{width:5px}
+.ao-cs-body::-webkit-scrollbar-thumb{background:rgba(201,173,120,.35);border-radius:3px}
+.ao-cs-body::-webkit-scrollbar-track{background:transparent}
+.ao-chant-sheet{position:fixed;inset:0;z-index:80;background:rgba(7,10,14,.97);display:flex;flex-direction:column;color:var(--tx)}
+.ao-chant-sheet[hidden]{display:none}
+.ao-cs-hd{flex:none;display:flex;align-items:center;gap:10px;padding:12px 12px 10px;border-bottom:1px solid rgba(255,255,255,.1);background:#0c1117}
+.ao-cs-hd .ao-cs-meta{flex:1;min-width:0}
+.ao-cs-hd b{display:block;font:500 20px/1.15 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ao-cs-hd small{display:block;font:400 12px/1.3 var(--serif);color:var(--mu2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ao-cs-close{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--tx);font:300 22px/1 var(--serif);display:grid;place-items:center;cursor:pointer;flex:none}
+.ao-cs-tabs{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.08);scrollbar-width:none;background:#0a0f14}
+.ao-cs-tabs::-webkit-scrollbar{display:none}
+.ao-cs-tabs button{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--mu);font:500 12px var(--cap);letter-spacing:.4px;cursor:pointer;white-space:nowrap}
+.ao-cs-tabs button.on{border-color:var(--gold);background:rgba(201,173,120,.2);color:var(--tx)}
+.ao-cs-body{flex:1;min-height:0;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}
+.ao-cs-card{background:#f4ecdc;color:#1a1307;border-radius:14px;border:1px solid rgba(201,173,120,.55);padding:14px 10px 18px;box-shadow:0 8px 30px rgba(0,0,0,.35);min-height:220px}
+.ao-cs-card svg{width:100%;height:auto;display:block}
+.ao-cs-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:10px 2px 16px;font:400 12.5px/1.4 var(--serif);color:var(--mu2)}
+.ao-cs-ft a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,173,120,.4)}
+.ao-kyriale-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 4px}
+.ao-kyriale-grid button{min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--mu);font:500 12.5px var(--serif);cursor:pointer;padding:2px 4px}
+.ao-kyriale-grid button.on{border-color:var(--gold);background:rgba(201,173,120,.2);color:var(--tx)}
+.ao-schola-loading{display:flex;align-items:center;justify-content:center;height:100%;padding:0 16px;font:italic 13px var(--serif);color:#5b4d37}
 </style></head><body class="ao-loading">
 <div class="stage">
  <aside class="side"><h1>AD ORIENTEM</h1><p class="sub">LIVE, with the sanctuary in view. One directed picture of the Mass, moving with the text, the timeline and the chant.</p>
@@ -1836,7 +1879,7 @@ $('ts').addEventListener('scroll',()=>{if(performance.now()<ignoreTxt)return;set
 (()=>{const el=$('tlw');let x0=null,t0=0;el.addEventListener('pointerdown',e=>{x0=e.clientX;t0=tNow;el.setPointerCapture(e.pointerId);e.stopPropagation()});el.addEventListener('pointermove',e=>{if(x0==null)return;const ppm=el.clientWidth/tlSpan;setTime(t0-(e.clientX-x0)/ppm,null);renderTL()});el.addEventListener('pointerup',()=>{x0=null});
  el.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
  document.addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(!z)return;const S=[3,5,8,13,21,40];let i=S.indexOf(tlSpan);i=Math.max(0,Math.min(S.length-1,i+(+z.dataset.z)));tlSpan=S[i];renderTL()})})();
-$('mscr').addEventListener('scroll',()=>{if(performance.now()<ignoreM)return;const {main}=mainSchola(tNow);if(!main||!mW)return;const map=CHANT_FOR[main.name];const fr=$('mscr').scrollLeft/mW;const lo=map?(map[1]??0):0,hi=map?(map[2]??1):1;const f=Math.max(0,Math.min(.999,(fr-lo)/(hi-lo)));ignoreM=performance.now()+60;setTime(main.a+f*(main.z-main.a),"m")},{passive:true});
+$('mscr').addEventListener('scroll',()=>{if(window.__AO_LIVE_SCHOLA_SCROLL)return;if(performance.now()<ignoreM)return;const {main}=mainSchola(tNow);if(!main||!mW)return;const map=CHANT_FOR[main.name];const fr=$('mscr').scrollLeft/mW;const lo=map?(map[1]??0):0,hi=map?(map[2]??1):1;const f=Math.max(0,Math.min(.999,(fr-lo)/(hi-lo)));ignoreM=performance.now()+60;setTime(main.a+f*(main.z-main.a),"m")},{passive:true});
 (()=>{const b=$('mscr');let x0=null,s0=0;b.addEventListener('pointerdown',e=>{if(e.pointerType!=="mouse")return;x0=e.clientX;s0=b.scrollLeft;b.setPointerCapture(e.pointerId)});b.addEventListener('pointermove',e=>{if(x0==null)return;b.scrollLeft=s0-(e.clientX-x0)});b.addEventListener('pointerup',()=>{x0=null})})();
 $('tls').addEventListener('scroll',()=>{if(performance.now()<ignoreTl)return;setTime(timeFromTl(),"tl")},{passive:true});
 (()=>{const b=$('tls');let x0=null,s0=0;b.addEventListener('pointerdown',e=>{if(e.pointerType!=="mouse")return;x0=e.clientX;s0=b.scrollLeft;b.style.cursor="grabbing";b.setPointerCapture(e.pointerId)});
@@ -2762,7 +2805,7 @@ function setPews(){}
 
 document.addEventListener("click",e=>{const hb=e.target.closest('.gl[aria-label="Home"]');if(!hb)return;if(window.AO&&AO.embedded)AO.back();else if(history.length>1)history.back();else location.href="index.html"});
 setTimeout(()=>document.body.classList.remove("ao-loading"),700);
-window.__AO_LIVE={st,DAYS,DAYINFO,D,SECN,OPTS,resolve,cards,buildText,rebuild,setTime,cardEls,getT:()=>T,getP:()=>P,M3,segs,dots,openSheet,renderGabc,esc};
+window.__AO_LIVE={st,DAYS,DAYINFO,D,SECN,OPTS,resolve,cards,buildText,rebuild,setTime,cardEls,getT:()=>T,getP:()=>P,M3,segs,dots,openSheet,renderGabc,esc,mainSchola,hearNow,schola,at,getTNow:()=>tNow};
 st.form="sung";segs();dots();rebuild();
 </script>
 <script type="module" src="src/mass/mass-live-bridge.js"></script>
