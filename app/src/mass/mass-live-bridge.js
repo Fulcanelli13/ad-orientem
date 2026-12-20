@@ -84,7 +84,32 @@ const SECN_FR = {
 
 const RUBRIC_FR = [
   [/^Custom:\s*/i, "Coutume : "],
+  [/sign yourself with the priest/i, "signez-vous avec le prêtre"],
   [/sign yourself when the holy water reaches you/i, "signez-vous lorsque l’eau bénite vous atteint"],
+  [/Enters and goes to the foot of the altar/i, "Entre et se rend au bas de l’autel"],
+  [/Genuflects in plano to the Blessed Sacrament/i, "Génuflexion in plano devant le Saint-Sacrement"],
+  [/Bows profoundly, hands joined, for his Confiteor/i, "Inclinaison profonde, mains jointes, pour son Confiteor"],
+  [/Bows profoundly to the altar cross/i, "Inclinaison profonde devant la croix d’autel"],
+  [/Bows profoundly/i, "Inclinaison profonde"],
+  [/to the altar cross/i, "devant la croix d’autel"],
+  [/for his Confiteor/i, "pour son Confiteor"],
+  [/The server\(s\) say the Confiteor, bowed/i, "Le(s) servant(s) disent le Confiteor, inclinés"],
+  [/The servers say the Confiteor, bowed/i, "Les servants disent le Confiteor, inclinés"],
+  [/Deacon and subdeacon say the Confiteor, bowed/i, "Le diacre et le sous-diacre disent le Confiteor, inclinés"],
+  [/Stands erect, hands joined, while they confess/i, "Se tient droit, mains jointes, pendant qu’ils se confessent"],
+  [/Stands erect/i, "Se tient droit"],
+  [/while they confess/i, "pendant qu’ils se confessent"],
+  [/If you say the Confiteor with the server: strike the breast three times/i, "Si vous dites le Confiteor avec le servant : frappez-vous la poitrine trois fois"],
+  [/Strikes the breast three times/i, "Se frappe la poitrine trois fois"],
+  [/Strikes the breast/i, "Se frappe la poitrine"],
+  [/Bowed for the versicles/i, "Incliné pour les versets"],
+  [/Extends and joins the hands/i, "Étend et joint les mains"],
+  [/Goes up to the altar in silence/i, "Monte à l’autel en silence"],
+  [/Bowed, hands joined on the altar/i, "Incliné, mains jointes sur l’autel"],
+  [/alternately with the server/i, "en alternance avec le servant"],
+  [/hands joined on the altar/i, "mains jointes sur l’autel"],
+  [/at the centre/i, "au milieu"],
+  [/three times/i, "trois fois"],
   [/Sprinkles with holy water/i, "Asperge d’eau bénite"],
   [/Bowed, elbows on the altar: the words of Consecration/i, "Incliné, coudes sur l’autel : paroles de la consécration"],
   [/Bows the head at the holy Name/i, "Incline la tête au saint Nom"],
@@ -617,15 +642,36 @@ function buildOrdinaryScore(mv, range = [0, 1], labelOverride = null) {
   return { key: `TXT:${mv}:${id}`, shortLabel: lbl, title: lbl, gabc: null, status: "text", range };
 }
 
+function buildAspergesScore() {
+  if (isReq || !isSunday || !PS || !PS.asperges) return null;
+  const isEaster = /Easter|Paschal|Pentecost/i.test(String(P?.season || P?.name || ""));
+  const aspData = isEaster ? PS.asperges.paschal : PS.asperges.normal;
+  if (!aspData || !aspData.gabc) return null;
+  const asp = isEaster ? "Vidi aquam" : "Asperges me";
+  return {
+    key: `ASP:${isEaster ? "PAS" : "NRM"}`,
+    shortLabel: isEaster ? "Vidi aquam" : "Asperges",
+    title: aspData.incipit || asp,
+    gabc: aspData.gabc,
+    status: "research",
+    mode: aspData.mode || (isEaster ? "8" : "7"),
+    witness: aspData.witness || "Graduale Romanum (Solesmes, 1961)",
+    sourceUrl: aspData.sourceUrl || null,
+    page: aspData.page || null
+  };
+}
+
 function findScoreForScholaBlock(main, c, t) {
   if (main) {
     const name = main.name;
     const f = main.z > main.a ? Math.max(0, Math.min(1, (t - main.a) / (main.z - main.a))) : 0;
     if (name === "Asperges me") {
       if (isReq || !isSunday) return null;
+      const asp = buildAspergesScore();
+      if (asp) return Object.assign(asp, { range: [0, 1], f, main });
       const isEaster = /Easter|Paschal|Pentecost/i.test(String(P?.season || P?.name || ""));
-      const asp = isEaster ? "Vidi aquam" : "Asperges me";
-      return { key: `TXT:${asp}`, shortLabel: asp, title: asp, gabc: null, status: "text", range: [0, 1], f, main };
+      const lbl = isEaster ? "Vidi aquam" : "Asperges me";
+      return { key: `TXT:${lbl}`, shortLabel: lbl, title: lbl, gabc: null, status: "text", range: [0, 1], f, main };
     }
     if (name === "Introit") return Object.assign(buildProperScore("INTROIT"), { range: [0, 1], f, main });
     if (name === "Kyrie") {
@@ -642,10 +688,25 @@ function findScoreForScholaBlock(main, c, t) {
       const aHits = getProperSlotItems("ALLELUIA_TRACT_SEQUENCE");
       const subChants = [];
       if (gHits.length) subChants.push(Object.assign(buildProperScore("GRADUAL"), { tabLabel: T("Gradual", "Graduel") }));
-      if (aHits.length) {
-        const aRole = String(aHits[0].role || "ALLELUIA").toUpperCase();
-        const aTab = T(...(MV_LABEL[aRole] || ["Alleluia", "Alléluia"]));
-        subChants.push(Object.assign(buildProperScore("ALLELUIA_TRACT_SEQUENCE", aTab), { tabLabel: aTab }));
+      for (const h of aHits) {
+        const aRole = String(h.role || "ALLELUIA").toUpperCase();
+        const isSeq = aRole === "SEQUENCE";
+        const aTab = isSeq
+          ? (String(h.incipit || "Sequence").split(" ")[0] === "Dies" ? "Dies iræ" : T("Sequence", "Séquence"))
+          : T(...(MV_LABEL[aRole] || ["Alleluia", "Alléluia"]));
+        const cleanInc = String(h.incipit || h.title || "").trim();
+        subChants.push({
+          key: `ATS:${aRole}:${h.gregobaseId || h.id || cleanInc}`,
+          shortLabel: aTab,
+          tabLabel: aTab,
+          title: `${T(...(MV_LABEL[aRole] || [aTab, aTab]))}${cleanInc ? " · " + cleanInc : ""}`,
+          gabc: h.gabc,
+          status: "research",
+          mode: h.mode || null,
+          witness: h.witness || "Graduale Romanum (Solesmes, 1961)",
+          sourceUrl: h.sourceUrl || null,
+          page: h.page || null
+        });
       }
       if (!subChants.length) {
         return Object.assign(buildProperScore("GRADUAL"), { range: [0, 1], f, main });
@@ -654,10 +715,11 @@ function findScoreForScholaBlock(main, c, t) {
         currentSubChantKey = currentDate + ":" + currentFi;
         currentSubChantIdx = null;
       }
-      const autoIdx = subChants.length > 1 ? (f < 0.5 ? 0 : 1) : 0;
+      const nSub = subChants.length;
+      const autoIdx = nSub > 1 ? Math.min(nSub - 1, Math.floor(f * nSub)) : 0;
       const idx = currentSubChantIdx != null && subChants[currentSubChantIdx] ? currentSubChantIdx : autoIdx;
       const chosen = subChants[idx];
-      const subF = currentSubChantIdx != null ? f : (subChants.length > 1 ? (idx === 0 ? f * 2 : (f - 0.5) * 2) : f);
+      const subF = currentSubChantIdx != null ? f : (nSub > 1 ? (f - idx / nSub) * nSub : f);
       return Object.assign({}, chosen, { range: [0, 1], f: Math.max(0, Math.min(1, subF)), main, subChants, subIdx: idx });
     }
     if (name === "Credo") {
@@ -688,6 +750,10 @@ function findScoreForScholaBlock(main, c, t) {
       return Object.assign(buildProperScore("COMMUNION"), { range: [0, 1], f, main });
     }
   }
+  if (c && c.id === "P1") {
+    const asp = buildAspergesScore();
+    if (asp) return Object.assign(asp, { range: [0, 1], f: 0, main: null });
+  }
   if (c && c.card === 61) {
     const s = buildOrdinaryScore("ITE", [0, 1]);
     return s ? Object.assign(s, { f: 0, main: null }) : null;
@@ -698,6 +764,7 @@ function findScoreForScholaBlock(main, c, t) {
 function getAllDayChants() {
   const list = [];
   const push = item => { if (item && item.gabc) list.push(item); };
+  push(buildAspergesScore());
   push(buildProperScore("INTROIT"));
   push(buildOrdinaryScore("KYRIE"));
   if (!isReq && (!P || P.showGloria)) push(buildOrdinaryScore("GLORIA"));
@@ -999,7 +1066,60 @@ function unpinSchola() {
   }
 }
 
-/* ---------- 3b. Expandable Full-Screen Multi-Line Exsurge Music Sheet ---------- */
+/* ---------- 3b. Expandable Full-Screen Multi-Line Exsurge Music Sheet + Pitch Pipe + Print ---------- */
+const MODE_PITCH = {
+  "1": { note: "D", hz: 293.66 }, "2": { note: "D", hz: 293.66 },
+  "3": { note: "E", hz: 329.63 }, "4": { note: "E", hz: 329.63 },
+  "5": { note: "F", hz: 349.23 }, "6": { note: "F", hz: 349.23 },
+  "7": { note: "G", hz: 392.00 }, "8": { note: "G", hz: 392.00 }
+};
+let pitchCtx = null;
+let pitchStopTimer = null;
+let pitchActiveBtn = null;
+let activeSheetItem = null;
+
+function stopPitchPipe() {
+  if (pitchStopTimer) { clearTimeout(pitchStopTimer); pitchStopTimer = null; }
+  if (pitchCtx) { try { pitchCtx.close(); } catch {} pitchCtx = null; }
+  if (pitchActiveBtn) { pitchActiveBtn.classList.remove("playing"); pitchActiveBtn = null; }
+}
+
+function playPitchPipe(mode, btn) {
+  if (pitchCtx) { stopPitchPipe(); return; }
+  const info = MODE_PITCH[String(mode || "").replace(/\D+/g, "")] || { note: "F", hz: 349.23 };
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    pitchCtx = new AC();
+    const now = pitchCtx.currentTime;
+    const gain = pitchCtx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.16, now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.12, now + 1.35);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+    gain.connect(pitchCtx.destination);
+    const o1 = pitchCtx.createOscillator();
+    o1.type = "triangle"; o1.frequency.value = info.hz;
+    const o2 = pitchCtx.createOscillator();
+    o2.type = "sine"; o2.frequency.value = info.hz * 2;
+    const g2 = pitchCtx.createGain(); g2.gain.value = 0.22;
+    o1.connect(gain); o2.connect(g2); g2.connect(gain);
+    o1.start(now); o2.start(now);
+    o1.stop(now + 1.95); o2.stop(now + 1.95);
+    if (btn) { btn.classList.add("playing"); pitchActiveBtn = btn; }
+    pitchStopTimer = setTimeout(stopPitchPipe, 2000);
+  } catch { stopPitchPipe(); }
+}
+
+function printChantSheet() {
+  stopPitchPipe();
+  document.body.classList.add("ao-print-score");
+  const cleanup = () => document.body.classList.remove("ao-print-score");
+  window.addEventListener("afterprint", cleanup, { once: true });
+  setTimeout(() => { try { window.print(); } catch { cleanup(); } }, 80);
+  setTimeout(cleanup, 6000);
+}
+
 function ensureChantSheet() {
   let el = document.getElementById("aoChantSheet");
   if (el) return el;
@@ -1010,12 +1130,21 @@ function ensureChantSheet() {
   el.innerHTML =
     `<div class="ao-cs-hd">` +
     `<div class="ao-cs-meta"><b id="aoCsTitle"></b><small id="aoCsSub"></small></div>` +
+    `<div class="ao-cs-acts">` +
+    `<button type="button" class="ao-cs-act" id="aoCsPitch" aria-label="${esc(T("Play starting pitch", "Écouter la note de départ"))}">♪ F</button>` +
+    `<button type="button" class="ao-cs-act" id="aoCsPrint" aria-label="${esc(T("Print music sheet", "Imprimer la partition"))}">⎙</button>` +
     `<button type="button" class="ao-cs-close" id="aoCsClose" aria-label="${esc(T("Close music sheet", "Fermer la partition"))}">×</button>` +
+    `</div>` +
     `</div>` +
     `<div class="ao-cs-tabs" id="aoCsTabs"></div>` +
     `<div class="ao-cs-body"><div class="ao-cs-card" id="aoCsCard"></div><div class="ao-cs-ft" id="aoCsFt"></div></div>`;
   document.body.appendChild(el);
+  el.querySelector("#aoCsPitch").addEventListener("click", e => {
+    playPitchPipe(activeSheetItem && activeSheetItem.mode, e.currentTarget);
+  });
+  el.querySelector("#aoCsPrint").addEventListener("click", printChantSheet);
   el.querySelector("#aoCsClose").addEventListener("click", () => {
+    stopPitchPipe();
     el.hidden = true;
     sheetEngraver?.destroy?.();
     sheetEngraver = null;
@@ -1032,8 +1161,13 @@ function ensureChantSheet() {
 
 function renderChantSheetItem(item, all) {
   const el = ensureChantSheet();
+  stopPitchPipe();
+  activeSheetItem = item;
   sheetOpenKey = item.key;
   el.querySelector("#aoCsTitle").textContent = item.title;
+  const pitchInfo = MODE_PITCH[String(item.mode || "").replace(/\D+/g, "")] || { note: "F", hz: 349.23 };
+  const pBtn = el.querySelector("#aoCsPitch");
+  if (pBtn) pBtn.textContent = `♪ ${pitchInfo.note}`;
   const subParts = [];
   if (item.mode) subParts.push(T("Mode " + item.mode, "Mode " + item.mode));
   subParts.push(item.status === "approved"
@@ -1120,6 +1254,7 @@ function dayHeaderHtml() {
 
 function cardTitle(c) {
   if (!c) return "";
+  if (isReq && c.card === 1) return T("At the Foot of the Altar", "Au bas de l’autel");
   if (lang === "fr" && c.card && CARD_TITLES_FR[c.card - 1]) return CARD_TITLES_FR[c.card - 1];
   if (lang === "fr" && c.id === "P1") return "Asperges me / Vidi aquam";
   if (lang === "fr" && c.id === "P2") return "Entrée";
