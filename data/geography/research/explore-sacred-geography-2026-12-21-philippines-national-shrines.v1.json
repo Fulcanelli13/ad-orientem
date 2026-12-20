@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-21",
+  "publication": false,
+  "baseline": {
+    "places": 530,
+    "geoAreas": 146,
+    "directoryPlaceLinks": 26,
+    "queue": 750,
+    "countries": 113,
+    "registry_sha": "5c59fb8ebd4e0f57387485d9b0c008ef9c36a703",
+    "queue_sha": "8ac474ec724251da87313e51e8581634f2b1a015"
+  },
+  "records": [
+    {
+      "candidate_id": "SG-INV-0636",
+      "name": "National Shrine of Our Lady of Aranzazu, San Mateo",
+      "status": "institution_corroborated_registry_absence_preliminary",
+      "en": "The national shrine at San Mateo preserves a Marian devotion introduced during Jesuit administration in 1705. Its national shrine declaration was celebrated on 22 August 2025.",
+      "fr": "Le sanctuaire national de San Mateo perpétue une dévotion mariale introduite sous l’administration des jésuites en 1705. Sa proclamation comme sanctuaire national fut célébrée le 22 août 2025.",
+      "evidence": "Diocese of Antipolo; diocesan shrine 17 July 2004; CBCP vote 25 January 2025; thousands attended declaration; symbolic coronation 2004 distinct from later coronation petition; relics, exact feast and routine access unverified.",
+      "sources": [
+        "https://philippineshrines.org/2025/08/23/in-the-thorny-places-of-life-our-lady-of-aranzazu-proclaimed-national-shrine/",
+        "https://cbcpnews.net/cbcpnews/cbcp-designates-3-churches-as-national-shrines/",
+        "https://aranzazushrine.ph/index.php/2019/07/17/aranzazu-15th-year-as-diocesan-shrine/",
+        "https://aranzazushrine.ph/index.php/lady-of-aranzazu/"
+      ]
+    },
+    {
+      "candidate_id": "SG-INV-0646",
+      "name": "National Shrine of Our Lady of the Abandoned, Santa Ana, Manila",
+      "status": "institution_corroborated_registry_absence_preliminary",
+      "en": "The Franciscan shrine of Santa Ana preserves a centuries-old image of Our Lady of the Abandoned. Its national shrine declaration coincided with the parish feast on 12 May 2021.",
+      "fr": "Le sanctuaire franciscain de Santa Ana conserve une image pluriséculaire de Notre-Dame des Délaissés. Sa proclamation comme sanctuaire national coïncida avec la fête paroissiale du 12 mai 2021.",
+      "evidence": "Archdiocese of Manila; mission 1578; stone church 1720–1725; decree 1 November 2020; declaration 12 May 2021; Camarin de la Virgen and site museum cultural treasures; image coronation 12 May 1991 per GCatholic; distinct from Marikina; relics and routine access unverified.",
+      "sources": [
+        "https://rcam.org.ph/our-lady-of-the-abandoned-parish-now-a-national-shrine/",
+        "https://www.pna.gov.ph/articles/1140180",
+        "https://www.nationalmuseum.gov.ph/2021/10/28/built-heritage-tradition-of-the-sta-ana-church/",
+        "https://gcatholic.org/churches/asia/6464.htm"
+      ]
+    },
+    {
+      "candidate_id": "SG-INV-0660",
+      "name": "National Shrine of St Therese of the Child Jesus, Mayamot",
+      "status": "institution_corroborated_decree_primary_pending",
+      "en": "The parish of St Thérèse in Mayamot, Antipolo, established in 2003, was solemnly declared a national shrine on 16 March 2026.",
+      "fr": "La paroisse Sainte-Thérèse-de-l’Enfant-Jésus de Mayamot, à Antipolo, fondée en 2003, fut solennellement proclamée sanctuaire national le 16 mars 2026.",
+      "evidence": "Marcos Highway, Diocese of Antipolo; local feast 1 October, 1962 feast 3 October; declaration following triduum reported by Manila Bulletin; original decree, relics, routine visitor hours and independent pilgrimage attendance pending.",
+      "sources": [
+        "https://mb.com.ph/2026/03/16/st-therese-church-in-antipolo-city-now-a-national-shrine",
+        "https://catholink.ph/antipolo/",
+        "https://www.parochia.org/site/shrine-of-st-therese-of-the-child-jesus-antipolo-city"
+      ]
+    }
+  ],
+  "prior_dossiers_reconciled": [
+    {
+      "candidate_id": "SG-INV-0630",
+      "name": "Antipolo international shrine"
+    },
+    {
+      "candidate_id": "SG-INV-0635",
+      "name": "La Naval de Manila"
+    }
+  ],
+  "limitations": [
+    "All five actual R70 rows strong unmatched; no direct name matches in current registry, 13 PH-prefixed records inspected; full alias/branch reconciliation and original checkpoint unresolved.",
+    "No canonical IDs, coordinates or routes assigned; no publication approval.",
+    "Prior 20 December dossiers not counted as new."
+  ],
+  "next": [
+    "Recover Philippines checkpoint",
+    "Verify Mayamot decree and relics",
+    "Qualify EDSA and Loreto against R70",
+    "Check Old Peñafrancia and Marikina separately"
+  ]
+}
