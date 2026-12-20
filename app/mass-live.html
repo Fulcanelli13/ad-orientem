@@ -525,7 +525,9 @@ body.ao-loading .scr{opacity:0}
 .tscroll{padding:10px 2px 150px!important}
 .mbox{flex:none!important}
 .mbox .mhd{gap:6px!important}
-.mbox .mhd #mlab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbox .mhd #mlab{display:flex;align-items:center;gap:4px;flex:1;min-width:0;overflow:hidden}
+.mbox .mhd #mlab .k{flex:none;margin-right:2px!important}
+.mbox .mhd #mlab b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:0 1 auto}
 .ao-step{display:inline-flex;align-items:center;gap:2px;flex:none}
 .ao-step button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--tx);font:500 18px/1 var(--serif);display:grid;place-items:center;cursor:pointer}
 .ao-step button:active{background:rgba(201,173,120,.2)}
@@ -545,7 +547,7 @@ body.ao-low-mass #mbox,body.ao-schola-quiet #mbox{padding:6px 10px 8px!important
 .mtxt .mu-u.tappable.flipped .vn-p{display:block;font-style:normal;color:var(--tx)}
 .mtxt .mu-u.tappable.flipped::after{color:#d9c28a;opacity:.95}
 .ao-catena-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:42px;margin:10px 0 8px;padding:0 12px;border-radius:12px;border:1px solid rgba(201,173,120,.45);background:rgba(201,173,120,.09);color:var(--gold);font:600 12px var(--cap);letter-spacing:.6px;cursor:pointer}
-.ao-schola-badge{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font:600 9px var(--cap);letter-spacing:.7px;text-transform:uppercase;border:1px solid rgba(201,173,120,.45);color:var(--gold)}
+.ao-schola-badge{display:inline-block;flex:none;margin-left:2px;padding:1px 6px;border-radius:999px;font:600 9px var(--cap);letter-spacing:.7px;text-transform:uppercase;border:1px solid rgba(201,173,120,.45);color:var(--gold);white-space:nowrap}
 .ao-schola-badge.ok{border-color:rgba(120,190,140,.55);color:#9fd3ad}
 .ao-schola-empty{display:flex;align-items:center;justify-content:center;height:100%;padding:0 14px;font:italic 13px var(--serif);color:#5b4d37}
 /* Exsurge parchment ribbon, dual-timeline pin/sync, sub-chant toggle & expandable music sheet */
@@ -575,7 +577,10 @@ body.ao-low-mass #mbox,body.ao-schola-quiet #mbox{padding:6px 10px 8px!important
 .ao-cs-hd .ao-cs-meta{flex:1;min-width:0}
 .ao-cs-hd b{display:block;font:500 20px/1.15 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ao-cs-hd small{display:block;font:400 12px/1.3 var(--serif);color:var(--mu2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ao-cs-close{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--tx);font:300 22px/1 var(--serif);display:grid;place-items:center;cursor:pointer;flex:none}
+.ao-cs-acts{display:flex;align-items:center;gap:6px;flex:none}
+.ao-cs-act{min-width:36px;height:36px;padding:0 9px;border-radius:999px;border:1px solid rgba(201,173,120,.42);background:rgba(201,173,120,.1);color:var(--gold);font:600 11px/1 var(--cap);letter-spacing:.5px;display:inline-flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;white-space:nowrap}
+.ao-cs-act.playing{border-color:#9fd3ad;background:rgba(120,190,140,.22);color:#c7edd2}
+.ao-cs-close{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--tx);font:300 22px/1 var(--serif);display:grid;place-items:center;cursor:pointer;flex:none}
 .ao-cs-tabs{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.08);scrollbar-width:none;background:#0a0f14}
 .ao-cs-tabs::-webkit-scrollbar{display:none}
 .ao-cs-tabs button{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--mu);font:500 12px var(--cap);letter-spacing:.4px;cursor:pointer;white-space:nowrap}
@@ -589,6 +594,19 @@ body.ao-low-mass #mbox,body.ao-schola-quiet #mbox{padding:6px 10px 8px!important
 .ao-kyriale-grid button{min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--mu);font:500 12.5px var(--serif);cursor:pointer;padding:2px 4px}
 .ao-kyriale-grid button.on{border-color:var(--gold);background:rgba(201,173,120,.2);color:var(--tx)}
 .ao-schola-loading{display:flex;align-items:center;justify-content:center;height:100%;padding:0 16px;font:italic 13px var(--serif);color:#5b4d37}
+@media print{
+  body.ao-print-score .stage,
+  body.ao-print-score .ao-cs-tabs,
+  body.ao-print-score .ao-cs-acts,
+  body.ao-print-score .ao-cs-close{display:none!important}
+  body.ao-print-score{background:#fff!important;color:#000!important;margin:0!important;padding:0!important}
+  body.ao-print-score .ao-chant-sheet{position:static!important;display:block!important;background:#fff!important;color:#000!important;inset:auto!important;height:auto!important;overflow:visible!important}
+  body.ao-print-score .ao-cs-hd{background:#fff!important;color:#000!important;border-bottom:1px solid #999!important;padding:0 0 8pt!important;margin-bottom:10pt!important}
+  body.ao-print-score .ao-cs-hd b,body.ao-print-score .ao-cs-hd small{color:#000!important}
+  body.ao-print-score .ao-cs-body{overflow:visible!important;padding:0!important}
+  body.ao-print-score .ao-cs-card{background:#fff!important;border:0!important;box-shadow:none!important;padding:0!important}
+  body.ao-print-score .ao-cs-ft,body.ao-print-score .ao-cs-ft a{color:#333!important;border-color:#999!important}
+}
 </style></head><body class="ao-loading">
 <div class="stage">
  <aside class="side"><h1>AD ORIENTEM</h1><p class="sub">LIVE, with the sanctuary in view. One directed picture of the Mass, moving with the text, the timeline and the chant.</p>
