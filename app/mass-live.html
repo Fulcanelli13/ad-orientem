@@ -515,7 +515,38 @@ body.ao-real-text .cardt .lt{display:none!important}
 .ao-lang-seg{display:flex;gap:6px;margin:6px 0 4px}
 .ao-lang-seg button{flex:1;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--mu);font:500 14px var(--serif);cursor:pointer}
 .ao-lang-seg button.on{border-color:var(--gold);background:rgba(201,173,120,.18);color:var(--tx)}
-</style></head><body>
+
+/* Audit fixes: zero flash, slim Low Mass bar, clean scrollbars, tap-to-translate, Timeline/HUD polish */
+.scr{transition:opacity .16s ease}
+body.ao-loading .scr{opacity:0}
+.txtw{flex:1!important;min-height:0!important}
+.tscroll{padding:10px 2px 150px!important}
+.mbox{flex:none!important}
+.mbox .mhd{gap:6px!important}
+.mbox .mhd #mlab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ao-step{display:inline-flex;align-items:center;gap:2px;flex:none}
+.ao-step button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--tx);font:500 18px/1 var(--serif);display:grid;place-items:center;cursor:pointer}
+.ao-step button:active{background:rgba(201,173,120,.2)}
+body.ao-low-mass #mbox .mscr,body.ao-low-mass #mbox .phead,body.ao-low-mass #mbox .pl,body.ao-schola-quiet #mbox .mscr,body.ao-schola-quiet #mbox .phead{display:none!important}
+body.ao-low-mass #mbox,body.ao-schola-quiet #mbox{padding:6px 10px 8px!important}
+.tlz{top:auto!important;bottom:8px!important;right:8px!important}
+.mass3d .hud{top:10px!important;right:10px!important;bottom:auto!important;left:auto!important}
+.msheet .sc{scrollbar-width:none!important}
+.msheet .sc::-webkit-scrollbar{display:none!important}
+/* Tap-to-translate modes */
+.ao-hint-tap{display:block;font:italic 12px var(--serif);color:var(--gold);margin-top:4px;opacity:.85}
+.mtxt .mu-u.tappable{cursor:pointer;position:relative;padding-right:24px;border-radius:8px;transition:background .18s ease}
+.mtxt .mu-u.tappable:active{background:rgba(201,173,120,.11)}
+.mtxt .mu-u.tappable::after{content:"⇄";position:absolute;right:4px;top:2px;font:600 11px var(--cap);color:var(--gold);opacity:.62}
+.mtxt .mu-u.tappable .vn-p{display:none}
+.mtxt .mu-u.tappable.flipped .la-p{display:none}
+.mtxt .mu-u.tappable.flipped .vn-p{display:block;font-style:normal;color:var(--tx)}
+.mtxt .mu-u.tappable.flipped::after{color:#d9c28a;opacity:.95}
+.ao-catena-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:42px;margin:10px 0 8px;padding:0 12px;border-radius:12px;border:1px solid rgba(201,173,120,.45);background:rgba(201,173,120,.09);color:var(--gold);font:600 12px var(--cap);letter-spacing:.6px;cursor:pointer}
+.ao-schola-badge{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font:600 9px var(--cap);letter-spacing:.7px;text-transform:uppercase;border:1px solid rgba(201,173,120,.45);color:var(--gold)}
+.ao-schola-badge.ok{border-color:rgba(120,190,140,.55);color:#9fd3ad}
+.ao-schola-empty{display:flex;align-items:center;justify-content:center;height:100%;padding:0 14px;font:italic 13px var(--serif);color:var(--mu2)}
+</style></head><body class="ao-loading">
 <div class="stage">
  <aside class="side"><h1>AD ORIENTEM</h1><p class="sub">LIVE, with the sanctuary in view. One directed picture of the Mass, moving with the text, the timeline and the chant.</p>
   <div class="ctlg">
@@ -533,7 +564,7 @@ body.ao-real-text .cardt .lt{display:none!important}
     <div class="page" id="pgWheel"></div>
    </div><div class="dots" id="dots"></div><button class="sizeb" id="sizeB" hidden>SMALLER</button><div class="rh" id="rh" title="Drag to resize · double-tap for automatic"><i></i></div></div>
   <div class="txtw"><div class="rail" id="railL"></div><div class="tscroll" id="ts"></div><div class="rail" id="railR"></div></div>
-  <div class="dockx mbox" id="mbox"><div class="mhd"><span id="mlab"></span><span id="pg"></span></div><div class="mscr" id="mscr"><div class="mtrack" id="mtrack"></div></div><div class="phead"></div><div class="pl"><i id="plbar"></i></div><span id="playB" hidden></span><span id="spd" hidden></span></div>
+  <div class="dockx mbox" id="mbox"><div class="mhd"><span id="mlab"></span><span class="ao-step"><button type="button" data-cmd="prev" aria-label="Previous card">‹</button><span id="pg"></span><button type="button" data-cmd="next" aria-label="Next card">›</button></span></div><div class="mscr" id="mscr"><div class="mtrack" id="mtrack"></div></div><div class="phead"></div><div class="pl"><i id="plbar"></i></div><span id="playB" hidden></span><span id="spd" hidden></span></div>
  </div></div>
  <aside class="notes"><div class="card" id="notes">
   <h2>LIVE · THE MASS IN VIEW</h2><h3>Every gesture at its moment</h3>
@@ -653,6 +684,7 @@ function resolve(){const x=CTX(),R=rules();
   if(c.forms!=="both"&&c.forms!==x.form){it.on=false;it.why=c.id==="P1"?"Not at a Low Mass":"Not in this form";}
   const k=CONDITIONAL[c.id]; if(it.on&&k&&!k.when(x)){it.on=false;it.why=k.off;it.src=k.src}
   if(it.on&&c.card){const o=R.omit.find(r=>r.c.includes(c.card)); if(o){it.on=false;it.why=o.w;it.src=o.s}}
+  if(window.__AO_LIVE_FILTER_CARD)window.__AO_LIVE_FILTER_CARD(it);
   if(c.card) it.notes=R.note.filter(r=>r.c.includes(c.card));
   return it})}
 function cards(){return resolve().filter(i=>i.on).map(i=>i.c)}
@@ -1640,11 +1672,15 @@ function anchorsFor(c){const seen=new Set();const out=[];cardEvents(c).forEach(e
   out.push({la:k,f:e.phaseStart,cel:e.actor==="celebrant"?e:null,you:e.actor==="faithful"?e:null,min:["deacon","subdeacon"].includes(e.actor)?e:null})});return out}
 const LINEW=[92,100,78,96,86,64,98,90];
 function buildText(){layout();const R=resolve();const dh=window.__AO_LIVE_DAY_HEADER&&window.__AO_LIVE_DAY_HEADER();let h=dh?dh:`<div class="approx">Latin incipits mark where each action falls; within a card the timing is approximate.</div>`;
- R.forEach(i=>{const c=i.c;if(!i.on){if(c.card&&!i.outside)h+=`<div class="om" data-om="${c.card}">${c.card}. ${esc(c.title)} · omitted today</div>`;return}
+ R.forEach(i=>{const c=i.c;if(!i.on){if(c.card&&!i.outside){const ot=(window.__AO_LIVE_CARD_TITLE&&window.__AO_LIVE_CARD_TITLE(c))||c.title;const ol=window.__AO_LIVE_OMITTED_LABEL?window.__AO_LIVE_OMITTED_LABEL():"omitted today";h+=`<div class="om" data-om="${c.card}">${c.card}. ${esc(ot)} · ${esc(ol)}</div>`}return}
   const n=Math.max(2,Math.min(16,Math.round(mins(c)*1.8)));const A=anchorsFor(c);
-  h+=`<div class="cardt" data-id="${c.id}"><div class="ch">${c.card?c.card+" · ":""}${esc((st.form==="low"&&c.title_low)||c.title)}</div>`+
-   (i.notes.length?`<div class="today">${esc(i.notes.map(x=>x.w).join(" "))}</div>`:"")+
-   `<div class="l"><span class="sp">${c.voice[st.form]==="S"?"✠":"S."}</span>${esc(c.cue)}</div>`;
+  const aoTitle=(window.__AO_LIVE_CARD_TITLE&&window.__AO_LIVE_CARD_TITLE(c))||((st.form==="low"&&c.title_low)||c.title);
+  const aoNotes=(window.__AO_LIVE_CARD_NOTES&&window.__AO_LIVE_CARD_NOTES(c,i.notes))||i.notes;
+  h+=`<div class="cardt" data-id="${c.id}"><div class="ch">${c.card?c.card+" · ":""}${esc(aoTitle)}</div>`+
+   (aoNotes.length?`<div class="today">${esc(aoNotes.map(x=>x.w).join(" "))}</div>`:"");
+  const customCard=window.__AO_LIVE_RENDER_CARD&&window.__AO_LIVE_RENDER_CARD(c,A,st.form);
+  if(customCard!=null){h+=customCard+`</div>`;return}
+  h+=`<div class="l"><span class="sp">${c.voice[st.form]==="S"?"✠":"S."}</span>${esc(c.cue)}</div>`;
   const realBlocks=window.__AO_LIVE_TEXT_FOR_CARD&&window.__AO_LIVE_TEXT_FOR_CARD(c);
   if(realBlocks&&realBlocks.length){
    const bCount=realBlocks.length,aCount=A.length;
@@ -1695,7 +1731,7 @@ function tlWin(t,W,H,span){layout();const cur=cardAt(t);const ppm=W/span;const n
   const a=at(o.start),z=at(o.end);if(a==null||z==null||!vis(a,z))return;g+=`<rect x="${x(a)}" y="${Y.org[0]}" width="${Math.max(2,(z-a)*ppm)}" height="${Y.org[1]}" rx="2" fill="${o.state==="silent"?"var(--sil)":o.state==="hush"?"rgba(184,91,88,.45)":"var(--org)"}"/>`});
  bells().forEach(b=>{const m=at([b.card,b.at]);if(m==null||!vis(m,m))return;g+=`<circle cx="${x(m)}" cy="${Y.bel[0]+Y.bel[1]/2}" r="${Y.bel[1]*.38}" fill="${b.kind==="prescribed"?"var(--bell)":"#0b1016"}" stroke="var(--bell)" stroke-width="1.5"/>`});
  customBells().forEach(b=>{const m=at([b.card,b.at]);if(m==null||!vis(m,m))return;g+=`<circle cx="${x(m)}" cy="${Y.bel[0]+Y.bel[1]/2}" r="${Y.bel[1]*.3}" fill="none" stroke="var(--bell)" stroke-width="1.2" stroke-dasharray="2 1.6"/>`});
- g+=`<rect x="${W/2-.75}" y="10" width="1.5" height="${H-10}" fill="#fff" opacity=".9"/>`;for(let m=Math.ceil((now-span/2)/1);m<=now+span/2;m++){if(m<0||m>T)continue;if(span>12&&m%5)continue;g+=`<text x="${x(m)}" y="${H-2}" text-anchor="middle" style="font:9px var(--serif);fill:rgba(238,233,223,.35)">${m}′</text>`}
+ g+=`<rect x="${W/2-.75}" y="10" width="1.5" height="${H-10}" fill="#fff" opacity=".9"/>`;
  const fs=Math.min(10,Math.max(6.5,(H-14)/rows.length*.5));rows.forEach(([k,n])=>{g+=`<text x="3" y="${Y[k][0]+Y[k][1]/2+fs*.38}" style="font:600 ${fs}px var(--cap);letter-spacing:.6px;fill:rgba(238,233,223,.62);paint-order:stroke;stroke:#0b1016;stroke-width:3px">${n}</text>`});
  return g+`</svg>`}
 
@@ -1716,7 +1752,7 @@ function hearNow(c,t){layout();const v=c.voice[st.form]||"X";const sung=st.form=
  const org=D.organ[st.form].filter(o=>o.state!=="accomp").find(o=>{const a=o.start?at(o.start):0,z=o.end?at(o.end):T;return a!=null&&z!=null&&a<=t&&t<z});
  const pv={C:sung?"Priest sings":"Priest aloud",L:"Priest in a low voice",Q:"Priest quietly",S:"Priest in secret",X:"",P:"Sermon"}[v]||"";
  return {pv,resp,sil,org,v}}
-function musicBox(){const box=$('mbox');if(!box)return;layout();const t=tNow,c=cardAt(t);const {main}=st.form==="sung"?mainSchola(t):{main:null};
+function musicBox(){const box=$('mbox');if(!box)return;layout();const t=tNow,c=cardAt(t);if(window.__AO_LIVE_SCHOLA&&window.__AO_LIVE_SCHOLA(c,t,box))return;const {main}=st.form==="sung"?mainSchola(t):{main:null};
  const map=main&&CHANT_FOR[main.name];const key=main?(main.name+(map?map[0]:"")):null;
  if(!main){box.classList.add('quiet');const h=hearNow(c,t);const parts=[h.pv,h.resp?"℟ the people answer":"",h.sil?"Silence":h.org?(h.org.state==="silent"?"Organ silent":h.org.state==="hush"?"Silence recommended":"Organ may play"):""].filter(Boolean);
   $('mlab').innerHTML=parts.length?parts.map((p,i)=>i===0?`<b>${p}</b>`:p).join(" · "):"—";mKey=null;return}
@@ -1779,7 +1815,7 @@ function rails(c,ar){ar=ar||activeRubrics(c,tNow);const p=postureNow(ar);
  $('railR').innerHTML=tile(priestIcon(ar),32)}
 function setTime(t,src){tNow=Math.max(0,Math.min(T-.001,t));const c=cardAt(tNow);
  if(src!=="text")textToTime(tNow);if(src!=="tl")tlToTime(tNow);
- if(c.id!==curId){const prev=curId;curId=c.id;$('title').innerHTML=`<small>${SECN[c.section].toUpperCase()}${c.card?` · ${c.card}`:""}</small>${esc((st.form==='low'&&c.title_low)||c.title)}`;
+ if(c.id!==curId){const prev=curId;curId=c.id;const aoSec=(window.__AO_LIVE_SECTION_NAME&&window.__AO_LIVE_SECTION_NAME(c.section))||SECN[c.section];const aoT=(window.__AO_LIVE_CARD_TITLE&&window.__AO_LIVE_CARD_TITLE(c))||((st.form==='low'&&c.title_low)||c.title);$('title').innerHTML=`<small>${esc(aoSec.toUpperCase())}${c.card?` · ${c.card}`:""}</small>${esc(aoT)}`;
   $('ts').querySelectorAll('.cardt.on').forEach(e=>e.classList.remove('on'));const el=$('ts').querySelector(`[data-id="${c.id}"]`);if(el)el.classList.add('on');
   const L=cards();const i=L.indexOf(c);$('pg').textContent=`${i+1} / ${L.length}`;
   const pv=L[i-1];const anim=prev&&pv&&prev===pv.id;planView(c);plan.show(c,anim);planView(c);setPews(c);
@@ -2725,7 +2761,8 @@ function planView(){}
 function setPews(){}
 
 document.addEventListener("click",e=>{const hb=e.target.closest('.gl[aria-label="Home"]');if(!hb)return;if(window.AO&&AO.embedded)AO.back();else if(history.length>1)history.back();else location.href="index.html"});
-window.__AO_LIVE={st,DAYS,DAYINFO,D,resolve,cards,buildText,rebuild,setTime,cardEls,getT:()=>T,getP:()=>P,M3,segs,dots,openSheet};
+setTimeout(()=>document.body.classList.remove("ao-loading"),700);
+window.__AO_LIVE={st,DAYS,DAYINFO,D,SECN,OPTS,resolve,cards,buildText,rebuild,setTime,cardEls,getT:()=>T,getP:()=>P,M3,segs,dots,openSheet,renderGabc,esc};
 st.form="sung";segs();dots();rebuild();
 </script>
 <script type="module" src="src/mass/mass-live-bridge.js"></script>
