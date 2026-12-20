@@ -53,11 +53,11 @@
     absolution:   r("devotions.html", "mass", "reader", { rite: "req" }),
     // ---- Mass (entered from Today or the Calendar; never its own tab)
     scholalive:   r("schola.html", "mass", "reader", null, { guard: "mass" }),
-    mass:         r("mass.html", "mass", "reader", null, { guard: "mass" }),            // whole-Mass reader (Low · Sung · Requiem; LIVE · Missal)
+    mass:         r("mass-live.html", "mass", "reader", null, { guard: "mass" }),       // 3D LIVE Mass Sanctuary + real 1962 text
     massdoor:     r("home.html", "mass", "door", { door: "1" }),                       // the Mass door for a date (?date=)
-    masslive:     r("mass.html", "mass", "reader", { mode: "live" }, { guard: "mass" }),
+    masslive:     r("mass-live.html", "mass", "reader", null, { guard: "mass" }),
     missal:       r("mass.html", "mass", "reader", { mode: "missal" }),
-    requiem:      r("mass.html", "mass", "reader", { mode: "live", req: "1", form: "cantata" }, { guard: "mass" }),
+    requiem:      r("mass-live.html", "mass", "reader", { req: "1", form: "cantata" }, { guard: "mass" }),
     prepare:      r("mass-prayers.html", "mass", "reader", { kind: "prepare" }),
     thanksgiving: r("mass-prayers.html", "mass", "reader", { kind: "thanksgiving" }),
     // ---- Learn (Formation)

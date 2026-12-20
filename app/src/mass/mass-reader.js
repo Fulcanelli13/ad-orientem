@@ -619,7 +619,7 @@ document.addEventListener("click",async e=>{
   if(a==="folio")return window.AO&&AO.go(el.dataset.k,{depth:v,lang:S.lang});
   if(a==="opt1"){S[el.dataset.k]=v==="true";return render()}
   if(a==="form"){S.form=v;S.i=0;return render()}
-  if(a==="mode"){S.mode=v;return render()}
+  if(a==="mode"){if(v==="live"){const q={date:S.date||"",form:(S.solemn?"solemn":S.form).toLowerCase(),lang:S.lang};return window.AO&&AO.embedded?AO.go("masslive",q):(location.href="mass-live.html?"+new URLSearchParams(q))}S.mode=v;return render()}
   if(a==="fi"){S.fi=+v;await loadDay();S.i=0;return render()}
   if(a==="opt"){const k=el.dataset.k;S[k]=v==="true"?true:v==="false"?false:v;savePrefs();const cur=CARDS[S.i]?.title;render();return optionsSheet()}
   if(a==="nota")return notaSheet(v);
