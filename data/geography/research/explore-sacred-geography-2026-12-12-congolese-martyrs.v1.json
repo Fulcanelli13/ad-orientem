@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-12",
+  "publication": false,
+  "baseline": {
+    "places": 530,
+    "queue": 750,
+    "registrySha": "5c59fb8ebd4e0f57387485d9b0c008ef9c36a703",
+    "queueSha": "8ac474ec724251da87313e51e8581634f2b1a015",
+    "previousLedgerSha": "609ef9b118937d8f9b6532ec00ea8797321c5369"
+  },
+  "limitations": [
+    "Philippines checkpoint and full branch history not reconciled",
+    "No new canonical IDs, coordinates or routes; alias reconciliation pending",
+    "Routine access and authenticated relic inventories unverified"
+  ],
+  "records": [
+    {
+      "candidate_id": "SG-INV-0717",
+      "name": "National Shrine of Blessed Anuarite, Isiro",
+      "status": "corroborated institution; building completion and access provisional",
+      "en": "The national sanctuary at Isiro honours Blessed Marie-Clémentine Anuarite Nengapeta, martyred there on 1 December 1964. Annual commemorations include prayer and pilgrimage.",
+      "fr": "Le sanctuaire national d’Isiro honore la bienheureuse Marie-Clémentine Anuarite Nengapeta, martyrisée dans cette ville le 1er décembre 1964. Les commémorations annuelles comprennent prières et pèlerinages.",
+      "sources": [
+        "https://cencordc.org/index.php/all-categories-list/94-echos-des-dioceses/626-le-sanctuaire-national-bienheureuse-anuarite-accueille-de-nombreux-pelerins-en-memoire-de-la-fete-de-la-bienheureuse-anuarite",
+        "https://cencordc.org/index.php/actualites/451-preparatifs-de-la-celebration-de-la-cloture-de-lannee-bienheureuse-anuarite-nengapeta-marie-clementine",
+        "https://www.forumdesas.cd/index.php/ebola-le-diocese-disiro-niangara-restreint-laffluence-des-fideles-pour-les-festivites-de-la"
+      ],
+      "notes": "2025 pilgrimage documented; reported diocesan restrictions dated 15 November 2026; do not recommend travel without updated clearance."
+    },
+    {
+      "name": "Sainte-Thérèse de l’Enfant-Jésus Cathedral, Isiro",
+      "status": "corroborated tomb; no new ID",
+      "en": "The cathedral of Isiro houses the tomb of Blessed Anuarite and receives pilgrims in her memory.",
+      "fr": "La cathédrale d’Isiro abrite le tombeau de la bienheureuse Anuarite et accueille des pèlerins en sa mémoire.",
+      "sources": [
+        "https://isiro-niangara.blogspot.com/2015/12/celebration-de-la-bienheureuse-anuarite.html",
+        "https://diacenco.net/1er-decembre-fete-de-la-bienheureuse-anuarite-isiro-accueille-des-milliers-de-pelerins/"
+      ]
+    },
+    {
+      "name": "Dingilipi cemetery, Isiro",
+      "status": "historical first burial corroborated; access provisional",
+      "en": "Dingilipi cemetery was the first burial place of Blessed Anuarite and remains a starting point for commemorative pilgrimages.",
+      "fr": "Le cimetière de Dingilipi fut le premier lieu de sépulture de la bienheureuse Anuarite et demeure un point de départ de pèlerinages commémoratifs.",
+      "sources": [
+        "https://isiro-niangara.blogspot.com/2012/08/sejour-et-pelerinage-du-nonce.html",
+        "https://diacenco.net/1er-decembre-fete-de-la-bienheureuse-anuarite-isiro-accueille-des-milliers-de-pelerins/"
+      ]
+    },
+    {
+      "name": "Bokoté, Blessed Isidore Bakanja tomb",
+      "status": "tomb corroborated; completed sanctuary held",
+      "en": "Bokoté preserves the tomb of Blessed Isidore Bakanja, a Congolese lay martyr beatified in 1994. A sanctuary construction project began in 2022, but its completion is unverified.",
+      "fr": "Bokoté conserve le tombeau du bienheureux Isidore Bakanja, martyr laïc congolais béatifié en 1994. Un projet de sanctuaire fut lancé en 2022, mais son achèvement reste à confirmer.",
+      "sources": [
+        "https://acp.cd/nation/le-premier-ministre-sama-lukonde-lance-les-travaux-de-construction-du-sanctuaire-disidore-bakanja-dans-la-province-de-lequateur/",
+        "https://acp.cd/urbain/kinshasa-isidore-bakanja-considere-comme-un-defenseur-de-liberte-de-droit-de-lhomme-un-pretre-catholique/"
+      ],
+      "notes": "August 12 2026 report quotes priest stating works stalled for over three years; death at Busira 15 August 1909, distinct from burial."
+    }
+  ],
+  "next": [
+    "Boma cathedral identity",
+    "Kinlao and Tseke-Temba",
+    "Bokoté project status",
+    "Isiro sanctuary construction and health restrictions",
+    "Kianjasoa Catholic identity"
+  ]
+}

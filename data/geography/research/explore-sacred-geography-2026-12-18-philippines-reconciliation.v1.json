@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-18",
+  "publication": false,
+  "baseline": {
+    "places": 530,
+    "geoAreas": 146,
+    "directoryPlaceLinks": 26,
+    "queue": 750,
+    "countries": 113,
+    "registry_sha": "5c59fb8ebd4e0f57387485d9b0c008ef9c36a703",
+    "queue_sha": "8ac474ec724251da87313e51e8581634f2b1a015",
+    "previous_ledger_sha": "3fcc7893f29bf8ecd4be6fbbf225a3d586032074"
+  },
+  "records": [
+    {
+      "candidate_id": "SG-INV-0631",
+      "canonical_place_id": "place:PH:basilica-our-lady-penafrancia-naga",
+      "disposition": "corroborated existing match; proposed only",
+      "evidence": "Registry source AO-P24-SITE-SG-INV-0631. Balatas Road, Naga, Archdiocese of Caceres. Dedicated 22 May 1982; minor basilica 1985; national shrine 1987. Original Marian image, crowned 1924; September festivities. Municipal report documents pilgrims on 5 February 2026; published hours 06:00–19:00, subject to change. Old shrine is distinct. Relics unverified.",
+      "en": "The Peñafrancia Basilica in Naga houses the venerated image of the patroness of Bicol and receives pilgrims throughout the year.",
+      "fr": "La basilique de Peñafrancia à Naga abrite l’image vénérée de la patronne du Bicol et accueille des pèlerins tout au long de l’année.",
+      "sources": [
+        "https://philippineshrines.org/",
+        "https://tourism.naga.gov.ph/attractions/the-basilica-minore-y-santuario-nacional-de-nuestra-senora-de-penafrancia-2/",
+        "https://tourism.naga.gov.ph/naga-welcomes-archdiocese-of-san-francisco-california-in-a-journey-of-faith-and-tradition/",
+        "https://epa.culturalcenter.gov.ph/3/82/2249/"
+      ]
+    },
+    {
+      "candidate_id": "SG-INV-0632",
+      "canonical_place_id": "place:PH:baclaran-national-shrine-perpetual-help",
+      "disposition": "corroborated existing match; proposed only",
+      "evidence": "Registry source AO-P28-SITE-SG-INV-0632. Redemptorist Road, Parañaque. Redemptorists moved here 1932; perpetual novena began 1948; current church completed 1958. Wednesday novena, Mass and benediction; official confession schedule published. Exact local feast date and relic inventory unverified.",
+      "en": "The Redemptorist national shrine at Baclaran is a major centre of devotion to Our Mother of Perpetual Help, especially through its Wednesday perpetual novena.",
+      "fr": "Le sanctuaire national rédemptoriste de Baclaran est un grand centre de dévotion à Notre-Dame du Perpétuel Secours, notamment par sa neuvaine perpétuelle du mercredi.",
+      "sources": [
+        "https://www.baclaranchurch.org/about/history",
+        "https://www.baclaranchurch.org/novena",
+        "https://www.baclaranchurch.org/"
+      ]
+    },
+    {
+      "candidate_id": "SG-INV-0633",
+      "canonical_place_id": "place:PH:manaoag-rosary-basilica",
+      "disposition": "corroborated existing match; proposed only",
+      "evidence": "Registry sources SG-R72-SITE-SG-INV-0633 and SG-R72-GEO-SG-INV-0633. Manaoag, Pangasinan; Dominican custody since 1605 according to CBCP shrine association. Marian image, Rosary, summer and October feasts; official site lists 25 September–4 October 2026 Rosary feast programme window. Daily Mass and confessions 07:30–08:30 at Paschal Chapel. Apparition narrative is folk tradition; authenticated relics unverified.",
+      "en": "The Dominican basilica at Manaoag is a longstanding Marian pilgrimage centre where devotees honour Our Lady of the Rosary through Mass, novenas and the Rosary.",
+      "fr": "La basilique dominicaine de Manaoag est un ancien centre de pèlerinage marial où les fidèles honorent Notre-Dame du Rosaire par la messe, les neuvaines et le rosaire.",
+      "sources": [
+        "https://philippineshrines.org/founding-members/",
+        "https://www.manaoagminorbasilica.org/whoweare",
+        "https://www.manaoagminorbasilica.org/our-ministry",
+        "https://www.manaoagminorbasilica.org/onlinepamisa"
+      ]
+    }
+  ],
+  "provisional": [
+    {
+      "name": "Old Peñafrancia parish shrine",
+      "evidence": "Distinct historic church, original home of image, origins circa 1710–1711; present stone church circa 1750; municipal visitor hours published.",
+      "source": "https://tourism.naga.gov.ph/attractions/our-lady-of-penafrancia-parish-church/",
+      "en": "The historic Peñafrancia parish shrine preserves the origins of Naga’s Marian pilgrimage tradition.",
+      "fr": "L’ancien sanctuaire paroissial de Peñafrancia conserve la mémoire des origines du pèlerinage marial de Naga.",
+      "disposition": "Deduplicate before admission"
+    }
+  ],
+  "held": [
+    {
+      "candidate_id": "SG-INV-0654",
+      "canonical_place_id": "place:PH:monasterio-de-tarlac-risen-christ-chapel",
+      "reason": "Holy Cross versus Risen Christ dedication not reconciled; no authoritative source retrieved in this pass; relic claim held."
+    }
+  ],
+  "next": [
+    "Recover original Philippines checkpoint",
+    "Qualify SG-INV-0638 and SG-INV-0649 without double counting Quiapo enrichment",
+    "Resolve Tarlac component identity and relic custody",
+    "Reconcile Old Peñafrancia shrine against registry"
+  ],
+  "limitations": [
+    "Original checkpoint not recovered; branch search philippines returned no matches.",
+    "No cumulative candidate count asserted; no canonical additions or modifications; no coordinates or routes generated.",
+    "Source-linked matches are proposed, not applied to R70."
+  ]
+}
