@@ -197,6 +197,8 @@ let isReq = false;
 let isSunday = false;
 const PACKS = new Map();
 let lastScholaKey = null;
+let lastHeaderHtml = null;
+let lastToolsHtml = null;
 
 async function properFile(f) {
   const m = f.slice(0, 7);
@@ -207,20 +209,20 @@ async function properFile(f) {
   return pack.files[f];
 }
 
+async function loadScorePack(month) {
+  try {
+    const r = await fetch("src/mass/scores/pack-" + month + ".json");
+    if (r.ok) return await r.json();
+  } catch {}
+  try {
+    const r = await fetch("src/mass/proper-scores.json");
+    if (r.ok) return await r.json();
+  } catch {}
+  return { days: {} };
+}
+
 async function loadRealDay() {
-  const [idx, ps, sta] = await Promise.all([
-    fetch("src/mass/propers/index.json").then(r => r.json()),
-    fetch("src/mass/proper-scores.json").then(r => r.json()).catch(() => ({ days: {} })),
-    fetch("src/mass/st-andrew-proper-scores.json").then(r => r.json()).catch(() => ({}))
-  ]);
-  INDEX = idx;
-  PS = ps && typeof ps === "object" ? ps : { days: {} };
-  PS.days = Object.assign({}, PS.days || {});
-  if (sta && typeof sta === "object") {
-    for (const [k, v] of Object.entries(sta)) {
-      if (/^\d{4}-\d{2}-\d{2}$/.test(k) && !PS.days[k]) PS.days[k] = v;
-    }
-  }
+  INDEX = await fetch("src/mass/propers/index.json").then(r => r.json());
   const ds = INDEX.dates || [];
   let date = currentDate;
   if (Q.req === "1") {
@@ -234,10 +236,17 @@ async function loadRealDay() {
     date = (ds.find(d => d.date >= (date || "")) || ds[ds.length - 1])?.date || date;
   }
   currentDate = date;
+  const month = (date || "").slice(0, 7);
   const entry = ds.find(d => d.date === date);
-  if (!entry || entry.status !== "READY") { P = null; return entry; }
-  currentFi = Q.fi != null && entry.files[+Q.fi] ? +Q.fi : entry.defaultIndex;
-  P = await properFile(entry.files[currentFi].file);
+  const [ps, proper] = await Promise.all([
+    month ? loadScorePack(month) : Promise.resolve({ days: {} }),
+    entry && entry.status === "READY"
+      ? ((currentFi = Q.fi != null && entry.files[+Q.fi] ? +Q.fi : entry.defaultIndex), properFile(entry.files[currentFi].file))
+      : Promise.resolve(null)
+  ]);
+  PS = ps && typeof ps === "object" ? ps : { days: {} };
+  PS.days = Object.assign({}, PS.days || {});
+  P = proper;
   return entry;
 }
 
@@ -916,7 +925,11 @@ function syncMhdTools(sc, liveExpected) {
   if (shown && shown.gabc) {
     bits.push(`<button type="button" class="ao-schola-exp" data-ao-expand-score="1" aria-label="${esc(T("Expand full-screen music sheet", "Ouvrir la partition plein écran"))}">⤢</button>`);
   }
-  tools.innerHTML = bits.join("");
+  const nextHtml = bits.join("");
+  if (nextHtml !== lastToolsHtml) {
+    lastToolsHtml = nextHtml;
+    tools.innerHTML = nextHtml;
+  }
 }
 
 function renderScholaHeader(sc, pinned = false) {
@@ -929,10 +942,15 @@ function renderScholaHeader(sc, pinned = false) {
       : sc.status === "research"
         ? `<span class="ao-schola-badge">${esc(T("Research", "Recherche"))}</span>`
         : `<span class="ao-schola-badge">${esc(T("Text only", "Texte seul"))}</span>`;
-  mlab.innerHTML = `<span class="k">SCHOLA</span><b>${esc(sc.title)}</b>${badge}`;
+  const nextHtml = `<span class="k">SCHOLA</span><b>${esc(sc.title)}</b>${badge}`;
+  if (nextHtml !== lastHeaderHtml) {
+    lastHeaderHtml = nextHtml;
+    mlab.innerHTML = nextHtml;
+  }
 }
 
 function setRibbonScroll(mscr, left) {
+  if (Math.abs(mscr.scrollLeft - left) < 2) return;
   programmaticScrollUntil = performance.now() + 140;
   mscr.scrollLeft = left;
 }
@@ -957,7 +975,8 @@ function updateSchola(c, t, box) {
       v === "S" || v === "Q"
         ? T("Low Mass · Priest in secret", "Messe basse · Prêtre à voix basse")
         : T("Low Mass · Priest aloud", "Messe basse · Prêtre à voix haute");
-    mlab.innerHTML = `<b>${esc(status)}</b>`;
+    const statusHtml = `<b>${esc(status)}</b>`;
+    if (statusHtml !== lastHeaderHtml) { lastHeaderHtml = statusHtml; mlab.innerHTML = statusHtml; }
     lastScholaKey = "LOW:" + v;
     return true;
   }
@@ -993,7 +1012,8 @@ function updateSchola(c, t, box) {
         : v === "C"
           ? T("Priest sings", "Le prêtre chante")
           : T("Schola silent", "Schola silencieuse");
-    mlab.innerHTML = `<b>${esc(status)}</b>`;
+    const statusHtml = `<b>${esc(status)}</b>`;
+    if (statusHtml !== lastHeaderHtml) { lastHeaderHtml = statusHtml; mlab.innerHTML = statusHtml; }
     lastScholaKey = "QUIET:" + v;
     return true;
   }
@@ -1383,6 +1403,8 @@ document.addEventListener("click", async e => {
 
 async function init() {
   if (!LIVE) return;
+  window.__AO_LIVE_BRIDGED = true;
+  if (window.__AO_LIVE_FALLBACK_T) { clearTimeout(window.__AO_LIVE_FALLBACK_T); window.__AO_LIVE_FALLBACK_T = 0; }
   window.__AO_LIVE_FILTER_CARD = filterCard;
   window.__AO_LIVE_RENDER_CARD = renderCard;
   window.__AO_LIVE_DAY_HEADER = dayHeaderHtml;
