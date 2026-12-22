@@ -331,6 +331,29 @@ const out = {
 
 fs.writeFileSync(PROPER_SCORES_PATH, JSON.stringify(out), "utf8");
 const bytes = fs.statSync(PROPER_SCORES_PATH).size;
+
+// Also emit per-month score packs so Mass LIVE fetches only the active month (~30-80 KB instead of ~460 KB)
+const SCORES_PACK_DIR = path.join(ROOT, "app/src/mass/scores");
+fs.mkdirSync(SCORES_PACK_DIR, { recursive: true });
+const byMonth = {};
+for (const [dateKey, dayVal] of Object.entries(sortedDays)) {
+  const m = dateKey.slice(0, 7);
+  (byMonth[m] ||= {})[dateKey] = dayVal;
+}
+const monthPacks = [];
+for (const [m, mDays] of Object.entries(byMonth).sort()) {
+  const packPath = path.join(SCORES_PACK_DIR, `pack-${m}.json`);
+  const packObj = {
+    schema: "AO_PROPER_SCORES_MONTH_V1",
+    month: m,
+    generated: out.generated,
+    asperges,
+    days: mDays
+  };
+  fs.writeFileSync(packPath, JSON.stringify(packObj), "utf8");
+  monthPacks.push({ month: m, dates: Object.keys(mDays).length, kb: +(fs.statSync(packPath).size / 1024).toFixed(1) });
+}
+
 console.log(JSON.stringify({
   corpusTotal,
   curatedDatesPreserved: curatedDates.size,
@@ -341,5 +364,6 @@ console.log(JSON.stringify({
   addedSequences,
   hasAsperges: Boolean(asperges && asperges.normal && asperges.paschal),
   bytes,
-  kilobytes: +(bytes / 1024).toFixed(1)
+  kilobytes: +(bytes / 1024).toFixed(1),
+  monthPacks
 }, null, 2));

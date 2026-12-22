@@ -815,8 +815,9 @@ function mins(c){return c.minutes[st.form]}
 function post(c){return st.prof==="oc"?c.posture[st.form]:c.posture_redbook[st.form]}
 function label(c){return c.card?`${c.card}. ${(st.form==="low"&&c.title_low)||c.title}`:c.title}
 const formName=()=>st.solemn?"Solemn Mass":st.form==="sung"?"Sung Mass":"Low Mass";
-let P={},T=0;
-function layout(){P={};T=0;cards().forEach(c=>{P[c.id]=[T,mins(c)];T+=mins(c)})}
+let P={},T=0,_layoutDirty=true;
+function invalidateLayout(){_layoutDirty=true}
+function layout(){if(!_layoutDirty&&T>0)return;_layoutDirty=false;P={};T=0;cards().forEach(c=>{P[c.id]=[T,mins(c)];T+=mins(c)})}
 const at=a=>P[a[0]]?P[a[0]][0]+a[1]*P[a[0]][1]:null;
 function overlap(arr,c){const [x,w]=P[c.id]||[0,0];return arr.filter(o=>{const a=at(o.start),b=at(o.end);return a!=null&&b!=null&&a<x+w-.01&&b>x+.01})}
 // Bells are modelled separately: prescribed by the 1962 rubrics, conditional on Communion, and local customs.
@@ -1675,7 +1676,7 @@ function mountPlan(){const el=$('pgPlan');el.innerHTML="";const h=document.creat
  congG.innerHTML=COLS.map((x,ci)=>(ci===2?"":`<rect x="${x-24}" y="138" width="6" height="128" rx="2" fill="#4a3829" stroke="#c9a57a" stroke-opacity=".35"/>`)+`<rect x="${x-24}" y="334" width="6" height="128" rx="2" fill="#4a3829" stroke="#c9a57a" stroke-opacity=".35"/>`).join("")+
  `<g class="schola"><rect x="104" y="136" width="56" height="132" rx="6" fill="#1b2738" stroke="#7fa2cc" stroke-opacity=".55"/><rect class="schGlow" x="104" y="136" width="56" height="132" rx="6" fill="#5f86b8" opacity="0" style="transition:opacity .5s"/><rect x="146" y="190" width="4" height="24" rx="1" fill="#c9a57a"/>${[160,202,244].map(y=>fig("lay","stand","#9db6d6",{x:128,y:y+4,s:.4,dir:1})).join("")}</g><rect x="108" y="488" width="48" height="20" rx="3" fill="#2a2420" stroke="#c9a57a" stroke-opacity=".5"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${112+i*6}" y="478" width="3" height="${10+(i%3)*3}" fill="#c9a57a" opacity=".7"/>`).join("")}<g class="ppl"></g>`;
  figG=document.createElementNS("http://www.w3.org/2000/svg","g");svg.appendChild(figG);
- if(!figRAF){const loop=()=>{drawFigs();figRAF=requestAnimationFrame(loop)};figRAF=requestAnimationFrame(loop)}}
+ if(!figRAF){const loop=()=>{if(!figG||!figG.isConnected){figRAF=0;return}if(!document.hidden&&page===0)drawFigs();figRAF=requestAnimationFrame(loop)};figRAF=requestAnimationFrame(loop)}}
 function ctmIn(el){const m=rotG.getCTM().inverse().multiply(el.getCTM());return {x:m.e,y:m.f,vx:-m.c,vy:-m.d}}
 const SXc=.86,SYc=.87;const ROT=(x,y)=>[525-y*SYc,300+(x-300)*SXc];const UNROT=(X,Y)=>({x:300+(Y-300)/SXc,y:(525-X)/SYc});
 // pose of the celebrant on each card (side view)
@@ -1875,15 +1876,15 @@ function rails(c,ar){ar=ar||activeRubrics(c,tNow);const p=postureNow(ar);
  $('railL').innerHTML=(p?`<div title="${esc(p[1])}">${icon(PK[p[0]],32)}</div>`:"")+faithfulTiles(ar).map(x=>tile(x.o,30,x.cls)).join("");
  $('railR').innerHTML=tile(priestIcon(ar),32)}
 function setTime(t,src){tNow=Math.max(0,Math.min(T-.001,t));const c=cardAt(tNow);
- if(src!=="text")textToTime(tNow);if(src!=="tl")tlToTime(tNow);
+ if(src!=="text")textToTime(tNow);if(src!=="tl"&&page===1)tlToTime(tNow);
  if(c.id!==curId){const prev=curId;curId=c.id;const aoSec=(window.__AO_LIVE_SECTION_NAME&&window.__AO_LIVE_SECTION_NAME(c.section))||SECN[c.section];const aoT=(window.__AO_LIVE_CARD_TITLE&&window.__AO_LIVE_CARD_TITLE(c))||((st.form==='low'&&c.title_low)||c.title);$('title').innerHTML=`<small>${esc(aoSec.toUpperCase())}${c.card?` · ${c.card}`:""}</small>${esc(aoT)}`;
   $('ts').querySelectorAll('.cardt.on').forEach(e=>e.classList.remove('on'));const el=$('ts').querySelector(`[data-id="${c.id}"]`);if(el)el.classList.add('on');
   const L=cards();const i=L.indexOf(c);$('pg').textContent=`${i+1} / ${L.length}`;
   const pv=L[i-1];const anim=prev&&pv&&prev===pv.id;planView(c);plan.show(c,anim);planView(c);setPews(c);
-  if(page===1)buildTlKeep();if(ADAPT||LAY==='adaptive'||LAY==='pages')sizeBand();if(LAY==='dash')dashInfo()}
- {const ar=activeRubrics(c,tNow);curAR=ar;if(ar.key!==rubKey){rubKey=ar.key;rails(c,ar);markAnchor(c,ar);if(plan&&plan.phase)plan.phase(ar);rubric();if(LAY==='dash')dashInfo()}}
+  if(page===1)buildTlKeep();if(ADAPT||LAY==='adaptive'||LAY==='pages')sizeBand();if(LAY==='dash')dashInfo();if(M3&&M3.eng&&M3.eng.wake)M3.eng.wake(1800)}
+ {const ar=activeRubrics(c,tNow);curAR=ar;if(ar.key!==rubKey){rubKey=ar.key;rails(c,ar);markAnchor(c,ar);if(plan&&plan.phase)plan.phase(ar);rubric();if(LAY==='dash')dashInfo();if(M3&&M3.eng&&M3.eng.wake)M3.eng.wake(1400)}}
  if(plan&&plan.tick)plan.tick(tNow);
- $('plbar').style.width=(100*tNow/T)+"%";{const g=plan&&plan.el.querySelector('.schGlow');if(g){layout();const sn=schola().filter(b=>{const a=at(b.start),z=at(b.end);return a!=null&&z!=null&&a<=tNow&&tNow<z});g.setAttribute('opacity',sn.length?.35:0)}}musicBox();wheelHand();if(LAY==='side')sideInfo()}
+ $('plbar').style.width=(100*tNow/T)+"%";if(page===2){wheelHand()}musicBox();if(LAY==='side')sideInfo()}
 function dashInfo(){const el=$('dash');if(!el)return;const c=cardAt(tNow);const ar=activeRubrics(c,tNow);const p=postureNow(ar);layout();const sn=schola().filter(b=>{const a=at(b.start),z=at(b.end);return a!=null&&z!=null&&a<=tNow&&tNow<z});
  const pk=priestKey(c);const ST={FOOT:"pos_foot",CENTER:"pos_centre",EPISTLE:"pos_epistle",GOSPEL:"pos_gospel",SEDILIA:"pos_sedilia",PULPIT:"pos_pulpit",RAIL:"pos_rail"};
  const ft=faithfulTiles(ar)[0];const pi=priestIcon(ar);
@@ -1891,9 +1892,10 @@ function dashInfo(){const el=$('dash');if(!el)return;const c=cardAt(tNow);const 
 function sideInfo(){const el=$('sideinfo');if(!el)return;const c=cardAt(tNow),L=cards(),n=L[L.indexOf(c)+1];layout();const sn=schola().filter(b=>{const a=at(b.start),z=at(b.end);return a!=null&&z!=null&&a<=tNow&&tNow<z});
  el.innerHTML=`<div><div class="k">PRIEST</div><div class="v">${STN[celPos(c).k]||"—"}</div><div class="mu sm" style="line-height:1.2">${esc(facingText(c))}</div></div>${st.form==="sung"?`<div><div class="k">SCHOLA</div><div class="v">${sn.length?esc(sn[0].name.split(/ [·+(]/)[0]):"—"}</div></div>`:""}${n?`<div><div class="k">NEXT</div><div class="v mu" style="font-size:14px">${esc(n.cue)}</div></div>`:""}`}
 function buildTlKeep(){renderTL();return;const box=$('tls'),sl=box.scrollLeft;buildTl();ignoreTl=performance.now()+120;box.scrollLeft=sl}
-function rebuild(){layout();curId=null;rubKey=null;_rubCache={};buildText();mountPlan();wheelPage();buildTl();const L=cards();setTime(Math.min(tNow,T-.01),null)}
+function rebuild(){invalidateLayout();layout();curId=null;rubKey=null;_rubCache={};buildText();mountPlan();wheelPage();buildTl();const L=cards();setTime(Math.min(tNow,T-.01),null)}
 // ---------- events ----------
-$('ts').addEventListener('scroll',()=>{if(performance.now()<ignoreTxt)return;setTime(timeFromText(),"text")},{passive:true});
+let _tsScrollRaf=0;
+$('ts').addEventListener('scroll',()=>{if(performance.now()<ignoreTxt)return;if(_tsScrollRaf)return;_tsScrollRaf=requestAnimationFrame(()=>{_tsScrollRaf=0;if(performance.now()<ignoreTxt)return;setTime(timeFromText(),"text")})},{passive:true});
 (()=>{const el=$('tlw');let x0=null,t0=0;el.addEventListener('pointerdown',e=>{x0=e.clientX;t0=tNow;el.setPointerCapture(e.pointerId);e.stopPropagation()});el.addEventListener('pointermove',e=>{if(x0==null)return;const ppm=el.clientWidth/tlSpan;setTime(t0-(e.clientX-x0)/ppm,null);renderTL()});el.addEventListener('pointerup',()=>{x0=null});
  el.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
  document.addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(!z)return;const S=[3,5,8,13,21,40];let i=S.indexOf(tlSpan);i=Math.max(0,Math.min(S.length-1,i+(+z.dataset.z)));tlSpan=S[i];renderTL()})})();
@@ -1916,7 +1918,7 @@ $('sizeB').onclick=()=>{big=!big;lastBH=0;sizeBand()};
  h.addEventListener('dblclick',()=>{manualH=0;lastBH=0;sizeBand()})})();
 const PAGES=[["Sanctuary"],["Timeline"],["Whole Mass"]];
 function dots(){$('dots').innerHTML=PAGES.map((p,i)=>`<button data-pg="${i}" class="${i===page?"on":""}" aria-label="${p[0]}"><i></i></button>`).join("")}
-$('pages').addEventListener('scroll',()=>{const p=Math.round($('pages').scrollLeft/$('pages').clientWidth);if(p!==page){page=p;dots();if(page===1)buildTlKeep()}},{passive:true});
+$('pages').addEventListener('scroll',()=>{const p=Math.round($('pages').scrollLeft/$('pages').clientWidth);if(p!==page){page=p;dots();if(page===0&&M3&&M3.eng&&M3.eng.wake)M3.eng.wake(900);if(page===1)buildTlKeep();if(page===2)wheelHand()}},{passive:true});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-or]');if(o){const land=o.dataset.or==="l";document.body.classList.toggle('lay-land',land);document.body.classList.toggle('lay-adaptive',!land);LAY=land?'land':'adaptive';document.querySelectorAll('#oseg button').forEach(b=>b.classList.toggle('on',b===o));lastBH=0;mKey=null;setTimeout(()=>{sizeBand();buildTlKeep();planView(cardAt(tNow));musicBox()},60);return}
  const d=e.target.closest('[data-pg]');if(d){$('pages').scrollTo({left:+d.dataset.pg*$('pages').clientWidth,behavior:"smooth"});return}
  const f=e.target.closest('[data-form]');if(f){const v=f.dataset.form;st.solemn=v==="solemn";st.form=v==="low"?"low":"sung";if(st.solemn)st.inc=true;segs();tNow=0;rebuild();return}
@@ -2416,7 +2418,7 @@ function glowSVG(c="255,214,140",a=.55){return `<div style="width:100%;height:10
 /* =====================================================================
    ENGINE · camera, billboards, actors, tweens
    ===================================================================== */
-const ENG={vp:null,w:null,cam:{T:[0,1.4,2],yaw:0,el:12,dist:12,P:800,oy:.44},from:null,to:null,t0:0,dur:0,yawMan:0,elMan:0,bbs:[],actors:{},raf:0,last:0,fx:{}};
+const ENG={vp:null,w:null,cam:{T:[0,1.4,2],yaw:0,el:12,dist:12,P:800,oy:.44},from:null,to:null,t0:0,dur:0,yawMan:0,elMan:0,bbs:[],actors:{},raf:0,last:0,fx:{},wakeUntil:0,wake:null};
 const DEG=Math.PI/180,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 function camPos(c){const y=(c.yaw+ENG.yawMan)*DEG,e=Math.max(-10,Math.min(88,c.el+ENG.elMan))*DEG;const fx=Math.sin(y)*Math.cos(e),fh=-Math.sin(e),fz=-Math.cos(y)*Math.cos(e);
  return {C:[c.T[0]-fx*c.dist,c.T[1]-fh*c.dist,c.T[2]-fz*c.dist],yaw:c.yaw+ENG.yawMan,el:Math.max(-10,Math.min(88,c.el+ENG.elMan))}}
@@ -2473,11 +2475,20 @@ const CMD={
  cls(id,c,on){const a=ENG.actors[id];a&&a.b.el.classList.toggle(c,on)},
 };
 function run(cmd,inst){const [name,...args]=cmd;if(name==="fx")return FX[args[0]](...args.slice(1),inst);if(name==="go")return CMD.go(args[0],args[1],args[2]||{},inst);if(name==="face")return CMD.face(args[0],args[1],{},inst);CMD[name](...args,inst)}
-/* ---------- loop ---------- */
-function tick(now){const dt=Math.min(.05,(now-(ENG.last||now))/1000);ENG.last=now;camTick(now);camApply();
- for(const id in ENG.actors){const a=ENG.actors[id];actorTick(a,dt);actorDraw(a)}
+/* ---------- loop (on-demand idle sleep: 0% CPU when Sanctuary is still/hidden) ---------- */
+function engWake(ms=1400){const u=performance.now()+ms;if(u>ENG.wakeUntil)ENG.wakeUntil=u;if(!ENG.raf&&ENG.vp&&!document.hidden&&page===0){ENG.last=0;ENG.raf=requestAnimationFrame(tick)}}
+ENG.wake=engWake;
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&page===0)engWake(900)});
+function tick(now){
+ if(!ENG.vp||document.hidden||page!==0){ENG.raf=0;return}
+ const dt=Math.min(.05,(now-(ENG.last||now))/1000);ENG.last=now;
+ camTick(now);camApply();
+ let moving=now<ENG.wakeUntil||!!ENG.to||!!LOOK||!!ENG.yawMan||!!ENG.elMan;
+ for(const id in ENG.actors){const a=ENG.actors[id];actorTick(a,dt);actorDraw(a);if(a.path||a.turn!=null)moving=true}
  if(ENG.follow)ENG.follow();
- for(const b of ENG.bbs)bbPlace(b);ENG.raf=requestAnimationFrame(tick)}
+ for(const b of ENG.bbs)bbPlace(b);
+ if(moving)ENG.raf=requestAnimationFrame(tick);
+ else ENG.raf=0}
 
 
 /* =====================================================================
@@ -2749,11 +2760,11 @@ function camSnap(){ENG.cam=camFor();ENG.to=null}
 let LOOK=null;
 function lookInit(){const el=VP;let t0=0,x0=0,y0=0,moved=false,timer=null,pid=null;
  const end=()=>{clearTimeout(timer);timer=null;if(LOOK){LOOK=null;el.classList.remove("looking")}};
- el.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY;moved=false;pid=e.pointerId;clearTimeout(timer);
-  timer=setTimeout(()=>{if(!moved){LOOK={x0,y0,yaw:ENG.yawMan,el:ENG.elMan};el.classList.add("looking");try{el.setPointerCapture(pid)}catch(_){}}},260)});
+ el.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY;moved=false;pid=e.pointerId;clearTimeout(timer);engWake(900);
+  timer=setTimeout(()=>{if(!moved){LOOK={x0,y0,yaw:ENG.yawMan,el:ENG.elMan};el.classList.add("looking");engWake(1200);try{el.setPointerCapture(pid)}catch(_){}}},260)});
  el.addEventListener("pointermove",e=>{if(!LOOK){if(Math.hypot(e.clientX-x0,e.clientY-y0)>7){moved=true;clearTimeout(timer)}return}
-  ENG.yawMan=Math.max(-70,Math.min(70,LOOK.yaw-(e.clientX-LOOK.x0)*.28));ENG.elMan=Math.max(-14,Math.min(28,LOOK.el+(e.clientY-LOOK.y0)*.16))});
- el.addEventListener("pointerup",e=>{const wasLook=!!LOOK;end();if(!wasLook&&!moved&&e.target&&e.target.id==="apface")openArt()});
+  engWake(1200);ENG.yawMan=Math.max(-70,Math.min(70,LOOK.yaw-(e.clientX-LOOK.x0)*.28));ENG.elMan=Math.max(-14,Math.min(28,LOOK.el+(e.clientY-LOOK.y0)*.16))});
+ el.addEventListener("pointerup",e=>{const wasLook=!!LOOK;end();if(wasLook)engWake(1200);if(!wasLook&&!moved&&e.target&&e.target.id==="apface")openArt()});
  el.addEventListener("pointercancel",end);el.addEventListener("touchmove",e=>{if(LOOK)e.preventDefault()},{passive:false});
  el.addEventListener("contextmenu",e=>{if(LOOK)e.preventDefault()})}
 function follow(){const now=performance.now();const dt=Math.min(.05,(now-(LASTF||now))/1000);LASTF=now;smoothCam(dt);
@@ -2801,10 +2812,10 @@ function mount(host){unmount();host.innerHTML=`<div class="vp st-solid mass3d"><
  const YP=youPos();const y=actorAdd("YOU",{kind:"you",x:YP[0],z:YP[1],c:YOUC,you:true});y.faith=true;y.x0=y.x;y.z0=y.z;
  if(st.form==="sung")SCHOLA.forEach(([x,z],i)=>{const a=actorAdd("C"+i,{kind:"server",x,z,prop:i<3?"book":null});a.face=38;a.choir=true});
  for(const id in A())A()[id].b.h=hAt(A()[id].x,A()[id].z)-.035;
- const size=()=>{VW=VP.clientWidth||390;VH=VP.clientHeight||300};size();RO=new ResizeObserver(size);RO.observe(VP);
+ const size=()=>{VW=VP.clientWidth||390;VH=VP.clientHeight||300;engWake(600)};size();RO=new ResizeObserver(size);RO.observe(VP);
  VP.insertAdjacentHTML("beforeend",`<div class="tint"></div>`);lookInit();loadArt();
- ENG.follow=follow;ENG.last=0;LASTF=0;ENG.raf=requestAnimationFrame(tick)}
-function unmount(){cancelAnimationFrame(ENG.raf);clearT();if(RO){RO.disconnect();RO=null}VP=null}
+ ENG.follow=follow;ENG.last=0;LASTF=0;engWake(2000)}
+function unmount(){cancelAnimationFrame(ENG.raf);ENG.raf=0;clearT();if(RO){RO.disconnect();RO=null}VP=null}
 const YOU_POS=[-2.45,8.7];
 // where you sit: chosen once (front, middle or back; Gospel or Epistle side); the directed view starts from there
 function youPos(){const z={front:7.7,middle:10.7,back:13.7}[st.seatRow||"middle"]||10.7;return [(st.seatSide==="right"?1:-1)*2.45,z]}
@@ -2823,8 +2834,10 @@ function setPews(){}
 
 document.addEventListener("click",e=>{const hb=e.target.closest('.gl[aria-label="Home"]');if(!hb)return;if(window.AO&&AO.embedded)AO.back();else if(history.length>1)history.back();else location.href="index.html"});
 setTimeout(()=>document.body.classList.remove("ao-loading"),700);
-window.__AO_LIVE={st,DAYS,DAYINFO,D,SECN,OPTS,resolve,cards,buildText,rebuild,setTime,cardEls,getT:()=>T,getP:()=>P,M3,segs,dots,openSheet,renderGabc,esc,mainSchola,hearNow,schola,at,getTNow:()=>tNow};
-st.form="sung";segs();dots();rebuild();
+window.__AO_LIVE={st,DAYS,DAYINFO,D,SECN,OPTS,resolve,cards,buildText,rebuild,invalidateLayout,setTime,cardEls,getT:()=>T,getP:()=>P,M3,segs,dots,openSheet,renderGabc,esc,mainSchola,hearNow,schola,at,getTNow:()=>tNow};
+st.form="sung";segs();dots();
+// Defer initial rebuild slightly so mass-live-bridge.js performs a single real-data build (no double render)
+window.__AO_LIVE_FALLBACK_T=setTimeout(()=>{if(!window.__AO_LIVE_BRIDGED)rebuild()},500);
 </script>
 <script type="module" src="src/mass/mass-live-bridge.js"></script>
 </body></html>
