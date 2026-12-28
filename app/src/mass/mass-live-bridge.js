@@ -7,6 +7,7 @@
    - Full French UI & rubric cue translations
    - Catena Aurea Gospel drawer, Missal/Print/Prep quick actions, AO.guard */
 import { MASS_ORDINARY } from "./mass-ordinary.data.js";
+import { MASS_EXTRAS } from "./mass-extras.data.js";
 import { LIVE_CARDS } from "./schola.data.js";
 import { CARD_TITLES_FR } from "./schola.titles-fr.js";
 import { KYRIALE } from "./kyriale.data.js";
@@ -475,8 +476,40 @@ function isDuplicateAnchor(aLa, uLa) {
   return na === nu || (nu.length < 48 && nu.includes(na)) || (na.length < 48 && na.includes(nu));
 }
 
+function renderAspergesCard() {
+  const seasonStr = String(P?.season || P?.name || "");
+  const isEaster = /Easter|Paschal|Pentecost/i.test(seasonStr);
+  const isPassion = /Passion|Palm Sunday/i.test(seasonStr) && !isEaster;
+  const variant = isEaster ? "PASCHAL" : isPassion ? "PASSIONTIDE" : "ORDINARY";
+  const built = MASS_EXTRAS && MASS_EXTRAS.asperges && MASS_EXTRAS.asperges.built && MASS_EXTRAS.asperges.built[variant];
+  if (!built || !Array.isArray(built.cards)) return null;
+  let html = `<div class="mtxt">`;
+  for (const card of built.cards) {
+    const guide = lang === "fr" ? (card.guideFr || card.guide) : card.guide;
+    if (guide) {
+      html += `<div class="la" style="padding-top:4px"><span class="rb rbf">${esc(guide)}</span></div>`;
+    }
+    for (const p of card.paragraphs || []) {
+      const la = String(p.latin || "").trim();
+      if (!la) continue;
+      const vn = lang === "fr" ? (p.french || p.english || "") : (p.english || "");
+      const hasVn = Boolean(vn);
+      if (displayMode === "la" || !hasVn) {
+        html += `<div class="mu-u"><span class="la-p">${br(la)}</span></div>`;
+      } else if (displayMode === "both") {
+        html += `<div class="mu-u"><span class="la-p">${br(la)}</span><span class="vn-p">${br(vn)}</span></div>`;
+      } else {
+        html += `<div class="mu-u tappable" role="button" tabindex="0"><span class="la-p">${br(la)}</span><span class="vn-p">${br(vn)}</span></div>`;
+      }
+    }
+  }
+  return html + `</div>`;
+}
+
 function renderCard(c, anchors) {
-  if (!c || c.card == null) return null; // keep P1/P2/Q1 native unless real text exists
+  if (!c) return null;
+  if (c.id === "P1") return renderAspergesCard();
+  if (c.card == null) return null; // keep P2/Q1 native unless real text exists
   const units = buildCardUnits(c.card);
   if (!units.length) return null;
 
@@ -636,13 +669,14 @@ function buildOrdinaryScore(mv, range = [0, 1], labelOverride = null) {
   const res = id && KYRIALE.research && KYRIALE.research[mv + ":" + id];
   const lbl = labelOverride || T(...(MV_LABEL[mv] || [mv, mv]));
   if (res && res.gabc) {
+    const modeM = String(res.gabc || "").match(/(?:^|\n)mode\s*:\s*([^;\r\n]+)/i);
     return {
       key: `ORD:${mv}:${id}:${range[0]}-${range[1]}`,
       shortLabel: lbl,
       title: labelOverride ? `${labelOverride} · ${res.title || id}` : `${res.title || lbl}`,
       gabc: res.gabc,
       status: "research",
-      mode: null,
+      mode: modeM ? modeM[1].trim() : null,
       witness: res.witness || "Graduale Romanum (Solesmes, 1961)",
       sourceUrl: res.sourceUrl || null,
       range
@@ -761,7 +795,19 @@ function findScoreForScholaBlock(main, c, t) {
   }
   if (c && c.id === "P1") {
     const asp = buildAspergesScore();
-    if (asp) return Object.assign(asp, { range: [0, 1], f: 0, main: null });
+    if (asp) {
+      const [p0, pW] = (LIVE.getP && LIVE.getP().P1) || [0, 1];
+      const f = pW > 0 ? Math.max(0, Math.min(1, (t - p0) / pW)) : 0;
+      return Object.assign(asp, { range: [0, 1], f, main: null });
+    }
+  }
+  if (c && c.card === 7 && !isReq && (!P || P.showGloria)) {
+    const s = buildOrdinaryScore("GLORIA", [0, 0.12]);
+    if (s) return Object.assign(s, { f: 0, main: null });
+  }
+  if (c && c.card === 16 && !isReq && (!P || P.showCredo)) {
+    const s = buildOrdinaryScore("CREDO", [0, 0.08]);
+    if (s) return Object.assign(s, { f: 0, main: null });
   }
   if (c && c.card === 61) {
     const s = buildOrdinaryScore("ITE", [0, 1]);
@@ -816,9 +862,18 @@ async function engraveRibbon(gabc) {
     ctx.dividerLineColor = "#5a4a34";
     ctx.rubricColor = "#8b2c24";
     ctx.textColor = "#1a1307";
-    const ribbonGabc = String(gabc)
+    const sep = String(gabc).indexOf("%%");
+    const header = sep >= 0 ? String(gabc).slice(0, sep) : "";
+    const rawBody = sep >= 0 ? String(gabc).slice(sep + 2) : String(gabc);
+    const cleanBody = rawBody
       .replace(/\(z0?::/g, "(::")
-      .replace(/\(z0?\)/g, "");
+      .replace(/\(z0?\)/g, "")
+      .replace(/\(Z\)/g, "")
+      .replace(/\r?\n\s*\r?\n+/g, " ")
+      .replace(/\r?\n/g, " ")
+      .replace(/[ \t]{2,}/g, " ")
+      .trim();
+    const ribbonGabc = sep >= 0 ? `${header}%%\n${cleanBody}` : cleanBody;
     const mappings = exsurge.Gabc.createMappingsFromSource(ctx, ribbonGabc);
     const score = new exsurge.ChantScore(ctx, mappings, true);
     await new Promise((resolve, reject) => {
