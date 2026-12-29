@@ -76,7 +76,7 @@
    if(tag){const s=document.createElement("span");s.className="aoHd";s.textContent=tag;const cm=m.querySelector(".cm");cm?m.insertBefore(s,cm):m.appendChild(s)}}}catch(e){}return r}}
  document.addEventListener("click",e=>{const b=e.target.closest("[data-a=aoVotive],[data-a=aoAtlas],[data-a=aoSettings]");if(!b)return;e.stopPropagation();e.preventDefault();
   const a=b.dataset.a;if(!window.AO||!AO.go)return;
-  if(a==="aoVotive")AO.go("mass",{date:b.dataset.v,mode:"missal",panel:"votive"});
+  if(a==="aoVotive")AO.go("mass",{date:b.dataset.v,mode:"missal",view:"missal",panel:"votive"});
   else if(a==="aoAtlas")AO.go("atlas",{place:b.dataset.v});
   else AO.go("preferences",{});
  },true);

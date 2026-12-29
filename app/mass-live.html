@@ -710,6 +710,55 @@ body.ao-missal-mode .ao-hint-tap{display:none!important}
 .ao-schola-k-org{color:#9cc495!important}
 .ao-schola-k-sil{color:#e0a29b!important}
 .ao-schola-k-resp{color:#9fd0b0!important}
+
+/* Wave B: Clean standalone desktop centering (no fake iPhone bezel or stretched 1400px columns) */
+@media (min-width:600px){
+  html:not(.ao-embed):not(.ao-review) body{background:#05080c!important}
+  html:not(.ao-embed):not(.ao-review) .phone{max-width:560px!important;margin:0 auto!important;border-left:1px solid var(--bd)!important;border-right:1px solid var(--bd)!important;box-shadow:0 0 60px rgba(0,0,0,.6)!important}
+  html:not(.ao-embed):not(.ao-review) body.ao-missal-mode .phone{max-width:920px!important}
+}
+
+/* Wave B: Rail hit reliability */
+.rail{position:relative;z-index:4;pointer-events:auto}
+
+/* Wave B: 6-part fast section jumper */
+.ao-partbar{display:flex;align-items:center;gap:3px;padding:0 10px 6px;background:#0a0e13;overflow-x:auto;scrollbar-width:none}
+.ao-partbar::-webkit-scrollbar{display:none}
+.ao-partbar button{flex:1 0 auto;min-height:24px;padding:0 7px;border-radius:999px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:var(--mu2);font:600 9px/1 var(--cap);letter-spacing:.55px;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .16s,color .16s,border-color .16s}
+.ao-partbar button.on{background:rgba(201,173,120,.2);border-color:rgba(201,173,120,.45);color:var(--tx)}
+
+/* Wave B: Collapsible Schola dock toggle (gains +125px text space) */
+.ao-schola-min-btn{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--mu);font:600 13px/1 var(--cap);display:grid;place-items:center;cursor:pointer;flex:none}
+body.ao-schola-min #mbox .mscr,body.ao-schola-min #mbox .phead{display:none!important}
+body.ao-schola-min #mbox{padding:6px 10px 7px!important}
+#mbox .mhd{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:wrap!important}
+#mbox .mhd #mlab{order:0!important;flex:1 1 0!important;min-width:0!important;overflow:hidden!important}
+#mbox.quiet .mhd,body.ao-schola-min #mbox .mhd{flex-wrap:nowrap!important}
+#mbox.quiet .ao-step,body.ao-schola-min .ao-step{order:1!important;flex:0 0 auto!important}
+#mbox.quiet .ao-schola-tools,body.ao-schola-min .ao-schola-tools{order:2!important;flex:0 0 auto!important;width:auto!important;margin-left:0!important;overflow:visible!important}
+#mbox.quiet .ao-schola-min-btn{display:none!important}
+
+/* Wave A: Multi-Mass switcher (Christmas I/II/III, All Souls I/II/III), out-of-range banner, Serving Mode tag & Votive sheet */
+.ao-fi-row{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:8px}
+.ao-fi-row button{min-height:28px;padding:0 10px;border-radius:999px;border:1px solid rgba(201,173,120,.32);background:rgba(255,255,255,.04);color:var(--mu);font:600 9.5px/1 var(--cap);letter-spacing:.5px;text-transform:uppercase;cursor:pointer}
+.ao-fi-row button.on{background:rgba(201,173,120,.22);border-color:rgba(201,173,120,.65);color:var(--tx)}
+.ao-oor-banner{margin:0 0 8px;padding:7px 10px;border-radius:10px;border:1px solid rgba(217,139,124,.45);background:rgba(217,139,124,.09);color:#f0c4bc;font:italic 12.5px/1.35 var(--serif);text-align:center}
+.ao-serve-tag{display:inline-block;margin-bottom:3px;padding:1px 6px;border-radius:999px;border:1px solid rgba(159,208,176,.5);background:rgba(159,208,176,.12);color:#a8e0bb;font:700 8.5px/1.4 var(--cap);letter-spacing:.6px;text-transform:uppercase}
+.ao-votive-active{margin:0 0 8px;padding:6px 10px;border-radius:10px;border:1px solid rgba(201,173,120,.45);background:rgba(201,173,120,.1);display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 12.5px/1.3 var(--serif);color:var(--gold)}
+.ao-votive-active button{min-height:26px;padding:0 9px;border-radius:999px;border:1px solid rgba(201,173,120,.5);background:rgba(0,0,0,.25);color:var(--tx);font:600 9px var(--cap);letter-spacing:.5px;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.ao-votive-sheet{position:fixed;inset:0;z-index:70;background:rgba(4,7,11,.78);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.ao-votive-sheet[hidden]{display:none!important}
+.ao-votive-card{width:min(100%,460px);max-height:82vh;overflow-y:auto;background:#0e141d;border:1px solid rgba(201,173,120,.32);border-radius:20px;padding:14px 16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.ao-votive-card .vh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ao-votive-card .vh b{font:500 19px var(--serif);color:var(--tx)}
+.ao-votive-card .vh button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--tx);font-size:20px;cursor:pointer}
+.ao-votive-rule{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);color:var(--mu);font:italic 13px/1.38 var(--serif)}
+.ao-votive-list{display:flex;flex-direction:column;gap:6px}
+.ao-votive-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035);color:var(--tx);text-align:left;cursor:pointer}
+.ao-votive-item:disabled{opacity:.48;cursor:not-allowed}
+.ao-votive-item b{display:block;font:500 14.5px/1.25 var(--serif)}
+.ao-votive-item small{display:block;font:italic 12px/1.3 var(--serif);color:var(--mu2)}
+.ao-votive-item span{font:600 9px var(--cap);letter-spacing:.6px;text-transform:uppercase;color:var(--gold);white-space:nowrap}
 </style></head><body class="ao-loading">
 <div class="stage">
  <aside class="side"><h1>AD ORIENTEM</h1><p class="sub">LIVE, with the sanctuary in view. One directed picture of the Mass, moving with the text, the timeline and the chant.</p>
@@ -731,17 +780,8 @@ body.ao-missal-mode .ao-hint-tap{display:none!important}
   <div class="dockx mbox" id="mbox"><div class="mhd"><span id="mlab"></span><span class="ao-step"><button type="button" data-cmd="prev" aria-label="Previous card">‹</button><span id="pg"></span><button type="button" data-cmd="next" aria-label="Next card">›</button></span></div><div class="mscr" id="mscr"><div class="mtrack" id="mtrack"></div></div><div class="phead"></div><div class="pl"><i id="plbar"></i></div><span id="playB" hidden></span><span id="spd" hidden></span></div>
  </div></div>
  <aside class="notes"><div class="card" id="notes">
-  <h2>LIVE · THE MASS IN VIEW</h2><h3>Every gesture at its moment</h3>
-  <ul>
-   <li><b>One event layer</b>: each card now holds its actions in order, by actor (celebrant, ministers, server, thurifer, you), with the Latin words they fall on. Scroll inside a card and the rails, the picture and the Wheel change at each action.</li>
-   <li><b>Your rail</b> shows what is asked of you; customs of the faithful have a dashed frame. Clerical actions never appear there.</li>
-   <li><b>The altarpiece</b> carries the painting of the day from Today (when online); tap it to see the card. In Passiontide it is veiled in violet.</li>
-   <li><b>The church dresses for the day</b>: colour, candles by form and rank, flowers on feasts, the Paschal candle at Easter, the crib at Christmas, the catafalque at a Requiem.</li>
-   <li><b>Settings</b> (top right): your seat, the hour of Mass, Communion, the second Confiteor, incense, the tabernacle.</li>
-   <li><b>Press and hold</b> the picture, then drag, to look around; it returns to the directed shot.</li>
-   <li><b>Timing</b> inside a card is approximate in this prototype; the order of actions follows the 1962 Ritus servandus.</li>
-  </ul>
-  <div class="why">Chant loaded for this Sunday: Introit Adorate Deum, Kyrie and Gloria XI, Offertory Dextera Domini, Sanctus–Benedictus and Agnus Dei XI, Communion Mirabantur. The notation is drawn by a small prototype renderer.</div></div></aside>
+  <h2>LIVE · THE MASS IN VIEW</h2><h3>1962 Roman Rite</h3>
+  <p class="why" style="border-top:0;margin-top:0;padding-top:0">Live sanctuary, parallel Latin/vernacular Missal, Gregorian chant from the 1961 <em>Graduale Romanum</em> (research transcriptions labeled honestly), and 1962 rubrical cues.</p></div></aside>
 </div>
 <script>
 
@@ -1960,7 +2000,7 @@ function rubric(){const el=$('rub');if(!el)return;const c=cardAt(tNow);layout();
  const m=MEANING[c.card||c.id]||"";
  const now=ar.cur?`<p class="rnow"><b>Priest</b> ${esc(ar.cur.label)}${ar.cur.count?` (${ar.cur.count})`:""}</p>`:"";const yv=ar.faithful.filter(e=>e.kind!=="posture"||e.label).map(e=>`<p class="rnow${e.voluntary?" vol":""}"><b>You</b> ${esc(e.label)}</p>`).join("");
  el.innerHTML=`<div class="ricons">${ks.slice(0,6).map(k=>`<span>${icon(k,26)}</span>`).join("")}</div>${now}${yv}<p class="rmean">${esc(m)}</p>${st.solemn&&r.n?`<p class="rnote">${esc(r.n)}.</p>`:""}${it.notes.length?`<p class="rnote" style="color:var(--gold)">${esc(it.notes[0].w)}</p>`:""}`}
-function wheelHand(){const h=$('hand');if(h)h.setAttribute('transform',`rotate(${360*tNow/T})`);const tx=$('wtx');if(tx){const c=cardAt(tNow);tx.textContent=SECN[c.section]}}
+function wheelHand(){const h=$('hand');if(h)h.setAttribute('transform',`rotate(${360*tNow/T})`);const tx=$('wtx');if(tx){const c=cardAt(tNow);tx.textContent=(window.__AO_LIVE_SECTION_NAME&&window.__AO_LIVE_SECTION_NAME(c.section))||SECN[c.section]}}
 // ---------- the one clock ----------
 function cardAt(t){const L=cards();for(const c of L)if(P[c.id][0]+P[c.id][1]>t)return c;return L[L.length-1]}
 // ---------- the shared selector, rendered: icons first, an accurate text tile when there is no true art ----------
@@ -2013,7 +2053,7 @@ const Q=new URLSearchParams(location.search);let LAY=Q.get('lay')||'adaptive';do
 if(BARE)document.body.classList.add('bare');
 let big=true;const ACTION=new Set(["P1","C05","C13","C14","C24","C36","C38","C56","C57","C63"]);
 let manualH=0;function bandH(){if(st.animMode==="text")return 0;if(manualH&&LAY!=='land')return manualH;if(LAY==='island')return 100;if(LAY==='drawer')return 430;if(LAY==='dock')return 156;if(LAY==='land')return 412;if(LAY==='dash')return 236;if(LAY==='pages'){if(!T||!cards().length)return 200;const c=cardAt(tNow);return ACTION.has(c.id)?236:mins(c)>=3?156:196}if(LAY==='pip')return 172;if(LAY==='bottom')return 270;if(LAY==='ghost')return 470;if(LAY==='side')return 300;if(ADAPT||LAY==='adaptive'){if(!T||!cards().length)return st.animMode==="2d"?154:172;const c=cardAt(tNow);return st.animMode==="2d"?(ACTION.has(c.id)?184:154):(ACTION.has(c.id)?212:172)}if(BH)return BH;return big?320:200}
-let lastBH=0;function sizeBand(){const h=bandH();if(h===lastBH)return;lastBH=h;document.documentElement.style.setProperty('--bh',h+'px');$('sizeB').textContent=big?'SMALLER':'LARGER';$('sizeB').style.display=(BH||ADAPT)?'none':'';setTimeout(()=>{buildTlKeep();if(plan&&curId)planView(cardAt(tNow))},380)}
+let lastBH=0;function sizeBand(){const h=bandH();if(h===lastBH)return;lastBH=h;document.documentElement.style.setProperty('--bh',h+'px');const isFr=document.documentElement.lang==='fr'||/[?&]lang=fr(?:&|$)/.test(location.search);$('sizeB').textContent=big?(isFr?'PLUS PETIT':'SMALLER'):(isFr?'PLUS GRAND':'LARGER');$('sizeB').style.display=(BH||ADAPT)?'none':'';setTimeout(()=>{buildTlKeep();if(plan&&curId)planView(cardAt(tNow))},380)}
 window.addEventListener('message',e=>{const d=e.data||{};if(d.cmd==="seek")setTime(d.f*T,null);if(d.cmd==="play"&&!playing){playing=true;$('playB').textContent="PAUSE";last=performance.now();requestAnimationFrame(loop)}if(d.cmd==="pause"){playing=false;$('playB').textContent="PLAY"}if(d.cmd==="card"){const c=cards().find(x=>x.card===d.n||x.id===d.n);if(c)setTime(P[c.id][0]+.01,null)}if(d.cmd==="form"){document.querySelector(`[data-form="${d.v}"]`).click()}});
 $('sizeB').onclick=()=>{big=!big;lastBH=0;sizeBand()};
 (()=>{const h=$('rh');let y0=null,h0=0;const SN=[96,230,340,460];
