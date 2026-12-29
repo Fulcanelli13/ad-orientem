@@ -23,6 +23,8 @@
       source_url:item.source_url||null,
       w:item.width||item.w||null,
       h:item.height||item.h||null,
+      alt_en:item.alt_en||null,
+      alt_fr:item.alt_fr||null,
     };
   }
   for(const item of vm?.items||[]){
@@ -35,6 +37,8 @@
       source_url:item.source_url||null,
       w:item.width||item.w||null,
       h:item.height||item.h||null,
+      alt_en:item.alt_en||null,
+      alt_fr:item.alt_fr||null,
     };
   }
   if(Object.keys(places).length||Object.keys(venues).length){

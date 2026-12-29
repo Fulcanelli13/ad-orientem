@@ -205,7 +205,7 @@ function goBack(){if($('#sheet').classList.contains('on')){$('#sheet').classList
 /* =====================================================================
    THE BOOK
    ===================================================================== */
-function plate(key,size='mid',cap=true){const r=REG[key];if(!r)return'';
+function plate(key,size='mid',cap=true){const r=REG[key]||(self.AO_SLOT_PLATES&&AO_SLOT_PLATES[key]);if(!r)return'';
  return `<figure class="plate ${size}"><span class="fr"><span><img src="${r[0]}" width="${r[3]}" height="${r[4]}" alt="${esc(r[2])}" loading="lazy"></span></span>${cap?`<figcaption><b>${esc(r[1])}</b> · ${esc(r[2])}</figcaption>`:''}</figure>`}
 function meta(it){
  if(it.mod)return `<span class="m go">${ic(it.ic)}${t('opens')} ›</span>`;
@@ -260,7 +260,7 @@ function ttl2(s){const i=s.indexOf(' · ');return i<0?esc(s):`${esc(s.slice(0,i)
 function crumb(ci){return `<button class="crumb" data-a="up">${BOOK[ci].n} · ${esc(T(BOOK[ci].t))}</button>`}
 function pgItem(id,gi){const x=IX[id];if(!x)return pgTabula();const it=x.it,c=BOOK[x.ci],s=c.secs[x.si];
  if(it.stages)return pgProgramme(id,gi);
- const art=(self.AO_ITEM_ART&&AO_ITEM_ART[it.id])||s.art||c.art;let h=`<div class="ribbon"></div>${crumb(x.ci)}${plate(art,'mid')}<div class="pr-head"><div class="eyb">${esc(T(s.t))}</div><h2 class="ttl s">${ttl2(T(it.t))}</h2></div>`;
+ const art=(self.AO_SLOT_PLATES&&AO_SLOT_PLATES[it.id]?it.id:null)||(self.AO_ITEM_ART&&AO_ITEM_ART[it.id])||s.art||c.art;let h=`<div class="ribbon"></div>${crumb(x.ci)}${plate(art,'mid')}<div class="pr-head"><div class="eyb">${esc(T(s.t))}</div><h2 class="ttl s">${ttl2(T(it.t))}</h2></div>`;
  if(it.g)h+=`<div class="gest">${ic(it.g[0])}<span>${esc(LG==='fr'?it.g[2]:it.g[1])}</span></div>`;
  if(it.tx){const v=vernOf(it.tx),la=it.tx.la;const both=!!(v&&la);
   const showLa=(S.tl==='l'&&la)||!v;

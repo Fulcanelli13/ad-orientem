@@ -130,8 +130,8 @@ function filteredVenues(){
 const dist=(a,b)=>{const R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lng-a.lng)*t;const h=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 function refreshMarkers(){
   if(!MAP)return;let ms=[];
-  if(S.lens==="places")ms=WORLD.pins.filter(placeVisible).map(p=>({id:p.id,lng:p.lng,lat:p.lat,kind:"place",ph:p.ph,ind:p.ind,on:S.sel===p.id,label:p.n}));
-  else if(S.lens==="shrines")ms=WORLD.pins.filter(p=>shrinePlaces.has(p.id)&&(!S.kind||shrinePlaces.get(p.id).some(s=>s.kind===S.kind))).map(p=>({id:p.id,lng:p.lng,lat:p.lat,kind:"shrine",ph:p.ph,ind:p.ind,on:S.sel===p.id,label:p.n}));
+  if(S.lens==="places")ms=WORLD.pins.filter(placeVisible).map(p=>({id:p.id,lng:p.lng,lat:p.lat,kind:"place",ph:Boolean(p.ph||MEDIA.places.has(p.id)),ind:p.ind,on:S.sel===p.id,label:p.n}));
+  else if(S.lens==="shrines")ms=WORLD.pins.filter(p=>shrinePlaces.has(p.id)&&(!S.kind||shrinePlaces.get(p.id).some(s=>s.kind===S.kind))).map(p=>({id:p.id,lng:p.lng,lat:p.lat,kind:"shrine",ph:Boolean(p.ph||MEDIA.places.has(p.id)),ind:p.ind,on:S.sel===p.id,label:p.n}));
   else if(S.lens==="routes")ms=routeMarkers();
   else ms=filteredVenues().map(v=>({id:v.id,lng:v.lng,lat:v.lat,kind:"mass",ind:v.approx,on:S.sel===v.id,label:v.t}));
   MAP.setMarkers(ms);
@@ -193,7 +193,12 @@ async function openPlace(id,state="preview"){
   /* v1.3B · Community entrance: only chapels whose identity the community backbone resolves */
   if((await communityPlaces()).has(id)){const cm=`<section class="at-xd"><h3 class="ao-eyb">${T("CHAPEL COMMUNITY","COMMUNAUTÉ DE LA CHAPELLE")}</h3><button type="button" class="at-xdb" data-xcomm="${esc(id)}"><b>${T("Chapel community ›","Communauté de la chapelle ›")}</b><small>${T("Notices, gatherings and shared prayer","Annonces, rencontres et prière commune")}</small></button></section>`;const k=html.lastIndexOf("</section>");html=k>=0?html.slice(0,k)+cm+html.slice(k):html+cm}
   const pm=MEDIA.places.get(id);
-  if(pm&&!html.includes("aoExplorePlaceMedia")&&!/aoHeritagePlaceThumb[^>]*>\s*<img/.test(html))html=html.replace(/(<section[^>]*>)/,`$1<figure class="aoExplorePlaceMedia"><img src="${esc(pm.src||pm.asset_path)}" alt="${esc(S.lang==="fr"?pm.alt_fr||"":pm.alt_en||"")}"><figcaption>${esc(pm.credit)} · ${esc(pm.license)}${pm.source_url?` · <a href="${esc(pm.source_url)}" target="_blank" rel="noopener noreferrer">${T("source","source")}</a>`:""}</figcaption></figure>`);
+  if(pm){
+    html=html.replace(/<figure class="[^"]*aoSacredPlaceSymbolFallback[\s\S]*?<\/figure>/g,"");
+    if(!/aoExplorePlaceMedia[^>]*>\s*<img/.test(html)&&!/aoHeritagePlaceThumb[^>]*>\s*<img/.test(html)){
+      html=html.replace(/(<section[^>]*>)/,`$1<figure class="aoExplorePlaceMedia"><img src="${esc(pm.src||pm.asset_path)}" alt="${esc(S.lang==="fr"?pm.alt_fr||"":pm.alt_en||"")}"><figcaption>${esc(pm.credit)} · ${esc(pm.license)}${pm.source_url?` · <a href="${esc(pm.source_url)}" target="_blank" rel="noopener noreferrer">${T("source","source")}</a>`:""}</figcaption></figure>`);
+    }
+  }
   showSheet(state,html);refreshMarkers();
 }
 function openRoute(rid){
@@ -213,7 +218,7 @@ async function openVenue(id){
   const reg=MEDIA.venues.get(v.id)||MEDIA.venues.get(v.id.replace(/^tlm:r49:/,""));
   const ph=reg?{p:reg.src||reg.asset_path,w:reg.w||reg.width,h:reg.h||reg.height,cr:reg.credit,li:reg.license,lu:reg.license_url,su:reg.source_url,aen:reg.alt_en,afr:reg.alt_fr}:v.ph;
   const vis=ph&&v.lane!=="NEUTRAL"&&v.lane!=="EMBLEM_OR_NEUTRAL"
-    ?`<figure class="aoExplorePlaceMedia at-vph"><img ${ph.p.startsWith("assets/approved/directory-media/")?`data-vthumb="${esc(ph.p)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="`:`src="${esc(ph.p)}"`} width="${ph.w||""}" height="${ph.h||""}" alt="${esc(fr?ph.afr:ph.aen)}"><figcaption>${esc(ph.cr)} · <a href="${esc(ph.su)}" target="_blank" rel="noopener noreferrer">${T("Original source","Source originale")}</a> · <a href="${esc(ph.lu)}" target="_blank" rel="noopener noreferrer">${esc(ph.li)}</a></figcaption></figure>`
+    ?`<figure class="aoExplorePlaceMedia at-vph"><img ${ph.p.startsWith("assets/approved/directory-media/")?`data-vthumb="${esc(ph.p)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="`:`src="${esc(ph.p)}"`} width="${ph.w||""}" height="${ph.h||""}" alt="${esc(fr?ph.afr||"":ph.aen||"")}"><figcaption>${esc(ph.cr)}${ph.su?` · <a href="${esc(ph.su)}" target="_blank" rel="noopener noreferrer">${T("Original source","Source originale")}</a>`:""}${ph.li?` · ${ph.lu?`<a href="${esc(ph.lu)}" target="_blank" rel="noopener noreferrer">${esc(ph.li)}</a>`:esc(ph.li)}`:""}</figcaption></figure>`
     :`<div class="at-vid" data-lane="${esc(v.lane||"")}">${ID[S.lang][v.id2[i]]||""}</div>`;
   const times=v.wk||v.dp,badge=times?["pub",T("SOURCE-PUBLISHED TIMES · NOT VERIFIED BY US","HORAIRES PUBLIÉS PAR LA SOURCE · NON VÉRIFIÉS PAR NOUS")]:v.ct?["ct",T("SITE CONTACT ONLY · NO TIMES","CONTACT DU LIEU SEULEMENT · SANS HORAIRES")]:["nv",T("MASS TIMES NOT VERIFIED","HORAIRES NON VÉRIFIÉS")];
   const chip=INST.find(x=>x[0]===v.ch);
@@ -245,7 +250,7 @@ function openCluster(ids){
   S.state="list";const rows=ids.slice(0,60).map(id=>S.lens==="mass"?VENUES.find(v=>v.id===id):S.lens==="routes"?WORLD.routes.find(r=>r.id===id.split("|")[1]):pinById.get(id)).filter(Boolean);
   const seen=new Set();
   showSheet("list",`<section class="at-cl"><div class="aoHeritageCardHeading"><div class="aoHeritageCardIdentity"><span class="aoHeritageCardKicker">${esc(T(ids.length+" here",ids.length+" ici"))}</span></div><button type="button" class="aoHeritageCardClose" data-close aria-label="${esc(T("Close","Fermer"))}">×</button></div>
-   ${rows.filter(r=>!seen.has(r.id)&&seen.add(r.id)).map(r=>`<button type="button" class="at-clrow" data-open="${esc(S.lens==="routes"?"route|"+r.id+"|x":r.id)}"><i class="lg${r.ph?" ph":""}"></i><span>${esc(r.n||r.t||r.name)}</span><span aria-hidden="true">›</span></button>`).join("")}</section>`);
+   ${rows.filter(r=>!seen.has(r.id)&&seen.add(r.id)).map(r=>`<button type="button" class="at-clrow" data-open="${esc(S.lens==="routes"?"route|"+r.id+"|x":r.id)}"><i class="lg${(r.ph||MEDIA.places.has(r.id))?" ph":""}"></i><span>${esc(r.n||r.t||r.name)}</span><span aria-hidden="true">›</span></button>`).join("")}</section>`);
 }
 
 /* ======================= Mass panel: search · Near me · institutes · list ======================= */
@@ -345,5 +350,4 @@ render();
 if(Q.place&&pinById.has(Q.place))openPlace(Q.place);
 else if(Q.route&&WORLD.routes.find(r=>r.id===Q.route)){const r=WORLD.routes.find(r=>r.id===Q.route),d=pinById.get(r.dest);if(d)MAP.setView({lng:d.lng,lat:d.lat,zoom:6});openRoute(r.id)}
 else if(Q.venue){const v=VENUES.find(x=>x.id===Q.venue||x.id==="tlm:r49:"+Q.venue);if(v){MAP.setView({lng:v.lng,lat:v.lat,zoom:11});openVenue(v.id)}}
-if(Q.place&&pinById.has(Q.place))openPlace(Q.place);
 window.__atlas={S,openPlace,openVenue,openRoute,get MAP(){return MAP},render,setLens,fitRegion,registerAtlasMedia};

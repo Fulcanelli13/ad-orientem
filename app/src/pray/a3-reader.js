@@ -7,7 +7,10 @@
 import {a3ReadingLayout} from "./claude-painting-a3-experience.js";
 import {A3_LITANIES,A3_OFFICE_DEAD,A3_PSALMS} from "./a3-documents.data.js";
 import {artFrameMode} from "./art-frame.js";
-import {monogramHTML} from "../art/art-resolver-ui.js";
+import {monogramHTML,resolveArt,registerSlotImages} from "../art/art-resolver-ui.js";
+import {SLOT_IMAGES} from "../art/slot-images.js";
+registerSlotImages(SLOT_IMAGES);
+const slotArt=id=>{const r=resolveArt({slot:id});return r?.image?.src?{src:r.image.src,w:r.image.w,h:r.image.h,artist:r.credit?.artist||"",title:r.credit?.title||""}:null};
 
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -57,14 +60,16 @@ function items(){
   const face=lang=>(d.text[lang]||[]).map(l=>litRow(l,lang));
   const urls=d.source.urls?Object.entries(d.source.urls).map(([k,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--ao-gold2)">${esc(k)}</a>`).join(" · "):"";
   const latinOnly=!d.text.en&&!d.text.fr;
-  return {eyb:d.latinTitle,title:d.title[S.lang],art:d.art,vern:latinOnly?S.lang:vern,missingVern:!latinOnly&&!d.text[S.lang],latinOnly,choir:true,noLatin:!d.text.la,flag:d.flag?d.flag[S.lang]:"",
+  const art=d.art||(d.id==="litany_saints_1962"?slotArt("COV-pray.litany_saints"):null);
+  return {eyb:d.latinTitle,title:d.title[S.lang],art,vern:latinOnly?S.lang:vern,missingVern:!latinOnly&&!d.text[S.lang],latinOnly,choir:true,noLatin:!d.text.la,flag:d.flag?d.flag[S.lang]:"",
    faces:{la:face("la").map(rowHtml).join(""),vern:face(vern).map(rowHtml).join("")},
    passages:{la:face("la").filter(r=>!r.gap).map(rowHtml),vern:face(vern).filter(r=>!r.gap).map(rowHtml)},
    source:`<p>${esc(d.source.en)}${d.source.url?` · <a href="${esc(d.source.url)}" target="_blank" rel="noopener" style="color:var(--ao-gold2)">${T("source","source")}</a>`:""}${urls?` · ${urls}`:""}</p>${d.source.note?`<p>${esc(d.source.note)}</p>`:""}<p>${T("Text owner: ","Propriétaire du texte : ")}<code>${esc(d.source.owner)}</code></p>`};
  });
  if(S.doc==="psalms"){const P=A3_PSALMS;
   return P.pages.map((p,k)=>{const vern=S.lang,ch=p.chapters[vern],src=p.src[vern];
-   return {eyb:"PSALMI PŒNITENTIALES",title:T(`Psalm ${p.psalm}`,`Psaume ${p.psalm}`),sub:T(`${k+1} of 7 · Vulgate numbering`,`${k+1} sur 7 · numérotation de la Vulgate`),art:null,vern,noLatin:true,choir:false,
+   const art=(k===5||p.psalm===129)?slotArt("STG-pray.penitential_psalms-06"):null;
+   return {eyb:"PSALMI PŒNITENTIALES",title:T(`Psalm ${p.psalm}`,`Psaume ${p.psalm}`),sub:T(`${k+1} of 7 · Vulgate numbering`,`${k+1} sur 7 · numérotation de la Vulgate`),art,vern,noLatin:true,choir:false,
     faces:{la:"",vern:p.body[vern].map(b=>blockHtml(b,vern)).join("")},
     passages:{la:[],vern:p.body[vern].map(b=>passageOf(b,vern)).filter(Boolean)},
     flag:vern==="fr"?`Crampon 1923 · Ps ${ch} dans sa numérotation hébraïque · témoin de source non collationné, pas un psautier liturgique certifié.`:`Douay–Rheims (Challoner) · uncollated source witness, not a certified liturgical Psalter.`,
