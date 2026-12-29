@@ -506,7 +506,7 @@ body.ao-real-text .cardt .lt{display:none!important}
 .ao-dayhd span{display:block;font:italic 13.5px var(--serif);color:var(--mu)}
 .mtxt{margin:6px 0 8px}
 .mtxt .mu-u{margin:0 0 7px}
-.mtxt .mu-u.resp{padding:5px 8px 5px 10px;border-left:2.5px solid var(--gold);background:rgba(201,173,120,.07);border-radius:0 9px 9px 0}
+.mtxt .mu-u.resp{padding:0;border-left:0;background:transparent;border-radius:0}
 .mtxt .mu-u.quiet .la-p{color:rgba(238,233,223,.76)}
 .mtxt .la-p{margin:0;font:400 16.5px/1.44 var(--serif);color:var(--tx)}
 .mtxt .vn-p{margin:2px 0 0;font:italic 15px/1.4 var(--serif);color:var(--mu)}
@@ -541,7 +541,7 @@ body.ao-low-mass #mbox,body.ao-schola-quiet #mbox{padding:6px 10px 8px!important
 .ao-hint-tap{display:block;font:italic 12px var(--serif);color:var(--gold);margin-top:4px;opacity:.85}
 .mtxt .mu-u.tappable{cursor:pointer;position:relative;padding-right:24px;border-radius:8px;transition:background .18s ease}
 .mtxt .mu-u.tappable:active{background:rgba(201,173,120,.11)}
-.mtxt .mu-u.tappable::after{content:"⇄";position:absolute;right:4px;top:2px;font:600 11px var(--cap);color:var(--gold);opacity:.62}
+.mtxt .mu-u.tappable::after{content:"⇄";position:absolute;right:2px;top:3px;font:600 10.5px var(--cap);color:var(--gold);opacity:.26;transition:opacity .24s ease}
 .mtxt .mu-u.tappable .vn-p{display:none}
 .mtxt .mu-u.tappable.flipped .la-p{display:none}
 .mtxt .mu-u.tappable.flipped .vn-p{display:block;font-style:normal;color:var(--tx)}
@@ -676,25 +676,29 @@ body.ao-missal-mode .ao-hint-tap{display:none!important}
 .ao-rail-toast{position:fixed;left:50%;bottom:178px;transform:translateX(-50%) translateY(8px);max-width:calc(min(100vw,390px) - 24px);padding:7px 14px;border-radius:999px;background:rgba(14,19,26,.96);border:1px solid rgba(201,173,120,.55);color:var(--tx);font:500 13px/1.3 var(--serif);text-align:center;z-index:60;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .ao-rail-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* Cinematic live text lighting & dynamic inline rubrics */
-.mtxt .mu-u{transition:opacity .28s ease,background .24s ease,border-color .24s ease;border-left:2px solid transparent;padding:4px 0 4px 8px;margin-left:-10px;border-radius:0 8px 8px 0}
-.cardt.on .mtxt .mu-u.past{opacity:.48}
-.cardt.on .mtxt .mu-u.now{opacity:1;background:rgba(201,173,120,.085);border-left-color:var(--gold)}
-.cardt.on .mtxt .mu-u.ahead{opacity:.82}
-.cardt.on .la.past{opacity:.38;transition:opacity .28s ease}
-.cardt.on .la.ahead{opacity:.52;transition:opacity .28s ease}
+/* Cinematic live text lighting: pure lit vs muted (no highlight boxes) */
+.mtxt .mu-u{transition:opacity .32s ease,color .32s ease;border-left:0;padding:3px 0;margin:0 0 8px;border-radius:0}
+.cardt.on .mtxt .mu-u.past{opacity:.34}
+.cardt.on .mtxt .mu-u.now{opacity:1;background:transparent;border-left:0}
+.cardt.on .mtxt .mu-u.now .la-p,.cardt.on .mtxt .mu-u.now .vn-main{color:#f8f2e6;text-shadow:0 0 18px rgba(201,173,120,.14)}
+.cardt.on .mtxt .mu-u.now .vn-p{color:rgba(238,233,223,.82)}
+.cardt.on .mtxt .mu-u.now.tappable::after,.mtxt .mu-u.tappable.flipped::after{opacity:.72}
+.cardt.on .mtxt .mu-u.ahead{opacity:.54}
+.cardt.on .la.past{opacity:.30;transition:opacity .28s ease}
+.cardt.on .la.ahead{opacity:.44;transition:opacity .28s ease}
 .cardt.on .la.now{opacity:1;transition:opacity .28s ease}
 .cardt.on .la.now .rb{color:#f09686;font-weight:500}
 .cardt.on .la.now .rb.rbf{color:#a8e0bb;font-weight:500}
+.ao-f-pt{display:none!important}
 
-/* Smart language mix: vernacular-primary units (Gospel, Orations, Canon) with ⇄ LA tap */
+/* Smart language mix: vernacular-primary units (Gospel, Orations, Canon) with subtle ⇄ tap */
 .mtxt .mu-u .vn-main{margin:0;font:400 16.5px/1.46 var(--serif);color:var(--tx)}
 .mtxt .mu-u .la-alt{margin:3px 0 0;font:italic 14.5px/1.4 var(--serif);color:var(--mu)}
-.mtxt .mu-u.tappable.vn-first::after{content:"⇄ LA";font:600 9px var(--cap);letter-spacing:.3px;padding:1px 4px;border-radius:999px;border:1px solid rgba(201,173,120,.32);background:rgba(201,173,120,.06);top:4px;right:4px}
+.mtxt .mu-u.tappable.vn-first::after{content:"⇄";font:600 10.5px var(--cap);letter-spacing:0;padding:0;border-radius:0;border:0;background:transparent;top:3px;right:2px;opacity:.26}
 .mtxt .mu-u.tappable.vn-first .la-alt{display:none}
 .mtxt .mu-u.tappable.vn-first.flipped .vn-main{display:none}
 .mtxt .mu-u.tappable.vn-first.flipped .la-alt{display:block;font-style:normal;font-size:16px;color:var(--tx)}
-.mtxt .mu-u.tappable.vn-first{padding-right:42px}
+.mtxt .mu-u.tappable.vn-first{padding-right:18px}
 /* Smart dialogue units: Latin + compact vernacular always shown */
 .mtxt .mu-u.smart-both .la-p{font:400 16.5px/1.42 var(--serif);color:var(--tx)}
 .mtxt .mu-u.smart-both .vn-p{display:block;margin:2px 0 0;font:italic 14px/1.36 var(--serif);color:var(--mu)}
@@ -759,6 +763,31 @@ body.ao-schola-min #mbox{padding:6px 10px 7px!important}
 .ao-votive-item b{display:block;font:500 14.5px/1.25 var(--serif)}
 .ao-votive-item small{display:block;font:italic 12px/1.3 var(--serif);color:var(--mu2)}
 .ao-votive-item span{font:600 9px var(--cap);letter-spacing:.6px;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+
+/* Schola in-box controls: clickable title, inline Kyriale/Credo picker popover & night staff theme */
+#mbox{position:relative!important}
+#mbox .mhd #mlab.is-pickable{cursor:pointer}
+#mbox .mhd #mlab.is-pickable:active{opacity:.75}
+.ao-schola-caret{flex:none;color:var(--gold);font:600 11px/1 var(--cap);opacity:.8;margin-left:1px}
+.ao-schola-set,.ao-schola-theme{min-height:28px;border-radius:999px;border:1px solid rgba(201,173,120,.42);background:rgba(201,173,120,.1);color:var(--gold);font:600 10px/1 var(--cap);letter-spacing:.45px;padding:0 8px;display:inline-flex;align-items:center;gap:3px;cursor:pointer;white-space:nowrap}
+.ao-schola-set.on{border-color:var(--gold);background:rgba(201,173,120,.26);color:var(--tx)}
+.ao-schola-theme{width:28px;min-width:28px;padding:0;justify-content:center;font-size:13px}
+.ao-schola-pick{position:absolute;left:8px;right:8px;bottom:calc(100% + 6px);z-index:45;background:rgba(12,17,24,.97);border:1px solid rgba(201,173,120,.42);border-radius:14px;padding:10px;box-shadow:0 14px 36px rgba(0,0,0,.62);backdrop-filter:blur(10px);max-height:250px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(201,173,120,.35) transparent}
+.ao-schola-pick[hidden]{display:none!important}
+.ao-schola-pick .ao-sp-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;font:600 9.5px/1.2 var(--cap);letter-spacing:1.1px;text-transform:uppercase;color:var(--gold)}
+.ao-schola-pick .ao-sp-hd button{width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--tx);font:400 15px/1 var(--serif);display:grid;place-items:center;cursor:pointer}
+.ao-schola-pick .ao-sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.ao-schola-pick .ao-sp-grid.chants{grid-template-columns:repeat(2,1fr)}
+.ao-schola-pick .ao-sp-btn{min-height:36px;padding:5px 7px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--mu);font:500 12px/1.2 var(--serif);cursor:pointer;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ao-schola-pick .ao-sp-grid.chants .ao-sp-btn{text-align:left}
+.ao-schola-pick .ao-sp-btn.on{border-color:var(--gold);background:rgba(201,173,120,.22);color:var(--tx)}
+body.ao-schola-night #mbox #mscr{background:#101620!important;border-color:rgba(201,173,120,.32)!important;box-shadow:inset 0 1px 10px rgba(0,0,0,.45)!important}
+body.ao-schola-night #mbox #mscr svg{filter:invert(.9) hue-rotate(180deg)}
+body.ao-schola-night #mbox .phead{background:rgba(201,173,120,.55)!important}
+body.ao-schola-night #mbox .ao-schola-empty,body.ao-schola-night #mbox .ao-schola-loading{color:rgba(230,220,200,.72)!important}
+body.ao-schola-night .ao-cs-card{background:#101620!important;border-color:rgba(201,173,120,.38)!important;color:#eee4cf!important}
+body.ao-schola-night .ao-cs-card svg{filter:invert(.9) hue-rotate(180deg)}
+@media print{body.ao-schola-night.ao-print-score .ao-cs-card{background:#fff!important;color:#000!important}body.ao-schola-night.ao-print-score .ao-cs-card svg{filter:none!important}}
 </style></head><body class="ao-loading">
 <div class="stage">
  <aside class="side"><h1>AD ORIENTEM</h1><p class="sub">LIVE, with the sanctuary in view. One directed picture of the Mass, moving with the text, the timeline and the chant.</p>
