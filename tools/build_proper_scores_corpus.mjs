@@ -37,7 +37,8 @@ const norm = s =>
     .trim();
 
 const gabcLyrics = gabc => {
-  const body = String(gabc || "").split("%%")[1] || "";
+  const parts = String(gabc || "").split("%%");
+  const body = parts.length > 1 ? parts.slice(1).join(" ") : parts[0];
   return norm(
     body
       .replace(/<[^>]+>/g, " ")
@@ -291,6 +292,16 @@ for (const d of idx.dates || []) {
             addedEmbeddedAlleluias++;
             wroteAny = true;
           }
+        }
+      }
+
+      // Special fallback: BVM "Salve, Sancta Parens" Saturday/Presentation Masses whose pack slots are empty
+      if (!fiObj.INTROIT && /Salve,\s*Sancta Parens|Presentation of the Blessed Virgin Mary/i.test(String(p.name || ""))) {
+        const salveHit = byPart.in.find(e => e.c.gregobaseId === 1140);
+        if (salveHit) {
+          fiObj.INTROIT = [corpusEntry({ op: "in", hit: salveHit })];
+          addedSlots++;
+          wroteAny = true;
         }
       }
 
