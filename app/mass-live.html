@@ -607,6 +607,109 @@ body.ao-low-mass #mbox,body.ao-schola-quiet #mbox{padding:6px 10px 8px!important
   body.ao-print-score .ao-cs-card{background:#fff!important;border:0!important;box-shadow:none!important;padding:0!important}
   body.ao-print-score .ao-cs-ft,body.ao-print-score .ao-cs-ft a{color:#333!important;border-color:#999!important}
 }
+
+/* ====== Mass Module Finalization: u-not-v, role prefixes, modebar, 2D/3D/Text, rails, cinematics, Missal view, C55, Leonine ====== */
+/* Disable EB Garamond Latin 'locl' glyph substitution that turns u → v (Spíritvs, vnvm, Dóminvs) */
+[lang="la"],.la-p,.la,.lx,.la-alt{font-feature-settings:"locl" 0;font-language-override:"ENG";font-variant-ligatures:common-ligatures}
+
+/* Role prefixes (S. P. D. ℣. vs M. ℟. C.) and liturgical cross ✠ */
+.ao-sp{font:700 12px/1 var(--cap);letter-spacing:.45px;margin-right:5px;vertical-align:0;display:inline-block}
+.ao-sp.cel{color:#e07a6b}
+.ao-sp.resp{color:#8fc9a3}
+.ao-cx{color:#e07a6b;font-style:normal;font-weight:600;padding:0 2px}
+
+/* Discrete top mode bar (LIVE | Missal  ·  3D | 2D | Text) */
+.ao-modebar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 10px 6px;background:#0a0e13}
+.ao-mb-grp{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11)}
+.ao-mb-grp button{min-height:26px;padding:0 10px;border-radius:999px;border:0;background:transparent;color:var(--mu2);font:600 10px/1 var(--cap);letter-spacing:.75px;text-transform:uppercase;cursor:pointer;transition:background .18s,color .18s}
+.ao-mb-grp button.on{background:rgba(201,173,120,.22);color:var(--tx)}
+.ao-mb-print{min-height:28px;padding:0 11px;border-radius:999px;border:1px solid rgba(201,173,120,.38);background:rgba(201,173,120,.09);color:var(--gold);font:600 10px/1 var(--cap);letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
+
+/* Discrete Text-Focus stage mode: collapses animation band to a slim progress strip */
+body.ao-stage-text .band .pages,body.ao-stage-text .band .dots,body.ao-stage-text .band .rh,body.ao-stage-text .band .sizeb{display:none!important}
+.ao-text-strip{display:none;padding:3px 12px 5px;background:#0a0e13;border-bottom:1px solid var(--bd)}
+body.ao-stage-text .ao-text-strip{display:block}
+body.ao-stage-text .band{border-bottom:0!important;margin-bottom:0!important}
+
+/* Standard Parallel Missal View mode */
+body.ao-missal-mode .band,body.ao-missal-mode #railL,body.ao-missal-mode #railR,body.ao-missal-mode #mbox,body.ao-missal-mode #aoRailToast{display:none!important}
+body.ao-missal-mode .txtw{grid-template-columns:1fr!important;padding:0 12px!important}
+body.ao-missal-mode .tscroll{padding:10px 0 90px!important}
+body.ao-missal-mode .cardt .ch{color:#e07a6b;border-bottom:1px solid rgba(201,173,120,.22);padding-bottom:4px;margin:14px 0 8px;font-size:11px;letter-spacing:1.3px}
+body.ao-missal-mode .mtxt .mu-u{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;align-items:start;padding:6px 0;margin:0;border-left:0!important;border-bottom:1px solid rgba(255,255,255,.045);background:transparent!important;opacity:1!important;pointer-events:auto}
+body.ao-missal-mode .mtxt .mu-u::after{display:none!important}
+body.ao-missal-mode .mtxt .mu-u .la-p,body.ao-missal-mode .mtxt .mu-u .vn-p,body.ao-missal-mode .mtxt .mu-u .la-alt,body.ao-missal-mode .mtxt .mu-u .vn-main{display:block!important;margin:0!important;font-size:14.2px!important;line-height:1.42!important;font-style:normal!important;color:var(--tx)!important}
+body.ao-missal-mode .mtxt .mu-u .la-p,body.ao-missal-mode .mtxt .mu-u .la-alt{grid-column:1;grid-row:1}
+body.ao-missal-mode .mtxt .mu-u .vn-p,body.ao-missal-mode .mtxt .mu-u .vn-main{grid-column:2;grid-row:1;color:#dfd8ca!important}
+body.ao-missal-mode .mtxt .mu-u.single-col{grid-template-columns:1fr!important}
+body.ao-missal-mode .mtxt .mu-u.tappable{padding-right:0!important}
+body.ao-missal-mode .cardt .la{margin:6px 0}
+body.ao-missal-mode .cardt .la .lx{display:none}
+body.ao-missal-mode .cardt .la .rb{color:#e07a6b!important;opacity:1!important;font-style:italic}
+body.ao-missal-mode .cardt .la .rb.rbf{color:#8fc9a3!important}
+body.ao-missal-mode .ao-hint-tap{display:none!important}
+@media print{
+  body.ao-missal-mode:not(.ao-print-score) .hstatic,body.ao-missal-mode:not(.ao-print-score) .sb{display:none!important}
+  body.ao-missal-mode:not(.ao-print-score){background:#fff!important;color:#111!important}
+  body.ao-missal-mode:not(.ao-print-score) .mtxt .mu-u .la-p,
+  body.ao-missal-mode:not(.ao-print-score) .mtxt .mu-u .vn-p,
+  body.ao-missal-mode:not(.ao-print-score) .mtxt .mu-u .la-alt,
+  body.ao-missal-mode:not(.ao-print-score) .mtxt .mu-u .vn-main{color:#111!important}
+  body.ao-missal-mode:not(.ao-print-score) .ao-sp.cel,
+  body.ao-missal-mode:not(.ao-print-score) .cardt .ch,
+  body.ao-missal-mode:not(.ao-print-score) .cardt .la .rb{color:#8b1e1e!important}
+}
+
+/* Synchronized vertical icon rails with micro-labels & pop-in transition */
+.rail div.ao-rtile{width:48px;height:auto;min-height:46px;padding:4px 2px 3px;gap:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#11161c;animation:aoRailIn .26s ease both;position:relative}
+.rail div.ao-rtile.posture{border-color:rgba(159,208,176,.32)}
+.rail div.ao-rtile.gesture{border-color:rgba(201,173,120,.45);background:rgba(201,173,120,.08)}
+.rail div.ao-rtile.priest{border-color:rgba(217,139,124,.35)}
+.rail div.ao-rtile.bell{border-color:rgba(212,177,106,.75);background:rgba(212,177,106,.16);animation:aoRailIn .2s ease both,aoBellPulse 1s ease-in-out infinite}
+.rail div.ao-rtile .ao-rlbl{font:700 6.8px/1.1 var(--cap);letter-spacing:.25px;text-transform:uppercase;color:var(--mu);text-align:center;max-width:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rail div.ao-rtile.gesture .ao-rlbl,.rail div.ao-rtile.bell .ao-rlbl{color:var(--gold)}
+.rail div.ao-rtile.posture .ao-rlbl{color:#9fd0b0}
+.rail div.ao-rtile.priest .ao-rlbl{color:#d9a499}
+.rail div.ao-rtile img,.rail div.ao-rtile svg{display:block;flex:none}
+@keyframes aoRailIn{from{opacity:0;transform:translateY(5px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes aoBellPulse{0%,100%{box-shadow:0 0 0 0 rgba(212,177,106,.45)}50%{box-shadow:0 0 0 5px rgba(212,177,106,0)}}
+.ao-rail-toast{position:fixed;left:50%;bottom:178px;transform:translateX(-50%) translateY(8px);max-width:calc(min(100vw,390px) - 24px);padding:7px 14px;border-radius:999px;background:rgba(14,19,26,.96);border:1px solid rgba(201,173,120,.55);color:var(--tx);font:500 13px/1.3 var(--serif);text-align:center;z-index:60;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.ao-rail-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Cinematic live text lighting & dynamic inline rubrics */
+.mtxt .mu-u{transition:opacity .28s ease,background .24s ease,border-color .24s ease;border-left:2px solid transparent;padding:4px 0 4px 8px;margin-left:-10px;border-radius:0 8px 8px 0}
+.cardt.on .mtxt .mu-u.past{opacity:.48}
+.cardt.on .mtxt .mu-u.now{opacity:1;background:rgba(201,173,120,.085);border-left-color:var(--gold)}
+.cardt.on .mtxt .mu-u.ahead{opacity:.82}
+.cardt.on .la.past{opacity:.38;transition:opacity .28s ease}
+.cardt.on .la.ahead{opacity:.52;transition:opacity .28s ease}
+.cardt.on .la.now{opacity:1;transition:opacity .28s ease}
+.cardt.on .la.now .rb{color:#f09686;font-weight:500}
+.cardt.on .la.now .rb.rbf{color:#a8e0bb;font-weight:500}
+
+/* Smart language mix: vernacular-primary units (Gospel, Orations, Canon) with ⇄ LA tap */
+.mtxt .mu-u .vn-main{margin:0;font:400 16.5px/1.46 var(--serif);color:var(--tx)}
+.mtxt .mu-u .la-alt{margin:3px 0 0;font:italic 14.5px/1.4 var(--serif);color:var(--mu)}
+.mtxt .mu-u.tappable.vn-first::after{content:"⇄ LA";font:600 9px var(--cap);letter-spacing:.3px;padding:1px 4px;border-radius:999px;border:1px solid rgba(201,173,120,.32);background:rgba(201,173,120,.06);top:4px;right:4px}
+.mtxt .mu-u.tappable.vn-first .la-alt{display:none}
+.mtxt .mu-u.tappable.vn-first.flipped .vn-main{display:none}
+.mtxt .mu-u.tappable.vn-first.flipped .la-alt{display:block;font-style:normal;font-size:16px;color:var(--tx)}
+.mtxt .mu-u.tappable.vn-first{padding-right:42px}
+/* Smart dialogue units: Latin + compact vernacular always shown */
+.mtxt .mu-u.smart-both .la-p{font:400 16.5px/1.42 var(--serif);color:var(--tx)}
+.mtxt .mu-u.smart-both .vn-p{display:block;margin:2px 0 0;font:italic 14px/1.36 var(--serif);color:var(--mu)}
+
+/* Clickable optional Second Confiteor (C55), Leonine prayers & Requiem Absolution */
+.ao-c55-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:42px;margin:8px 0 10px;padding:8px 12px;border-radius:12px;border:1px dashed rgba(201,173,120,.48);background:rgba(201,173,120,.06);color:var(--gold);font:500 13.5px/1.3 var(--serif);text-align:left;cursor:pointer}
+.ao-c55-toggle span{font:600 10px var(--cap);letter-spacing:.7px;text-transform:uppercase;color:#e6cf98;white-space:nowrap}
+.ao-c55-hide{display:inline-flex;align-items:center;gap:4px;min-height:28px;margin:0 0 8px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:var(--mu);font:600 9.5px var(--cap);letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
+.ao-sec-hd{margin:12px 0 4px;font:600 10px/1.3 var(--cap);letter-spacing:1.1px;text-transform:uppercase;color:var(--gold);border-top:1px solid rgba(201,173,120,.16);padding-top:8px}
+.ao-sec-hd:first-child{border-top:0;padding-top:2px;margin-top:4px}
+
+/* Schola non-GABC music cues (Organ, Motet, Response, Silence) */
+.ao-schola-k-org{color:#9cc495!important}
+.ao-schola-k-sil{color:#e0a29b!important}
+.ao-schola-k-resp{color:#9fd0b0!important}
 </style></head><body class="ao-loading">
 <div class="stage">
  <aside class="side"><h1>AD ORIENTEM</h1><p class="sub">LIVE, with the sanctuary in view. One directed picture of the Mass, moving with the text, the timeline and the chant.</p>
@@ -1665,8 +1768,10 @@ roleSVG=function(id,lab,rib){const s=rib?1.35:1,min=id==="D"||id==="S",f=min?lit
 // congregation, drawn upright in the rotated frame: pews run north–south, people face east (right)
 const COLS=[230,184,138];const SEATS=[];COLS.forEach((x,ci)=>[168,234,366,432].forEach((y,ri)=>{if(!(ci===2&&ri<2))SEATS.push([x,y])}));const YOU=5;
 const RAILQ=[[254,234],[254,272],[254,336]];  // where communicants kneel, outside the rail (rotated frame)
-let rotG=null,figG=null,congG=null,srv={x:0,y:0,tx:0,ty:0,f:0,pose:"kneel",arms:null,on:false},figRAF=null;
-function mountPlan(){const el=$('pgPlan');el.innerHTML="";const h=document.createElement('div');h.style.cssText=LAY==="side"?"position:absolute;inset:0 44% 18px 0":LAY==="dash"?"position:absolute;inset:0 40% 18px 0":"position:absolute;inset:0";el.appendChild(h);const si=document.createElement('div');si.className='sideinfo';si.id='sideinfo';el.appendChild(si);const da=document.createElement('div');da.className='dash';da.id='dash';el.appendChild(da);
+let rotG=null,figG=null,congG=null,srv={x:0,y:0,tx:0,ty:0,f:0,pose:"kneel",arms:null,on:false},figRAF=null,_figWakeUntil=0;
+function wake2D(ms=800){const u=performance.now()+ms;if(u>_figWakeUntil)_figWakeUntil=u;if(!figRAF&&figG&&figG.isConnected&&!document.hidden&&page===0&&st.animMode==="2d"){figRAF=requestAnimationFrame(figLoop2D)}}
+function figLoop2D(now){if(!figG||!figG.isConnected||document.hidden||page!==0||st.animMode!=="2d"){figRAF=0;return}drawFigs();const moving=now<_figWakeUntil||(srv.on&&(Math.abs(srv.tx-srv.x)>.35||Math.abs(srv.ty-srv.y)>.35));if(moving)figRAF=requestAnimationFrame(figLoop2D);else figRAF=0}
+function mountPlan2D(){const el=$('pgPlan');el.innerHTML="";const h=document.createElement('div');h.style.cssText=LAY==="side"?"position:absolute;inset:0 44% 18px 0":LAY==="dash"?"position:absolute;inset:0 40% 18px 0":"position:absolute;inset:0";el.appendChild(h);const si=document.createElement('div');si.className='sideinfo';si.id='sideinfo';el.appendChild(si);const da=document.createElement('div');da.className='dash';da.id='dash';el.appendChild(da);
  plan=new Plan(h,false,true);const svg=plan.q('.pv');svg.querySelectorAll('text').forEach(x=>{if(!x.closest('.role'))x.remove()});
  const rot=document.createElementNS("http://www.w3.org/2000/svg","g");rot.setAttribute("transform","translate(525 0) rotate(90) translate(300 0) scale(.86 .87) translate(-300 0)");
  [...svg.childNodes].filter(n=>n.nodeName!=="defs").forEach(n=>rot.appendChild(n));svg.appendChild(rot);rotG=rot;
@@ -1676,7 +1781,7 @@ function mountPlan(){const el=$('pgPlan');el.innerHTML="";const h=document.creat
  congG.innerHTML=COLS.map((x,ci)=>(ci===2?"":`<rect x="${x-24}" y="138" width="6" height="128" rx="2" fill="#4a3829" stroke="#c9a57a" stroke-opacity=".35"/>`)+`<rect x="${x-24}" y="334" width="6" height="128" rx="2" fill="#4a3829" stroke="#c9a57a" stroke-opacity=".35"/>`).join("")+
  `<g class="schola"><rect x="104" y="136" width="56" height="132" rx="6" fill="#1b2738" stroke="#7fa2cc" stroke-opacity=".55"/><rect class="schGlow" x="104" y="136" width="56" height="132" rx="6" fill="#5f86b8" opacity="0" style="transition:opacity .5s"/><rect x="146" y="190" width="4" height="24" rx="1" fill="#c9a57a"/>${[160,202,244].map(y=>fig("lay","stand","#9db6d6",{x:128,y:y+4,s:.4,dir:1})).join("")}</g><rect x="108" y="488" width="48" height="20" rx="3" fill="#2a2420" stroke="#c9a57a" stroke-opacity=".5"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${112+i*6}" y="478" width="3" height="${10+(i%3)*3}" fill="#c9a57a" opacity=".7"/>`).join("")}<g class="ppl"></g>`;
  figG=document.createElementNS("http://www.w3.org/2000/svg","g");svg.appendChild(figG);
- if(!figRAF){const loop=()=>{if(!figG||!figG.isConnected){figRAF=0;return}if(!document.hidden&&page===0)drawFigs();figRAF=requestAnimationFrame(loop)};figRAF=requestAnimationFrame(loop)}}
+ if(figRAF){cancelAnimationFrame(figRAF);figRAF=0}wake2D(1000)}
 function ctmIn(el){const m=rotG.getCTM().inverse().multiply(el.getCTM());return {x:m.e,y:m.f,vx:-m.c,vy:-m.d}}
 const SXc=.86,SYc=.87;const ROT=(x,y)=>[525-y*SYc,300+(x-300)*SXc];const UNROT=(X,Y)=>({x:300+(Y-300)/SXc,y:(525-X)/SYc});
 // pose of the celebrant on each card (side view)
@@ -1720,8 +1825,8 @@ function signs(c,pp){layout();const t=tNow;let s="";const h=hearNow(c,t);const [
  if(h.sil)s+=badge(150,480,SYM.mute,"#e3a8a5");else if(h.org&&h.org.state!=="silent"&&h.org.state!=="hush")s+=badge(150,480,SYM.organ,"#7d9a74");else if(main&&st.form==="sung"&&D.organ.sung.some(o=>o.state==="accomp"))s+=badge(150,480,SYM.organ,"rgba(125,154,116,.6)");
  if(bells().some(b=>{const m=at([b.card,b.at]);return m!=null&&Math.abs(m-t)<.25})&&srv.on){const [SX,SY]=ROT(srv.x,srv.y);s+=badge(SX+18,SY-50,SYM.bell,"#d4b16a")}
  return s}
-function planView(c){const k=celPos(c).k;const wide=(c.id==="P1"&&st.form==="sung")||k==="AISLE";const sm=(lastBH||460)<330;const bd=document.querySelector('.band');const isl=LAY==='island'&&!bd.classList.contains('open');plan.q('.pv').setAttribute('viewBox',isl?"200 190 332 168":LAY==='dock'?"176 84 356 432":sm?"176 84 356 432":"98 70 434 460");plan.q('.pv').setAttribute('preserveAspectRatio','xMidYMid meet')}
-function setPews(c){const p=post(c);const pose=p?({K:"kneel",S:"stand",T:"seated"})[p[0]]:"stand";const comm=c.card===57;
+function planView2D(c){if(!plan||!plan.q||!plan.q('.pv'))return;const k=celPos(c).k;const wide=(c.id==="P1"&&st.form==="sung")||k==="AISLE";const sm=(lastBH||460)<330;const bd=document.querySelector('.band');const isl=LAY==='island'&&!bd.classList.contains('open');plan.q('.pv').setAttribute('viewBox',isl?"200 190 332 168":LAY==='dock'?"176 84 356 432":sm?"176 84 356 432":"98 70 434 460");plan.q('.pv').setAttribute('preserveAspectRatio','xMidYMid meet')}
+function setPews2D(c){if(!congG)return;const p=post(c);const pose=p?({K:"kneel",S:"stand",T:"seated"})[p[0]]:"stand";const comm=c.card===57;
  congG.querySelector('.ppl').innerHTML=SEATS.map(([x,y],i)=>{let X=x,Y=y,ps=pose;const q=comm?[YOU,1,2].indexOf(i):-1;if(q>=0){[X,Y]=RAILQ[q];ps="kneel"}
   if(ps==="stand")return fig("lay","stand",i===YOU?"#d4b16a":"#8e959e",{x:X,y:Y+22,s:.5,dir:1});
   const f=IC[ps==="kneel"?"kneel":"sit"].file;const flt=i===YOU?"invert(.72) sepia(.9) saturate(1.5) hue-rotate(4deg)":"invert(.6)";
@@ -1734,7 +1839,7 @@ function anchorsFor(c){const seen=new Set();const out=[];cardEvents(c).forEach(e
   out.push({la:k,f:e.phaseStart,cel:e.actor==="celebrant"?e:null,you:e.actor==="faithful"?e:null,min:["deacon","subdeacon"].includes(e.actor)?e:null})});return out}
 const LINEW=[92,100,78,96,86,64,98,90];
 function buildText(){layout();const R=resolve();const dh=window.__AO_LIVE_DAY_HEADER&&window.__AO_LIVE_DAY_HEADER();let h=dh?dh:`<div class="approx">Latin incipits mark where each action falls; within a card the timing is approximate.</div>`;
- R.forEach(i=>{const c=i.c;if(!i.on){if(c.card&&!i.outside){const ot=(window.__AO_LIVE_CARD_TITLE&&window.__AO_LIVE_CARD_TITLE(c))||c.title;const ol=window.__AO_LIVE_OMITTED_LABEL?window.__AO_LIVE_OMITTED_LABEL():"omitted today";h+=`<div class="om" data-om="${c.card}">${c.card}. ${esc(ot)} · ${esc(ol)}</div>`}return}
+ R.forEach(i=>{const c=i.c;if(!i.on){if(c.card&&!i.outside){const omHtml=window.__AO_LIVE_OMITTED_HTML&&window.__AO_LIVE_OMITTED_HTML(c,i);if(omHtml!=null){h+=omHtml}else{const ot=(window.__AO_LIVE_CARD_TITLE&&window.__AO_LIVE_CARD_TITLE(c))||c.title;const ol=window.__AO_LIVE_OMITTED_LABEL?window.__AO_LIVE_OMITTED_LABEL():"omitted today";h+=`<div class="om" data-om="${c.card}">${c.card}. ${esc(ot)} · ${esc(ol)}</div>`}}return}
   const n=Math.max(2,Math.min(16,Math.round(mins(c)*1.8)));const A=anchorsFor(c);
   const aoTitle=(window.__AO_LIVE_CARD_TITLE&&window.__AO_LIVE_CARD_TITLE(c))||((st.form==="low"&&c.title_low)||c.title);
   const aoNotes=(window.__AO_LIVE_CARD_NOTES&&window.__AO_LIVE_CARD_NOTES(c,i.notes))||i.notes;
@@ -1766,7 +1871,7 @@ function buildText(){layout();const R=resolve();const dh=window.__AO_LIVE_DAY_HE
 function cardEls(){return [...$('ts').querySelectorAll('.cardt')]}
 function cardSpan(id){return P[id]}
 // [y within the card, phase] knots: card top = 0, each anchor line = its phase, card bottom = 1
-function knots(el){const top=el.getBoundingClientRect().top;const K=[[0,0]];el.querySelectorAll('.la').forEach(a=>{const y=a.getBoundingClientRect().top-top,f=+a.dataset.f;if(y>K[K.length-1][0]&&f>=K[K.length-1][1])K.push([y,f])});
+function knots(el){const top=el.getBoundingClientRect().top;const K=[[0,0]];el.querySelectorAll('[data-f]').forEach(a=>{const y=a.getBoundingClientRect().top-top,f=+a.dataset.f;if(Number.isFinite(f)&&y>K[K.length-1][0]&&f>=K[K.length-1][1])K.push([y,f])});
  const H=el.offsetHeight;if(H>K[K.length-1][0])K.push([H,1]);return K}
 function yToF(K,y){if(y<=0)return 0;for(let i=1;i<K.length;i++){if(y<=K[i][0]){const [y0,f0]=K[i-1],[y1,f1]=K[i];return f0+(y-y0)/(y1-y0||1)*(f1-f0)}}return 1}
 function fToY(K,f){for(let i=1;i<K.length;i++){if(f<=K[i][1]){const [y0,f0]=K[i-1],[y1,f1]=K[i];return y0+(f1>f0?(f-f0)/(f1-f0):0)*(y1-y0)}}return K[K.length-1][0]}
@@ -1774,7 +1879,7 @@ function timeFromText(){const ts=$('ts'),y=ts.scrollTop+ts.clientHeight*READ;con
  const [a,w]=P[el.dataset.id];const f=Math.max(0,Math.min(1,yToF(knots(el),y-el.offsetTop)));return a+f*w}
 function textToTime(t){const L=cards();let c=L[L.length-1];for(const x of L){if(P[x.id][0]+P[x.id][1]>t){c=x;break}}const el=$('ts').querySelector(`[data-id="${c.id}"]`);if(!el)return;
  const f=(t-P[c.id][0])/P[c.id][1];ignoreTxt=performance.now()+120;const ts=$('ts');ts.scrollTop=el.offsetTop+fToY(knots(el),f)-ts.clientHeight*READ}
-function markAnchor(c,ar){const el=$('ts').querySelector(`[data-id="${c.id}"]`);$('ts').querySelectorAll('.la.now').forEach(e=>e.classList.remove('now'));if(!el)return;
+function markAnchor(c,ar){if(window.__AO_LIVE_MARK_ANCHOR&&window.__AO_LIVE_MARK_ANCHOR(c,ar))return;const el=$('ts').querySelector(`[data-id="${c.id}"]`);$('ts').querySelectorAll('.la.now').forEach(e=>e.classList.remove('now'));if(!el)return;
  let cur=null;el.querySelectorAll('.la').forEach(a=>{if(+a.dataset.f<=ar.f+1e-6)cur=a});if(cur)cur.classList.add('now')}
 // ---------- timeline page ----------
 function tlWin(t,W,H,span){layout();const cur=cardAt(t);const ppm=W/span;const now=t,x=v=>W/2+(v-now)*ppm,vis=(a,z)=>x(z)>-2&&x(a)<W+2;
@@ -1872,7 +1977,7 @@ function tile(o,sz,cls=""){const n=o.e&&o.e.count?`<i class="rc">${o.e.count}</i
  return o.k?`<div class="${cls}"${ti}>${icon(o.k,sz)}${n}</div>`:`<div class="${cls} rt"${ti}><span>${esc(o.t)}</span>${n}</div>`}
 function faithfulTiles(ar){const out=[];ar.faithful.filter(e=>e.kind!=="posture").forEach(e=>out.push({o:hasArt(e.iconKey)?{k:e.iconKey,e}:{t:SHORT[e.action]||e.action,e},cls:e.voluntary?"vol":""}));
  if(!out.length&&ar.next){const e=ar.next;out.push({o:hasArt(e.iconKey)?{k:e.iconKey,e}:{t:SHORT[e.action]||e.action,e},cls:"soon"+(e.voluntary?" vol":"")})}return out.slice(0,2)}
-function rails(c,ar){ar=ar||activeRubrics(c,tNow);const p=postureNow(ar);
+function rails(c,ar){ar=ar||activeRubrics(c,tNow);if(window.__AO_LIVE_RAILS&&window.__AO_LIVE_RAILS(c,ar))return;const p=postureNow(ar);
  $('railL').innerHTML=(p?`<div title="${esc(p[1])}">${icon(PK[p[0]],32)}</div>`:"")+faithfulTiles(ar).map(x=>tile(x.o,30,x.cls)).join("");
  $('railR').innerHTML=tile(priestIcon(ar),32)}
 function setTime(t,src){tNow=Math.max(0,Math.min(T-.001,t));const c=cardAt(tNow);
@@ -1881,8 +1986,8 @@ function setTime(t,src){tNow=Math.max(0,Math.min(T-.001,t));const c=cardAt(tNow)
   $('ts').querySelectorAll('.cardt.on').forEach(e=>e.classList.remove('on'));const el=$('ts').querySelector(`[data-id="${c.id}"]`);if(el)el.classList.add('on');
   const L=cards();const i=L.indexOf(c);$('pg').textContent=`${i+1} / ${L.length}`;
   const pv=L[i-1];const anim=prev&&pv&&prev===pv.id;planView(c);plan.show(c,anim);planView(c);setPews(c);
-  if(page===1)buildTlKeep();if(ADAPT||LAY==='adaptive'||LAY==='pages')sizeBand();if(LAY==='dash')dashInfo();if(M3&&M3.eng&&M3.eng.wake)M3.eng.wake(1800)}
- {const ar=activeRubrics(c,tNow);curAR=ar;if(ar.key!==rubKey){rubKey=ar.key;rails(c,ar);markAnchor(c,ar);if(plan&&plan.phase)plan.phase(ar);rubric();if(LAY==='dash')dashInfo();if(M3&&M3.eng&&M3.eng.wake)M3.eng.wake(1400)}}
+  if(page===1)buildTlKeep();if(ADAPT||LAY==='adaptive'||LAY==='pages')sizeBand();if(LAY==='dash')dashInfo();if(st.animMode==="2d")wake2D(900);else if(M3&&M3.eng&&M3.eng.wake)M3.eng.wake(1800);const tsEl=document.getElementById('aoTextStrip');if(tsEl&&st.animMode==="text")tsEl.innerHTML=strip(c,12)}
+ {const ar=activeRubrics(c,tNow);curAR=ar;if(ar.key!==rubKey){rubKey=ar.key;rails(c,ar);markAnchor(c,ar);if(plan&&plan.phase)plan.phase(ar);rubric();if(LAY==='dash')dashInfo();if(st.animMode==="2d")wake2D(700);else if(M3&&M3.eng&&M3.eng.wake)M3.eng.wake(1400)}}
  if(plan&&plan.tick)plan.tick(tNow);
  $('plbar').style.width=(100*tNow/T)+"%";if(page===2){wheelHand()}musicBox();if(LAY==='side')sideInfo()}
 function dashInfo(){const el=$('dash');if(!el)return;const c=cardAt(tNow);const ar=activeRubrics(c,tNow);const p=postureNow(ar);layout();const sn=schola().filter(b=>{const a=at(b.start),z=at(b.end);return a!=null&&z!=null&&a<=tNow&&tNow<z});
@@ -1907,7 +2012,7 @@ $('tls').addEventListener('scroll',()=>{if(performance.now()<ignoreTl)return;set
 const Q=new URLSearchParams(location.search);let LAY=Q.get('lay')||'adaptive';document.body.classList.add('lay-'+LAY);const BH=+Q.get('bh')||0,ADAPT=Q.get('adaptive')==="1"||Q.get('lay')==="adaptive",BARE=Q.get('bare')==="1";
 if(BARE)document.body.classList.add('bare');
 let big=true;const ACTION=new Set(["P1","C05","C13","C14","C24","C36","C38","C56","C57","C63"]);
-let manualH=0;function bandH(){if(manualH&&LAY!=='land')return manualH;if(LAY==='island')return 100;if(LAY==='drawer')return 430;if(LAY==='dock')return 156;if(LAY==='land')return 412;if(LAY==='dash')return 236;if(LAY==='pages'){if(!T||!cards().length)return 300;const c=cardAt(tNow);return ACTION.has(c.id)?430:mins(c)>=3?210:300}if(LAY==='pip')return 172;if(LAY==='bottom')return 270;if(LAY==='ghost')return 470;if(LAY==='side')return 300;if(ADAPT||LAY==='adaptive'){if(!T||!cards().length)return 220;const c=cardAt(tNow);return ACTION.has(c.id)?420:230}if(BH)return BH;return big?460:300}
+let manualH=0;function bandH(){if(st.animMode==="text")return 0;if(manualH&&LAY!=='land')return manualH;if(LAY==='island')return 100;if(LAY==='drawer')return 430;if(LAY==='dock')return 156;if(LAY==='land')return 412;if(LAY==='dash')return 236;if(LAY==='pages'){if(!T||!cards().length)return 200;const c=cardAt(tNow);return ACTION.has(c.id)?236:mins(c)>=3?156:196}if(LAY==='pip')return 172;if(LAY==='bottom')return 270;if(LAY==='ghost')return 470;if(LAY==='side')return 300;if(ADAPT||LAY==='adaptive'){if(!T||!cards().length)return st.animMode==="2d"?154:172;const c=cardAt(tNow);return st.animMode==="2d"?(ACTION.has(c.id)?184:154):(ACTION.has(c.id)?212:172)}if(BH)return BH;return big?320:200}
 let lastBH=0;function sizeBand(){const h=bandH();if(h===lastBH)return;lastBH=h;document.documentElement.style.setProperty('--bh',h+'px');$('sizeB').textContent=big?'SMALLER':'LARGER';$('sizeB').style.display=(BH||ADAPT)?'none':'';setTimeout(()=>{buildTlKeep();if(plan&&curId)planView(cardAt(tNow))},380)}
 window.addEventListener('message',e=>{const d=e.data||{};if(d.cmd==="seek")setTime(d.f*T,null);if(d.cmd==="play"&&!playing){playing=true;$('playB').textContent="PAUSE";last=performance.now();requestAnimationFrame(loop)}if(d.cmd==="pause"){playing=false;$('playB').textContent="PLAY"}if(d.cmd==="card"){const c=cards().find(x=>x.card===d.n||x.id===d.n);if(c)setTime(P[c.id][0]+.01,null)}if(d.cmd==="form"){document.querySelector(`[data-form="${d.v}"]`).click()}});
 $('sizeB').onclick=()=>{big=!big;lastBH=0;sizeBand()};
@@ -1918,7 +2023,7 @@ $('sizeB').onclick=()=>{big=!big;lastBH=0;sizeBand()};
  h.addEventListener('dblclick',()=>{manualH=0;lastBH=0;sizeBand()})})();
 const PAGES=[["Sanctuary"],["Timeline"],["Whole Mass"]];
 function dots(){$('dots').innerHTML=PAGES.map((p,i)=>`<button data-pg="${i}" class="${i===page?"on":""}" aria-label="${p[0]}"><i></i></button>`).join("")}
-$('pages').addEventListener('scroll',()=>{const p=Math.round($('pages').scrollLeft/$('pages').clientWidth);if(p!==page){page=p;dots();if(page===0&&M3&&M3.eng&&M3.eng.wake)M3.eng.wake(900);if(page===1)buildTlKeep();if(page===2)wheelHand()}},{passive:true});
+$('pages').addEventListener('scroll',()=>{const p=Math.round($('pages').scrollLeft/$('pages').clientWidth);if(p!==page){page=p;dots();if(page===0){if(st.animMode==="2d")wake2D(800);else if(M3&&M3.eng&&M3.eng.wake)M3.eng.wake(900)}if(page===1)buildTlKeep();if(page===2)wheelHand()}},{passive:true});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-or]');if(o){const land=o.dataset.or==="l";document.body.classList.toggle('lay-land',land);document.body.classList.toggle('lay-adaptive',!land);LAY=land?'land':'adaptive';document.querySelectorAll('#oseg button').forEach(b=>b.classList.toggle('on',b===o));lastBH=0;mKey=null;setTimeout(()=>{sizeBand();buildTlKeep();planView(cardAt(tNow));musicBox()},60);return}
  const d=e.target.closest('[data-pg]');if(d){$('pages').scrollTo({left:+d.dataset.pg*$('pages').clientWidth,behavior:"smooth"});return}
  const f=e.target.closest('[data-form]');if(f){const v=f.dataset.form;st.solemn=v==="solemn";st.form=v==="low"?"low":"sung";if(st.solemn)st.inc=true;segs();tNow=0;rebuild();return}
@@ -2828,13 +2933,31 @@ const FAITHFUL=[[-3.3,7.7,0,1.04],[1.7,7.7,1,.97],[3.4,7.7,6,1.02],[-1.5,8.7,3,.
 
 return {mount,show,phase,tick:bellTick,unmount,eng:ENG,shot:()=>SHOT,actors:A,snap:camSnap};
 })();
-function mountPlan(){const el=$('pgPlan');el.innerHTML="";const h=document.createElement('div');h.style.cssText="position:absolute;inset:0";el.appendChild(h);M3.mount(h);plan={show:(c,a)=>M3.show(c,a),phase:ar=>M3.phase(ar),tick:t=>M3.tick(t),el:h,q:()=>null}}
-function planView(){}
-function setPews(){}
+function mountPlan(){
+ const mode=st.animMode||"3d";
+ document.body.classList.toggle("ao-stage-text",mode==="text");
+ if(figRAF){cancelAnimationFrame(figRAF);figRAF=0}
+ if(mode==="text"){
+  M3.unmount();const el=$('pgPlan');if(el)el.innerHTML="";
+  plan={show:()=>{},phase:()=>{},tick:()=>{},el:document.createElement('div'),q:()=>null};
+  const tsEl=document.getElementById('aoTextStrip');if(tsEl&&T>0)tsEl.innerHTML=strip(cardAt(tNow),12);
+  lastBH=0;sizeBand();return;
+ }
+ if(mode==="2d"){
+  M3.unmount();mountPlan2D();
+  if(T>0){const c=cardAt(tNow);planView2D(c);setPews2D(c)}
+  lastBH=0;sizeBand();return;
+ }
+ const el=$('pgPlan');el.innerHTML="";const h=document.createElement('div');h.style.cssText="position:absolute;inset:0";el.appendChild(h);
+ M3.mount(h);plan={show:(c,a)=>M3.show(c,a),phase:ar=>M3.phase(ar),tick:t=>M3.tick(t),el:h,q:()=>null};
+ lastBH=0;sizeBand();
+}
+function planView(c){if(st.animMode==="2d")planView2D(c)}
+function setPews(c){if(st.animMode==="2d")setPews2D(c)}
 
 document.addEventListener("click",e=>{const hb=e.target.closest('.gl[aria-label="Home"]');if(!hb)return;if(window.AO&&AO.embedded)AO.back();else if(history.length>1)history.back();else location.href="index.html"});
 setTimeout(()=>document.body.classList.remove("ao-loading"),700);
-window.__AO_LIVE={st,DAYS,DAYINFO,D,SECN,OPTS,resolve,cards,buildText,rebuild,invalidateLayout,setTime,cardEls,getT:()=>T,getP:()=>P,M3,segs,dots,openSheet,renderGabc,esc,mainSchola,hearNow,schola,at,getTNow:()=>tNow};
+window.__AO_LIVE={st,DAYS,DAYINFO,D,SECN,OPTS,resolve,cards,buildText,rebuild,invalidateLayout,setTime,cardEls,getT:()=>T,getP:()=>P,M3,segs,dots,openSheet,renderGabc,esc,mainSchola,hearNow,schola,at,getTNow:()=>tNow,mountPlan,sizeBand,bells,strip,postureNow,faithfulTiles,priestIcon,PK,IC,cardAt};
 st.form="sung";segs();dots();
 // Defer initial rebuild slightly so mass-live-bridge.js performs a single real-data build (no double render)
 window.__AO_LIVE_FALLBACK_T=setTimeout(()=>{if(!window.__AO_LIVE_BRIDGED)rebuild()},500);

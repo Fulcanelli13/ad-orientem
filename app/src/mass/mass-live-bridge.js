@@ -24,17 +24,27 @@ const Q = Object.assign(
 );
 
 let lang = Q.lang === "fr" ? "fr" : "en";
-let displayMode = Q.display === "both" ? "both" : Q.display === "la" ? "la" : "tap";
+let displayMode = ["smart", "tap", "both", "la"].includes(Q.display) ? Q.display : "smart";
+let animMode = ["3d", "2d", "text"].includes(Q.anim) ? Q.anim : "3d";
+let viewMode = Q.view === "missal" ? "missal" : "live";
+let c55Mode = Q.c55 === "on" ? "on" : "off";
 let userKyriale = Q.ky || null;
 let userCredo = Q.cr || null;
 try {
   const saved = JSON.parse(sessionStorage.getItem("ao.masslive.prefs") || "{}");
-  if (!Q.display && ["tap", "both", "la"].includes(saved.displayMode)) displayMode = saved.displayMode;
+  if (!Q.display && ["smart", "tap", "both", "la"].includes(saved.displayMode)) displayMode = saved.displayMode;
+  if (!Q.anim && ["3d", "2d", "text"].includes(saved.animMode)) animMode = saved.animMode;
+  if (!Q.view && ["live", "missal"].includes(saved.viewMode)) viewMode = saved.viewMode;
+  if (!Q.c55 && ["off", "on"].includes(saved.c55)) c55Mode = saved.c55;
   if (!Q.ky && saved.kyriale) userKyriale = saved.kyriale;
   if (!Q.cr && saved.credo) userCredo = saved.credo;
 } catch {}
 const savePrefs = () => {
-  try { sessionStorage.setItem("ao.masslive.prefs", JSON.stringify({ displayMode, kyriale: userKyriale, credo: userCredo })); } catch {}
+  try {
+    sessionStorage.setItem("ao.masslive.prefs", JSON.stringify({
+      displayMode, animMode, viewMode, c55: c55Mode, kyriale: userKyriale, credo: userCredo
+    }));
+  } catch {}
 };
 
 const sel = {
@@ -67,6 +77,11 @@ const esc = v =>
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
   }[c]));
 const br = v => esc(v).replace(/\n/g, "<br>");
+const fmtLitText = v =>
+  br(v)
+    .replace(/✠/g, '<span class="ao-cx">✠</span>')
+    .replace(/(^|<br>)(\s*)(S\.|P\.|D\.|℣\.?|V\.)(\s+)/g, '$1$2<span class="ao-sp cel">$3</span>$4')
+    .replace(/(^|<br>)(\s*)(M\.|℟\.?|R\.|C\.)(\s+)/g, '$1$2<span class="ao-sp resp">$3</span>$4');
 const T = (en, fr) => (lang === "fr" ? fr : en);
 
 const COLOR_HEX = {
@@ -200,6 +215,80 @@ const PACKS = new Map();
 let lastScholaKey = null;
 let lastHeaderHtml = null;
 let lastToolsHtml = null;
+let lastMarkKey = null;
+let lastMarkCardId = null;
+let lastRailLHtml = null;
+let lastRailRHtml = null;
+let railToastTimer = 0;
+
+/* ---------- 0. Discrete Mode Bar (LIVE | Missal · 3D | 2D | Text / Print), Text Strip & Rail Toast ---------- */
+function ensureChromeControls() {
+  const hs = document.querySelector(".hstatic");
+  if (hs && !document.getElementById("aoModebar")) {
+    const mb = document.createElement("div");
+    mb.id = "aoModebar";
+    mb.className = "ao-modebar";
+    hs.appendChild(mb);
+  }
+  if (hs && !document.getElementById("aoTextStrip")) {
+    const tsEl = document.createElement("div");
+    tsEl.id = "aoTextStrip";
+    tsEl.className = "ao-text-strip";
+    hs.appendChild(tsEl);
+  }
+  if (!document.getElementById("aoRailToast")) {
+    const toast = document.createElement("div");
+    toast.id = "aoRailToast";
+    toast.className = "ao-rail-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.body.appendChild(toast);
+  }
+}
+
+function showRailToast(msg) {
+  if (!msg) return;
+  ensureChromeControls();
+  const toast = document.getElementById("aoRailToast");
+  if (!toast) return;
+  const mbox = document.getElementById("mbox");
+  if (mbox) {
+    const r = mbox.getBoundingClientRect();
+    if (r.top > 80 && r.top < window.innerHeight) {
+      toast.style.bottom = Math.max(12, Math.round(window.innerHeight - r.top + 10)) + "px";
+    }
+  }
+  toast.textContent = msg;
+  toast.classList.add("on");
+  if (railToastTimer) clearTimeout(railToastTimer);
+  railToastTimer = setTimeout(() => toast.classList.remove("on"), 2600);
+}
+
+function syncModeBar() {
+  ensureChromeControls();
+  document.body.classList.toggle("ao-missal-mode", viewMode === "missal");
+  document.body.classList.toggle("ao-stage-text", viewMode === "live" && animMode === "text");
+  const mb = document.getElementById("aoModebar");
+  if (!mb) return;
+  const rightHtml =
+    viewMode === "missal"
+      ? `<button type="button" class="ao-mb-print" data-ao-print-missal="1">⎙ ${esc(T("Print", "Imprimer"))}</button>`
+      : `<div class="ao-mb-grp" role="group" aria-label="${esc(T("Sanctuary view", "Vue du sanctuaire"))}">` +
+        `<button type="button" data-ao-anim="3d" class="${animMode === "3d" ? "on" : ""}">3D</button>` +
+        `<button type="button" data-ao-anim="2d" class="${animMode === "2d" ? "on" : ""}">2D</button>` +
+        `<button type="button" data-ao-anim="text" class="${animMode === "text" ? "on" : ""}">${esc(T("Text", "Texte"))}</button>` +
+        `</div>`;
+  mb.innerHTML =
+    `<div class="ao-mb-grp" role="group" aria-label="${esc(T("Reading mode", "Mode de lecture"))}">` +
+    `<button type="button" data-ao-view="live" class="${viewMode === "live" ? "on" : ""}">LIVE</button>` +
+    `<button type="button" data-ao-view="missal" class="${viewMode === "missal" ? "on" : ""}">${esc(T("Missal", "Missel"))}</button>` +
+    `</div>` +
+    rightHtml;
+  const tsEl = document.getElementById("aoTextStrip");
+  if (tsEl && animMode === "text" && LIVE && LIVE.strip && LIVE.cardAt && LIVE.getT && LIVE.getT() > 0) {
+    tsEl.innerHTML = LIVE.strip(LIVE.cardAt(LIVE.getTNow()), 12);
+  }
+}
 
 async function properFile(f) {
   const m = f.slice(0, 7);
@@ -445,21 +534,67 @@ function buildCardUnits(n) {
   return units;
 }
 
-function renderUnit(u) {
+// Cards where short Latin dialogues/responses/chanted Ordinary stay Latin-primary with vernacular underneath
+const SMART_DIALOGUE_CARDS = new Set([1, 2, 3, 4, 6, 26, 49, 50, 55, 56, 57, 61]);
+const SMART_SUNG_ORDINARY_CARDS = new Set([5, 7, 8, 9, 16, 17, 18, 19, 20, 29, 59]);
+
+function isSmartDialogueUnit(u, cardNum) {
+  if (u.k === "USER_RESPONSE" || u.k === "MINISTER_RESPONSE") return true;
+  if (cardNum != null && SMART_DIALOGUE_CARDS.has(cardNum)) return true;
+  if (cardNum != null && LIVE && LIVE.st.form === "sung" && SMART_SUNG_ORDINARY_CARDS.has(cardNum)) return true;
+  const la = String(u.la || "").trim();
+  // Short speaker-prefixed lines (e.g. Sursum corda dialogue opening Preface)
+  if (/^(?:S\.|P\.|D\.|M\.|℣\.?|℟\.?|V\.|R\.|C\.)\s+/.test(la) && la.length <= 120) return true;
+  if (la.length > 0 && la.length <= 56 && !/[;:]\s+\S{20,}/.test(la) && !u.slot) return true;
+  return false;
+}
+
+function renderUnit(u, cardNum = null, f = null) {
   if (u.rub) return `<p class="rub-p">${esc(u.rub)}</p>`;
-  const cls =
-    u.k === "USER_RESPONSE" || u.k === "MINISTER_RESPONSE"
-      ? "mu-u resp"
-      : u.k === "PRIEST_PRIVATE"
-        ? "mu-u quiet"
-        : "mu-u";
-  const tappable = displayMode === "tap" && u.la && u.vern;
-  const showLa = !!u.la;
-  const showVn = displayMode !== "la" && !!u.vern;
+  const fAttr = f != null && Number.isFinite(f) ? ` data-f="${f.toFixed(3)}"` : "";
+  const isResp = u.k === "USER_RESPONSE" || u.k === "MINISTER_RESPONSE";
+  const isQuiet = u.k === "PRIEST_PRIVATE";
+  const baseCls = isResp ? "mu-u resp" : isQuiet ? "mu-u quiet" : "mu-u";
+  const hasLa = !!u.la;
+  const hasVn = !!u.vern;
+  const singleCls = hasLa && hasVn ? "" : " single-col";
+
+  if (displayMode === "la") {
+    return (
+      `<div class="${baseCls}${singleCls}"${fAttr}>` +
+      (hasLa ? `<p class="la-p">${fmtLitText(u.la)}</p>` : `<p class="vn-p" lang="${u.vLang || lang}">${fmtLitText(u.vern)}</p>`) +
+      `</div>`
+    );
+  }
+  if (displayMode === "both") {
+    return (
+      `<div class="${baseCls}${singleCls}"${fAttr}>` +
+      (hasLa ? `<p class="la-p">${fmtLitText(u.la)}</p>` : "") +
+      (hasVn ? `<p class="vn-p" lang="${u.vLang || lang}">${fmtLitText(u.vern)}</p>` : "") +
+      `</div>`
+    );
+  }
+  if (displayMode === "smart" && hasLa && hasVn) {
+    if (isSmartDialogueUnit(u, cardNum)) {
+      return (
+        `<div class="${baseCls} smart-both"${fAttr}>` +
+        `<p class="la-p">${fmtLitText(u.la)}</p>` +
+        `<p class="vn-p" lang="${u.vLang || lang}">${fmtLitText(u.vern)}</p>` +
+        `</div>`
+      );
+    }
+    return (
+      `<div class="${baseCls} tappable vn-first"${fAttr} role="button" tabindex="0" aria-label="${esc(T("Toggle Latin", "Afficher le latin"))}">` +
+      `<p class="vn-main" lang="${u.vLang || lang}">${fmtLitText(u.vern)}</p>` +
+      `<p class="la-alt">${fmtLitText(u.la)}</p>` +
+      `</div>`
+    );
+  }
+  const tappable = (displayMode === "tap" || displayMode === "smart") && hasLa && hasVn;
   return (
-    `<div class="${cls}${tappable ? " tappable" : ""}"${tappable ? ' role="button" tabindex="0" aria-label="Toggle translation"' : ""}>` +
-    (showLa ? `<p class="la-p" lang="la">${br(u.la)}</p>` : "") +
-    (showVn ? `<p class="vn-p" lang="${u.vLang || lang}">${br(u.vern)}</p>` : "") +
+    `<div class="${baseCls}${singleCls}${tappable ? " tappable" : ""}"${fAttr}${tappable ? ` role="button" tabindex="0" aria-label="${esc(T("Toggle translation", "Afficher la traduction"))}"` : ""}>` +
+    (hasLa ? `<p class="la-p">${fmtLitText(u.la)}</p>` : "") +
+    (hasVn ? `<p class="vn-p" lang="${u.vLang || lang}">${fmtLitText(u.vern)}</p>` : "") +
     `</div>`
   );
 }
@@ -467,13 +602,14 @@ function renderUnit(u) {
 function renderAnchorBadge(a) {
   const raw = a.cel ? a.cel.label : a.min ? a.min.label : a.you ? a.you.label : "";
   const rb = trRubric(raw);
-  return `<div class="la" data-f="${a.f}"><span class="lx">${esc(a.la)}</span>${rb ? `<span class="rb${a.cel ? "" : " rbf"}">${esc(rb)}</span>` : ""}</div>`;
+  return `<div class="la" data-f="${a.f}"><span class="lx">${fmtLitText(a.la)}</span>${rb ? `<span class="rb${a.cel ? "" : " rbf"}">${esc(rb)}</span>` : ""}</div>`;
 }
 
 function isDuplicateAnchor(aLa, uLa) {
-  const na = normLa(aLa), nu = normLa(uLa);
+  const na = normLa(aLa).replace(/^(?:s|p|d|m|v|r|c)\s+/, "");
+  const nu = normLa(uLa).replace(/^(?:s|p|d|m|v|r|c)\s+/, "");
   if (!na || !nu) return false;
-  return na === nu || (nu.length < 48 && nu.includes(na)) || (na.length < 48 && na.includes(nu));
+  return na === nu || (na.length >= 8 && nu.includes(na)) || (nu.length >= 8 && na.includes(nu));
 }
 
 function renderAspergesCard() {
@@ -483,33 +619,89 @@ function renderAspergesCard() {
   const variant = isEaster ? "PASCHAL" : isPassion ? "PASSIONTIDE" : "ORDINARY";
   const built = MASS_EXTRAS && MASS_EXTRAS.asperges && MASS_EXTRAS.asperges.built && MASS_EXTRAS.asperges.built[variant];
   if (!built || !Array.isArray(built.cards)) return null;
-  let html = `<div class="mtxt">`;
+  const allParas = [];
   for (const card of built.cards) {
     const guide = lang === "fr" ? (card.guideFr || card.guide) : card.guide;
-    if (guide) {
-      html += `<div class="la" style="padding-top:4px"><span class="rb rbf">${esc(guide)}</span></div>`;
-    }
+    if (guide) allParas.push({ guide });
     for (const p of card.paragraphs || []) {
       const la = String(p.latin || "").trim();
       if (!la) continue;
-      const vn = lang === "fr" ? (p.french || p.english || "") : (p.english || "");
-      const hasVn = Boolean(vn);
-      if (displayMode === "la" || !hasVn) {
-        html += `<div class="mu-u"><span class="la-p">${br(la)}</span></div>`;
-      } else if (displayMode === "both") {
-        html += `<div class="mu-u"><span class="la-p">${br(la)}</span><span class="vn-p">${br(vn)}</span></div>`;
+      allParas.push({ la, vern: lang === "fr" ? (p.french || p.english || "") : (p.english || ""), vLang: lang === "fr" && p.french ? "fr" : "en" });
+    }
+  }
+  let html = `<div class="mtxt">`;
+  let uIdx = 0;
+  const totalU = Math.max(1, allParas.filter(x => x.la).length);
+  for (const item of allParas) {
+    if (item.guide) {
+      html += `<div class="la" style="padding-top:4px"><span class="rb rbf">${esc(item.guide)}</span></div>`;
+      continue;
+    }
+    const f = 0.02 + (uIdx / totalU) * 0.94;
+    uIdx++;
+    html += renderUnit({ la: item.la, vern: item.vern, vLang: item.vLang, k: "PUBLIC_TEXT" }, 1, f);
+  }
+  return html + `</div>`;
+}
+
+function renderLeonineCard() {
+  const secs = MASS_EXTRAS && MASS_EXTRAS.leonine && MASS_EXTRAS.leonine.sections;
+  if (!Array.isArray(secs) || !secs.length) return null;
+  let totalItems = 0;
+  for (const s of secs) totalItems += (s.la || []).length;
+  totalItems = Math.max(1, totalItems);
+  let idx = 0;
+  let html = `<div class="mtxt">`;
+  for (const s of secs) {
+    const lbl = (s.label && (s.label[lang] || s.label.en)) || "";
+    if (lbl) html += `<div class="ao-sec-hd">${esc(lbl)}</div>`;
+    const laArr = s.la || [];
+    const enArr = s.en || [];
+    const frArr = s.fr || [];
+    for (let i = 0; i < laArr.length; i++) {
+      const la = String(laArr[i] || "").trim();
+      const vn = String(lang === "fr" ? (frArr[i] || enArr[i] || "") : (enArr[i] || "")).trim();
+      const vLang = lang === "fr" && frArr[i] ? "fr" : "en";
+      const f = 0.02 + (idx / totalItems) * 0.94;
+      idx++;
+      if (la || vn) html += renderUnit({ la, vern: vn, vLang, k: "PUBLIC_TEXT" }, 1, f);
+    }
+  }
+  html += `<p class="rub-p" style="margin-top:10px;opacity:.75">${esc(T("Recited kneeling at the foot of the altar after Low Mass.", "Récitées à genoux au bas de l’autel après la messe basse."))}</p></div>`;
+  return html;
+}
+
+function renderAbsolutionCard() {
+  const cards = MASS_EXTRAS && MASS_EXTRAS.absolution && MASS_EXTRAS.absolution.variants && MASS_EXTRAS.absolution.variants["10"] && MASS_EXTRAS.absolution.variants["10"].cards;
+  if (!Array.isArray(cards) || !cards.length) return null;
+  let html = `<div class="mtxt"><details class="ao-abs-det"><summary class="ao-c55-toggle" style="list-style:none">${esc(T("Absolution at the Catafalque (optional)", "Absoute au catafalque (facultatif)"))}<span>+ ${esc(T("Open", "Ouvrir"))}</span></summary>`;
+  for (const card of cards) {
+    if (card.title) html += `<div class="ao-sec-hd">${esc(card.title)}</div>`;
+    for (const p of card.paragraphs || []) {
+      const la = String(p.latin || "").trim();
+      const vn = String(lang === "fr" ? (p.french || p.english || "") : (p.english || "")).trim();
+      if (!la && !vn) continue;
+      if (la && !vn) {
+        html += `<div class="mu-u single-col"><p class="la-p">${fmtLitText(la)}</p></div>`;
+      } else if (!la && vn) {
+        html += `<p class="rub-p">${esc(vn)}</p>`;
       } else {
-        html += `<div class="mu-u tappable" role="button" tabindex="0"><span class="la-p">${br(la)}</span><span class="vn-p">${br(vn)}</span></div>`;
+        html += renderUnit({ la, vern: vn, vLang: lang === "fr" && p.french ? "fr" : "en", k: "PUBLIC_TEXT" }, 1, null);
       }
     }
   }
-  return html + `</div>`;
+  return html + `</details></div>`;
 }
 
 function renderCard(c, anchors) {
   if (!c) return null;
   if (c.id === "P1") return renderAspergesCard();
-  if (c.card == null) return null; // keep P2/Q1 native unless real text exists
+  if (c.id === "Q1") {
+    if (isReq && LIVE.st.form === "sung") return renderAbsolutionCard();
+    if (LIVE.st.form === "low" && !isReq) return renderLeonineCard();
+    return null;
+  }
+  if (c.card == null) return null;
   const units = buildCardUnits(c.card);
   if (!units.length) return null;
 
@@ -542,13 +734,17 @@ function renderCard(c, anchors) {
   }
 
   let html = `<div class="mtxt">`;
+  if (c.card === 55 && c55Mode === "on") {
+    html += `<button type="button" class="ao-c55-hide" data-ao-c55="off">− ${esc(T("Hide Second Confiteor", "Masquer le second Confiteor"))}</button>`;
+  }
+  const nUnits = Math.max(1, units.length);
   for (let i = 0; i < units.length; i++) {
     const u = units[i];
+    const unitF = 0.02 + (i / nUnits) * 0.94;
     const ancs = beforeUnit.get(i);
     if (ancs) {
       for (const a of ancs) {
         if (isDuplicateAnchor(a.la, u.la)) {
-          // Avoid double-printing short exact lines (e.g. HOC EST ENIM CORPUS MEUM): keep rubric badge & data-f hook
           const raw = a.cel ? a.cel.label : a.min ? a.min.label : a.you ? a.you.label : "";
           const rb = trRubric(raw);
           html += `<div class="la" data-f="${a.f}" style="padding-top:2px">${rb ? `<span class="rb${a.cel ? "" : " rbf"}">${esc(rb)}</span>` : ""}</div>`;
@@ -557,7 +753,7 @@ function renderCard(c, anchors) {
         }
       }
     }
-    html += renderUnit(u);
+    html += renderUnit(u, c.card, unitF);
   }
   html += `</div>`;
 
@@ -570,6 +766,153 @@ function renderCard(c, anchors) {
     }
   }
   return html;
+}
+
+/* ---------- 2b. Cinematic Live Text Lighting ---------- */
+function markAnchorSmart(c, ar) {
+  if (!c || !ar) return false;
+  const ts = document.getElementById("ts");
+  if (!ts) return false;
+  const el = ts.querySelector(`[data-id="${c.id}"]`);
+  if (!el) return false;
+  const items = el.querySelectorAll("[data-f]");
+  if (!items.length) return false;
+  let activeIdx = 0;
+  for (let i = 0; i < items.length; i++) {
+    const f = +items[i].dataset.f;
+    if (Number.isFinite(f) && f <= ar.f + 1e-6) activeIdx = i;
+  }
+  const key = `${c.id}:${activeIdx}`;
+  if (key === lastMarkKey) return true;
+  if (lastMarkCardId && lastMarkCardId !== c.id) {
+    const prev = ts.querySelector(`[data-id="${lastMarkCardId}"]`);
+    if (prev) prev.querySelectorAll(".past,.now,.ahead").forEach(n => n.classList.remove("past", "now", "ahead"));
+  }
+  lastMarkCardId = c.id;
+  lastMarkKey = key;
+  for (let i = 0; i < items.length; i++) {
+    const node = items[i];
+    node.classList.remove("past", "now", "ahead");
+    if (i < activeIdx) node.classList.add("past");
+    else if (i === activeIdx) node.classList.add("now");
+    else node.classList.add("ahead");
+  }
+  return true;
+}
+
+/* ---------- 2c. Synchronized Vertical Icon Rails with Micro-Labels & Toast ---------- */
+const RAIL_LBL = {
+  kneel: ["KNEEL", "À GENOUX"], stand: ["STAND", "DEBOUT"], sit: ["SIT", "ASSIS"],
+  sign_of_cross: ["SIGN", "SIGNE"], strike_breast: ["STRIKE", "FRAPPER"],
+  bow: ["BOW", "INCLIN."], profound_bow: ["BOW", "INCLIN."],
+  gospel_crosses: ["3× CROSS", "3× CROIX"], look: ["LOOK", "REGARD"],
+  genuflect: ["GENU.", "GÉNU."], priest_genuflect: ["GENU.", "GÉNU."],
+  receive: ["RECEIVE", "COMM."],
+  pos_foot: ["FOOT", "BAS"], pos_centre: ["CENTRE", "CENTRE"],
+  pos_epistle: ["EPISTLE", "ÉPÎTRE"], pos_gospel: ["GOSPEL", "ÉVANG."],
+  pos_sedilia: ["SEDILIA", "SIÈGE"], pos_pulpit: ["PULPIT", "CHAIRE"],
+  pos_rail: ["RAIL", "TABLE"], pos_facing: ["FACING", "FACE"],
+  pos_ascending: ["ASCEND", "MONTE"],
+  bells: ["BELL", "SONNER"], asperges: ["ASPERS.", "ASPERS."],
+  procession: ["PROC.", "PROC."],
+  priest_signs_self: ["SIGN", "SIGNE"], priest_profound_bow: ["BOW", "INCLIN."],
+  priest_elevate_host: ["ELEV.", "ÉLÉV."], elevate_host: ["ELEV.", "ÉLÉV."],
+  priest_elevate_chalice: ["CHAL.", "CALICE"], elevate_chalice: ["CHAL.", "CALICE"],
+  minor_elevation: ["ELEV.", "ÉLÉV."],
+  priest_blessing: ["BLESS", "BÉNIR"], final_blessing: ["BLESS", "BÉNIR"],
+  blesses_offerings: ["BLESS", "BÉNIR"],
+  priest_offertory: ["OFFER", "OFFRIR"], offer_host: ["OFFER", "OFFRIR"],
+  offer_chalice: ["CHAL.", "CALICE"], veni_sanctificator: ["INVOKE", "INVOQ."],
+  priest_memento: ["MEM.", "MÉM."], memento: ["MEM.", "MÉM."],
+  priest_orans: ["ORANS", "ORANT"], orans: ["ORANS", "ORANT"],
+  hanc_igitur: ["OFFER", "OFFRIR"], canon: ["CANON", "CANON"],
+  priest_incense: ["INCEN.", "ENCENS"], incense_altar: ["INCEN.", "ENCENS"],
+  incense_people: ["INCEN.", "ENCENS"],
+  priest_wash: ["WASH", "LAVABO"], lavabo: ["WASH", "LAVABO"],
+  priest_kiss_altar: ["KISS", "BAISER"], priest_consecrate: ["CONSEC.", "CONSÉC."],
+  priest_communion: ["COMM.", "COMM."], receive_host: ["HOST", "HOSTIE"],
+  receive_chalice: ["CHAL.", "CALICE"], purify_chalice: ["ABLUT.", "ABLUT."],
+  ecce_agnus: ["ECCE", "ECCE"], fraction: ["FRACT.", "FRACT."],
+  commingling: ["MIX", "MÉL."], greeting: ["GREET", "SALUT"],
+  reads_missal: ["MISSAL", "MISSEL"],
+  voice_chant: ["CHANT", "CHANT"], voice_aloud: ["ALOUD", "VOIX"]
+};
+
+function railIconHtml(k, sz) {
+  const m = k && LIVE && LIVE.IC && LIVE.IC[k];
+  return m && m.file ? `<img class="ic" src="${m.file}" alt="" style="width:${sz}px;height:${sz}px">` : "";
+}
+
+function railMicroLabel(k, fallbackText) {
+  if (k && RAIL_LBL[k]) return T(RAIL_LBL[k][0], RAIL_LBL[k][1]);
+  if (k) {
+    const clean = String(k).replace(/^(?:priest|pos)_/, "").replace(/_/g, " ");
+    return clean.slice(0, 8).toUpperCase();
+  }
+  return String(fallbackText || "").split(/[\s,;:(]/)[0].slice(0, 8).toUpperCase();
+}
+
+function renderRailsSmart(c, ar) {
+  const rL = document.getElementById("railL");
+  const rR = document.getElementById("railR");
+  if (!rL || !rR || !LIVE || !ar) return false;
+
+  const leftTiles = [];
+  const p = LIVE.postureNow ? LIVE.postureNow(ar) : null;
+  if (p && LIVE.PK && LIVE.PK[p[0]]) {
+    const pk = LIVE.PK[p[0]];
+    const lbl = railMicroLabel(pk, p[0]);
+    const tip = trRubric(p[1] || p[0]);
+    leftTiles.push(
+      `<div class="ao-rtile posture" data-ao-toast="${esc(tip)}" role="button" tabindex="0" aria-label="${esc(tip)}">` +
+      `${railIconHtml(pk, 28)}<span class="ao-rlbl">${esc(lbl)}</span></div>`
+    );
+  }
+  // Faithful active gestures ONLY — no .soon preview clutter
+  const activeGestures = (ar.faithful || []).filter(e => e.kind !== "posture").slice(0, 2);
+  for (const e of activeGestures) {
+    const k = e.iconKey && LIVE.IC && LIVE.IC[e.iconKey] && LIVE.IC[e.iconKey].file ? e.iconKey : null;
+    const lbl = railMicroLabel(k, e.action || e.label);
+    const tip = trRubric(e.label || e.action || "");
+    const cnt = e.count ? `<i class="rc">${e.count}</i>` : "";
+    const vol = e.voluntary ? " vol" : "";
+    leftTiles.push(
+      `<div class="ao-rtile gesture${vol}" data-ao-toast="${esc(tip)}" role="button" tabindex="0" aria-label="${esc(tip)}">` +
+      `${k ? railIconHtml(k, 26) : `<span style="font:700 9px var(--cap);color:var(--gold)">${esc(lbl)}</span>`}${cnt}<span class="ao-rlbl">${esc(lbl)}</span></div>`
+    );
+  }
+
+  const rightTiles = [];
+  const pi = LIVE.priestIcon ? LIVE.priestIcon(ar) : null;
+  if (pi) {
+    const k = pi.k && LIVE.IC && LIVE.IC[pi.k] && LIVE.IC[pi.k].file ? pi.k : null;
+    const lbl = railMicroLabel(k, pi.t || "");
+    const tip = trRubric((pi.e && pi.e.label) || pi.t || lbl);
+    const cnt = pi.e && pi.e.count ? `<i class="rc">${pi.e.count}</i>` : "";
+    rightTiles.push(
+      `<div class="ao-rtile priest" data-ao-toast="${esc(tip)}" role="button" tabindex="0" aria-label="${esc(tip)}">` +
+      `${k ? railIconHtml(k, 28) : `<span style="font:700 9px var(--cap);color:#d9a499">${esc(lbl)}</span>`}${cnt}<span class="ao-rlbl">${esc(lbl)}</span></div>`
+    );
+  }
+  const tNow = LIVE.getTNow ? LIVE.getTNow() : 0;
+  const bellHit = (LIVE.bells ? LIVE.bells() : []).find(b => {
+    const m = LIVE.at && LIVE.at([b.card, b.at]);
+    return m != null && Math.abs(m - tNow) < 0.22;
+  });
+  if (bellHit) {
+    const bLbl = T("BELL", "SONNER");
+    const bTip = trRubric(bellHit.label || T("Sanctus / Elevation bell", "Sonnette du sanctuaire"));
+    rightTiles.push(
+      `<div class="ao-rtile bell" data-ao-toast="${esc(bTip)}" role="button" tabindex="0" aria-label="${esc(bTip)}">` +
+      `${railIconHtml("bells", 26)}<span class="ao-rlbl">${esc(bLbl)}</span></div>`
+    );
+  }
+
+  const lh = leftTiles.join("");
+  const rh = rightTiles.join("");
+  if (lh !== lastRailLHtml) { lastRailLHtml = lh; rL.innerHTML = lh; }
+  if (rh !== lastRailRHtml) { lastRailRHtml = rh; rR.innerHTML = rh; }
+  return true;
 }
 
 /* ---------- 3. Exsurge Parchment Ribbon + Dual-Timeline Independent Scrolling ---------- */
@@ -595,6 +938,7 @@ let pinnedScoreKey = null;
 let pinnedScrollLeft = 0;
 let pinnedScore = null;
 let programmaticScrollUntil = 0;
+let lastProgScrollLeft = 0;
 let sheetEngraver = null;
 let sheetOpenKey = null;
 
@@ -770,7 +1114,7 @@ function findScoreForScholaBlock(main, c, t) {
       const s = buildOrdinaryScore("CREDO", [0, 1]);
       return s ? Object.assign(s, { f, main }) : null;
     }
-    if (name === "Offertory antiphon" || name === "Offertory verses / Latin motet (optional)") {
+    if (name === "Offertory antiphon") {
       return Object.assign(buildProperScore("OFFERTORY"), { range: [0, 1], f, main });
     }
     if (name === "Sanctus–Benedictus") {
@@ -1006,7 +1350,8 @@ function renderScholaHeader(sc, pinned = false) {
 
 function setRibbonScroll(mscr, left) {
   if (Math.abs(mscr.scrollLeft - left) < 2) return;
-  programmaticScrollUntil = performance.now() + 140;
+  programmaticScrollUntil = performance.now() + 450;
+  lastProgScrollLeft = left;
   mscr.scrollLeft = left;
 }
 
@@ -1054,22 +1399,73 @@ function updateSchola(c, t, box) {
   mscr.classList.remove("is-pinned");
   if (phead) phead.classList.remove("is-pinned");
 
+  // On P1 (Asperges / Vidi aquam), hide neumes once the versicle Ostende nobis begins (f >= 0.82)
+  if (sc && c && c.id === "P1" && sc.f >= 0.82) {
+    document.body.classList.add("ao-schola-quiet");
+    box.classList.add("quiet");
+    currentScore = null;
+    currentScoreKey = null;
+    syncMhdTools(null, null);
+    const statusHtml = `<span class="k ao-schola-k-resp">${esc(T("PRIEST & FAITHFUL", "PRÊTRE & FIDÈLES"))}</span><b>℣. Osténde nobis, Dómine</b>`;
+    if (statusHtml !== lastHeaderHtml) { lastHeaderHtml = statusHtml; mlab.innerHTML = statusHtml; }
+    lastScholaKey = "P1:VERS";
+    return true;
+  }
+
   if (!sc) {
     document.body.classList.add("ao-schola-quiet");
     box.classList.add("quiet");
     currentScore = null;
     currentScoreKey = null;
     syncMhdTools(null, null);
-    const v = c && c.voice ? c.voice.sung : "X";
-    const status =
-      v === "S" || v === "Q"
-        ? T("Priest in secret · Silence", "Prêtre à voix basse · Silence")
-        : v === "C"
-          ? T("Priest sings", "Le prêtre chante")
-          : T("Schola silent", "Schola silencieuse");
-    const statusHtml = `<b>${esc(status)}</b>`;
+
+    // Rich honest Sung Mass music cues: required silence, schola responses, optional motet, organ interludes, recommended silence
+    const inSpan = (s, e) => {
+      const a = LIVE.at && LIVE.at(s), z = LIVE.at && LIVE.at(e);
+      return a != null && z != null && a <= t && t < z;
+    };
+    let statusHtml = null;
+    let cueKey = null;
+    const reqSil = (LIVE.D?.silence || []).find(s => s.level === "required" && inSpan(s.start, s.end));
+    const respCue = (LIVE.D?.schola || []).find(s => s.kind === "resp" && inSpan(s.start, s.end));
+    const optCue = (LIVE.D?.schola || []).find(s => s.kind === "optional" && inSpan(s.start, s.end));
+    const soloOrg = (LIVE.D?.organ?.sung || []).find(o => o.state === "solo" && inSpan(o.start, o.end));
+    const recSil = (LIVE.D?.silence || []).find(s => s.level === "recommended" && inSpan(s.start, s.end));
+
+    if (reqSil) {
+      statusHtml = `<span class="k ao-schola-k-sil">${esc(T("SILENCE", "SILENCE"))}</span><b>${esc(T("Sacred silence · Consecration", "Silence sacré · Consécration"))}</b>`;
+      cueKey = "SIL:REQ";
+    } else if (respCue) {
+      const rName = respCue.name === "℟" ? T("Et cum spíritu tuo / Amen", "Et cum spíritu tuo / Amen") : respCue.name;
+      statusHtml = `<span class="k ao-schola-k-resp">${esc(T("℟ RESPONSE", "℟ RÉPONSE"))}</span><b>${esc(rName)}</b>`;
+      cueKey = "RESP:" + respCue.name;
+    } else if (optCue) {
+      statusHtml = `<span class="k ao-schola-k-org">${esc(T("SCHOLA · ORGAN", "SCHOLA · ORGUE"))}</span><b>${esc(T("Offertory motet or organ interlude", "Motet d’offertoire ou interlude d’orgue"))}</b>`;
+      cueKey = "OPT:OFF";
+    } else if (soloOrg) {
+      const orgLbl = /postlude/i.test(soloOrg.label)
+        ? T("Recessional organ postlude", "Sortie d’orgue")
+        : /communion/i.test(soloOrg.label)
+          ? T("Post-Communion organ interlude", "Interlude après la Communion")
+          : T("Offertory organ interlude", "Interlude d’orgue à l’Offertoire");
+      statusHtml = `<span class="k ao-schola-k-org">${esc(T("ORGAN", "ORGUE"))}</span><b>${esc(orgLbl)}</b>`;
+      cueKey = "ORG:" + soloOrg.start.join(":");
+    } else if (recSil) {
+      statusHtml = `<span class="k ao-schola-k-sil">${esc(T("SILENCE", "SILENCE"))}</span><b>${esc(T("Devout silence recommended", "Silence recueilli recommandé"))}</b>`;
+      cueKey = "SIL:REC";
+    } else {
+      const v = c && c.voice ? c.voice.sung : "X";
+      const status =
+        v === "S" || v === "Q"
+          ? T("Priest in secret · Silence", "Prêtre à voix basse · Silence")
+          : v === "C"
+            ? T("Priest sings", "Le prêtre chante")
+            : T("Schola silent", "Schola silencieuse");
+      statusHtml = `<b>${esc(status)}</b>`;
+      cueKey = "QUIET:" + v;
+    }
     if (statusHtml !== lastHeaderHtml) { lastHeaderHtml = statusHtml; mlab.innerHTML = statusHtml; }
-    lastScholaKey = "QUIET:" + v;
+    lastScholaKey = cueKey;
     return true;
   }
 
@@ -1300,6 +1696,7 @@ function bindScholaScrollPinning() {
   mscr.dataset.aoPinBound = "1";
   mscr.addEventListener("scroll", () => {
     if (performance.now() < programmaticScrollUntil) return;
+    if (Math.abs(mscr.scrollLeft - lastProgScrollLeft) < 3) return;
     if (LIVE.st.form === "low" || !currentScore || !currentScore.gabc) return;
     scholaPinned = true;
     pinnedScore = currentScore;
@@ -1323,13 +1720,18 @@ function dayHeaderHtml() {
   const col = lang === "fr" ? COLOR_FR[P.color] || P.color : P.color;
   const rank = lang === "fr" ? String(P.rank || "").replace("class", "classe") : P.rank;
   const form = LIVE.st.solemn ? T("Solemn Mass", "Messe solennelle") : LIVE.st.form === "low" ? T("Low Mass", "Messe basse") : T("Sung Mass", "Messe chantée");
-  const hint = displayMode === "tap" ? `<span class="ao-hint-tap">⇄ ${esc(T("Tap any prayer to translate", "Touchez une prière pour la traduire"))}</span>` : "";
+  const hint = displayMode === "tap"
+    ? `<span class="ao-hint-tap">⇄ ${esc(T("Tap any prayer to translate", "Touchez une prière pour la traduire"))}</span>`
+    : displayMode === "smart"
+      ? `<span class="ao-hint-tap">⇄ ${esc(T("Context-smart language · tap to flip Latin", "Langue contextuelle · toucher pour le latin"))}</span>`
+      : "";
   return `<div class="ao-dayhd"><small>${esc(fmtDate(currentDate))}</small><b>${esc(title)}</b><span>${esc([rank, col, form].filter(Boolean).join(" · "))}</span>${hint}</div>`;
 }
 
 function cardTitle(c) {
   if (!c) return "";
   if (isReq && c.card === 1) return T("At the Foot of the Altar", "Au bas de l’autel");
+  if (c.id === "Q1" && LIVE.st.form === "low" && !isReq) return T("Prayers After Low Mass · Leonine Prayers", "Prières après la messe basse · Prières léonines");
   if (lang === "fr" && c.card && CARD_TITLES_FR[c.card - 1]) return CARD_TITLES_FR[c.card - 1];
   if (lang === "fr" && c.id === "P1") return "Asperges me / Vidi aquam";
   if (lang === "fr" && c.id === "P2") return "Entrée";
@@ -1371,7 +1773,8 @@ function extendSettings(el) {
   block.innerHTML =
     `<div class="sk">${esc(T("DISPLAY", "AFFICHAGE"))}</div>` +
     `<div class="ao-lang-seg">` +
-    `<button type="button" data-ao-disp="tap" class="${displayMode === "tap" ? "on" : ""}">${esc(T("Tap to translate", "Toucher"))}</button>` +
+    `<button type="button" data-ao-disp="smart" class="${displayMode === "smart" ? "on" : ""}">${esc(T("Smart", "Context."))}</button>` +
+    `<button type="button" data-ao-disp="tap" class="${displayMode === "tap" ? "on" : ""}">${esc(T("Tap", "Toucher"))}</button>` +
     `<button type="button" data-ao-disp="both" class="${displayMode === "both" ? "on" : ""}">${esc(T("Both", "Les deux"))}</button>` +
     `<button type="button" data-ao-disp="la" class="${displayMode === "la" ? "on" : ""}">Latin</button>` +
     `</div>` +
@@ -1421,8 +1824,61 @@ function extendSettings(el) {
   else sc.appendChild(block);
 }
 
-// Tap-to-translate handler + Schola sync/expand/sub-chant + Catena Aurea drawer
+// Modebar, Rail Toast, C55 toggle, Tap-to-translate + Schola sync/expand/sub-chant + Catena Aurea drawer
 document.addEventListener("click", async e => {
+  const vmBtn = e.target.closest("[data-ao-view]");
+  if (vmBtn) {
+    viewMode = vmBtn.dataset.aoView === "missal" ? "missal" : "live";
+    savePrefs();
+    syncModeBar();
+    if (viewMode === "live" && LIVE) {
+      LIVE.mountPlan?.();
+      LIVE.sizeBand?.();
+    }
+    return;
+  }
+  const amBtn = e.target.closest("[data-ao-anim]");
+  if (amBtn) {
+    animMode = ["3d", "2d", "text"].includes(amBtn.dataset.aoAnim) ? amBtn.dataset.aoAnim : "3d";
+    savePrefs();
+    if (LIVE) {
+      LIVE.st.animMode = animMode;
+      LIVE.mountPlan?.();
+    }
+    syncModeBar();
+    return;
+  }
+  if (e.target.closest("[data-ao-print-missal]")) {
+    window.print();
+    return;
+  }
+  const toastEl = e.target.closest("[data-ao-toast]");
+  if (toastEl) {
+    showRailToast(toastEl.dataset.aoToast);
+    return;
+  }
+  const c55Btn = e.target.closest("[data-ao-c55]");
+  if (c55Btn && LIVE) {
+    const want = c55Btn.dataset.aoC55 === "on" ? "on" : "off";
+    c55Mode = want;
+    LIVE.st.c55 = want;
+    savePrefs();
+    const keepT = LIVE.getTNow ? LIVE.getTNow() : 0;
+    lastMarkKey = null;
+    lastRailLHtml = null;
+    lastRailRHtml = null;
+    LIVE.rebuild();
+    const targetCard = LIVE.cards().find(x => x.card === (want === "on" ? 55 : 56));
+    const PP = LIVE.getP && LIVE.getP();
+    if (targetCard && PP && PP[targetCard.id]) LIVE.setTime(PP[targetCard.id][0] + 0.01, null);
+    else LIVE.setTime(keepT, null);
+    return;
+  }
+  const optC55 = e.target.closest('[data-opt="c55"]');
+  if (optC55 && optC55.dataset.v) {
+    c55Mode = optC55.dataset.v === "on" ? "on" : "off";
+    savePrefs();
+  }
   const syncBtn = e.target.closest("[data-ao-sync]");
   if (syncBtn) { unpinSchola(); return; }
   const expBtn = e.target.closest("[data-ao-expand-score]");
@@ -1443,7 +1899,11 @@ document.addEventListener("click", async e => {
     return;
   }
   const tap = e.target.closest(".mu-u.tappable");
-  if (tap) { tap.classList.toggle("flipped"); return; }
+  if (tap) {
+    if (viewMode === "missal") return;
+    tap.classList.toggle("flipped");
+    return;
+  }
   const cb = e.target.closest("[data-ao-catena]");
   if (cb && P && P.slots && P.slots.GOSPEL) {
     const gText = (P.slots.GOSPEL.paras?.SUNG || P.slots.GOSPEL.paras?.LOW || []).map(x => x.la || "").join(" ");
@@ -1466,9 +1926,22 @@ async function init() {
   window.__AO_LIVE_CARD_TITLE = cardTitle;
   window.__AO_LIVE_CARD_NOTES = (c, notes) => notes.filter(x => !(isReq && /omit/i.test(x.w) && c.card === 1));
   window.__AO_LIVE_OMITTED_LABEL = () => T("omitted today", "omis aujourd’hui");
+  window.__AO_LIVE_OMITTED_HTML = c => {
+    if (c && c.card === 55 && c55Mode !== "on" && LIVE.st.com !== "no") {
+      return `<button type="button" class="ao-c55-toggle" data-ao-c55="on">${esc(T("Second Confiteor & Absolution (optional local custom)", "Second Confiteor et absolution (coutume locale)"))}<span>+ ${esc(T("Show", "Afficher"))}</span></button>`;
+    }
+    return null;
+  };
   window.__AO_LIVE_SECTION_NAME = s => (lang === "fr" && SECN_FR[s]) || LIVE.SECN[s] || s;
   window.__AO_LIVE_SCHOLA = updateSchola;
   window.__AO_LIVE_EXTEND_SETTINGS = extendSettings;
+  window.__AO_LIVE_MARK_ANCHOR = markAnchorSmart;
+  window.__AO_LIVE_RAILS = renderRailsSmart;
+
+  LIVE.st.animMode = animMode;
+  LIVE.st.c55 = c55Mode;
+  ensureChromeControls();
+  syncModeBar();
 
   mapForm();
   try {
@@ -1480,10 +1953,27 @@ async function init() {
   if (P) document.body.classList.add("ao-real-text");
   bindScholaScrollPinning();
   lastScholaKey = null;
+  lastMarkKey = null;
+  lastRailLHtml = null;
+  lastRailRHtml = null;
   LIVE.segs();
   LIVE.rebuild();
-  const ts = document.getElementById("ts");
-  if (ts) ts.scrollTop = 0;
+  syncModeBar();
+  let jumpedToCard = false;
+  if (Q.card) {
+    const want = String(Q.card).trim();
+    const target = LIVE.cards().find(x => x.id === want || String(x.card) === want);
+    const PP = LIVE.getP && LIVE.getP();
+    if (target && PP && PP[target.id]) {
+      const ph = Q.phase != null && Number.isFinite(+Q.phase) ? Math.max(0, Math.min(0.99, +Q.phase)) : 0.01;
+      LIVE.setTime(PP[target.id][0] + ph * PP[target.id][1], null);
+      jumpedToCard = true;
+    }
+  }
+  if (!jumpedToCard) {
+    const ts = document.getElementById("ts");
+    if (ts) ts.scrollTop = 0;
+  }
   document.body.classList.remove("ao-loading");
 
   if (window.AO) {
@@ -1493,7 +1983,11 @@ async function init() {
       if (m.type === "settings" && m.lang && m.lang !== lang) {
         lang = m.lang === "fr" ? "fr" : "en";
         lastScholaKey = null;
+        lastMarkKey = null;
+        lastRailLHtml = null;
+        lastRailRHtml = null;
         LIVE.rebuild();
+        syncModeBar();
       }
     });
     AO.ready && AO.ready({ module: "mass-live" });
