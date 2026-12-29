@@ -130,10 +130,11 @@ const GABC=(()=>{
 })();
 
 /* Ad Orientem · Home, Mass door & Calendar — prototype logic */
-const TODAY='2026-11-12';
 const $=s=>document.querySelector(s);
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const _realTodayIso=iso(new Date());
+const TODAY=(typeof D!=='undefined'&&D&&D.days&&D.days[_realTodayIso])?_realTodayIso:'2026-11-12';
 const dt=id=>new Date(id+'T12:00:00');
 const addD=(id,n)=>{const d=dt(id);d.setDate(d.getDate()+n);return iso(d)};
 const diff=(a,b)=>Math.round((dt(b)-dt(a))/864e5);

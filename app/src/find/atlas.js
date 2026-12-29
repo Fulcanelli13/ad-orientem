@@ -12,7 +12,7 @@ import {artFrameMode} from "../pray/art-frame.js";
 const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
 const LENSES=["places","shrines","routes","mass"];
 const S={lang:Q.lang==="fr"?"fr":"en",lens:LENSES.includes(Q.lens)?Q.lens:Q.lens==="tlm"?"mass":"places",sel:null,state:"preview",
-  q:"",inst:new Set(),near:null,list:false,kind:null,cat:null,region:Q.country?null:"WORLD",pq:Q.q||"",country:Q.country?String(Q.country).toUpperCase():null,manual:false};
+  q:"",inst:new Set(),near:null,list:false,kind:null,cat:null,region:Q.country?null:"WORLD",pq:Q.q||"",country:Q.country?String(Q.country).toUpperCase():null,manual:false,filtersOpen:false};
 const T=(en,fr)=>S.lang==="fr"?fr:en;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
@@ -254,19 +254,21 @@ function openCluster(ids){
 const INST=[["DIOCESAN",["Diocesan / Parish","Diocésain / paroisse"]],["FSSP","FSSP"],["ICKSP","ICKSP"],["IBP","IBP"],["SSPX","SSPX"],["RELIGIOUS",["Monastic / Religious","Monastique / religieux"]],["OTHER",["Other / Unclassified hold","Autre / en attente de classement"]]];
 const regionSel=()=>`<label class="at-region"><span class="sr">${T("Region","Région")}</span><select id="region" aria-label="${esc(T("Jump to a region","Aller à une région"))}">${S.country?`<option value="CC:${esc(S.country)}" selected>${esc(S.country)}</option>`:""}${REGIONS.map(([k,l])=>`<option value="${k}" ${!S.country&&(S.region||"WORLD")===k?"selected":""}>${esc(T(...l))}</option>`).join("")}</select></label>`;
 function drawPanel(){
+  const fltBtn=`<button type="button" class="at-flt${S.filtersOpen?" on":""}" data-flt aria-expanded="${!!S.filtersOpen}">${T("Filters","Filtres")} ${S.filtersOpen?"▴":"▾"}</button>`;
   if(S.lens==="places"){panel.hidden=false;const n=WORLD.pins.filter(placeVisible).length;
-    panel.innerHTML=`<div class="at-search"><input id="pq" type="search" value="${esc(S.pq||"")}" placeholder="${esc(T("Shrine, church or town","Sanctuaire, église ou ville"))}" aria-label="${esc(T("Search sacred places","Rechercher un lieu sacré"))}">${regionSel()}</div>
-     <div class="at-chips" role="group" aria-label="${T("Kind of place","Type de lieu")}">${CATS.map(([k,l])=>`<button data-cat="${k}" class="${(S.cat||"")===k?"on":""}" aria-pressed="${(S.cat||"")===k}">${esc(T(...l))}</button>`).join("")}</div>
+    panel.innerHTML=`<div class="at-search"><input id="pq" type="search" value="${esc(S.pq||"")}" placeholder="${esc(T("Shrine, church or town","Sanctuaire, église ou ville"))}" aria-label="${esc(T("Search sacred places","Rechercher un lieu sacré"))}">${fltBtn}</div>
+     ${S.filtersOpen?`<div class="at-row2">${regionSel()}</div>
+     <div class="at-chips" role="group" aria-label="${T("Kind of place","Type de lieu")}">${CATS.map(([k,l])=>`<button data-cat="${k}" class="${(S.cat||"")===k?"on":""}" aria-pressed="${(S.cat||"")===k}">${esc(T(...l))}</button>`).join("")}</div>`:""}
      <div class="at-count"><span>${n} ${T("places","lieux")}${S.cat==="S"?" · "+T("relics not certified by the source","reliques non certifiées par la source"):""}</span></div>`;return}
   if(S.lens!=="mass"){panel.hidden=S.lens!=="shrines"&&S.lens!=="routes";
     if(S.lens==="shrines")panel.innerHTML=`<div class="at-chips" role="group" aria-label="${T("Kind of shrine","Type de sanctuaire")}"><button data-kind="" class="${!S.kind?"on":""}" aria-pressed="${!S.kind}">${T("All","Tous")}</button>${shrineKinds.map(k=>`<button data-kind="${esc(k)}" class="${S.kind===k?"on":""}" aria-pressed="${S.kind===k}">${esc(KIND_L[k]?T(...KIND_L[k]):k)}</button>`).join("")}</div>`;
     if(S.lens==="routes")panel.innerHTML=`<button class="at-listbtn" data-routes>${T(`${WORLD.routes.length} routes · list`,`${WORLD.routes.length} chemins · liste`)}</button>`;
     return}
   panel.hidden=false;const n=filteredVenues().length;
-  panel.innerHTML=`<div class="at-search"><input id="q" type="search" value="${esc(S.q)}" placeholder="${esc(T("Church, town or country","Église, ville ou pays"))}" aria-label="${esc(T("Search Traditional Mass venues","Rechercher un lieu de messe traditionnelle"))}"><button class="at-near${S.near?" on":""}" data-near aria-pressed="${!!S.near}">${T("Near me","Près de moi")}</button></div>
+  panel.innerHTML=`<div class="at-search"><input id="q" type="search" value="${esc(S.q)}" placeholder="${esc(T("Church, town or country","Église, ville ou pays"))}" aria-label="${esc(T("Search Traditional Mass venues","Rechercher un lieu de messe traditionnelle"))}"><button class="at-near${S.near?" on":""}" data-near aria-pressed="${!!S.near}">${T("Near me","Près de moi")}</button>${fltBtn}</div>
    ${S.manual?`<form class="at-manual" id="manual"><label for="mq">${T("Location not shared. Enter a city or country:","Localisation non partagée. Indiquez une ville ou un pays :")}</label><div><input id="mq" type="search" autocomplete="off" placeholder="${esc(T("e.g. Lyon, Ireland","ex. Lyon, Irlande"))}"><button type="submit">${T("Go","Aller")}</button></div></form>`:""}
-   <div class="at-row2">${regionSel()}</div>
-   <div class="at-chips" role="group" aria-label="${T("Source-reported institute","Institut selon la source")}">${INST.map(([k,l])=>`<button data-inst="${k}" class="${S.inst.has(k)?"on":""}" aria-pressed="${S.inst.has(k)}">${esc(Array.isArray(l)?T(...l):l)}</button>`).join("")}</div>
+   ${S.filtersOpen?`<div class="at-row2">${regionSel()}</div>
+   <div class="at-chips" role="group" aria-label="${T("Source-reported institute","Institut selon la source")}">${INST.map(([k,l])=>`<button data-inst="${k}" class="${S.inst.has(k)?"on":""}" aria-pressed="${S.inst.has(k)}">${esc(Array.isArray(l)?T(...l):l)}</button>`).join("")}</div>`:""}
    <div class="at-count"><span>${n.toLocaleString(S.lang==="fr"?"fr-FR":"en-GB")} ${T("venues","lieux")}${S.near?" · "+T("nearest first","les plus proches d’abord"):""}</span><button data-list aria-pressed="${S.list}">${S.list?T("Map","Carte"):T("List","Liste")}</button></div>`;
 }
 function drawList(){
@@ -292,7 +294,7 @@ function render(){
   $("#attr").textContent=T("Land: Natural Earth · pins: repo sources on each card","Terres : Natural Earth · repères : sources du dépôt sur chaque fiche");
   root.dataset.lens=S.lens;drawPanel();drawList();refreshMarkers();placeLegend();
 }
-function placeLegend(){const lg=$("#legend");if(S.lens==="mass"||S.lens==="shrines"){lg.style.top="";return}const b=panel.hidden?$("#lens"):panel;lg.style.top=(b.offsetTop+b.offsetHeight+8)+"px"}
+function placeLegend(){const lg=$("#legend");if(!lg)return;lg.hidden=(S.lens==="places"||S.lens==="mass")&&!S.filtersOpen;if(S.lens==="mass"||S.lens==="shrines"){lg.style.top="";return}const b=panel.hidden?$("#lens"):panel;lg.style.top=(b.offsetTop+b.offsetHeight+8)+"px"}
 root.addEventListener("change",e=>{if(e.target.id==="region"){const v=e.target.value;if(v.startsWith("CC:"))return;S.region=v;S.country=null;S.sel=null;sheet.hidden=true;drawPanel();drawList();refreshMarkers();fitRegion()}});
 root.addEventListener("submit",e=>{if(e.target.id!=="manual")return;e.preventDefault();const q=norm($("#mq").value.trim());if(!q)return;
   const hits=(VENUES||[]).filter(v=>norm(v.loc+" "+v.t).includes(q)||norm(v.q).includes(q));
@@ -308,6 +310,7 @@ root.addEventListener("click",async e=>{
   if(t.dataset.v){await setLens(t.dataset.v);return}
   if(t.dataset.z){const v=MAP.getView();MAP.setView({zoom:v.zoom+(+t.dataset.z)});return}
   if(t.dataset.cat!==undefined){S.cat=t.dataset.cat||null;S.sel=null;sheet.hidden=true;drawPanel();refreshMarkers();placeLegend();return}
+  if(t.dataset.flt!==undefined){S.filtersOpen=!S.filtersOpen;drawPanel();drawList();placeLegend();return}
   if(t.dataset.xnov){window.AO?AO.go("novena",{open:"item:novena:"+t.dataset.xnov}):toast(t.dataset.xnov);return}
   if(t.dataset.xcomm){window.AO?AO.go("community",{chapel:t.dataset.xcomm,lang:S.lang}):toast(t.dataset.xcomm);return}
   if(t.dataset.xday){window.AO?AO.go("massdoor",{date:t.dataset.xday}):toast(t.dataset.xday);return}
