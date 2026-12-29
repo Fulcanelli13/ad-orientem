@@ -46,6 +46,14 @@ html.ao-review .scr{border-radius:44px}
 .sb i{font-style:normal;letter-spacing:1px;font-size:12px}
 .frames{position:absolute;inset:0}
 .frames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--ao-bg);transition:transform .55s var(--ao-ease),opacity .45s var(--ao-ease)}
+.frames iframe.cached-off{display:none!important}
+/* Route-aware responsive desktop widths (full-bleed Atlas, 2-pane Mass, generous Formation) */
+@media(min-width:768px){
+  html:not(.ao-review)[data-route="atlas"] .phone{max-width:100%}
+  html:not(.ao-review)[data-route="mass"] .phone,html:not(.ao-review)[data-route="masslive"] .phone{max-width:min(100vw,1180px)}
+  html:not(.ao-review)[data-route="formation"] .phone,html:not(.ao-review)[data-route="catena"] .phone,html:not(.ao-review)[data-route="guides"] .phone{max-width:720px}
+  html:not(.ao-review)[data-route="atlas"] .tabbar,html:not(.ao-review)[data-route="formation"] .tabbar{max-width:520px;margin:0 auto;left:0;right:0;border-radius:18px 18px 0 0;border-left:1px solid var(--ao-line);border-right:1px solid var(--ao-line)}
+}
 .frames iframe.enter-r{transform:translateX(100%)}.frames iframe.exit-l{transform:translateX(-24%);opacity:.5}
 .frames iframe.enter-l{transform:translateX(-24%);opacity:.5}.frames iframe.exit-r{transform:translateX(100%)}
 .frames iframe.fade{opacity:0}
@@ -105,11 +113,25 @@ function nowHM(){const d=new Date();return String(d.getHours()).padStart(2,'0')+
 function occ(){const h=+(HOURS[S.hour]||nowHM()).slice(0,2);return h<11?'m':h<17?'n':'e'}
 function params(extra){return Object.assign({embed:1,lang:S.lang,date:S.date,lc:S.lc,occ:occ(),art:S.art||'full',motion:S.motion||'system'},extra||{})}
 /* routes, query rules and the back stack live in src/app/door-router.js */
+const ROOT_CACHE=new Map();let activeFrame=null;
 function url(route,p){return DR.url(route,p)}
 function render(route,p={},dir='r'){S.modInner=false;
+ document.documentElement.dataset.route=route;
  const fr=$('#frames'),old=[...fr.querySelectorAll('iframe')];
- const f=document.createElement('iframe');f.src=url(route,params(p));f.title='Ad Orientem';f.className=dir==='fade'?'fade':'enter-'+dir;fr.appendChild(f);
- f.addEventListener('load',()=>{requestAnimationFrame(()=>{requestAnimationFrame(()=>{f.className='';old.forEach(o=>{o.className=dir==='fade'?'fade':dir==='r'?'exit-l':'exit-r';setTimeout(()=>o.remove(),600)})})})},{once:true});
+ const isCacheableRoot=DR.isRoot(route)&&(!p||(!p.cmd&&!p.open&&!p.door));
+ if(isCacheableRoot&&ROOT_CACHE.has(route)){
+  const f=ROOT_CACHE.get(route);
+  old.forEach(o=>{if(o===f)return;if(o.dataset.rootCache){o.hidden=true;o.className='cached-off'}else{o.remove()}});
+  f.hidden=false;f.className='';activeFrame=f;
+  S.route=route;S.params=p;
+  const tab=DR.tabOf(route);if(tab)S.tab=tab;
+  S.tabbar=DR.isRoot(route);renderTab();side();settings();
+  return;
+ }
+ const f=document.createElement('iframe');f.src=url(route,params(p));f.title='Ad Orientem';f.className=dir==='fade'?'fade':'enter-'+dir;
+ if(isCacheableRoot){f.dataset.rootCache=route;ROOT_CACHE.set(route,f)}
+ fr.appendChild(f);activeFrame=f;
+ f.addEventListener('load',()=>{requestAnimationFrame(()=>{requestAnimationFrame(()=>{f.className='';old.forEach(o=>{if(o===f)return;if(o.dataset.rootCache){o.hidden=true;o.className='cached-off'}else{o.className=dir==='fade'?'fade':dir==='r'?'exit-l':'exit-r';setTimeout(()=>o.remove(),600)}})})})},{once:true});
  S.route=route;S.params=p;
  const tab=DR.tabOf(route);if(tab)S.tab=tab;
  S.tabbar=DR.isRoot(route);renderTab();side();
@@ -119,8 +141,8 @@ Object.defineProperty(S,'stack',{get:()=>NAV.stack,set:v=>{NAV.stack=v}});
 function load(route,p={},dir='r'){if((DR.ROUTES[route]||{}).kind==='overlay'){openSettings();return}NAV.replace(route,p,dir)}
 function go(route,p={},push=true){NAV.go(route,p,push)}
 function back(){if(S.modInner){post({type:'back'});return}NAV.back()}
-function post(m){const f=[...document.querySelectorAll('#frames iframe')].pop();if(f&&f.contentWindow)f.contentWindow.postMessage(Object.assign({ao:1},m),'*')}
-function settings(){post({type:'settings',lang:S.lang,date:S.date,hour:S.hour,lc:S.lc,occ:occ(),art:S.art,motion:S.motion})}
+function post(m){const f=activeFrame||[...document.querySelectorAll('#frames iframe:not(.cached-off)')].pop();if(f&&f.contentWindow)f.contentWindow.postMessage(Object.assign({ao:1},m),'*')}
+function settings(){const msg=Object.assign({ao:1},{type:'settings',lang:S.lang,date:S.date,hour:S.hour,lc:S.lc,occ:occ(),art:S.art,motion:S.motion});const sent=new Set();ROOT_CACHE.forEach(fr=>{if(fr&&fr.contentWindow){sent.add(fr);fr.contentWindow.postMessage(msg,'*')}});if(activeFrame&&activeFrame.contentWindow&&!sent.has(activeFrame))activeFrame.contentWindow.postMessage(msg,'*')}
 window.addEventListener('message',e=>{const m=e.data;if(!m||!m.ao)return;
  if(m.type==='go')go(m.route,m.params||{});
  else if(m.type==='back')back();
