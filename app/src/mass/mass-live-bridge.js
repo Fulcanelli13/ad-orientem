@@ -31,6 +31,9 @@ let c55Mode = Q.c55 === "on" ? "on" : "off";
 let serveMode = ["off", "dialogue", "server"].includes(Q.serve) ? Q.serve : "off";
 let rubricMode = ["minimal", "full"].includes(Q.rubrics) ? Q.rubrics : "minimal";
 let scholaTheme = ["parchment", "night"].includes(Q.staff) ? Q.staff : "parchment";
+let textScale = [0.9, 1, 1.15, 1.3].includes(+Q.fs) ? +Q.fs : 1;
+let missalCols = ["auto", "1", "2"].includes(Q.cols) ? Q.cols : "auto";
+let partBarOpen = false;
 let scholaCollapsed = Q.dock === "0";
 let scholaPickMode = null;
 let activeVotiveId = Q.votive || null;
@@ -49,14 +52,17 @@ try {
   if (!Q.serve && ["off", "dialogue", "server"].includes(saved.serveMode)) serveMode = saved.serveMode;
   if (!Q.rubrics && ["minimal", "full"].includes(saved.rubricMode)) rubricMode = saved.rubricMode;
   if (!Q.staff && ["parchment", "night"].includes(saved.scholaTheme)) scholaTheme = saved.scholaTheme;
+  if (!Q.fs && [0.9, 1, 1.15, 1.3].includes(+saved.textScale)) textScale = +saved.textScale;
+  if (!Q.cols && ["auto", "1", "2"].includes(saved.missalCols)) missalCols = saved.missalCols;
   if (!Q.dock && typeof saved.scholaCollapsed === "boolean") scholaCollapsed = saved.scholaCollapsed;
   if (!Q.ky && saved.kyriale) userKyriale = saved.kyriale;
   if (!Q.cr && saved.credo) userCredo = saved.credo;
 } catch {}
+const TEXT_SCALES = [0.9, 1, 1.15, 1.3];
 const savePrefs = () => {
   try {
     sessionStorage.setItem("ao.masslive.prefs", JSON.stringify({
-      displayMode, animMode, viewMode, c55: c55Mode, serveMode, rubricMode, scholaTheme, scholaCollapsed, kyriale: userKyriale, credo: userCredo
+      displayMode, animMode, viewMode, c55: c55Mode, serveMode, rubricMode, scholaTheme, textScale, missalCols, scholaCollapsed, kyriale: userKyriale, credo: userCredo
     }));
   } catch {}
 };
@@ -264,8 +270,17 @@ function ensureChromeControls() {
     const pb = document.createElement("div");
     pb.id = "aoPartbar";
     pb.className = "ao-partbar";
+    pb.hidden = !partBarOpen;
     pb.setAttribute("role", "navigation");
     hs.appendChild(pb);
+  }
+  const ttl = document.getElementById("title");
+  if (ttl && !ttl.dataset.aoPartToggle) {
+    ttl.dataset.aoPartToggle = "1";
+    ttl.setAttribute("role", "button");
+    ttl.setAttribute("tabindex", "0");
+    ttl.setAttribute("aria-expanded", String(!!partBarOpen));
+    ttl.setAttribute("aria-label", T("Jump to part of Mass", "Aller à une partie de la messe"));
   }
   if (hs && !document.getElementById("aoTextStrip")) {
     const tsEl = document.createElement("div");
@@ -316,19 +331,38 @@ function showRailToast(msg) {
 function syncModeBar() {
   ensureChromeControls();
   document.documentElement.lang = lang;
+  document.documentElement.style.setProperty("--ao-fs", String(textScale));
   document.body.classList.toggle("ao-missal-mode", viewMode === "missal");
+  document.body.classList.toggle("ao-missal-1col", viewMode === "missal" && missalCols === "1");
+  document.body.classList.toggle("ao-missal-2col", viewMode === "missal" && missalCols === "2");
   document.body.classList.toggle("ao-stage-text", viewMode === "live" && animMode === "text");
   document.body.classList.toggle("ao-schola-min", !!scholaCollapsed && viewMode === "live");
   document.body.classList.toggle("ao-schola-night", scholaTheme === "night");
+  const pbEl = document.getElementById("aoPartbar");
+  if (pbEl) pbEl.hidden = !partBarOpen;
+  const ttlEl = document.getElementById("title");
+  if (ttlEl) ttlEl.setAttribute("aria-expanded", String(!!partBarOpen));
   const mb = document.getElementById("aoModebar");
   if (!mb) return;
   const rightHtml =
     viewMode === "missal"
-      ? `<button type="button" class="ao-mb-print" data-ao-print-missal="1">⎙ ${esc(T("Print", "Imprimer"))}</button>`
-      : `<div class="ao-mb-grp" role="group" aria-label="${esc(T("Sanctuary view", "Vue du sanctuaire"))}">` +
+      ? `<div class="ao-mb-right">` +
+        `<div class="ao-mb-grp" role="group" aria-label="${esc(T("Missal columns", "Colonnes du missel"))}">` +
+        `<button type="button" data-ao-cols="1" class="${missalCols === "1" || (missalCols === "auto" && window.innerWidth < 540) ? "on" : ""}">1-Col</button>` +
+        `<button type="button" data-ao-cols="2" class="${missalCols === "2" || (missalCols === "auto" && window.innerWidth >= 540) ? "on" : ""}">2-Col</button>` +
+        `</div>` +
+        `<div class="ao-mb-fs" role="group" aria-label="${esc(T("Text size", "Taille du texte"))}">` +
+        `<button type="button" data-ao-fs="-1" aria-label="${esc(T("Smaller text", "Texte plus petit"))}">A−</button>` +
+        `<button type="button" data-ao-fs="1" aria-label="${esc(T("Larger text", "Texte plus grand"))}">A+</button>` +
+        `</div>` +
+        `<button type="button" class="ao-mb-print" data-ao-print-missal="1" aria-label="${esc(T("Print", "Imprimer"))}">⎙</button>` +
+        `</div>`
+      : `<div class="ao-mb-right">` +
+        `<div class="ao-mb-grp" role="group" aria-label="${esc(T("Sanctuary view", "Vue du sanctuaire"))}">` +
         `<button type="button" data-ao-anim="3d" class="${animMode === "3d" ? "on" : ""}">3D</button>` +
         `<button type="button" data-ao-anim="2d" class="${animMode === "2d" ? "on" : ""}">2D</button>` +
         `<button type="button" data-ao-anim="text" class="${animMode === "text" ? "on" : ""}">${esc(T("Text", "Texte"))}</button>` +
+        `</div>` +
         `</div>`;
   mb.innerHTML =
     `<div class="ao-mb-grp" role="group" aria-label="${esc(T("Reading mode", "Mode de lecture"))}">` +
@@ -1613,31 +1647,58 @@ function openScholaPick(mode) {
     pop.className = "ao-schola-pick";
     box.appendChild(pop);
   }
-  let heading = "";
-  let gridCls = "ao-sp-grid";
-  let itemsHtml = "";
+  const shown = scholaPinned ? pinnedScore : currentScore;
+  const statusLbl = scholaPinned
+    ? `<span class="ao-schola-badge pin">${esc(T("Pinned", "Épinglé"))}</span>`
+    : shown && shown.status === "approved"
+      ? `<span class="ao-schola-badge ok">${esc(T("Approved", "Approuvé"))}</span>`
+      : shown && shown.status === "research"
+        ? `<span class="ao-schola-badge">${esc(T("Research", "Recherche"))}</span>`
+        : `<span class="ao-schola-badge">${esc(T("Text only", "Texte seul"))}</span>`;
+  const themeLbl = scholaTheme === "night" ? `☀ ${T("Parchment", "Parchemin")}` : `◐ ${T("Night", "Nuit")}`;
+  const topBar =
+    `<div class="ao-sp-top">` +
+    `<span class="ao-sp-status">${statusLbl}</span>` +
+    `<button type="button" class="ao-sp-theme" data-ao-schola-theme="1">${esc(themeLbl)}</button>` +
+    `</div>`;
+  let bodyHtml = "";
   if (mode === "kyriale") {
-    heading = T("Ordinary setting · Kyriale", "Ordinaire · Kyriale");
-    itemsHtml = KYRIALE_CHOICES.map(k =>
-      `<button type="button" class="ao-sp-btn${sel.KYRIE === k.id ? " on" : ""}" data-ao-pick-ky="${k.id}">${esc(lang === "fr" ? k.labelFr : k.label)}</button>`
-    ).join("");
+    bodyHtml =
+      `<div class="ao-sp-sec">${esc(T("Ordinary setting · Kyriale", "Ordinaire · Kyriale"))}</div>` +
+      `<div class="ao-sp-grid">${KYRIALE_CHOICES.map(k =>
+        `<button type="button" class="ao-sp-btn${sel.KYRIE === k.id ? " on" : ""}" data-ao-pick-ky="${k.id}">${esc(lang === "fr" ? k.labelFr : k.label)}</button>`
+      ).join("")}</div>`;
   } else if (mode === "credo") {
-    heading = T("Credo tone", "Ton du Credo");
-    itemsHtml = CREDO_CHOICES.map(k =>
-      `<button type="button" class="ao-sp-btn${sel.CREDO === k.id ? " on" : ""}" data-ao-pick-cr="${k.id}">${esc(lang === "fr" ? k.labelFr : k.label)}</button>`
-    ).join("");
+    bodyHtml =
+      `<div class="ao-sp-sec">${esc(T("Credo tone", "Ton du Credo"))}</div>` +
+      `<div class="ao-sp-grid">${CREDO_CHOICES.map(k =>
+        `<button type="button" class="ao-sp-btn${sel.CREDO === k.id ? " on" : ""}" data-ao-pick-cr="${k.id}">${esc(lang === "fr" ? k.labelFr : k.label)}</button>`
+      ).join("")}</div>`;
   } else {
-    heading = T("Jump to chant (pins Schola)", "Choisir un chant (épingle la Schola)");
-    gridCls = "ao-sp-grid chants";
+    const okind = ordinaryKindOf(shown);
+    const settingHtml = !isReq && okind === "credo"
+      ? `<div class="ao-sp-sec">${esc(T("Credo tone", "Ton du Credo"))}</div>` +
+        `<div class="ao-sp-grid">${CREDO_CHOICES.map(k =>
+          `<button type="button" class="ao-sp-btn${sel.CREDO === k.id ? " on" : ""}" data-ao-pick-cr="${k.id}">${esc(lang === "fr" ? k.labelFr : k.label)}</button>`
+        ).join("")}</div>`
+      : !isReq
+        ? `<div class="ao-sp-sec">${esc(T("Ordinary setting · Kyriale", "Ordinaire · Kyriale"))}</div>` +
+          `<div class="ao-sp-grid">${KYRIALE_CHOICES.map(k =>
+            `<button type="button" class="ao-sp-btn${sel.KYRIE === k.id ? " on" : ""}" data-ao-pick-ky="${k.id}">${esc(lang === "fr" ? k.labelFr : k.label)}</button>`
+          ).join("")}</div>`
+        : "";
     const all = getAllDayChants();
     const shownKey = scholaPinned && pinnedScore ? pinnedScore.key : currentScoreKey;
-    itemsHtml = all.map((ch, idx) =>
-      `<button type="button" class="ao-sp-btn${ch.key === shownKey ? " on" : ""}" data-ao-pick-chant="${idx}">${esc(ch.shortLabel)}</button>`
-    ).join("");
+    bodyHtml =
+      settingHtml +
+      `<div class="ao-sp-sec">${esc(T("Jump to chant (pins Schola)", "Choisir un chant (épingle la Schola)"))}</div>` +
+      `<div class="ao-sp-grid chants">${all.map((ch, idx) =>
+        `<button type="button" class="ao-sp-btn${ch.key === shownKey ? " on" : ""}" data-ao-pick-chant="${idx}">${esc(ch.shortLabel)}</button>`
+      ).join("")}</div>`;
   }
   pop.innerHTML =
-    `<div class="ao-sp-hd"><span>${esc(heading)}</span><button type="button" data-ao-pick-close="1" aria-label="${esc(T("Close", "Fermer"))}">×</button></div>` +
-    `<div class="${gridCls}">${itemsHtml}</div>`;
+    `<div class="ao-sp-hd"><span>${esc(T("Schola & Notation", "Schola et notation"))}</span><button type="button" data-ao-pick-close="1" aria-label="${esc(T("Close", "Fermer"))}">×</button></div>` +
+    topBar + bodyHtml;
   pop.hidden = false;
   document.querySelectorAll(".ao-schola-set").forEach(b => b.classList.toggle("on", b.dataset.aoScholaPick === mode));
   lastToolsHtml = null;
@@ -1691,36 +1752,28 @@ function syncMhdTools(sc, liveExpected) {
   if (!tools) {
     tools = document.createElement("span");
     tools.className = "ao-schola-tools";
-    const step = mhd.querySelector(".ao-step");
-    if (step) mhd.insertBefore(tools, step);
-    else mhd.appendChild(tools);
+    mhd.appendChild(tools);
   }
-  const bits = [];
-  const shown = scholaPinned ? pinnedScore : sc;
+  let subRow = document.querySelector("#mbox .ao-schola-subrow");
+  if (!subRow) {
+    subRow = document.createElement("div");
+    subRow.className = "ao-schola-subrow";
+    mhd.after(subRow);
+  }
+  const subBits = [];
   if (!scholaPinned && sc && Array.isArray(sc.subChants) && sc.subChants.length > 1) {
     sc.subChants.forEach((sub, idx) => {
-      bits.push(`<button type="button" class="ao-schola-sub${idx === sc.subIdx ? " on" : ""}" data-ao-sub="${idx}">${esc(sub.tabLabel)}</button>`);
+      subBits.push(`<button type="button" class="ao-schola-sub${idx === sc.subIdx ? " on" : ""}" data-ao-sub="${idx}">${esc(sub.tabLabel)}</button>`);
     });
   }
-  if (LIVE && LIVE.st.form === "sung" && !scholaCollapsed) {
-    const okind = ordinaryKindOf(shown);
-    if (okind === "kyriale") {
-      const mInfo = (KYRIALE.masses || []).find(x => x.id === sel.KYRIE);
-      const lbl = mInfo ? `${T("Mass", "Messe")} ${mInfo.roman}` : T("Mass", "Messe");
-      bits.push(`<button type="button" class="ao-schola-set${scholaPickMode === "kyriale" ? " on" : ""}" data-ao-schola-pick="kyriale">${esc(lbl)} ▾</button>`);
-    } else if (okind === "credo") {
-      const cInfo = CREDO_CHOICES.find(x => x.id === sel.CREDO);
-      const lbl = cInfo ? (lang === "fr" ? cInfo.labelFr : cInfo.label) : "Credo";
-      bits.push(`<button type="button" class="ao-schola-set${scholaPickMode === "credo" ? " on" : ""}" data-ao-schola-pick="credo">${esc(lbl)} ▾</button>`);
-    }
-  }
+  const subHtml = subBits.join("");
+  if (subRow.innerHTML !== subHtml) subRow.innerHTML = subHtml;
+
+  const bits = [];
+  const shown = scholaPinned ? pinnedScore : sc;
   if (scholaPinned) {
-    const target = liveExpected && liveExpected.shortLabel ? ` · ${liveExpected.shortLabel}` : "";
     const cls = liveExpected && liveExpected.key !== pinnedScoreKey ? "ao-schola-sync" : "ao-schola-sync pinned-idle";
-    bits.push(`<button type="button" class="${cls}" data-ao-sync="1" title="${esc(T("Rejoin the Priest’s live timeline", "Rejoindre la chronologie du prêtre"))}">↺ ${esc(T("Sync", "Sync") + target)}</button>`);
-  }
-  if (shown && shown.gabc && !scholaCollapsed) {
-    bits.push(`<button type="button" class="ao-schola-theme" data-ao-schola-theme="1" aria-label="${esc(scholaTheme === "night" ? T("Switch to parchment staff", "Passer en parchemin") : T("Switch to night staff", "Passer en mode nuit"))}">${scholaTheme === "night" ? "☀" : "◐"}</button>`);
+    bits.push(`<button type="button" class="${cls}" data-ao-sync="1" title="${esc(T("Rejoin the Priest’s live timeline", "Rejoindre la chronologie du prêtre"))}" aria-label="${esc(T("Sync with live Mass", "Synchroniser"))}">↺</button>`);
   }
   if (shown && shown.gabc) {
     bits.push(`<button type="button" class="ao-schola-exp" data-ao-expand-score="1" aria-label="${esc(T("Expand full-screen music sheet", "Ouvrir la partition plein écran"))}">⤢</button>`);
@@ -1740,14 +1793,8 @@ function renderScholaHeader(sc, pinned = false) {
   if (!mlab || !sc) return;
   mlab.classList.add("is-pickable");
   mlab.dataset.aoScholaPick = "chants";
-  const badge = pinned
-    ? `<span class="ao-schola-badge pin">${esc(T("Pinned", "Épinglé"))}</span>`
-    : sc.status === "approved"
-      ? `<span class="ao-schola-badge ok">${esc(T("Approved", "Approuvé"))}</span>`
-      : sc.status === "research"
-        ? `<span class="ao-schola-badge">${esc(T("Research", "Recherche"))}</span>`
-        : `<span class="ao-schola-badge">${esc(T("Text only", "Texte seul"))}</span>`;
-  const nextHtml = `<span class="k">SCHOLA</span><b>${esc(sc.title)}</b><span class="ao-schola-caret">▾</span>${badge}`;
+  const pinDot = pinned ? `<span class="ao-schola-badge pin">${esc(T("Pin", "Ép."))}</span>` : "";
+  const nextHtml = `<b>${esc(sc.title)}</b><span class="ao-schola-caret">▾</span>${pinDot}`;
   if (nextHtml !== lastHeaderHtml) {
     lastHeaderHtml = nextHtml;
     mlab.innerHTML = nextHtml;
@@ -2206,6 +2253,10 @@ function extendSettings(el) {
     `<button type="button" data-ao-disp="both" class="${displayMode === "both" ? "on" : ""}">${esc(T("Both", "Les deux"))}</button>` +
     `<button type="button" data-ao-disp="la" class="${displayMode === "la" ? "on" : ""}">Latin</button>` +
     `</div>` +
+    `<div class="sk">${esc(T("TEXT SIZE", "TAILLE DU TEXTE"))}</div>` +
+    `<div class="ao-lang-seg">` +
+    TEXT_SCALES.map(sz => `<button type="button" data-ao-set-fs="${sz}" class="${textScale === sz ? "on" : ""}">${Math.round(sz * 100)}%</button>`).join("") +
+    `</div>` +
     `<div class="sk">${esc(T("RUBRICS", "RUBRIQUES"))}</div>` +
     `<div class="ao-lang-seg">` +
     `<button type="button" data-ao-rub="minimal" class="${rubricMode === "minimal" ? "on" : ""}">${esc(T("Minimal", "Discrètes"))}</button>` +
@@ -2263,6 +2314,11 @@ function extendSettings(el) {
       const ts = document.getElementById("ts"); if (ts) ts.scrollTop = 0;
       sc.querySelector(".ao-live-actions")?.remove(); LIVE.openSheet(); return;
     }
+    const fsb = e.target.closest("[data-ao-set-fs]");
+    if (fsb) {
+      textScale = +fsb.dataset.aoSetFs || 1; savePrefs(); syncModeBar();
+      sc.querySelector(".ao-live-actions")?.remove(); LIVE.openSheet(); return;
+    }
     const rbBtn = e.target.closest("[data-ao-rub]");
     if (rbBtn) {
       rubricMode = rbBtn.dataset.aoRub === "full" ? "full" : "minimal"; savePrefs(); lastMarkKey = null; LIVE.rebuild();
@@ -2283,9 +2339,27 @@ function extendSettings(el) {
     else if (t === "prepare") navTo("prepare", "mass-prayers.html?" + new URLSearchParams({ kind: "prepare", lang }), { kind: "prepare", lang });
   });
 
+  const sh = sc.querySelector(".sh");
   const note = sc.querySelector(".note");
-  if (note) sc.insertBefore(block, note);
-  else sc.appendChild(block);
+  if (sh && !sc.querySelector(".ao-set-adv")) {
+    const adv = document.createElement("details");
+    adv.className = "ao-set-adv";
+    adv.innerHTML = `<summary>${esc(T("Sanctuary & Local Customs", "Sanctuaire et coutumes locales"))}</summary><div class="ao-set-adv-body"></div>`;
+    const body = adv.querySelector(".ao-set-adv-body");
+    let cur = sh.nextSibling;
+    while (cur && cur !== note) {
+      const next = cur.nextSibling;
+      body.appendChild(cur);
+      cur = next;
+    }
+    if (note) body.appendChild(note);
+    sh.after(block);
+    block.after(adv);
+  } else if (sh) {
+    sh.after(block);
+  } else {
+    sc.appendChild(block);
+  }
 }
 
 // Modebar, Rail Toast, C55 toggle, Tap-to-translate + Schola sync/expand/sub-chant + Catena Aurea drawer
@@ -2316,6 +2390,30 @@ document.addEventListener("click", async e => {
     window.print();
     return;
   }
+  const partToggle = e.target.closest("[data-ao-part-toggle]");
+  if (partToggle) {
+    partBarOpen = !partBarOpen;
+    const pb = document.getElementById("aoPartbar");
+    if (pb) pb.hidden = !partBarOpen;
+    partToggle.setAttribute("aria-expanded", String(partBarOpen));
+    return;
+  }
+  const colsBtn = e.target.closest("[data-ao-cols]");
+  if (colsBtn) {
+    missalCols = colsBtn.dataset.aoCols === "1" ? "1" : "2";
+    savePrefs();
+    syncModeBar();
+    return;
+  }
+  const fsBtn = e.target.closest("[data-ao-fs]");
+  if (fsBtn) {
+    const dir = +fsBtn.dataset.aoFs;
+    const idx = Math.max(0, TEXT_SCALES.indexOf(textScale));
+    textScale = TEXT_SCALES[Math.max(0, Math.min(TEXT_SCALES.length - 1, idx + dir))];
+    savePrefs();
+    syncModeBar();
+    return;
+  }
   const partBtn = e.target.closest("[data-ao-part]");
   if (partBtn && LIVE) {
     const pj = PART_JUMPS.find(x => x.id === partBtn.dataset.aoPart);
@@ -2327,6 +2425,11 @@ document.addEventListener("click", async e => {
         syncPartBar(target.section);
       }
     }
+    partBarOpen = false;
+    const pb = document.getElementById("aoPartbar");
+    if (pb) pb.hidden = true;
+    const ttlEl = document.getElementById("title");
+    if (ttlEl) ttlEl.setAttribute("aria-expanded", "false");
     return;
   }
   if (e.target.closest("[data-ao-schola-toggle]")) {
@@ -2414,6 +2517,8 @@ document.addEventListener("click", async e => {
     savePrefs();
     document.body.classList.toggle("ao-schola-night", scholaTheme === "night");
     lastToolsHtml = null;
+    const popThemeBtn = document.querySelector("#aoScholaPick [data-ao-schola-theme]");
+    if (popThemeBtn) popThemeBtn.textContent = scholaTheme === "night" ? `☀ ${T("Parchment", "Parchemin")}` : `◐ ${T("Night", "Nuit")}`;
     const box = document.getElementById("mbox");
     if (box && LIVE && LIVE.getTNow) {
       const t = LIVE.getTNow();
