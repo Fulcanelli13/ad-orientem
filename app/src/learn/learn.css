@@ -5,7 +5,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 a{color:var(--ao-gold2)}
 .LF{position:relative;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden}
 html:not(.ao-embed) body{display:grid;place-items:center;background:#020407}
-html:not(.ao-embed) .LF{width:368px;height:822px;border-radius:40px;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 10px #000}
+html:not(.ao-embed) .LF{width:100%;max-width:720px;height:100dvh;border-radius:0;box-shadow:none;border-left:1px solid var(--ao-line);border-right:1px solid var(--ao-line)}
 .lf-top{flex:none;display:flex;align-items:center;gap:6px;padding:calc(6px + env(safe-area-inset-top)) 8px 4px;min-height:56px}
 .lf-ib{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ao-ink)}
 .lf-ib svg{width:22px;height:22px}
@@ -85,5 +85,6 @@ html[data-ao-motion=reduce] *{transition:none!important;animation:none!important
 .lf-opt.sel{border-color:var(--ao-gold);background:rgba(201,173,120,.12)}
 /* inside the app shell the phone status bar overlays the top 46 px (as in the Mass reader) */
 html.ao-embed .lf-top{padding-top:46px}
+html.ao-embed .lf-body{padding-bottom:132px}
 html.ao-embed .lf-nav{padding-bottom:26px}
 .lf-blk p,.lf-art h1,.lf-item b{overflow-wrap:anywhere}
