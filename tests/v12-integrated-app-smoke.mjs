@@ -60,11 +60,49 @@ const routerSrc = readFileSync(join(appDir, "src/app/door-router.js"), "utf8");
 for (const page of ["community.html", "catena.html", "guides.html", "apostolate.html"]) {
   assert.ok(routerSrc.includes(page), "door-router.js must register " + page);
 }
+assert.ok(routerSrc.includes('"home", "mass", "pray", "learn", "find"'), "door-router.js must include mass in primary 5-tab ribbon");
+const indexSrc = readFileSync(join(appDir, "index.html"), "utf8");
+assert.ok(indexSrc.includes("['today','mass','pray','formation','explore']"), "index.html must render 5 primary bottom tabs including Mass");
+
+// 6. Sacred Atlas complete data: 149/149 venue media crosswalk, 257 bilingual guides, 42 galleries, extra place covers
+const venueXwalk = JSON.parse(readFileSync(join(appDir, "src/find/venue-media-crosswalk.json"), "utf8"));
+const atlasVenues = JSON.parse(readFileSync(join(appDir, "src/find/atlas-venues.json"), "utf8"));
+const atlasVenueIds = new Set(atlasVenues.map((v) => v.id));
+let resolvedVenueCovers = 0;
+for (const item of venueMedia.items || []) {
+  if (item.status !== "APPROVED") continue;
+  const target = atlasVenueIds.has(item.venue_id) ? item.venue_id : venueXwalk[item.venue_id];
+  assert.ok(target && atlasVenueIds.has(target), "Unresolved venue cover in crosswalk: " + item.venue_id);
+  resolvedVenueCovers++;
+}
+assert.equal(resolvedVenueCovers, 149, "All 149 approved TLM venue photos must resolve in Atlas");
+
+const guidesEn = JSON.parse(readFileSync(join(appDir, "src/find/atlas-guides.en.json"), "utf8"));
+const guidesFr = JSON.parse(readFileSync(join(appDir, "src/find/atlas-guides.fr.json"), "utf8"));
+assert.ok(Object.keys(guidesEn).length >= 257, "Expected >= 257 EN Sacred Place guides");
+assert.ok(Object.keys(guidesFr).length >= 257, "Expected >= 257 FR Sacred Place guides");
+
+const placeGallery = JSON.parse(readFileSync(join(root, "data/geography/approved-place-gallery.v1.json"), "utf8"));
+assert.ok((placeGallery.items || []).length >= 42, "Expected >= 42 approved place gallery photos");
+
+let extraPlaceCovers = 0;
+if (existsSync(join(appDir, "src/find/extra-place-media.json"))) {
+  const extra = JSON.parse(readFileSync(join(appDir, "src/find/extra-place-media.json"), "utf8"));
+  for (const item of extra.items || []) {
+    assert.equal(item.status, "APPROVED");
+    assert.ok(item.credit && item.license && item.source_url, "Extra place cover missing attribution: " + item.place_id);
+    assert.ok(existsSync(join(appDir, item.asset_path)), "Missing extra place WebP: " + item.asset_path);
+    extraPlaceCovers++;
+  }
+}
 
 console.log("PASS v12-integrated-app-smoke:", {
   packVersion: packs.version,
   packs: packs.packs.map((p) => `${p.id}:${p.files.length}`),
   boundRosarySlots: Object.keys(SLOT_IMAGES).length,
   placeCovers: placeMedia.items.length,
-  venueCovers: venueMedia.items.length,
+  extraPlaceCovers,
+  placeGuides: Object.keys(guidesEn).length,
+  galleryPhotos: (placeGallery.items || []).length,
+  resolvedVenueCovers,
 });

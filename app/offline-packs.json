@@ -197,7 +197,7 @@
         "src/find/live-atlas-bridge.js",
         "src/mass/live-schola-bridge.js"
       ],
-      "bytes": 6159590
+      "bytes": 6263049
     },
     {
       "id": "mass",
@@ -222,7 +222,7 @@
         "src/mass/votives/pack.json",
         "src/mass/st-andrew-proper-scores.json"
       ],
-      "bytes": 4207590
+      "bytes": 4595869
     },
     {
       "id": "catena",
@@ -371,9 +371,13 @@
         "src/find/place-thumbs/c8.json",
         "src/find/place-thumbs/c9.json",
         "src/find/saint-places.data.js",
-        "src/find/venue-thumbs.json"
+        "src/find/venue-thumbs.json",
+        "src/find/venue-media-crosswalk.json",
+        "src/find/atlas-guides.en.json",
+        "src/find/atlas-guides.fr.json",
+        "src/find/extra-place-media.json"
       ],
-      "bytes": 28854931
+      "bytes": 29778652
     },
     {
       "id": "art",
@@ -1000,9 +1004,23 @@
         "assets/img/tour-the-penitent-magdalen.webp",
         "assets/img/veronese-the-martyrdom-and-last-communion-of-sai.webp",
         "assets/img/wolffort-ascension-antwerp-rosary-cycle.webp",
-        "assets/img/zurbar-n-saint-francis-in-meditation-1639.webp"
+        "assets/img/zurbar-n-saint-francis-in-meditation-1639.webp",
+        "assets/approved/place-media-extra/CA-rigaud-lourdes.webp",
+        "assets/approved/place-media-extra/CN-sheshan-basilica.webp",
+        "assets/approved/place-media-extra/CU-el-cobre-basilica.webp",
+        "assets/approved/place-media-extra/DE-altoetting-st-michael.webp",
+        "assets/approved/place-media-extra/DE-wieskirche-steingaden.webp",
+        "assets/approved/place-media-extra/FR-fontaine-les-dijon-basilique.webp",
+        "assets/approved/place-media-extra/FR-pau-saint-louis-gonzague.webp",
+        "assets/approved/place-media-extra/GB-cardigan-our-lady-taper.webp",
+        "assets/approved/place-media-extra/HU-mariapocs-basilica.webp",
+        "assets/approved/place-media-extra/KW-kuwait-holy-family.webp",
+        "assets/approved/place-media-extra/MU-sainte-croix-pere-laval.webp",
+        "assets/approved/place-media-extra/PL-trzebnica-st-hedwig.webp",
+        "assets/approved/place-media-extra/SK-marianka-basilica.webp",
+        "assets/approved/place-media-extra/US-litchfield-lourdes.webp"
       ],
-      "bytes": 62126735
+      "bytes": 65347663
     }
   ]
 }

@@ -9,7 +9,7 @@
    Classic script: exposes self.AODoorRouter so the shell and tools can share it. */
 (function (root) {
   "use strict";
-  var RIBBON = ["home", "pray", "learn", "find"];
+  var RIBBON = ["home", "mass", "pray", "learn", "find"];
   var SURFACES = ["home", "mass", "pray", "learn", "find", "calendar", "settings", "apostolate"];
   /** kind: root (a tab's first screen) · door (a hub that opens others) · module · reader · overlay */
   function r(page, surface, kind, q, extra) {
@@ -51,10 +51,10 @@
     corpus:       r("devotions.html", "mass", "reader", { rite: "cc" }),
     rogations:    r("devotions.html", "mass", "reader", { rite: "rog" }),
     absolution:   r("devotions.html", "mass", "reader", { rite: "req" }),
-    // ---- Mass (entered from Today or the Calendar; never its own tab)
+    // ---- Mass (primary Mass tab opens massdoor; immersive readers hide the tab bar)
     scholalive:   r("schola.html", "mass", "reader", null, { guard: "mass" }),
     mass:         r("mass-live.html", "mass", "reader", null, { guard: "mass" }),       // 3D LIVE Mass Sanctuary + real 1962 text
-    massdoor:     r("home.html", "mass", "door", { door: "1" }),                       // the Mass door for a date (?date=)
+    massdoor:     r("home.html", "mass", "root", { door: "1" }),                        // the Mass tab & door for a date (?date=)
     masslive:     r("mass-live.html", "mass", "reader", null, { guard: "mass" }),
     missal:       r("mass.html", "mass", "reader", { mode: "missal" }),
     requiem:      r("mass-live.html", "mass", "reader", { req: "1", form: "cantata" }, { guard: "mass" }),
@@ -89,7 +89,7 @@
     settings:     r(null, "settings", "overlay")
   };
   // The ribbon's tab ids in the prototype shell → contract surfaces.
-  var TAB_OF_SURFACE = { home: "today", mass: "today", calendar: "today", pray: "pray", learn: "formation", find: "explore" };
+  var TAB_OF_SURFACE = { home: "today", mass: "mass", calendar: "today", pray: "pray", learn: "formation", find: "explore" };
 
   function url(route, p) {
     var d = ROUTES[route] || ROUTES.today, q = {}, k;
