@@ -9,11 +9,12 @@ const md=t=>esc(t).replace(/\*([^*]+)\*/g,"<i>$1</i>").replace(/\n/g,"<br>");
 const L=o=>o==null?"":typeof o==="string"?o:(S.lang==="fr"?(o.fr??o.en):o.en)??"";
 const missingFr=o=>S.lang==="fr"&&o&&typeof o==="object"&&!o.fr&&o.en;
 const norm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-const go=(r,p)=>window.AO&&AO.go?AO.go(r,{...p,lang:S.lang}):null;
+const GO_FALLBACK={massdoor:"home.html",atlas:"atlas.html",novena:"prayers.html",study:"study.html",glossary:"glossary.html",latin:"latin.html"};
+const go=(r,p)=>{if(window.AO&&AO.go)return AO.go(r,{...p,lang:S.lang});const u=GO_FALLBACK[r];if(u)location.href=u+"?"+new URLSearchParams({...p,lang:S.lang});return null};
 const STATUS_LABEL={RESEARCH_STAGED:["EDITORIAL DRAFT","BROUILLON ÉDITORIAL"],REPO_SOURCED_TEXT:null,CANONICAL_VERIFIED:null};
 
 /* ---- customs: status windows ---- */
-const WIN=[["",T("All","Tout")],["today",T("Today","Aujourd’hui")],["cont",T("Continuing","En cours")],["soon",T("Approaching","Bientôt")],["later",T("Later","Plus tard")],["any",T("Any time","À tout moment")]];
+const win=()=>[["",T("All","Tout")],["today",T("Today","Aujourd’hui")],["cont",T("Continuing","En cours")],["soon",T("Approaching","Bientôt")],["later",T("Later","Plus tard")],["any",T("Any time","À tout moment")]];
 function custStatus(it){const w=(it.win||[]);if(!w.length)return "any";const t=S.today;
   for(const [a,b] of w){if(a<=t&&t<=b)return a===b?"today":"cont"}
   const next=w.map(x=>x[0]).filter(a=>a>t).sort()[0];if(!next)return "later";
@@ -26,7 +27,7 @@ function order(){return S.D.groups.flatMap(g=>g.items)}
 function status(){const st=S.D.status||{};const lab=STATUS_LABEL[st.tag];const txt=L(st);if(!lab&&!txt)return "";
   return `<div class="lf-status">${lab?`<b>${T(...lab)}</b>`:""}${esc(txt)}</div>`}
 function itemRow(id){const it=S.D.items[id];if(!it)return "";let sub="";
-  if(S.c==="customs"){const st=custStatus(it),n=custNext(it);sub=(WIN.find(w=>w[0]===st)||[])[1]+(n&&st!=="today"&&st!=="cont"?" · "+fmt(n):"")+(it.occasion?" · "+L(it.occasion):"")}
+  if(S.c==="customs"){const st=custStatus(it),n=custNext(it);sub=(win().find(w=>w[0]===st)||[])[1]+(n&&st!=="today"&&st!=="cont"?" · "+fmt(n):"")+(it.occasion?" · "+L(it.occasion):"")}
   else if(S.c==="saints")sub=it.kicker+(it.rank?" · "+T(["","Class I","Class II","Class III","Commemoration"][it.rank],["","Iʳᵉ classe","IIᵉ classe","IIIᵉ classe","Commémoraison"][it.rank]):"")
   else sub=(it.kicker||"")+(it.empty?" · "+T("not yet written","pas encore rédigé"):"");
   return `<button class="lf-item${it.empty?" dim":""}" data-id="${esc(id)}"><b>${esc(L(it.title))}</b><small>${esc(sub)}</small></button>`}
@@ -34,7 +35,7 @@ function index(){
   const D=S.D,q=norm(S.q);
   $("#ttl").innerHTML=`<span class="eyb">${T("FORMATION","FORMATION")}</span><b>${esc(L(D.title))}</b>`;
   let chips="";
-  if(S.c==="customs")chips=`<div class="lf-chips" role="group" aria-label="${T("When","Quand")}">${WIN.map(([k,l])=>`<button data-f="${k}" class="${(S.f||"")===k?"on":""}" aria-pressed="${(S.f||"")===k}">${esc(l)}</button>`).join("")}</div>`;
+  if(S.c==="customs")chips=`<div class="lf-chips" role="group" aria-label="${T("When","Quand")}">${win().map(([k,l])=>`<button data-f="${k}" class="${(S.f||"")===k?"on":""}" aria-pressed="${(S.f||"")===k}">${esc(l)}</button>`).join("")}</div>`;
   else if(D.groups.length>3&&D.groups.length<=16)chips=`<div class="lf-chips" role="group" aria-label="${T("Sections","Sections")}"><button data-f="" class="${!S.f?"on":""}" aria-pressed="${!S.f}">${T("All","Tout")}</button>${D.groups.map(g=>`<button data-f="${esc(g.id)}" class="${S.f===g.id?"on":""}" aria-pressed="${S.f===g.id}">${esc(L(g.title))}</button>`).join("")}</div>`;
   const match=id=>{const it=D.items[id];if(S.c==="customs"&&S.f&&custStatus(it)!==S.f)return false;
     return !q||norm(L(it.title)+" "+(it.title?.en||"")+" "+(it.kicker||"")+" "+L(it.occasion)+" "+L(it.region)).includes(q)};

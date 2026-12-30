@@ -4,7 +4,10 @@
 import {localizeLatinLesson,localizeLatinExercise,gradeLatinExercise} from "./repo/latin-course.js";
 import {latinVocabularyRows,latinPassageGlosses,latinCheckpointStatus,latinCaseRows,latinChoiceOrder} from "./repo/latin-course-v2-data.js";
 const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
-const S={lang:Q.lang==="fr"?"fr":"en",view:Q.v==="cards"?"cards":"home",stage:null,lesson:Q.lesson?+Q.lesson:null,fb:new Map(),resp:new Map(),card:0,flip:false,upto:40,C:null,stages:new Map()};
+const S={lang:Q.lang==="fr"?"fr":"en",view:Q.v==="cards"?"cards":"home",stage:null,lesson:Q.lesson?+Q.lesson:null,fb:new Map(),resp:new Map(),card:0,flip:false,upto:40,order:null,C:null,stages:new Map()};
+const DONE_KEY="ao.latin.done.v1";
+const DONE=(()=>{try{const a=JSON.parse(localStorage.getItem(DONE_KEY)||"[]");return new Set(Array.isArray(a)?a:[])}catch{return new Set()}})();
+const saveDone=()=>{try{localStorage.setItem(DONE_KEY,JSON.stringify([...DONE].sort((a,b)=>a-b)))}catch{}};
 const T=(en,fr)=>S.lang==="fr"?fr:en,$=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 const tokenCanon=v=>String(v??"").replace(/^[^A-Za-zÀ-ÖØ-öø-ÿĀ-žÆŒæœ]+|[^A-Za-zÀ-ÖØ-öø-ÿĀ-žÆŒæœ]+$/g,"");
@@ -17,7 +20,7 @@ function homeV(){top(T("FORMATION · LATIN","FORMATION · LATIN"),T("Latin for t
   const st=S.C.course.stages;
   $("#body").innerHTML=`<p class="lf-intro">${T("Missal-first Latin: every lesson starts from authentic text of the 1962 Missal, then the grammar it needs.","Un latin tiré du missel : chaque leçon part d’un texte authentique du missel de 1962, puis de la grammaire qu’il demande.")}</p>
    <button class="lf-link" data-a="cards"><b>${T("Word cards","Cartes de vocabulaire")}</b><small>${T("350 core words","350 mots essentiels")}</small></button>
-   ${st.map(s=>{const [a,b]=s.lessons,ls=Array.from({length:(b??a)-a+1},(_,i)=>a+i);return `<section class="lf-track"><span class="eyb">${T("STAGE","ÉTAPE")} ${s.stage}</span><h2>${esc(s.title)}</h2>${ls.map(n=>{const t=S.C.lessonTitles[n];return `<button class="lf-mod" data-lesson="${n}"><span class="tx"><b>${T("Lesson","Leçon")} ${n} · ${esc(L({en:t.en,fr:t.fr}))}</b><small>${esc(L(t.g))}</small></span><span class="ch">›</span></button>`}).join("")}</section>`}).join("")}
+   ${st.map(s=>{const [a,b]=s.lessons,ls=Array.from({length:(b??a)-a+1},(_,i)=>a+i);return `<section class="lf-track"><span class="eyb">${T("STAGE","ÉTAPE")} ${s.stage}</span><h2>${esc(s.title)}</h2>${ls.map(n=>{const t=S.C.lessonTitles[n];return `<button class="lf-mod" data-lesson="${n}"><span class="tx"><b>${T("Lesson","Leçon")} ${n} · ${esc(L({en:t.en,fr:t.fr}))}${DONE.has(n)?`<span class="lf-tag" aria-label="${esc(T("Completed","Terminée"))}">✓</span>`:""}</b><small>${esc(L(t.g))}</small></span><span class="ch">›</span></button>`}).join("")}</section>`}).join("")}
    ${S.lang==="fr"?`<p class="lf-note">Les intitulés d’étape sont en anglais dans le dépôt.</p>`:""}
    <p class="lf-note">${T("Lessons are marked “production draft, validated” in the repository.","Les leçons sont marquées « brouillon de production, validé » dans le dépôt.")}</p>`;
   $("#nav").hidden=true}
@@ -38,6 +41,7 @@ function exerciseHTML(L0,e){const loc=localizeLatinExercise(e,S.lang),fb=S.fb.ge
 async function lessonV(){const n=S.lesson,Ld=await lessonData(n),loc=localizeLatinLesson(Ld,S.lang);
   top(`${T("LESSON","LEÇON")} ${n} · ${T("STAGE","ÉTAPE")} ${Ld.stage.number}`,loc.title);
   const cases=latinCaseRows(Ld),vocab=latinVocabularyRows(Ld,S.lang),cp=latinCheckpointStatus(Ld,S.fb);
+  if(cp.applicable&&cp.passed&&!DONE.has(n)){DONE.add(n);saveDone();}
   const blocks=(Ld.learningBlocks||[]).map(b=>`<section class="lf-blk"><h3>${esc(S.lang==="fr"?b.localization?.fr?.title||b.title:b.title)}</h3><p>${esc(L(b.learnerCopy))}</p></section>`).join("");
   $("#body").innerHTML=`<p class="q" style="font-style:italic;color:var(--ao-mu)">${esc(loc.grammarFocus)}</p><p class="lf-note">${esc(loc.readingOutcome)}</p>
    ${loc.objectives.length?`<details class="lf-grp"><summary>${T("Objectives","Objectifs")}<span>${loc.objectives.length}</span></summary><ul>${loc.objectives.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></details>`:""}
@@ -49,8 +53,8 @@ async function lessonV(){const n=S.lesson,Ld=await lessonData(n),loc=localizeLat
     ${(Ld.exercises||[]).map(e=>exerciseHTML(Ld,e)).join("")}</section>
    <p class="lf-src">${(Ld.sources||[]).map(s=>`<span>${esc([s.work,s.section].filter(Boolean).join(" · "))}</span>`).join("")}</p>`;
   $("#nav").hidden=false;$("#nav").innerHTML=`<button data-a="prevL" ${n<=1?"disabled":""} aria-label="${T("Previous lesson","Leçon précédente")}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><span>${n} / 40</span><button data-a="nextL" ${n>=40?"disabled":""} aria-label="${T("Next lesson","Leçon suivante")}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>`}
-function cardsV(){const V=S.C.vocab.filter(v=>v.n<=S.upto);S.card=Math.min(S.card,V.length-1);const v=V[S.card];top(T("LATIN · WORD CARDS","LATIN · CARTES"),`${S.card+1} / ${V.length}`);
-  $("#body").innerHTML=`<label class="lf-row" style="display:flex;align-items:center;gap:8px"><span style="flex:1">${T("Words up to lesson","Mots jusqu’à la leçon")}</span><select id="upto" style="min-height:44px;background:#101821;color:inherit;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:0 8px;font:16px var(--ao-serif)">${Array.from({length:40},(_,i)=>`<option ${S.upto===i+1?"selected":""}>${i+1}</option>`).join("")}</select></label>
+function cardsV(){const raw=S.C.vocab.filter(v=>v.n<=S.upto);const V=S.order&&S.order.length===raw.length?S.order.map(i=>raw[i]):raw;S.card=Math.min(S.card,V.length-1);const v=V[S.card];top(T("LATIN · WORD CARDS","LATIN · CARTES"),`${S.card+1} / ${V.length}`);
+  $("#body").innerHTML=`<div class="lf-row" style="display:flex;align-items:center;gap:8px"><label style="display:flex;align-items:center;gap:8px;flex:1;min-width:0"><span style="flex:1">${T("Words up to lesson","Mots jusqu’à la leçon")}</span><select id="upto" style="min-height:44px;background:#101821;color:inherit;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:0 8px;font:16px var(--ao-serif)">${Array.from({length:40},(_,i)=>`<option ${S.upto===i+1?"selected":""}>${i+1}</option>`).join("")}</select></label><button type="button" data-a="shuffle" aria-pressed="${!!S.order}" style="min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(201,173,120,.4);background:${S.order?"rgba(201,173,120,.16)":"transparent"};color:var(--ao-gold2);font:500 14px var(--ao-serif);white-space:nowrap">${T("Shuffle","Mélanger")}</button></div>
    <button class="lf-flash" data-a="flip" aria-live="polite"><span><b lang="la">${esc(v.l)}</b><small>${S.flip?esc(L(v.g))+" · "+esc(v.p):T("Tap to show the meaning","Touchez pour voir le sens")}</small><br><small>${T("Lesson","Leçon")} ${v.n}</small></span></button>`;
   $("#nav").hidden=false;$("#nav").innerHTML=`<button data-a="prevC" ${S.card<=0?"disabled":""} aria-label="${T("Previous card","Carte précédente")}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><span>${v.n}</span><button data-a="nextC" ${S.card>=V.length-1?"disabled":""} aria-label="${T("Next card","Carte suivante")}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>`}
 async function render(){window.AO&&AO.inner&&AO.inner((!!S.lesson&&!Q.lesson)||(S.view==="cards"&&Q.v!=="cards"));document.documentElement.lang=S.lang;$("#back").setAttribute("aria-label",T("Back","Retour"));if(S.lesson)await lessonV();else if(S.view==="cards")cardsV();else homeV()}
@@ -61,6 +65,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
   if(el.dataset.lesson){S.lesson=+el.dataset.lesson;return render().then(()=>$("#body").scrollTop=0)}
   const a=el.dataset.a;
   if(a==="cards"){S.view="cards";return render()}if(a==="flip"){S.flip=!S.flip;return render()}
+  if(a==="shuffle"){const len=S.C.vocab.filter(v=>v.n<=S.upto).length;const ord=Array.from({length:len},(_,i)=>i);for(let i=len-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}S.order=ord;S.card=0;S.flip=false;return render()}
   if(a==="prevC"){S.card--;S.flip=false;return render()}if(a==="nextC"){S.card++;S.flip=false;return render()}
   if(a==="prevL"){S.lesson--;await render();return $("#body").scrollTop=0}if(a==="nextL"){S.lesson++;await render();return $("#body").scrollTop=0}
   if(el.dataset.ex){S.resp.set(el.dataset.ex,el.dataset.v);S.fb.delete(el.dataset.ex);return keep()}
@@ -71,7 +76,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a],
     if(ex.exerciseType==="short_answer")r=document.querySelector(`[data-short="${id}"]`)?.value||"";
     const g=gradeLatinExercise(ex,r);S.fb.set(id,{...g,shown:true});return keep()}
 });
-document.addEventListener("change",e=>{if(e.target.id==="upto"){S.upto=+e.target.value;S.card=0;S.flip=false;render()}
+document.addEventListener("change",e=>{if(e.target.id==="upto"){S.upto=+e.target.value;S.order=null;S.card=0;S.flip=false;render()}
   if(e.target.dataset.match){const id=e.target.dataset.match,m={...(S.resp.get(id)||{})};m[e.target.dataset.k]=e.target.value;S.resp.set(id,m);S.fb.delete(id)}});
 document.addEventListener("input",e=>{if(e.target.dataset.short)S.resp.set(e.target.dataset.short,e.target.value)});
 if(window.AO){AO.on(m=>{if(m.type==="back"){if(S.lesson&&!Q.lesson){S.lesson=null;return render()}if(S.view==="cards"&&Q.v!=="cards"){S.view="home";return render()}}if(m.type==="settings"){if(m.lc)document.documentElement.dataset.lc=m.lc;if(m.lang&&m.lang!==S.lang){S.lang=m.lang;render()}}});AO.chrome({tabbar:false,tab:"formation"});AO.ready({module:"latin"})}
