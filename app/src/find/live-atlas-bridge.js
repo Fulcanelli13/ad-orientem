@@ -11,6 +11,10 @@
     prefix="../";
     pm=await load(prefix+"data/geography/approved-place-media.v1.json");
   }
+  if(!pm&&window.Capacitor?.isNativePlatform?.()){
+    prefix="https://fulcanelli13.github.io/ad-orientem/";
+    pm=await load(prefix+"data/geography/approved-place-media.v1.json");
+  }
   const vm=await load(prefix+"data/directory/approved-venue-media.v1.json");
   const places={},venues={};
   for(const item of pm?.items||[]){

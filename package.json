@@ -335,7 +335,13 @@
     "test:pray-48-source-disclosures": "node tests/pray-canonical-48-source-certification-phone.mjs",
     "test:pray-30-source-scope": "node tests/pray-30-source-scope-thirty-verified-phone.mjs",
     "test:pray-office-dead-source": "node tests/pray-office-dead-1960-source-contract.mjs",
-    "test:pray-office-dead-vespers": "node tests/pray-office-dead-vespers-1960-composition.mjs"
+    "test:pray-office-dead-vespers": "node tests/pray-office-dead-vespers-1960-composition.mjs",
+    "mobile:build": "node tools/build-mobile-bundle.mjs",
+    "mobile:build:full": "node tools/build-mobile-bundle.mjs --mode=full",
+    "mobile:sync": "node tools/build-mobile-bundle.mjs && npx cap sync",
+    "mobile:android": "node tools/build-mobile-bundle.mjs && npx cap sync android && npx cap open android",
+    "mobile:ios": "node tools/build-mobile-bundle.mjs && npx cap sync ios && npx cap open ios",
+    "test:mobile-packaging": "node tests/mobile-capacitor-packaging-contract.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1"
