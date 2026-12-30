@@ -76,9 +76,31 @@ function svgAdapter(el,cb){
     redraw:draw,destroy(){el.innerHTML=""}};
   draw();return api;
 }
+const styleBtn=$("#styleBtn"),stylePop=$("#stylePop");
+const STYLE_LABELS={midnight:["Midnight","Nuit","#0f2033"],daylight:["Daylight","Jour","#dce7ef"],satellite:["Satellite","Satellite","#2d4a3a"]};
+function renderStyleMenu(){
+  if(!stylePop||!styleBtn)return;
+  const cur=MAP?.getMapStyle?.()||"midnight";
+  styleBtn.setAttribute("aria-label",T("Map style","Style de carte"));
+  stylePop.innerHTML=Object.entries(STYLE_LABELS).map(([id,[en,fr,sw]])=>`<button type="button" role="menuitemradio" aria-checked="${cur===id}" data-mapstyle="${id}" class="${cur===id?"on":""}"><span>${esc(T(en,fr))}</span><i style="background:${sw}" aria-hidden="true"></i></button>`).join("");
+}
+function closeStylePop(){if(stylePop){stylePop.hidden=true;styleBtn?.setAttribute("aria-expanded","false")}}
+function createBootStub(){
+  let V={lng:Q.lng?+Q.lng:12,lat:Q.lat?+Q.lat:30,zoom:1.4},markers=[],bounds=null;
+  return {
+    setView(v){Object.assign(V,v)},
+    getView:()=>({...V}),
+    setMarkers(ms){markers=ms||[]},
+    fitBounds(b){bounds=b},
+    getPendingBounds:()=>bounds,
+    getMarkers:()=>markers,
+    redraw(){},
+    destroy(){}
+  };
+}
 let MAP=null;
 const mapCallbacks={onMarker:id=>openMarker(id),onCluster:(ids,lng,lat,z)=>{if(z>=12||ids.length<=6&&z>=9)return openCluster(ids);MAP.setView({lng,lat,zoom:z+2})},onMove:()=>{}};
-function mountMapAdapter(factory){const v=MAP?.getView?.();MAP?.destroy?.();MAP=factory(mapEl,mapCallbacks);if(v)MAP.setView(v);refreshMarkers();return MAP}
+function mountMapAdapter(factory){const v=MAP?.getView?.();const b=MAP?.getPendingBounds?.();const prevMs=MAP?.getMarkers?.();MAP?.destroy?.();MAP=factory(mapEl,mapCallbacks);if(prevMs?.length)MAP.setMarkers(prevMs);if(b)MAP.fitBounds(b);else if(v)MAP.setView(v);refreshMarkers();renderStyleMenu();return MAP}
 window.AO_ATLAS={mountMapAdapter,mountExternalMapHost:adapter=>mountMapAdapter(typeof adapter==="function"?adapter:(el,cb)=>adapter.mount(el,cb)),registerAtlasMedia:(...a)=>registerAtlasMedia(...a),
   builtInAdapter:svgAdapter,contract:"factory(el,{onMarker,onCluster,onMove}) → {setView,getView,setMarkers,fitBounds,destroy}; or {mount(el,cb)}"};
 
@@ -558,6 +580,7 @@ addEventListener("keydown",e=>{
   else if(e.key==="ArrowRight"&&S.lb.items.length>1){S.lb.idx=(S.lb.idx+1)%S.lb.items.length;renderLightbox()}
 });
 root.addEventListener("click",async e=>{
+  if(stylePop&&!stylePop.hidden&&!e.target.closest(".at-stylewrap"))closeStylePop();
   if(e.target===lbEl){closeLightbox();return}
   const lbBtn=e.target.closest("[data-lbclose],[data-lbnav]");
   if(lbBtn){
@@ -578,8 +601,10 @@ root.addEventListener("click",async e=>{
     }
   }
   const t=e.target.closest("button,[data-find-close-place]");if(!t)return;
-  if(t.id==="back"){if(S.lb){closeLightbox();return}if(!sheet.hidden){if(S.state==="detail"&&S.sel&&pinById.has(S.sel)){openPlace(S.sel,"preview");return}closeSheet();return}if(S.list){S.list=false;render();return}window.AO?AO.back():history.back();return}
-  if(t.dataset.l){S.lang=t.dataset.l;await loadGuides();render();if(S.sel){if(pinById.has(S.sel))openPlace(S.sel,S.state);else openMarker(S.sel)}return}
+  if(t.id==="back"){if(stylePop&&!stylePop.hidden){closeStylePop();return}if(S.lb){closeLightbox();return}if(!sheet.hidden){if(S.state==="detail"&&S.sel&&pinById.has(S.sel)){openPlace(S.sel,"preview");return}closeSheet();return}if(S.list){S.list=false;render();return}window.AO?AO.back():history.back();return}
+  if(t.id==="styleBtn"){if(stylePop){const open=stylePop.hidden;stylePop.hidden=!open;styleBtn.setAttribute("aria-expanded",String(open));if(open)renderStyleMenu()}return}
+  if(t.dataset.mapstyle){if(MAP?.setMapStyle)MAP.setMapStyle(t.dataset.mapstyle);renderStyleMenu();closeStylePop();return}
+  if(t.dataset.l){S.lang=t.dataset.l;await loadGuides();render();renderStyleMenu();if(S.sel){if(pinById.has(S.sel))openPlace(S.sel,S.state);else openMarker(S.sel)}return}
   if(t.dataset.v){await setLens(t.dataset.v);return}
   if(t.dataset.z){const v=MAP.getView();MAP.setView({zoom:v.zoom+(+t.dataset.z)});return}
   if(t.dataset.cat!==undefined){S.cat=t.dataset.cat||null;S.sel=null;sheet.hidden=true;drawPanel();drawList();refreshMarkers();placeLegend();return}
@@ -610,7 +635,8 @@ addEventListener("resize",()=>MAP?.redraw?.());
 function moduleBack(){if(S.lb){closeLightbox();return true}if(sheet.hidden){if(S.list){S.list=false;render();return true}return false}if(S.state==="detail"&&pinById.has(S.sel)){openPlace(S.sel,"preview");return true}closeSheet();return true}
 if(window.AO){AO.chrome({tabbar:true,screen:"atlas"});AO.on(async m=>{if(m.type==="settings"&&m.lang&&m.lang!==S.lang){S.lang=m.lang;await loadGuides();render()}if(m.type==="back")moduleBack()});AO.ready&&AO.ready({screen:"atlas"})}
 if(RM)root.classList.add("rm");
-MAP=svgAdapter(mapEl,mapCallbacks);
+MAP=createBootStub();
+renderStyleMenu();
 if(Q.route||Q.venue)S.lens=Q.route?"routes":"mass";
 if(S.lens==="mass")await loadVenues();else await loadGuides();
 if(Q.place&&pinById.has(Q.place)){const p=pinById.get(Q.place);MAP.setView({lng:p.lng,lat:p.lat,zoom:6})}
