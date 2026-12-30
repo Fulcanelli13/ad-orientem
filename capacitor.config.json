@@ -1,0 +1,26 @@
+{
+  "appId": "org.adorientem.app",
+  "appName": "Ad Orientem",
+  "webDir": "dist/mobile-web",
+  "backgroundColor": "#080c12",
+  "ios": {
+    "contentInset": "always",
+    "preferredContentMode": "mobile",
+    "backgroundColor": "#080c12"
+  },
+  "android": {
+    "backgroundColor": "#080c12",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "backgroundColor": "#080c12",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#080c12"
+    }
+  }
+}

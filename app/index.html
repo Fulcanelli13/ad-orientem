@@ -141,6 +141,7 @@ Object.defineProperty(S,'stack',{get:()=>NAV.stack,set:v=>{NAV.stack=v}});
 function load(route,p={},dir='r'){if((DR.ROUTES[route]||{}).kind==='overlay'){openSettings();return}NAV.replace(route,p,dir)}
 function go(route,p={},push=true){NAV.go(route,p,push)}
 function back(){if(S.modInner){post({type:'back'});return}NAV.back()}
+window.__aoShellBack=()=>{if($('#ov').classList.contains('on')){closeOv();return true}if(S.modInner||NAV.stack.length>0){back();return true}if(S.route!=='today'){NAV.reset('today',{},'fade');return true}return false};
 function post(m){const f=activeFrame||[...document.querySelectorAll('#frames iframe:not(.cached-off)')].pop();if(f&&f.contentWindow)f.contentWindow.postMessage(Object.assign({ao:1},m),'*')}
 function settings(){const msg=Object.assign({ao:1},{type:'settings',lang:S.lang,date:S.date,hour:S.hour,lc:S.lc,occ:occ(),art:S.art,motion:S.motion});const sent=new Set();ROOT_CACHE.forEach(fr=>{if(fr&&fr.contentWindow){sent.add(fr);fr.contentWindow.postMessage(msg,'*')}});if(activeFrame&&activeFrame.contentWindow&&!sent.has(activeFrame))activeFrame.contentWindow.postMessage(msg,'*')}
 window.addEventListener('message',e=>{const m=e.data;if(!m||!m.ao)return;
@@ -240,4 +241,5 @@ load('today',{},'fade');setInterval(()=>{if(REVIEW&&S.hour==='auto'){const cl=$(
 </script>
 <script>/* v1.2 · offline worker: registered only where the browser allows it (installed app, secure origin). */
 window.AO_SW=(async()=>{try{if(!("serviceWorker" in navigator)||!window.isSecureContext)return {ok:false,why:"unsupported"};const r=await navigator.serviceWorker.register("sw.js",{scope:"./"});return {ok:true,reg:r}}catch(e){return {ok:false,why:String(e&&e.name||e)}}})();</script>
+<script src="src/app/native-bridge.js" defer></script>
 </body></html>
