@@ -1,12 +1,63 @@
-/* Real WebGL MapLibre GL + OpenFreeMap Dark Sacred Atlas adapter (matching src/find/map-runtime.js),
-   with instant offline Natural Earth canvas + GPU-composited fallback when offline or WebGL is unavailable. */
+/* Real WebGL MapLibre GL Sacred Atlas adapter with zero double-layer overlap,
+   pure two-finger/trackpad pinch-to-zoom, 3-way style switcher (Midnight · Daylight · Satellite),
+   and automatic offline Natural Earth canvas fallback (only mounted when offline or WebGL fails). */
 import {WORLD} from "./atlas-world.data.js";
 import {applyExploreDarkCartography} from "./explore-cartography-style.js";
 
 const MAPLIBRE_MODULE="https://unpkg.com/maplibre-gl@^6.13.0/dist/maplibre-gl.mjs";
 const MAPLIBRE_CSS="https://unpkg.com/maplibre-gl@^6.13.0/dist/maplibre-gl.css";
-const DEFAULT_STYLE="https://tiles.openfreemap.org/styles/dark";
-const WORLD_BOUNDS=[[-179.99,-85.051129],[179.99,85.051129]];
+const STYLE_KEY="ao.atlas.style";
+const GLYPHS_URL="https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
+
+const SATELLITE_STYLE={
+  version:8,
+  glyphs:GLYPHS_URL,
+  sources:{
+    "esri-imagery":{
+      type:"raster",
+      tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+      tileSize:256,
+      maxzoom:18,
+      attribution:"Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+    }
+  },
+  layers:[
+    {id:"esri-imagery-layer",type:"raster",source:"esri-imagery",minzoom:0,maxzoom:20}
+  ]
+};
+
+export const MAP_STYLES={
+  midnight:{
+    id:"midnight",
+    style:"https://tiles.openfreemap.org/styles/dark",
+    attr:"© OpenFreeMap · © OpenMapTiles · © OpenStreetMap · pins: repo sources",
+    bg:"#0b1623",
+    dark:true
+  },
+  daylight:{
+    id:"daylight",
+    style:"https://tiles.openfreemap.org/styles/liberty",
+    attr:"© OpenFreeMap · © OpenMapTiles · © OpenStreetMap · pins: repo sources",
+    bg:"#d8e4ec",
+    dark:false
+  },
+  satellite:{
+    id:"satellite",
+    style:SATELLITE_STYLE,
+    attr:"Imagery © Esri · Maxar · Earthstar Geographics · pins: repo sources",
+    bg:"#09121b",
+    dark:true
+  }
+};
+
+function readSavedStyle(){
+  try{
+    const v=localStorage.getItem(STYLE_KEY);
+    return v&&MAP_STYLES[v]?v:"midnight";
+  }catch{
+    return "midnight";
+  }
+}
 
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 const wrapLng=lng=>((((lng+180)%360)+360)%360)-180;
@@ -50,7 +101,7 @@ function markerToGeoJSON(ms){
   };
 }
 
-/* ---------- instant offline/fallback canvas adapter ---------- */
+/* ---------- offline-only Natural Earth canvas fallback ---------- */
 function createOfflineCanvas(hostEl,cb,initialView){
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const V={...initialView};
@@ -102,7 +153,7 @@ function createOfflineCanvas(hostEl,cb,initialView){
   }
   const commit=()=>{if(!destroyed){clr();drawLand();drawPins()}};
   const panBy=(dx,dy)=>{const k=worldSize(),[cx,cy]=merc(V.lng,V.lat);const [lng,lat]=inv((((cx-dx/k)%1)+1)%1,clamp(cy-dy/k,0.03,0.97));V.lng=lng;V.lat=lat};
-  const zoomAt=(nz,ax,ay)=>{const z=clamp(nz,0.6,17),[cx,cy]=merc(V.lng,V.lat),k0=worldSize(V.zoom),k1=worldSize(z);const wx=cx+(ax-W/2)/k0,wy=cy+(ay-H/2)/k0;const [lng,lat]=inv((((wx-(ax-W/2)/k1)%1)+1)%1,clamp(wy-(ay-H/2)/k1,0.03,0.97));V.lng=lng;V.lat=lat;V.zoom=z};
+  const zoomAt=(nz,ax,ay)=>{const z=clamp(nz,0.5,18),[cx,cy]=merc(V.lng,V.lat),k0=worldSize(V.zoom),k1=worldSize(z);const wx=cx+(ax-W/2)/k0,wy=cy+(ay-H/2)/k0;const [lng,lat]=inv((((wx-(ax-W/2)/k1)%1)+1)%1,clamp(wy-(ay-H/2)/k1,0.03,0.97));V.lng=lng;V.lat=lat;V.zoom=z};
 
   const pts=new Map();let mode=null,drag=null,pinch=null,suppress=false;
   vp.addEventListener("pointerdown",e=>{if(e.target.closest(".pin"))return;if(animId){cancelAnimationFrame(animId);animId=0}pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{vp.setPointerCapture?.(e.pointerId)}catch{}
@@ -116,15 +167,16 @@ function createOfflineCanvas(hostEl,cb,initialView){
     if(mode==="drag"&&pts.size===0&&drag){const vx=drag.vx,vy=drag.vy,moved=drag.moved;if(moved){panBy(tx,ty);commit();cb.onMove?.()}drag=null;mode=null;setTimeout(()=>{suppress=false},80);
       if(moved&&!RM&&Math.hypot(vx,vy)>1.4){let ivx=clamp(vx,-36,36),ivy=clamp(vy,-36,36),ax=0,ay=0;const st=()=>{if(destroyed)return;ivx*=.9;ivy*=.9;ax+=ivx;ay+=ivy;if(Math.hypot(ivx,ivy)<.35){panBy(ax,ay);commit();cb.onMove?.();animId=0;return}tx=ax;ty=ay;ts=1;tox=0;toy=0;flush();animId=requestAnimationFrame(st)};animId=requestAnimationFrame(st)}}};
   vp.addEventListener("pointerup",endP);vp.addEventListener("pointercancel",endP);
-  vp.addEventListener("wheel",e=>{e.preventDefault();const rc=vp.getBoundingClientRect();zoomAt(V.zoom+clamp(-e.deltaY*.0022,-.6,.6),e.clientX-rc.left,e.clientY-rc.top);commit();cb.onMove?.()},{passive:false});
+  // Smooth mouse wheel AND trackpad pinch (ctrlKey + wheel)
+  vp.addEventListener("wheel",e=>{e.preventDefault();const rc=vp.getBoundingClientRect();const factor=e.ctrlKey?-e.deltaY*0.012:-e.deltaY*0.0022;zoomAt(V.zoom+clamp(factor,-.7,.7),e.clientX-rc.left,e.clientY-rc.top);commit();cb.onMove?.()},{passive:false});
   vp.addEventListener("click",e=>{const p=e.target.closest("[data-pin]");if(p){cb.onMarker(p.dataset.pin);return}if(suppress)return;const c=e.target.closest("[data-cl]");if(c){const ids=c.dataset.cl.split("¦"),ms=markers.filter(m=>ids.includes(m.id));cb.onCluster(ids,ms.reduce((s,m)=>s+m.lng,0)/ms.length,ms.reduce((s,m)=>s+m.lat,0)/ms.length,V.zoom)}});
 
   commit();
   return {
-    setView(v){Object.assign(V,v);V.zoom=clamp(V.zoom,0.6,17);commit()},
+    setView(v){Object.assign(V,v);V.zoom=clamp(V.zoom,0.5,18);commit()},
     getView:()=>({...V}),
     setMarkers(ms){markers=ms;drawPins()},
-    fitBounds([[w,s],[e,n]],pad=60){W=hostEl.clientWidth||390;H=hostEl.clientHeight||844;const a=merc(w,n),b=merc(e,s),dx=Math.max(1e-6,b[0]-a[0]),dy=Math.max(1e-6,b[1]-a[1]);V.zoom=clamp(Math.log2(Math.min((W-pad*2)/(dx*256),(H-pad*2-180)/(dy*256))),0.6,14);const [lng,lat]=inv((a[0]+b[0])/2,(a[1]+b[1])/2);V.lng=lng;V.lat=lat;commit()},
+    fitBounds([[w,s],[e,n]],pad=60){W=hostEl.clientWidth||390;H=hostEl.clientHeight||844;const a=merc(w,n),b=merc(e,s),dx=Math.max(1e-6,b[0]-a[0]),dy=Math.max(1e-6,b[1]-a[1]);V.zoom=clamp(Math.log2(Math.min((W-pad*2)/(dx*256),(H-pad*2-180)/(dy*256))),0.5,14);const [lng,lat]=inv((a[0]+b[0])/2,(a[1]+b[1])/2);V.lng=lng;V.lat=lat;commit()},
     redraw:commit,
     destroy(){destroyed=true;if(animId)cancelAnimationFrame(animId);hostEl.innerHTML=""}
   };
@@ -132,173 +184,248 @@ function createOfflineCanvas(hostEl,cb,initialView){
 
 export function smoothMapAdapter(el,cb){
   const V={lng:12,lat:30,zoom:1.4};
-  let markers=[],destroyed=false,map=null,mapReady=false,pendingBounds=null;
+  let activeStyle=readSavedStyle();
+  let markers=[],destroyed=false,map=null,mapReady=false,pendingBounds=null,fallback=null,fbEl=null,handlersBound=false;
 
-  el.innerHTML=`<div class="sm-root"><div class="sm-fb"></div><div class="sm-ml" aria-hidden="true"></div></div>`;
-  const fbEl=el.querySelector(".sm-fb");
+  const rootEl=document.getElementById("at");
+  el.innerHTML=`<div class="sm-root"><div class="sm-ml" style="background:${MAP_STYLES[activeStyle].bg}"></div></div>`;
+  const rootWrap=el.querySelector(".sm-root");
   const mlEl=el.querySelector(".sm-ml");
-  const fallback=createOfflineCanvas(fbEl,cb,V);
+  if(rootEl)rootEl.dataset.mapstyle=activeStyle;
+
+  const setAttr=text=>{
+    const attr=document.getElementById("attr");
+    if(attr&&text)attr.textContent=text;
+  };
+
+  const destroyFallback=()=>{
+    if(fallback){
+      try{fallback.destroy()}catch{}
+      fallback=null;
+    }
+    if(fbEl){
+      fbEl.remove();
+      fbEl=null;
+    }
+  };
+
+  const mountFallback=()=>{
+    if(destroyed||mapReady||fallback)return;
+    fbEl=document.createElement("div");
+    fbEl.className="sm-fb";
+    rootWrap.insertBefore(fbEl,mlEl);
+    fallback=createOfflineCanvas(fbEl,cb,V);
+    fallback.setMarkers(markers);
+    if(pendingBounds){
+      const b=pendingBounds;
+      fallback.fitBounds(b,40);
+      Object.assign(V,fallback.getView());
+    }else{
+      fallback.setView(V);
+    }
+    setAttr("Offline outline map (Natural Earth) · pins: repo sources");
+  };
 
   const pushMarkers=()=>{
-    if(!map||!mapReady)return;
-    const src=map.getSource("ao-atlas-pins");
+    if(!map)return;
+    const src=map.getSource?.("ao-atlas-pins");
     if(src)src.setData(markerToGeoJSON(markers));
   };
 
+  const attachPinLayers=()=>{
+    if(!map||destroyed)return;
+    const cfg=MAP_STYLES[activeStyle]||MAP_STYLES.midnight;
+    const isLight=!cfg.dark;
+
+    if(activeStyle==="midnight"){
+      try{applyExploreDarkCartography(map);}catch{}
+    }
+    if(map.getSource("ao-atlas-pins")){
+      pushMarkers();
+      return;
+    }
+
+    map.addSource("ao-atlas-pins",{
+      type:"geojson",
+      data:markerToGeoJSON(markers),
+      cluster:true,
+      clusterMaxZoom:12,
+      clusterRadius:46
+    });
+
+    map.addLayer({
+      id:"ao-clusters",
+      type:"circle",
+      source:"ao-atlas-pins",
+      filter:["has","point_count"],
+      paint:{
+        "circle-color":isLight?"rgba(24, 34, 48, 0.90)":"rgba(15, 22, 32, 0.92)",
+        "circle-radius":["step",["get","point_count"],16,15,20,80,25],
+        "circle-stroke-color":isLight?"#b68d40":"#c9ad78",
+        "circle-stroke-width":2
+      }
+    });
+
+    map.addLayer({
+      id:"ao-cluster-count",
+      type:"symbol",
+      source:"ao-atlas-pins",
+      filter:["has","point_count"],
+      layout:{
+        "text-field":["get","point_count_abbreviated"],
+        "text-font":["Noto Sans Regular"],
+        "text-size":13,
+        "text-allow-overlap":true
+      },
+      paint:{
+        "text-color":"#f4e4bd",
+        "text-halo-color":"#080c12",
+        "text-halo-width":1
+      }
+    });
+
+    map.addLayer({
+      id:"ao-pins-glow",
+      type:"circle",
+      source:"ao-atlas-pins",
+      filter:["all",["!",["has","point_count"]],["any",["==",["get","ph"],1],["==",["get","on"],1]]],
+      paint:{
+        "circle-color":isLight?"#a87a24":"#c9ad78",
+        "circle-radius":["case",["==",["get","on"],1],18,12],
+        "circle-opacity":["case",["==",["get","on"],1],0.42,0.24],
+        "circle-blur":0.55
+      }
+    });
+
+    map.addLayer({
+      id:"ao-pins",
+      type:"circle",
+      source:"ao-atlas-pins",
+      filter:["!",["has","point_count"]],
+      paint:{
+        "circle-radius":["case",["==",["get","on"],1],8.5,6],
+        "circle-color":[
+          "case",
+          ["==",["get","kind"],"mass"],isLight?"#9c6f22":"#b89352",
+          ["==",["get","kind"],"route"],isLight?"#2c5f94":"#6f8fb6",
+          ["==",["get","ph"],1],isLight?"#c99738":"#ead6a6",
+          isLight?"#263445":"#0e1722"
+        ],
+        "circle-stroke-color":[
+          "case",
+          ["==",["get","on"],1],isLight?"#ffffff":"#fff5dd",
+          ["==",["get","kind"],"route"],isLight?"#ffffff":"#cfe0f5",
+          isLight?"#ffffff":"#d4b16a"
+        ],
+        "circle-stroke-width":["case",["==",["get","on"],1],2.8,2]
+      }
+    });
+
+    if(!handlersBound){
+      handlersBound=true;
+      map.on("click","ao-clusters",async e=>{
+        const f=e.features?.[0];if(!f)return;
+        const cid=f.properties.cluster_id,cnt=f.properties.point_count,z=map.getZoom();
+        const [lng,lat]=f.geometry.coordinates;
+        const src=map.getSource("ao-atlas-pins");
+        if(z>=12||(cnt<=6&&z>=9)){
+          try{
+            const leaves=await src.getClusterLeaves(cid,60,0);
+            cb.onCluster(leaves.map(x=>x.properties.id),lng,lat,z);
+          }catch{}
+          return;
+        }
+        try{
+          const expZ=await src.getClusterExpansionZoom(cid);
+          map.easeTo({center:[lng,lat],zoom:Math.min(expZ,15),duration:360});
+        }catch{}
+      });
+
+      map.on("click","ao-pins",e=>{
+        const f=e.features?.[0];if(!f)return;
+        cb.onMarker(f.properties.id);
+      });
+
+      for(const layer of ["ao-clusters","ao-pins"]){
+        map.on("mouseenter",layer,()=>{map.getCanvas().style.cursor="pointer"});
+        map.on("mouseleave",layer,()=>{map.getCanvas().style.cursor=""});
+      }
+    }
+  };
+
+  if(navigator.onLine===false){
+    mountFallback();
+  }
+
   (async()=>{
+    if(navigator.onLine===false)return;
     try{
       const maplibregl=await ensureMapLibre();
       if(destroyed)return;
+      const cfg=MAP_STYLES[activeStyle]||MAP_STYLES.midnight;
       map=new maplibregl.Map({
         container:mlEl,
-        style:DEFAULT_STYLE,
+        style:cfg.style,
         center:[V.lng,V.lat],
-        zoom:clamp(V.zoom,0.8,17),
-        minZoom:0.8,
-        maxZoom:17,
-        maxBounds:WORLD_BOUNDS,
-        renderWorldCopies:false,
+        zoom:clamp(V.zoom,0.5,18),
+        minZoom:0.5,
+        maxZoom:18,
+        renderWorldCopies:true,
         attributionControl:false,
+        touchZoomRotate:true,
+        scrollZoom:true,
+        doubleClickZoom:true,
+        dragPan:true,
         dragRotate:false,
         pitchWithRotate:false,
         touchPitch:false
       });
 
+      // Pure pinch-to-zoom without accidental map rotation
+      try{map.touchZoomRotate?.disableRotation?.();}catch{}
+
+      map.on("style.load",()=>{
+        if(destroyed)return;
+        attachPinLayers();
+      });
+
       map.on("load",()=>{
         if(destroyed)return;
-        try{applyExploreDarkCartography(map);}catch{}
-
-        map.addSource("ao-atlas-pins",{
-          type:"geojson",
-          data:markerToGeoJSON(markers),
-          cluster:true,
-          clusterMaxZoom:12,
-          clusterRadius:46
-        });
-
-        map.addLayer({
-          id:"ao-clusters",
-          type:"circle",
-          source:"ao-atlas-pins",
-          filter:["has","point_count"],
-          paint:{
-            "circle-color":"rgba(15, 22, 32, 0.92)",
-            "circle-radius":["step",["get","point_count"],16,15,20,80,25],
-            "circle-stroke-color":"#c9ad78",
-            "circle-stroke-width":1.8
-          }
-        });
-
-        map.addLayer({
-          id:"ao-cluster-count",
-          type:"symbol",
-          source:"ao-atlas-pins",
-          filter:["has","point_count"],
-          layout:{
-            "text-field":["get","point_count_abbreviated"],
-            "text-font":["Noto Sans Regular"],
-            "text-size":13,
-            "text-allow-overlap":true
-          },
-          paint:{
-            "text-color":"#ead6a6",
-            "text-halo-color":"#080c12",
-            "text-halo-width":1
-          }
-        });
-
-        map.addLayer({
-          id:"ao-pins-glow",
-          type:"circle",
-          source:"ao-atlas-pins",
-          filter:["all",["!",["has","point_count"]],["any",["==",["get","ph"],1],["==",["get","on"],1]]],
-          paint:{
-            "circle-color":"#c9ad78",
-            "circle-radius":["case",["==",["get","on"],1],18,12],
-            "circle-opacity":["case",["==",["get","on"],1],0.38,0.22],
-            "circle-blur":0.6
-          }
-        });
-
-        map.addLayer({
-          id:"ao-pins",
-          type:"circle",
-          source:"ao-atlas-pins",
-          filter:["!",["has","point_count"]],
-          paint:{
-            "circle-radius":["case",["==",["get","on"],1],8.5,5.5],
-            "circle-color":[
-              "case",
-              ["==",["get","kind"],"mass"],"#b89352",
-              ["==",["get","kind"],"route"],"#6f8fb6",
-              ["==",["get","ph"],1],"#ead6a6",
-              "#0e1722"
-            ],
-            "circle-stroke-color":["case",["==",["get","on"],1],"#fff5dd",["==",["get","kind"],"route"],"#cfe0f5","#d4b16a"],
-            "circle-stroke-width":["case",["==",["get","on"],1],2.5,1.8]
-          }
-        });
-
-        map.on("click","ao-clusters",async e=>{
-          const f=e.features?.[0];if(!f)return;
-          const cid=f.properties.cluster_id,cnt=f.properties.point_count,z=map.getZoom();
-          const [lng,lat]=f.geometry.coordinates;
-          const src=map.getSource("ao-atlas-pins");
-          if(z>=12||(cnt<=6&&z>=9)){
-            try{
-              const leaves=await src.getClusterLeaves(cid,60,0);
-              cb.onCluster(leaves.map(x=>x.properties.id),lng,lat,z);
-            }catch{}
-            return;
-          }
-          try{
-            const expZ=await src.getClusterExpansionZoom(cid);
-            map.easeTo({center:[lng,lat],zoom:Math.min(expZ,15),duration:360});
-          }catch{}
-        });
-
-        map.on("click","ao-pins",e=>{
-          const f=e.features?.[0];if(!f)return;
-          cb.onMarker(f.properties.id);
-        });
-
-        for(const layer of ["ao-clusters","ao-pins"]){
-          map.on("mouseenter",layer,()=>{map.getCanvas().style.cursor="pointer"});
-          map.on("mouseleave",layer,()=>{map.getCanvas().style.cursor=""});
-        }
-
-        map.on("moveend",()=>{
-          const c=map.getCenter();V.lng=c.lng;V.lat=c.lat;V.zoom=map.getZoom();
-          cb.onMove?.();
-        });
-
         mapReady=true;
+        destroyFallback();
+        attachPinLayers();
         if(pendingBounds){
           const [[w,s],[e,n]]=pendingBounds;pendingBounds=null;
           map.fitBounds([[clamp(w,-179,179),clamp(s,-80,80)],[clamp(e,-179,179),clamp(n,-80,80)]],{padding:{top:165,bottom:125,left:26,right:26},maxZoom:14,duration:0});
         }else{
-          map.jumpTo({center:[V.lng,V.lat],zoom:clamp(V.zoom,0.8,17)});
+          map.jumpTo({center:[V.lng,V.lat],zoom:clamp(V.zoom,0.5,18)});
         }
         mlEl.classList.add("ready");
-        mlEl.removeAttribute("aria-hidden");
-        const attr=document.getElementById("attr");
-        if(attr)attr.textContent="© OpenFreeMap · © OpenMapTiles · © OpenStreetMap · pins: repo sources";
-        setTimeout(()=>{if(!destroyed&&mapReady)fbEl.classList.add("hidden")},280);
+        if(rootEl)rootEl.dataset.mapstyle=activeStyle;
+        setAttr((MAP_STYLES[activeStyle]||MAP_STYLES.midnight).attr);
       });
 
-      map.on("error",()=>{/* style/tile transient errors leave canvas visible if not ready */});
+      map.on("moveend",()=>{
+        const c=map.getCenter();V.lng=c.lng;V.lat=c.lat;V.zoom=map.getZoom();
+        cb.onMove?.();
+      });
+
+      map.on("error",()=>{
+        if(!mapReady&&!destroyed)mountFallback();
+      });
     }catch{
-      /* Offline or WebGL unavailable: keep responsive Natural Earth canvas active */
+      mountFallback();
     }
   })();
 
   return {
     setView(v,opts){
-      Object.assign(V,v);V.zoom=clamp(V.zoom,0.8,17);
+      Object.assign(V,v);V.zoom=clamp(V.zoom,0.5,18);
       pendingBounds=null;
-      fallback.setView(V);
       if(map&&mapReady){
         map.easeTo({center:[V.lng,V.lat],zoom:V.zoom,duration:opts?.animate===false?0:360});
+      }else if(fallback){
+        fallback.setView(V);
       }
     },
     getView(){
@@ -307,26 +434,47 @@ export function smoothMapAdapter(el,cb){
     },
     setMarkers(ms){
       markers=ms||[];
-      fallback.setMarkers(markers);
-      pushMarkers();
+      if(map&&mapReady){
+        pushMarkers();
+      }else if(fallback){
+        fallback.setMarkers(markers);
+      }
     },
     fitBounds(bounds,pad=60){
       const [[w,s],[e,n]]=bounds;
-      fallback.fitBounds(bounds,pad);
-      Object.assign(V,fallback.getView());
       if(map&&mapReady){
         map.fitBounds([[clamp(w,-179,179),clamp(s,-80,80)],[clamp(e,-179,179),clamp(n,-80,80)]],{padding:{top:165,bottom:125,left:26,right:26},maxZoom:14,duration:380});
       }else{
         pendingBounds=bounds;
+        if(fallback){
+          fallback.fitBounds(bounds,pad);
+          Object.assign(V,fallback.getView());
+        }
       }
     },
+    setMapStyle(styleId){
+      const next=MAP_STYLES[styleId]?styleId:"midnight";
+      activeStyle=next;
+      try{localStorage.setItem(STYLE_KEY,next);}catch{}
+      const cfg=MAP_STYLES[next];
+      mlEl.style.background=cfg.bg;
+      if(rootEl)rootEl.dataset.mapstyle=next;
+      if(map){
+        map.setStyle(cfg.style);
+        setAttr(cfg.attr);
+      }
+      return next;
+    },
+    getMapStyle(){
+      return activeStyle;
+    },
     redraw(){
-      fallback.redraw();
-      map?.resize?.();
+      if(map&&mapReady)map.resize?.();
+      else if(fallback)fallback.redraw();
     },
     destroy(){
       destroyed=true;
-      fallback.destroy();
+      destroyFallback();
       try{map?.remove?.()}catch{}
       el.innerHTML="";
     }
