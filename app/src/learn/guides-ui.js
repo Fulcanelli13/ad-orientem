@@ -253,13 +253,23 @@ function canonVN() {
     };
   }
   const ex = r.exchanges[Math.min(S.step || 0, r.exchanges.length - 1)];
-  const next = r.exchanges[(S.step || 0) + 1];
+  const step = Math.min(S.step || 0, r.exchanges.length - 1);
+  const next = r.exchanges[step + 1];
   const sameGroup = C.records.filter(x => x.access === "PUBLIC_READER" && x.group === r.group && x.id !== r.id).slice(0, 2);
   return {
     crumb: `${esc(r.id)} · ${esc((C.groups.find(g => g.id === r.group)?.title?.[lang] || r.group).toUpperCase())}`,
     body: `<div class="vn-head"><span class="vn-speaker">Monsieur le Chanoine</span><span class="vn-pill">${esc(r.id)}</span></div>
       <div class="vn-q">${esc(pick(ex.visitor))}</div>
-      <div class="vn-say"><p class="vn-text">${esc(pick(ex.chanoine))}</p></div>
+      <div class="vn-say">
+        <p class="vn-text">${esc(pick(ex.chanoine))}</p>
+        ${r.exchanges.length > 1 ? `<div class="vn-beats">
+          <span>${esc(T(`Turn ${step + 1} of ${r.exchanges.length}`, `Temps ${step + 1} sur ${r.exchanges.length}`))}</span>
+          <div class="vn-beatbtns">
+            ${step > 0 ? `<button class="vn-bmini" data-a="recPrev">${esc(T("‹ Prev", "‹ Préc."))}</button>` : ""}
+            ${next ? `<button class="vn-bmini pri" data-a="recStep">${esc(T("Continue ›", "Suite ›"))}</button>` : ""}
+          </div>
+        </div>` : ""}
+      </div>
       <div class="vn-choices">
         ${next ? `<button class="vn-choice pri" data-a="recStep">${esc(pick(next.visitor))}<small>${esc(T("Curated follow-up ›", "Suite choisie ›"))}</small></button>` : ""}
         ${sameGroup.map(g => `<button class="vn-choice" data-a="rec" data-v="${esc(g.id)}">${esc(pick(g.exchanges[0].visitor))}<small>${esc(g.id)}</small></button>`).join("")}
@@ -374,8 +384,8 @@ function librarySheet() {
   if (S.guide === "canon") {
     const C = D.canon, pub = C.records.filter(r => r.access === "PUBLIC_READER");
     const list = S.q ? rank(pub, S.q, r => `${r.title} ${r.exchanges.map(x => x.visitor.en + " " + x.visitor.fr).join(" ")}`)
-      : (S.group ? pub.filter(r => r.group === S.group) : pub.slice(0, 40));
-    const chips = `<div class="lf-chips"><button data-a="bGroup" data-v="" class="${S.group ? "" : "on"}">${esc(T("Featured (40)", "Sélection (40)"))}</button>${C.groups.map(g => `<button data-a="bGroup" data-v="${esc(g.id)}" class="${S.group === g.id ? "on" : ""}">${esc(pick(g.title))}</button>`).join("")}</div>`;
+      : (S.group ? pub.filter(r => r.group === S.group) : pub);
+    const chips = `<div class="lf-chips"><button data-a="bGroup" data-v="" class="${S.group ? "" : "on"}">${esc(T(`All (${pub.length})`, `Tout (${pub.length})`))}</button>${C.groups.map(g => `<button data-a="bGroup" data-v="${esc(g.id)}" class="${S.group === g.id ? "on" : ""}">${esc(pick(g.title))}</button>`).join("")}</div>`;
     return sheet(T("Library", "Bibliothèque"), "Monsieur le Chanoine", searchBar + chips + (list.length ? list.map(r =>
       `<button class="lf-mod" data-a="rec" data-v="${esc(r.id)}"><span class="tx"><b>${esc(pick(r.exchanges[0].visitor))}</b><small>${esc(r.id)}${r.exchanges.length > 1 ? " · " + T("follow-up", "suite") : ""}</small></span><span class="ch">›</span></button>`).join("")
       : `<p class="gd-empty">${esc(T("No documented question matches.", "Aucune question ne correspond."))}</p>`));
@@ -394,14 +404,17 @@ function librarySheet() {
   sheet(T("Sacristy Index", "Index de la sacristie"), T("The Sacristan", "Le Sacristain"), body);
 }
 
+let sheetTimer = 0;
 function sheet(eyb, title, body) {
+  clearTimeout(sheetTimer);
   const el = $("#sheet");
   el.innerHTML = `<div class="sc" data-a="closeSheet"></div><section class="pn" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="hd"><div><span class="eyb">${esc(eyb)}</span><h2 id="shT">${title}</h2></div><button class="gd-x" data-a="closeSheet" aria-label="${esc(T("Close", "Fermer"))}">${IC.x}</button></div><div class="bd">${body}</div></section>`;
   el.hidden = false; inner(); requestAnimationFrame(() => { el.classList.add("on"); el.querySelector(".gd-x")?.focus({preventScroll: true}); });
 }
 function closeSheet() {
+  clearTimeout(sheetTimer);
   const el = $("#sheet"); el.classList.remove("on"); inner();
-  setTimeout(() => { el.hidden = true; el.innerHTML = ""; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
+  sheetTimer = setTimeout(() => { el.hidden = true; el.innerHTML = ""; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
 }
 
 /* ---------- render & events ---------- */
@@ -438,6 +451,7 @@ document.addEventListener("click", e => {
   if (a === "segPrev") { S.seg = Math.max(0, S.seg - 1); return render(true); }
   if (a === "rec") { closeSheet(); return go({id: v, step: 0}); }
   if (a === "recStep") { S.step++; return render(true); }
+  if (a === "recPrev") { S.step = Math.max(0, (S.step || 0) - 1); return render(true); }
   if (a === "sacTopic") { closeSheet(); return go({id: v}); }
   if (a === "sacHome") return go({id: null});
   if (a === "library") return librarySheet();

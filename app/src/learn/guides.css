@@ -89,7 +89,7 @@
 /* sheet */
 .gd-sheet{position:fixed;inset:0;z-index:300;pointer-events:none}
 .gd-sheet .sc{position:absolute;inset:0;background:rgba(2,4,7,.6);opacity:0;transition:opacity .3s}
-.gd-sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:84%;display:flex;flex-direction:column;border-radius:28px 28px 0 0;background:var(--ao-sheet,#0b1018);border-top:1px solid var(--ao-line2);transform:translateY(102%);transition:transform .4s var(--ao-ease)}
+.gd-sheet .pn{position:absolute;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;max-height:84%;display:flex;flex-direction:column;border-radius:28px 28px 0 0;background:var(--ao-sheet,#0b1018);border-top:1px solid var(--ao-line2);transform:translateY(102%);transition:transform .4s var(--ao-ease)}
 .gd-sheet.on{pointer-events:auto}.gd-sheet.on .sc{opacity:1}.gd-sheet.on .pn{transform:none}
 .gd-sheet .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px 12px 6px 18px}
 .gd-sheet .hd h2{font:500 24px/1.1 var(--ao-corm);margin:3px 0 0}
@@ -99,4 +99,5 @@
 .gd-x svg{width:20px;height:20px}
 .gd-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font:15px/1.4 var(--ao-serif);margin:4px 0 10px}
 .gd-kv dt{color:var(--ao-mu2)}.gd-kv dd{margin:0;color:var(--ao-ink)}
+@media (min-width:720px){.vn-panel{width:calc(100% - 24px);max-width:680px;margin-left:auto;margin-right:auto}}
 @media (prefers-reduced-motion:reduce){.gd-sheet .sc,.gd-sheet .pn,#portrait{transition:none}}
