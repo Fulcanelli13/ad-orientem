@@ -335,5 +335,33 @@
     "The Rest on the Flight into Egypt",
     1231,
     1600
+  ],
+  "daily.morning": [
+    "assets/art/slots/gap2-breton-song-of-the-lark-4cbf93ae.webp",
+    "Jules Breton",
+    "The Song of the Lark",
+    1235,
+    1600
+  ],
+  "pray.divine_mercy": [
+    "assets/art/slots/gap2-kazimirowski-divine-mercy-1934-681b80c7.webp",
+    "Eugeniusz Kazimirowski",
+    "Divine Mercy (the original, 1934)",
+    948,
+    1600
+  ],
+  "weekday_benedictus": [
+    "assets/art/slots/gap2-albani-preaching-st-john-baptist-e959a7bd.webp",
+    "Francesco Albani",
+    "French: La Prédication de saint Jean Baptiste | Predication of Saint John the Baptist",
+    1600,
+    1263
+  ],
+  "prayer.lection": [
+    "assets/art/slots/gap1-jvillafruela-jacques-blanchard-saint-j-d941c928.webp",
+    "Jvillafruela",
+    "Jacques Blanchard - Saint Jérôme écrivant",
+    1087,
+    1600
   ]
 };
