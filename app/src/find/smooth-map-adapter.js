@@ -323,7 +323,22 @@ export function smoothMapAdapter(el,cb){
 
     if(!handlersBound){
       handlersBound=true;
+      const tip=document.createElement("div");
+      tip.className="sm-tip";
+      tip.hidden=true;
+      rootWrap.appendChild(tip);
+      const hideTip=()=>{tip.hidden=true};
+      const showTip=(e,label)=>{
+        if(!label||matchMedia("(hover: none)").matches){hideTip();return}
+        tip.textContent=label;
+        tip.hidden=false;
+        const p=e.point||{x:0,y:0};
+        tip.style.left=Math.round(p.x)+"px";
+        tip.style.top=Math.round(p.y-14)+"px";
+      };
+
       map.on("click","ao-clusters",async e=>{
+        hideTip();
         const f=e.features?.[0];if(!f)return;
         const cid=f.properties.cluster_id,cnt=f.properties.point_count,z=map.getZoom();
         const [lng,lat]=f.geometry.coordinates;
@@ -342,14 +357,27 @@ export function smoothMapAdapter(el,cb){
       });
 
       map.on("click","ao-pins",e=>{
+        hideTip();
         const f=e.features?.[0];if(!f)return;
         cb.onMarker(f.properties.id);
       });
 
-      for(const layer of ["ao-clusters","ao-pins"]){
-        map.on("mouseenter",layer,()=>{map.getCanvas().style.cursor="pointer"});
-        map.on("mouseleave",layer,()=>{map.getCanvas().style.cursor=""});
-      }
+      map.on("mouseenter","ao-pins",e=>{
+        map.getCanvas().style.cursor="pointer";
+        const label=e.features?.[0]?.properties?.label;
+        showTip(e,label);
+      });
+      map.on("mousemove","ao-pins",e=>{
+        const label=e.features?.[0]?.properties?.label;
+        showTip(e,label);
+      });
+      map.on("mouseleave","ao-pins",()=>{
+        map.getCanvas().style.cursor="";
+        hideTip();
+      });
+      map.on("mouseenter","ao-clusters",()=>{map.getCanvas().style.cursor="pointer"});
+      map.on("mouseleave","ao-clusters",()=>{map.getCanvas().style.cursor=""});
+      map.on("movestart",hideTip);
     }
   };
 

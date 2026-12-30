@@ -1,8 +1,9 @@
 /* Live Atlas Media Bridge (release/integrated-local-v1).
-   Wires the repository's 481 approved Sacred Place WebP covers, extra verified
-   app-layer covers, 42 approved multi-photo place galleries, and all 149 approved
-   TLM venue WebP covers (including CL2 source_id -> RG-* crosswalk) into
-   window.AO_ATLAS.registerAtlasMedia(). Fails silently when served standalone. */
+   Wires the repository's 481 approved Sacred Place WebP covers, 14 extra verified
+   app-layer covers, 42 approved multi-photo place galleries, all 149 approved
+   TLM venue WebP covers (CL2 source_id -> RG-* crosswalk), and 22 additional
+   confirmed LOCATED_AT venue photos (171 total) plus bidirectional Place <-> Venue
+   and Related Sanctuary links into window.AO_ATLAS.registerAtlasMedia(). */
 (async function mountLiveAtlasMedia(){
   if(!window.AO_ATLAS?.registerAtlasMedia)return;
   const load=url=>fetch(url).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -16,11 +17,12 @@
     prefix="https://fulcanelli13.github.io/ad-orientem/";
     pm=await load(prefix+"data/geography/approved-place-media.v1.json");
   }
-  const [vm,gm,xw,extra]=await Promise.all([
+  const [vm,gm,xw,extra,links]=await Promise.all([
     load(prefix+"data/directory/approved-venue-media.v1.json"),
     load(prefix+"data/geography/approved-place-gallery.v1.json"),
     load("src/find/venue-media-crosswalk.json"),
-    load("src/find/extra-place-media.json")
+    load("src/find/extra-place-media.json"),
+    load("src/find/atlas-links.json")
   ]);
   const places={},venues={},galleries={};
   for(const item of pm?.items||[]){
@@ -83,7 +85,13 @@
     venues[item.venue_id]=rec;
     if(xw&&xw[item.venue_id])venues[xw[item.venue_id]]=rec;
   }
-  if(Object.keys(places).length||Object.keys(venues).length||Object.keys(galleries).length){
-    window.AO_ATLAS.registerAtlasMedia({places,venues,galleries});
+  // Inherit exact approved Sacred Place photo for CONFIRMED LOCATED_AT Traditional Mass venues
+  if(links?.venueToPlace){
+    for(const [venueId,placeId] of Object.entries(links.venueToPlace)){
+      if(!venues[venueId]&&places[placeId])venues[venueId]=places[placeId];
+    }
+  }
+  if(Object.keys(places).length||Object.keys(venues).length||Object.keys(galleries).length||links){
+    window.AO_ATLAS.registerAtlasMedia({places,venues,galleries,links});
   }
 })();

@@ -1,0 +1,261 @@
+{
+  "schema": "AO_ATLAS_LINKS_V1",
+  "venueToPlace": {
+    "tlm:r49:ao-fssp-nne-enyemaka-shrine-umuaka-p-o-box-605-umuaka-imo-state-nigeria": "place:NG:nne-enyemaka-umuaka",
+    "tlm:r49:ao-fssp-national-shrine-of-st-alphonsus-liguori-114-w-saratoga-st-baltimore-md-21201-usa": "place:US:st-alphonsus-baltimore",
+    "tlm:r49:ao-fssp-basilique-notre-dame-f-33120-arcachon-france": "place:FR:notre-dame-des-marins-arcachon",
+    "tlm:r49:ao-fssp-ermitage-notre-dame-de-bermont-chapelle-notre-dame-de-bermont-f-88630-greux-france": "place:FR:bermont-greux",
+    "tlm:r49:ao-fssp-suhnekirche-kirchstrasse-d-88145-opfenbach-wigratzbad-deutschland": "place:DE:wigratzbad-maria-vom-sieg",
+    "tlm:r49:ao-fssp-wallfahrtskirche-maria-hilf-mariahilfberg-3-d-92224-amberg-deutschland": "place:DE:mariahilf-amberg",
+    "tlm:r49:ao-fssp-kirche-st-leonhard-leonhardiweg-d-83131-nu-dorf-am-inn-deutschland": "place:DE:st-leonhard-nussdorf",
+    "tlm:r49:ao-fssp-st-apollinaris-jan-wellem-strasse-12-d-51789-lindlar-deutschland": "place:DE:st-apollinaris-frielingsdorf",
+    "tlm:r49:ao-icksp-st-mary-of-the-assumption-parish-and-shrine-103-west-7th-street-oswego-ny-13126-14": "place:US:st-mary-assumption-oswego",
+    "tlm:r49:AO-AMER-R28-US-25-03": "place:US:st-boniface-sioux-city",
+    "tlm:r49:V19:DIO-US-MN-ST-PAUL-SAINT-AGNES": "place:US:st-agnes-saint-paul",
+    "tlm:r49:V19:SJC-001": "place:US:st-john-cantius-chicago",
+    "tlm:r49:ao-fssp-chiesa-di-san-canziano-via-s-canziano-9-i-35100-padova-italia": "place:IT:san-canziano-padova",
+    "tlm:r49:ao-fssp-chapelle-saint-louis-de-gonzague-place-saint-louis-de-gonzague-f-64000-pau-france": "place:FR:saint-louis-de-gonzague-pau",
+    "tlm:r49:ao-fssp-eglise-saint-bruno-place-du-11-novembre-f-33000-bordeaux-france": "place:FR:saint-bruno-bordeaux",
+    "tlm:r49:ao-research-una-voce-cz-current-20261010-uvcz-r20-jihlava-st-ignatius": "place:CZ:st-ignatius-jihlava",
+    "tlm:r49:ao-research-icksp-federated-v13-icksp-stg-112": "place:DE:friedhofskirche-st-michael-altoetting",
+    "tlm:r49:ao-research-icksp-federated-v13-icksp-stg-013-fontaine": "place:FR:basilique-saint-bernard-fontaine-les-dijon",
+    "tlm:r49:DIO-GB-ARUNDEL-CATERHAM-SACRED-HEART": "place:GB:sacred-heart-caterham",
+    "tlm:r49:DIO-GB-BIRMINGHAM-BREWOOD-ST-MARY": "place:GB:st-mary-catholic-brewood",
+    "tlm:r49:AO-AMER-R26-US-03-08": "place:US:immaculate-conception-cathedral-lake-charles",
+    "tlm:r49:ao-icksp-holy-family-log-church-116-church-street-cahokia-illinois-62206-please-direct-correspondence-to-the-institute-s-oratory-in-st-louis-missouri-4": "place:US:holy-family-log-church-cahokia",
+    "tlm:r49:ao-fssp-basilika-st-clemens-platz-an-der-basilika-1-d-30169-hannover-deutschland": "place:DE:basilika-st-clemens-hannover",
+    "tlm:r49:AO-AMER-R28-US-23-05": "place:US:guadalupe-shrine-la-crosse",
+    "tlm:cl2:RG-01F176BB1074": "place:GB:westminster-cathedral",
+    "tlm:cl2:RG-B69-3A43E996D0D9": "place:DE:maria-vesperbild"
+  },
+  "placeToVenues": {
+    "place:NG:nne-enyemaka-umuaka": [
+      {
+        "id": "tlm:r49:ao-fssp-nne-enyemaka-shrine-umuaka-p-o-box-605-umuaka-imo-state-nigeria",
+        "title": "Nne Enyemaka Shrine Umuaka",
+        "inst": "FSSP"
+      }
+    ],
+    "place:US:st-alphonsus-baltimore": [
+      {
+        "id": "tlm:r49:ao-fssp-national-shrine-of-st-alphonsus-liguori-114-w-saratoga-st-baltimore-md-21201-usa",
+        "title": "National Shrine of St. Alphonsus Liguori",
+        "inst": "FSSP"
+      }
+    ],
+    "place:FR:notre-dame-des-marins-arcachon": [
+      {
+        "id": "tlm:r49:ao-fssp-basilique-notre-dame-f-33120-arcachon-france",
+        "title": "Basilique Notre-Dame",
+        "inst": "FSSP"
+      }
+    ],
+    "place:FR:bermont-greux": [
+      {
+        "id": "tlm:r49:ao-fssp-ermitage-notre-dame-de-bermont-chapelle-notre-dame-de-bermont-f-88630-greux-france",
+        "title": "Ermitage Notre-Dame de Bermont",
+        "inst": "FSSP"
+      }
+    ],
+    "place:DE:wigratzbad-maria-vom-sieg": [
+      {
+        "id": "tlm:r49:ao-fssp-suhnekirche-kirchstrasse-d-88145-opfenbach-wigratzbad-deutschland",
+        "title": "Sühnekirche",
+        "inst": "FSSP"
+      }
+    ],
+    "place:DE:mariahilf-amberg": [
+      {
+        "id": "tlm:r49:ao-fssp-wallfahrtskirche-maria-hilf-mariahilfberg-3-d-92224-amberg-deutschland",
+        "title": "Wallfahrtskirche Maria Hilf",
+        "inst": "FSSP"
+      }
+    ],
+    "place:DE:st-leonhard-nussdorf": [
+      {
+        "id": "tlm:r49:ao-fssp-kirche-st-leonhard-leonhardiweg-d-83131-nu-dorf-am-inn-deutschland",
+        "title": "Kirche St. Leonhard",
+        "inst": "FSSP"
+      }
+    ],
+    "place:DE:st-apollinaris-frielingsdorf": [
+      {
+        "id": "tlm:r49:ao-fssp-st-apollinaris-jan-wellem-strasse-12-d-51789-lindlar-deutschland",
+        "title": "St. Apollinaris",
+        "inst": "FSSP"
+      }
+    ],
+    "place:US:st-mary-assumption-oswego": [
+      {
+        "id": "tlm:r49:ao-icksp-st-mary-of-the-assumption-parish-and-shrine-103-west-7th-street-oswego-ny-13126-14",
+        "title": "St. Mary of the Assumption Parish and Shrine",
+        "inst": "ICKSP"
+      }
+    ],
+    "place:US:st-boniface-sioux-city": [
+      {
+        "id": "tlm:r49:AO-AMER-R28-US-25-03",
+        "title": "St Boniface Catholic Church",
+        "inst": "DIOCESAN"
+      }
+    ],
+    "place:US:st-agnes-saint-paul": [
+      {
+        "id": "tlm:r49:V19:DIO-US-MN-ST-PAUL-SAINT-AGNES",
+        "title": "Church of Saint Agnes",
+        "inst": "DIOCESAN"
+      }
+    ],
+    "place:US:st-john-cantius-chicago": [
+      {
+        "id": "tlm:r49:V19:SJC-001",
+        "title": "St. John Cantius Church",
+        "inst": "RELIGIOUS"
+      }
+    ],
+    "place:IT:san-canziano-padova": [
+      {
+        "id": "tlm:r49:ao-fssp-chiesa-di-san-canziano-via-s-canziano-9-i-35100-padova-italia",
+        "title": "Chiesa di San Canziano",
+        "inst": "FSSP"
+      }
+    ],
+    "place:FR:saint-louis-de-gonzague-pau": [
+      {
+        "id": "tlm:r49:ao-fssp-chapelle-saint-louis-de-gonzague-place-saint-louis-de-gonzague-f-64000-pau-france",
+        "title": "Chapelle Saint-Louis-de-Gonzague",
+        "inst": "FSSP"
+      }
+    ],
+    "place:FR:saint-bruno-bordeaux": [
+      {
+        "id": "tlm:r49:ao-fssp-eglise-saint-bruno-place-du-11-novembre-f-33000-bordeaux-france",
+        "title": "Eglise Saint-Bruno",
+        "inst": "FSSP"
+      }
+    ],
+    "place:CZ:st-ignatius-jihlava": [
+      {
+        "id": "tlm:r49:ao-research-una-voce-cz-current-20261010-uvcz-r20-jihlava-st-ignatius",
+        "title": "Kostel sv. Ignáce z Loyoly",
+        "inst": "DIOCESAN"
+      }
+    ],
+    "place:DE:friedhofskirche-st-michael-altoetting": [
+      {
+        "id": "tlm:r49:ao-research-icksp-federated-v13-icksp-stg-112",
+        "title": "Friedhofskirche St. Michael",
+        "inst": "ICKSP"
+      }
+    ],
+    "place:FR:basilique-saint-bernard-fontaine-les-dijon": [
+      {
+        "id": "tlm:r49:ao-research-icksp-federated-v13-icksp-stg-013-fontaine",
+        "title": "Basilique de la Maison natale Saint-Bernard",
+        "inst": "ICKSP"
+      }
+    ],
+    "place:GB:sacred-heart-caterham": [
+      {
+        "id": "tlm:r49:DIO-GB-ARUNDEL-CATERHAM-SACRED-HEART",
+        "title": "Sacred Heart of Jesus, Caterham",
+        "inst": "DIOCESAN"
+      }
+    ],
+    "place:GB:st-mary-catholic-brewood": [
+      {
+        "id": "tlm:r49:DIO-GB-BIRMINGHAM-BREWOOD-ST-MARY",
+        "title": "St Mary's Catholic Church, Brewood",
+        "inst": "DIOCESAN"
+      }
+    ],
+    "place:US:immaculate-conception-cathedral-lake-charles": [
+      {
+        "id": "tlm:r49:AO-AMER-R26-US-03-08",
+        "title": "Cathedral of the Immaculate Conception",
+        "inst": "DIOCESAN"
+      }
+    ],
+    "place:US:holy-family-log-church-cahokia": [
+      {
+        "id": "tlm:r49:ao-icksp-holy-family-log-church-116-church-street-cahokia-illinois-62206-please-direct-correspondence-to-the-institute-s-oratory-in-st-louis-missouri-4",
+        "title": "Holy Family Log Church",
+        "inst": "ICKSP"
+      }
+    ],
+    "place:DE:basilika-st-clemens-hannover": [
+      {
+        "id": "tlm:r49:ao-fssp-basilika-st-clemens-platz-an-der-basilika-1-d-30169-hannover-deutschland",
+        "title": "Basilika St. Clemens",
+        "inst": "FSSP"
+      }
+    ],
+    "place:US:guadalupe-shrine-la-crosse": [
+      {
+        "id": "tlm:r49:AO-AMER-R28-US-23-05",
+        "title": "Shrine of Our Lady of Guadalupe",
+        "inst": "DIOCESAN"
+      }
+    ],
+    "place:GB:westminster-cathedral": [
+      {
+        "id": "tlm:cl2:RG-01F176BB1074",
+        "title": "Westminster Cathedral",
+        "inst": "DIOCESAN"
+      }
+    ],
+    "place:DE:maria-vesperbild": [
+      {
+        "id": "tlm:cl2:RG-B69-3A43E996D0D9",
+        "title": "Wallfahrtskirche Maria Vesperbild",
+        "inst": "DIOCESAN"
+      }
+    ]
+  },
+  "relatedPlaces": {
+    "place:DE:kevelaer-kerzenkapelle": [
+      {
+        "id": "place:DE:kevelaer-gnadenkapelle",
+        "n": "Gnadenkapelle Kevelaer",
+        "kind": "SAME_PILGRIMAGE_PRECINCT",
+        "en": "Both are distinct chapels within the Kevelaer pilgrimage precinct at Kapellenplatz.",
+        "fr": "Deux chapelles distinctes du sanctuaire de pèlerinage de Kevelaer, sur la Kapellenplatz.",
+        "sl": "St. Marien Kevelaer — Kerzenkapelle and Gnadenkapelle",
+        "su": "https://www.wallfahrt-kevelaer.de/wallfahrt/kirchen-und-kapellen/kerzenkapelle"
+      }
+    ],
+    "place:DE:kevelaer-gnadenkapelle": [
+      {
+        "id": "place:DE:kevelaer-kerzenkapelle",
+        "n": "Kerzenkapelle Kevelaer",
+        "kind": "SAME_PILGRIMAGE_PRECINCT",
+        "en": "Both are distinct chapels within the Kevelaer pilgrimage precinct at Kapellenplatz.",
+        "fr": "Deux chapelles distinctes du sanctuaire de pèlerinage de Kevelaer, sur la Kapellenplatz.",
+        "sl": "St. Marien Kevelaer — Kerzenkapelle and Gnadenkapelle",
+        "su": "https://www.wallfahrt-kevelaer.de/wallfahrt/kirchen-und-kapellen/gnadenkapelle"
+      }
+    ],
+    "place:GB:holywell-st-winefride-church": [
+      {
+        "id": "place:GB:holywell-st-winefride",
+        "n": "St Winefride's Shrine & Well",
+        "kind": "PARISH_AND_ASSOCIATED_SHRINE",
+        "en": "The parish church at 15 Well Street and St Winefride’s Shrine & Well on Greenfield Street are separately addressed sites associated by the shrine's official parish guidance.",
+        "fr": "L’église paroissiale du 15 Well Street et le sanctuaire avec la source de sainte Winefride, Greenfield Street, sont deux lieux distincts reliés par les indications officielles du sanctuaire.",
+        "sl": "St Winefride's Shrine — Parish",
+        "su": "https://www.stwinefridesshrine.org/blank-3"
+      }
+    ],
+    "place:GB:holywell-st-winefride": [
+      {
+        "id": "place:GB:holywell-st-winefride-church",
+        "n": "St Winefride's RC Church, Holywell",
+        "kind": "PARISH_AND_ASSOCIATED_SHRINE",
+        "en": "The parish church at 15 Well Street and St Winefride’s Shrine & Well on Greenfield Street are separately addressed sites associated by the shrine's official parish guidance.",
+        "fr": "L’église paroissiale du 15 Well Street et le sanctuaire avec la source de sainte Winefride, Greenfield Street, sont deux lieux distincts reliés par les indications officielles du sanctuaire.",
+        "sl": "St Winefride's Shrine — Parish",
+        "su": "https://www.stwinefridesshrine.org/blank-2"
+      }
+    ]
+  }
+}

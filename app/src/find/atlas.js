@@ -9,15 +9,29 @@ import {artFrameMode} from "../pray/art-frame.js";
 const Q=(window.AO&&AO.params)||Object.fromEntries(new URLSearchParams(location.search));
 const LENSES=["places","shrines","routes","mass"];
 const S={lang:Q.lang==="fr"?"fr":"en",lens:LENSES.includes(Q.lens)?Q.lens:Q.lens==="tlm"?"mass":"places",sel:null,state:"preview",
-  q:"",inst:new Set(),near:null,list:false,kind:null,cat:null,region:Q.country?null:"WORLD",pq:Q.q||"",rq:"",country:Q.country?String(Q.country).toUpperCase():null,manual:false,filtersOpen:false,lb:null};
+  q:"",inst:new Set(),near:null,list:false,kind:null,cat:null,region:Q.country?null:"WORLD",pq:Q.q||"",rq:"",country:Q.country?String(Q.country).toUpperCase():null,manual:false,filtersOpen:false,lb:null,
+  withGuide:false,withPhoto:false,withTimes:false};
 const T=(en,fr)=>S.lang==="fr"?fr:en;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 const root=$("#at"),mapEl=$("#map"),sheet=$("#sheet"),panel=$("#panel"),lbEl=$("#lightbox");
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let SHEETS={},GUIDES={},VENUES=null;
+let SHEETS={},GUIDES={},PLACE_META=null,LINKS={venueToPlace:{},placeToVenues:{},relatedPlaces:{}},VENUES=null;
 const loadSheets=async()=>SHEETS[S.lang]||(SHEETS[S.lang]=await fetch(`src/find/atlas-sheets.${S.lang}.json`).then(r=>r.json()));
 const loadGuides=async()=>GUIDES[S.lang]||(GUIDES[S.lang]=await fetch(`src/find/atlas-guides.${S.lang}.json`).then(r=>r.ok?r.json():{}).catch(()=>({})));
+const loadPlaceMeta=async()=>PLACE_META||(PLACE_META=await fetch("src/find/atlas-place-meta.json").then(r=>r.ok?r.json():{}).catch(()=>({})));
+const TYPE_L={shrine:["Catholic shrine","Sanctuaire catholique"],basilica:["Minor basilica","Basilique mineure"],cathedral:["Catholic cathedral","Cathédrale catholique"],church:["Catholic church","Église catholique"],chapel:["Catholic chapel","Chapelle catholique"],monastery:["Monastery","Monastère"],abbey:["Abbey","Abbaye"],sanctuary:["Sanctuary","Sanctuaire"],oratory:["Oratory","Oratoire"],parish:["Parish church","Église paroissiale"],hermitage:["Hermitage","Ermitage"],convent:["Convent","Couvent"],crypt:["Crypt","Crypte"],cemetery:["Cemetery chapel","Chapelle funéraire"],memorial:["Memorial site","Lieu de mémoire"],historic:["Historic site","Site historique"],other:["Sacred site","Lieu sacré"]};
+function metaSummary(id){
+  const m=PLACE_META?.[id];if(!m)return null;
+  const tl=TYPE_L[String(m.ty||"").toLowerCase()]||[String(m.ty||"Sacred site").replace(/_/g," "),String(m.ty||"Lieu sacré").replace(/_/g," ")];
+  const loc=[m.city,m.reg,m.co].filter(Boolean).join(", ");
+  let s=S.lang==="fr"
+    ?`${tl[1]}${loc?" situé à "+loc:""}.`
+    :`${tl[0]}${loc?" in "+loc:""}.`;
+  if(m.al?.length)s+=S.lang==="fr"?` Aussi connu sous le nom de ${m.al[0]}.`:` Also known as ${m.al[0]}.`;
+  if(m.loc)s+=` ${m.loc.replace(/\.?$/,".")}`;
+  return {text:s,url:m.url||null};
+}
 const disc=()=>S.lang==="fr"?`<span>Avertissement de la source (en anglais) : </span><span lang="en">${esc(WORLD.venueDisclaimer)}</span>`:esc(WORLD.venueDisclaimer);
 let IDENT=null;
 const loadVenues=async()=>{if(!IDENT){IDENT=fetch("src/find/atlas-venue-identity.json").then(r=>r.json()).then(j=>{const st=document.createElement("style");st.textContent=j.css;document.head.appendChild(st);
@@ -121,8 +135,20 @@ const shrinePlaces=new Map();for(const s of WORLD.shrines)(shrinePlaces.get(s.pl
 const KIND_L={MARIAN:["Marian","Marial"],EUCHARISTIC:["Eucharistic","Eucharistique"],SAINT:["Saints","Saints"],CHRISTOLOGICAL:["Of Our Lord","Du Seigneur"],OTHER:["Other","Autres"]};
 const shrineKinds=[...new Set(WORLD.shrines.map(s=>s.kind))].filter(Boolean);
 
-const placeVisible=p=>(!S.pq||norm(p.n+" "+(p.city||"")+" "+(p.cc||"")+" "+((p.x?.s||[]).join(" "))).includes(norm(S.pq)))&&(!S.cat||(p.c||"").includes(S.cat))&&(S.country?p.cc===S.country:regionHas(S.region||"WORLD",p.cc));
-const shrineVisible=p=>shrinePlaces.has(p.id)&&(!S.kind||shrinePlaces.get(p.id).some(s=>s.kind===S.kind))&&(!S.pq||norm(p.n+" "+(p.city||"")+" "+(p.cc||"")+" "+shrinePlaces.get(p.id).map(s=>s.ded||"").join(" ")).includes(norm(S.pq)))&&(S.country?p.cc===S.country:regionHas(S.region||"WORLD",p.cc));
+const placeVisible=p=>{
+  if(S.pq&&!norm(p.n+" "+(p.city||"")+" "+(p.cc||"")+" "+((p.x?.s||[]).join(" "))).includes(norm(S.pq)))return false;
+  if(S.cat&&!(p.c||"").includes(S.cat))return false;
+  if(S.withGuide&&!(GUIDES[S.lang]?.[p.id]))return false;
+  if(S.withPhoto&&!placeHasPhoto(p.id))return false;
+  return S.country?p.cc===S.country:regionHas(S.region||"WORLD",p.cc);
+};
+const shrineVisible=p=>{
+  if(!shrinePlaces.has(p.id))return false;
+  if(S.kind&&!shrinePlaces.get(p.id).some(s=>s.kind===S.kind))return false;
+  if(S.pq&&!norm(p.n+" "+(p.city||"")+" "+(p.cc||"")+" "+shrinePlaces.get(p.id).map(s=>s.ded||"").join(" ")).includes(norm(S.pq)))return false;
+  if(S.withPhoto&&!placeHasPhoto(p.id))return false;
+  return S.country?p.cc===S.country:regionHas(S.region||"WORLD",p.cc);
+};
 const filteredPlaces=()=>{
   let arr=WORLD.pins.filter(S.lens==="shrines"?shrineVisible:placeVisible);
   if(S.near){for(const p of arr)p._d=dist(S.near,p);arr=arr.slice().sort((a,b)=>a._d-b._d)}
@@ -163,11 +189,12 @@ const venueMediaOf=v=>MEDIA.venues.get(v.id)||MEDIA.venues.get(v.id.replace(/^tl
 const venueHasPhoto=v=>Boolean(venueMediaOf(v)||(v.ph&&v.lane!=="NEUTRAL"&&v.lane!=="EMBLEM_OR_NEUTRAL"));
 const placeHasPhoto=id=>Boolean(pinById.get(id)?.ph||MEDIA.places.has(id));
 
-function registerAtlasMedia({places={},venues={},galleries={}}={}){let n=0;
+function registerAtlasMedia({places={},venues={},galleries={},links=null}={}){let n=0;
   const ok=m=>m&&(m.src||m.asset_path)&&(m.credit)&&(m.license)&&!/^javascript:/i.test(m.src||m.asset_path||"");
   for(const [k,m] of Object.entries(places))if(ok(m)){MEDIA.places.set(k,m);n++}
   for(const [k,m] of Object.entries(venues))if(ok(m)){MEDIA.venues.set(k,m);n++}
   for(const [k,arr] of Object.entries(galleries))if(Array.isArray(arr)){const clean=arr.filter(ok);if(clean.length){MEDIA.galleries.set(k,clean);n+=clean.length}}
+  if(links&&typeof links==="object")LINKS=links;
   refreshMarkers();drawPanel();drawList();
   if(S.sel){if(pinById.has(S.sel))openPlace(S.sel,S.state);else openMarker(S.sel)}
   return n}
@@ -176,7 +203,7 @@ function routeMarkers(){const out=[];for(const r of filteredRoutes()){const acti
 function filteredVenues(){
   if(!VENUES)return [];
   const q=norm(S.q.trim());
-  let v=VENUES.filter(x=>(!q||x.q.includes(q))&&(!S.inst.size||S.inst.has(x.ch))&&(S.country?x.cc===S.country:regionHas(S.region||"WORLD",x.cc)));
+  let v=VENUES.filter(x=>(!q||x.q.includes(q))&&(!S.inst.size||S.inst.has(x.ch))&&(!S.withTimes||Boolean(x.wk||x.dp))&&(!S.withPhoto||venueHasPhoto(x))&&(S.country?x.cc===S.country:regionHas(S.region||"WORLD",x.cc)));
   if(S.near){for(const x of v)x._d=dist(S.near,x);v=v.slice().sort((a,b)=>a._d-b._d)}
   return v;
 }
@@ -298,7 +325,7 @@ function renderGallerySection(id){
 
 async function openPlace(id,state="preview"){
   S.sel=id;S.state=state;
-  const [sheets,guides]=await Promise.all([loadSheets(),loadGuides()]);
+  const [sheets,guides]=await Promise.all([loadSheets(),loadGuides(),loadPlaceMeta()]);
   const cmHas=(await communityPlaces()).has(id);
   if(S.sel!==id||S.state!==state)return;
   const sh=sheets[id];if(!sh)return;
@@ -322,7 +349,7 @@ async function openPlace(id,state="preview"){
     }
   }
 
-  // Enrich empty or truncated preview/detail synopses when a historical guide exists
+  // Enrich empty or truncated preview/detail synopses when a historical guide or structured place metadata exists
   if(gd&&(gd.sub||gd.sec?.[0]?.p?.[0])){
     const lead=gd.sub||gd.sec[0].p[0];
     html=html.replace(/<p class="aoHeritageCardEmpty">[\s\S]*?<\/p>/,`<p class="aoHeritageSynopsis">${esc(lead)}</p>`);
@@ -331,6 +358,14 @@ async function openPlace(id,state="preview"){
     }
     if(state==="detail"&&/<section class="aoAtlasPlaceSummary">\s*<\/section>/.test(html)){
       html=html.replace(/<section class="aoAtlasPlaceSummary">\s*<\/section>/,`<section class="aoAtlasPlaceSummary"><p class="aoAtlasPlaceSynopsis">${esc(lead)}</p></section>`);
+    }
+  }else{
+    const ms=metaSummary(id);
+    if(ms){
+      html=html.replace(/<p class="aoHeritageCardEmpty">[\s\S]*?<\/p>/,`<p class="aoHeritageSynopsis">${esc(ms.text)}</p>`);
+      if(state==="detail"&&/<section class="aoAtlasPlaceSummary">\s*<\/section>/.test(html)){
+        html=html.replace(/<section class="aoAtlasPlaceSummary">\s*<\/section>/,`<section class="aoAtlasPlaceSummary"><p class="aoAtlasPlaceSynopsis">${esc(ms.text)}</p>${ms.url?`<p class="at-xap"><a href="${esc(ms.url)}" target="_blank" rel="noopener noreferrer">${esc(T("Location source","Source de localisation"))} ↗</a></p>`:""}</section>`);
+      }
     }
   }
 
@@ -373,6 +408,16 @@ async function openPlace(id,state="preview"){
     ${feastRows(x.s||[])}
     ${(x.n||[]).map(n=>`<button type="button" class="at-xdb" data-xnov="${esc(n.id)}"><b>${esc(T(n.en,n.fr))}</b><small>${T("Prayer Book · related by dedication","Livre de prières · lié par la dédicace")}</small></button>${n.d?`<button type="button" class="at-xdb" data-xday="${esc(n.d)}"><b>${T("Feast in the Calendar","Fête au calendrier")}</b><small>${esc(new Date(n.d+"T12:00:00Z").toLocaleDateString(S.lang==="fr"?"fr-FR":"en-GB",{day:"numeric",month:"long",timeZone:"UTC"}))}</small></button>`:""}`).join("")}</section>`;
     const k=html.lastIndexOf("</section>");html=k>=0?html.slice(0,k)+door+html.slice(k):html+door}
+  {const linkedVenues=LINKS.placeToVenues?.[id]||[];
+   if(linkedVenues.length){
+     const vBlock=`<section class="at-xd"><h3 class="ao-eyb">${esc(T("TRADITIONAL MASS HERE","MESSE TRADITIONNELLE ICI"))}</h3>${linkedVenues.map(lv=>`<button type="button" class="at-xdb" data-xvenue="${esc(lv.id)}"><b>${esc(T("Traditional Mass celebrated here ›","Messe traditionnelle célébrée ici ›"))}</b><small>${esc(lv.title)}${lv.inst?" · "+esc(lv.inst):""}</small></button>`).join("")}</section>`;
+     const k=html.lastIndexOf("</section>");html=k>=0?html.slice(0,k)+vBlock+html.slice(k):html+vBlock;
+   }}
+  {const rels=LINKS.relatedPlaces?.[id]||[];
+   if(rels.length){
+     const rBlock=`<section class="at-xd"><h3 class="ao-eyb">${esc(T("RELATED SANCTUARY","SANCTUAIRE ASSOCIÉ"))}</h3>${rels.map(rl=>`<button type="button" class="at-xdb" data-place="${esc(rl.id)}"><b>${esc(rl.n)} ›</b><small>${esc(fr?rl.fr:rl.en)}</small></button>`).join("")}</section>`;
+     const k=html.lastIndexOf("</section>");html=k>=0?html.slice(0,k)+rBlock+html.slice(k):html+rBlock;
+   }}
   {const near=nearby(id);if(near){const k=html.lastIndexOf("</section>");html=k>=0?html.slice(0,k)+near+html.slice(k):html+near}}
   if(cmHas){const cm=`<section class="at-xd"><h3 class="ao-eyb">${T("CHAPEL COMMUNITY","COMMUNAUTÉ DE LA CHAPELLE")}</h3><button type="button" class="at-xdb" data-xcomm="${esc(id)}"><b>${T("Chapel community ›","Communauté de la chapelle ›")}</b><small>${T("Notices, gatherings and shared prayer","Annonces, rencontres et prière commune")}</small></button></section>`;const k=html.lastIndexOf("</section>");html=k>=0?html.slice(0,k)+cm+html.slice(k):html+cm}
 
@@ -383,7 +428,8 @@ async function openPlace(id,state="preview"){
 
 function openRoute(rid){
   const r=WORLD.routes.find(x=>x.id===rid);if(!r)return;S.sel="route|"+r.id;
-  const dest=pinById.get(r.dest);
+  const dest=pinById.get(r.dest),fr=S.lang==="fr";
+  const destMedia=r.dest?MEDIA.places.get(r.dest):null;
   const pts=[...new Set([r.dest,...r.stages.map(s=>s.place)].filter(Boolean))].map(pid=>pinById.get(pid)).filter(Boolean);
   if(MAP&&pts.length>=2){
     let w=180,e=-180,so=90,n=-90;
@@ -393,10 +439,26 @@ function openRoute(rid){
   }else if(MAP&&pts.length===1){
     focusPin(pts[0].lng,pts[0].lat,8);
   }
-  showSheet("preview route",`<section class="at-rt"><div class="aoHeritageCardHeading"><div class="aoHeritageCardIdentity"><span class="aoHeritageCardKicker">${esc(T("Pilgrimage route","Chemin de pèlerinage"))} · ${esc(r.type)}</span><h2 class="aoHeritageCardTitle">${esc(S.lang==="fr"&&r.name_fr?r.name_fr:r.name)}</h2></div><button type="button" class="aoHeritageCardClose" data-close aria-label="${esc(T("Close","Fermer"))}">×</button></div>
-   <p class="at-rtnote">${esc(T("Named stages from the organiser’s source. No path is drawn: the route’s geometry is not certified.","Étapes nommées d’après la source de l’organisateur. Aucun tracé n’est dessiné : la géométrie du chemin n’est pas certifiée."))}</p>
+  const heroFig=destMedia
+    ?`<figure class="aoHeritagePlaceThumb at-rtfig" data-vzoom="1" data-zsrc="${esc(destMedia.src||destMedia.asset_path)}" data-ztitle="${esc(dest?.n||r.name)}" data-zcr="${esc(destMedia.credit||"")}" data-zli="${esc(destMedia.license||"")}" data-zsu="${esc(destMedia.source_url||"")}"><img loading="eager" decoding="async" src="${esc(destMedia.src||destMedia.asset_path)}" alt="${esc((fr?destMedia.alt_fr||destMedia.alt_en:destMedia.alt_en)||dest?.n||"")}"><figcaption>${esc(destMedia.credit)} · ${esc(destMedia.license)}</figcaption></figure>`
+    :"";
+  let prevPin=null,hasKm=false;
+  const stagesHtml=r.stages.map(s=>{
+    const sp=s.place?pinById.get(s.place):null;
+    let kmTxt="";
+    if(sp&&prevPin){
+      const d=dist(prevPin,sp);
+      if(Number.isFinite(d)&&d>=0.5){kmTxt=`~${d<10?d.toFixed(1):Math.round(d)} km`;hasKm=true}
+    }
+    if(sp)prevPin=sp;
+    const inner=`<b>${s.n}</b><span class="at-stgt">${esc(fr?s.fr:s.en)}${kmTxt?`<small class="at-skm">${esc(kmTxt)}</small>`:""}</span>`;
+    return `<li>${s.place?`<button type="button" data-place="${esc(s.place)}">${inner}<i>›</i></button>`:`<div>${inner}</div>`}</li>`;
+  }).join("");
+  showSheet("preview route",`<section class="at-rt"><div class="aoHeritageCardHeading"><div class="aoHeritageCardIdentity"><span class="aoHeritageCardKicker">${esc(T("Pilgrimage route","Chemin de pèlerinage"))} · ${esc(r.type)}</span><h2 class="aoHeritageCardTitle">${esc(fr&&r.name_fr?r.name_fr:r.name)}</h2></div><button type="button" class="aoHeritageCardClose" data-close aria-label="${esc(T("Close","Fermer"))}">×</button></div>
+   ${heroFig}
+   <p class="at-rtnote">${esc(hasKm?T("Named stages from the organiser’s source. Straight-line distances between mapped stages are approximate; no path is drawn because route geometry is not certified.","Étapes nommées d’après la source de l’organisateur. Les distances à vol d’oiseau entre étapes sont approximatives ; aucun tracé n’est dessiné."):T("Named stages from the organiser’s source. No path is drawn: the route’s geometry is not certified.","Étapes nommées d’après la source de l’organisateur. Aucun tracé n’est dessiné : la géométrie du chemin n’est pas certifiée."))}</p>
    ${r.origin?`<p class="at-rtfrom">${esc(T("From","Départ"))} · ${esc(r.origin)}</p>`:""}
-   ${r.stages.length?`<ol class="at-stages">${r.stages.map(s=>`<li>${s.place?`<button type="button" data-place="${esc(s.place)}"><b>${s.n}</b><span>${esc(S.lang==="fr"?s.fr:s.en)}</span><i>›</i></button>`:`<div><b>${s.n}</b><span>${esc(S.lang==="fr"?s.fr:s.en)}</span></div>`}</li>`).join("")}</ol>`:`<p class="at-rtnote">${esc(T("Stages are not yet transcribed for this route.","Les étapes de ce chemin ne sont pas encore transcrites."))}</p>`}
+   ${r.stages.length?`<ol class="at-stages">${stagesHtml}</ol>`:`<p class="at-rtnote">${esc(T("Stages are not yet transcribed for this route.","Les étapes de ce chemin ne sont pas encore transcrites."))}</p>`}
    ${dest?`<button type="button" class="at-rtdest" data-place="${esc(dest.id)}">${esc(T("Destination","Destination"))} · ${esc(dest.n)} ›</button>`:""}
    ${r.source?`<p class="at-rtsrc"><a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(T("Organiser’s source","Source de l’organisateur"))}${r.edition?" · "+esc(r.edition):""} ↗</a></p>`:""}
    ${r["note_"+S.lang]?`<p class="at-rtnote">${esc(r["note_"+S.lang])}</p>`:""}</section>`);
@@ -427,12 +489,15 @@ async function openVenue(id){
     <p>${esc(v.dp.pub||"")} · ${esc(v.dp.ed||"")}${v.dp.tz?" · "+esc(v.dp.tz):""} · <a href="${esc(v.dp.url)}" target="_blank" rel="noopener noreferrer">${T("bulletin","bulletin")} ↗</a></p></div>`)}
   if(v.ce)ev.push(`<div class="at-ev"><h4>${esc(fr?v.ce.fr:v.ce.en)}</h4><p>${esc(fr?v.ce.dfr:v.ce.den)}</p><p>${T("reviewed","revu le")} ${esc(v.ce.on)} · <a href="${esc(v.ce.url)}" target="_blank" rel="noopener noreferrer">${T("source","source")} ↗</a></p></div>`);
   if(v.ct)ev.push(`<div class="at-ev"><h4>${T("Published contact","Contact publié")}</h4>${v.ct.ph?`<p><a class="at-tel" href="tel:${esc(v.ct.ph.replace(/[^+\d]/g,""))}">${esc(v.ct.ph)}</a></p>`:""}<p>${esc(fr?v.ct.fr:v.ct.en)}</p><p>${T("reviewed","revu le")} ${esc(v.ct.on)} · <a href="${esc(v.ct.url)}" target="_blank" rel="noopener noreferrer">${T("source","source")} ↗</a></p></div>`);
+  const linkedPlaceId=LINKS.venueToPlace?.[v.id]||null;
+  const linkedPlace=linkedPlaceId?pinById.get(linkedPlaceId):null;
   showSheet("preview venue",`<section class="at-vn"><div class="aoHeritageCardHeading"><div class="aoHeritageCardIdentity"><span class="aoHeritageCardKicker">${esc(chip?(Array.isArray(chip[1])?T(...chip[1]):chip[1]):v.c)} · ${esc(T("source-reported","selon la source"))}</span><h2 class="aoHeritageCardTitle">${esc(v.t)}</h2><span class="aoHeritageCardLocation">${esc(v.loc)}</span></div><button type="button" class="aoHeritageCardClose" data-close aria-label="${esc(T("Close","Fermer"))}">×</button></div>
    ${vis}
    <p class="at-badge ${badge[0]}">${badge[1]}</p>
    ${v.rite[i]?`<p class="at-vrite">${esc(v.rite[i])}</p>`:""}
    ${ev.join("")}
    ${!times?`<p class="at-sched"><span class="bd">${esc(v.sched[i]||T("Mass times not verified","Horaires non vérifiés"))}</span></p>`:""}
+   ${linkedPlace?`<section class="at-xd"><h3 class="ao-eyb">${esc(T("SACRED ATLAS PLACE","LIEU DE L’ATLAS SACRÉ"))}</h3><button type="button" class="at-xdb" data-place="${esc(linkedPlace.id)}"><b>${esc(T("Sacred Place & Guide ›","Lieu sacré & notice ›"))}</b><small>${esc(linkedPlace.n)}</small></button></section>`:""}
    ${Number.isFinite(v.lat)&&Number.isFinite(v.lng)?`<div class="at-detailacts"><a class="at-mapbtn full" href="${esc(osmUrl(v.lat,v.lng))}" target="_blank" rel="noopener noreferrer">${esc(T("Open in Maps","Ouvrir dans Cartes"))} · ${v.lat.toFixed(4)}°, ${v.lng.toFixed(4)}° ↗</a></div>`:""}
    ${cmVenue?`<section class="at-xd"><h3 class="ao-eyb">${T("CHAPEL COMMUNITY","COMMUNAUTÉ DE LA CHAPELLE")}</h3><button type="button" class="at-xdb" data-xcomm="${esc(cmVenue)}"><b>${T("Chapel community ›","Communauté de la chapelle ›")}</b><small>${T("Notices, gatherings and shared prayer","Annonces, rencontres et prière commune")}</small></button></section>`:""}
    ${v._d!=null&&S.near?`<p class="at-vd">${esc(T("About","Environ"))} ${v._d<10?v._d.toFixed(1):Math.round(v._d)} km ${esc(S.near.manual?T("from","de")+" "+S.near.manual:T("from you (as the crow flies)","de vous (à vol d’oiseau)"))}</p>`:""}
@@ -459,42 +524,49 @@ function openCluster(ids){
 const INST=[["DIOCESAN",["Diocesan / Parish","Diocésain / paroisse"]],["FSSP","FSSP"],["ICKSP","ICKSP"],["IBP","IBP"],["SSPX","SSPX"],["RELIGIOUS",["Monastic / Religious","Monastique / religieux"]],["OTHER",["Other / Unclassified hold","Autre / en attente de classement"]]];
 const regionSel=()=>`<label class="at-region"><span class="sr">${T("Region","Région")}</span><select id="region" aria-label="${esc(T("Jump to a region","Aller à une région"))}">${S.country?`<option value="CC:${esc(S.country)}" selected>${esc(S.country)}</option>`:""}${REGIONS.map(([k,l])=>`<option value="${k}" ${!S.country&&(S.region||"WORLD")===k?"selected":""}>${esc(T(...l))}</option>`).join("")}</select></label>`;
 
+const hasActiveFilters=()=>Boolean(
+  (S.lens==="mass"?(S.q||S.inst.size||S.withTimes||S.withPhoto):S.lens==="routes"?S.rq:(S.pq||S.cat||S.kind||S.withGuide||S.withPhoto))
+  ||S.near||S.country||(S.region&&S.region!=="WORLD")
+);
+const searchInput=(id,val,ph,al)=>`<div class="at-sbox"><input id="${id}" type="search" value="${esc(val)}" placeholder="${esc(ph)}" aria-label="${esc(al)}">${val?`<button type="button" class="at-clr" data-clr="${id}" aria-label="${esc(T("Clear search","Effacer la recherche"))}">×</button>`:""}</div>`;
+
 function drawPanel(){
   const fltBtn=`<button type="button" class="at-flt${S.filtersOpen?" on":""}" data-flt aria-expanded="${!!S.filtersOpen}">${T("Filters","Filtres")} ${S.filtersOpen?"▴":"▾"}</button>`;
   const nearBtn=`<button type="button" class="at-near${S.near?" on":""}" data-near aria-pressed="${!!S.near}">${T("Near me","Près de moi")}</button>`;
   const manualForm=S.manual?`<form class="at-manual" id="manual"><label for="mq">${T("Location not shared. Enter a city or country:","Localisation non partagée. Indiquez une ville ou un pays :")}</label><div><input id="mq" type="search" autocomplete="off" placeholder="${esc(T("e.g. Lourdes, Lyon, Ireland","ex. Lourdes, Lyon, Irlande"))}"><button type="submit">${T("Go","Aller")}</button></div></form>`:"";
   const listBtn=`<button type="button" data-list aria-pressed="${S.list}">${S.list?T("Map","Carte"):T("List","Liste")}</button>`;
+  const resetBtn=hasActiveFilters()?`<button type="button" class="at-reset" data-reset>${T("Reset","Réinitialiser")}</button>`:"";
 
   if(S.lens==="places"){
     panel.hidden=false;const n=filteredPlaces().length;
-    panel.innerHTML=`<div class="at-search"><input id="pq" type="search" value="${esc(S.pq||"")}" placeholder="${esc(T("Shrine, church, saint or town","Sanctuaire, église, saint ou ville"))}" aria-label="${esc(T("Search sacred places","Rechercher un lieu sacré"))}">${nearBtn}${fltBtn}</div>
+    panel.innerHTML=`<div class="at-search">${searchInput("pq",S.pq||"",T("Shrine, church, saint or town","Sanctuaire, église, saint ou ville"),T("Search sacred places","Rechercher un lieu sacré"))}${nearBtn}${fltBtn}</div>
      ${manualForm}
-     ${S.filtersOpen?`<div class="at-row2">${regionSel()}</div>
+     ${S.filtersOpen?`<div class="at-row2">${regionSel()}<button type="button" class="at-qchip${S.withGuide?" on":""}" data-qflt="guide" aria-pressed="${S.withGuide}">${T("With Guide","Avec notice")}</button><button type="button" class="at-qchip${S.withPhoto?" on":""}" data-qflt="photo" aria-pressed="${S.withPhoto}">${T("With Photo","Avec photo")}</button></div>
      <div class="at-chips" role="group" aria-label="${T("Kind of place","Type de lieu")}">${CATS.map(([k,l])=>`<button data-cat="${k}" class="${(S.cat||"")===k?"on":""}" aria-pressed="${(S.cat||"")===k}">${esc(T(...l))}</button>`).join("")}</div>`:""}
-     <div class="at-count"><span>${n} ${T("places","lieux")}${S.near?" · "+T("nearest first","les plus proches"):""}${S.cat==="S"?" · "+T("relics not certified","reliques non certifiées"):""}</span>${listBtn}</div>`;
+     <div class="at-count"><span>${n} ${T("places","lieux")}${S.near?" · "+T("nearest first","les plus proches"):""}${S.cat==="S"?" · "+T("relics not certified","reliques non certifiées"):""}</span><div class="at-cacts">${resetBtn}${listBtn}</div></div>`;
     return;
   }
   if(S.lens==="shrines"){
     panel.hidden=false;const n=filteredPlaces().length;
-    panel.innerHTML=`<div class="at-search"><input id="pq" type="search" value="${esc(S.pq||"")}" placeholder="${esc(T("Sanctuary, dedication or town","Sanctuaire, vocable ou ville"))}" aria-label="${esc(T("Search shrines","Rechercher un sanctuaire"))}">${nearBtn}${fltBtn}</div>
+    panel.innerHTML=`<div class="at-search">${searchInput("pq",S.pq||"",T("Sanctuary, dedication or town","Sanctuaire, vocable ou ville"),T("Search shrines","Rechercher un sanctuaire"))}${nearBtn}${fltBtn}</div>
      ${manualForm}
      <div class="at-chips" role="group" aria-label="${T("Kind of shrine","Type de sanctuaire")}"><button data-kind="" class="${!S.kind?"on":""}" aria-pressed="${!S.kind}">${T("All","Tous")}</button>${shrineKinds.map(k=>`<button data-kind="${esc(k)}" class="${S.kind===k?"on":""}" aria-pressed="${S.kind===k}">${esc(KIND_L[k]?T(...KIND_L[k]):k)}</button>`).join("")}</div>
-     ${S.filtersOpen?`<div class="at-row2">${regionSel()}</div>`:""}
-     <div class="at-count"><span>${n} ${T("shrines","sanctuaires")}${S.near?" · "+T("nearest first","les plus proches"):""}</span>${listBtn}</div>`;
+     ${S.filtersOpen?`<div class="at-row2">${regionSel()}<button type="button" class="at-qchip${S.withPhoto?" on":""}" data-qflt="photo" aria-pressed="${S.withPhoto}">${T("With Photo","Avec photo")}</button></div>`:""}
+     <div class="at-count"><span>${n} ${T("shrines","sanctuaires")}${S.near?" · "+T("nearest first","les plus proches"):""}</span><div class="at-cacts">${resetBtn}${listBtn}</div></div>`;
     return;
   }
   if(S.lens==="routes"){
     panel.hidden=false;const n=filteredRoutes().length;
-    panel.innerHTML=`<div class="at-search"><input id="rq" type="search" value="${esc(S.rq||"")}" placeholder="${esc(T("Pilgrimage route or sanctuary","Chemin de pèlerinage ou sanctuaire"))}" aria-label="${esc(T("Search pilgrimage routes","Rechercher un chemin de pèlerinage"))}"></div>
-     <div class="at-count"><span>${n} ${T(n===1?"route":"routes",n===1?"chemin":"chemins")}</span>${listBtn}</div>`;
+    panel.innerHTML=`<div class="at-search">${searchInput("rq",S.rq||"",T("Pilgrimage route or sanctuary","Chemin de pèlerinage ou sanctuaire"),T("Search pilgrimage routes","Rechercher un chemin de pèlerinage"))}</div>
+     <div class="at-count"><span>${n} ${T(n===1?"route":"routes",n===1?"chemin":"chemins")}</span><div class="at-cacts">${resetBtn}${listBtn}</div></div>`;
     return;
   }
   panel.hidden=false;const n=filteredVenues().length;
-  panel.innerHTML=`<div class="at-search"><input id="q" type="search" value="${esc(S.q)}" placeholder="${esc(T("Church, town or country","Église, ville ou pays"))}" aria-label="${esc(T("Search Traditional Mass venues","Rechercher un lieu de messe traditionnelle"))}">${nearBtn}${fltBtn}</div>
+  panel.innerHTML=`<div class="at-search">${searchInput("q",S.q,T("Church, town or country","Église, ville ou pays"),T("Search Traditional Mass venues","Rechercher un lieu de messe traditionnelle"))}${nearBtn}${fltBtn}</div>
    ${manualForm}
-   ${S.filtersOpen?`<div class="at-row2">${regionSel()}</div>
+   ${S.filtersOpen?`<div class="at-row2">${regionSel()}<button type="button" class="at-qchip${S.withTimes?" on":""}" data-qflt="times" aria-pressed="${S.withTimes}">${T("With Mass Times","Avec horaires")}</button><button type="button" class="at-qchip${S.withPhoto?" on":""}" data-qflt="photo" aria-pressed="${S.withPhoto}">${T("With Photo","Avec photo")}</button></div>
    <div class="at-chips" role="group" aria-label="${T("Source-reported institute","Institut selon la source")}">${INST.map(([k,l])=>`<button data-inst="${k}" class="${S.inst.has(k)?"on":""}" aria-pressed="${S.inst.has(k)}">${esc(Array.isArray(l)?T(...l):l)}</button>`).join("")}</div>`:""}
-   <div class="at-count"><span>${n.toLocaleString(S.lang==="fr"?"fr-FR":"en-GB")} ${T("venues","lieux")}${S.near?" · "+T("nearest first","les plus proches d’abord"):""}</span>${listBtn}</div>`;
+   <div class="at-count"><span>${n.toLocaleString(S.lang==="fr"?"fr-FR":"en-GB")} ${T("venues","lieux")}${S.near?" · "+T("nearest first","les plus proches d’abord"):""}</span><div class="at-cacts">${resetBtn}${listBtn}</div></div>`;
 }
 
 function drawList(){
@@ -502,19 +574,21 @@ function drawList(){
   list.hidden=false;
   list.style.top=(panel.offsetTop+panel.offsetHeight+6)+"px";
 
+  const thumbBox=(src,cls,alt)=>`<span class="at-th${src?"":" empty"}">${src?`<img loading="lazy" decoding="async" src="${esc(src)}" alt="${esc(alt)}">`:`<i class="${cls}"></i>`}</span>`;
+
   if(S.lens==="mass"){
     const all=filteredVenues(),v=all.slice(0,100),i=S.lang==="fr"?1:0;
     list.innerHTML=`<p class="at-vnote">${disc()}</p>`+v.map(x=>{
-      const hasPh=venueHasPhoto(x);
-      return `<button class="at-vrow" data-venue="${esc(x.id)}"><span class="at-vc"><i class="lg m${hasPh?" ph":""}"></i> ${esc(x.c)}${hasPh?" · "+esc(T("Photo","Photo")):""}</span><b>${esc(x.t)}</b><small>${esc(x.loc)}${x._d!=null&&S.near?" · "+(x._d<10?x._d.toFixed(1):Math.round(x._d))+" km":""}</small><em>${esc(x.sched[i]||"")}</em></button>`;
+      const reg=venueMediaOf(x),hasPh=venueHasPhoto(x),src=reg?(reg.src||reg.asset_path):null;
+      return `<button class="at-vrow has-th" data-venue="${esc(x.id)}">${thumbBox(src,"lg m"+(hasPh?" ph":""),x.t)}<span class="at-vrbody"><span class="at-vc"><i class="lg m${hasPh?" ph":""}"></i> ${esc(x.c)}${x.wk||x.dp?" · "+esc(T("Times","Horaires")):""}</span><b>${esc(x.t)}</b><small>${esc(x.loc)}${x._d!=null&&S.near?" · "+(x._d<10?x._d.toFixed(1):Math.round(x._d))+" km":""}</small><em>${esc(x.sched[i]||"")}</em></span></button>`;
     }).join("")+(all.length>100?`<p class="at-vnote">${esc(T("Showing the first 100. Narrow the search or use the map.","Les 100 premiers sont affichés. Affinez la recherche ou utilisez la carte."))}</p>`:"");
     return;
   }
   if(S.lens==="routes"){
     const rs=filteredRoutes();
     list.innerHTML=`<p class="at-vnote">${esc(T("Named pilgrimage stages from organiser sources. No uncertified path geometry is drawn.","Étapes nommées d’après les sources des organisateurs. Aucun tracé non certifié n’est dessiné."))}</p>`+rs.map(r=>{
-      const dest=pinById.get(r.dest);
-      return `<button class="at-vrow" data-open="route|${esc(r.id)}|x"><span class="at-vc"><i class="lg r"></i> ${esc(r.type)} · ${r.stages.length?r.stages.length+" "+esc(T("stages","étapes")):esc(T("destination only","destination"))}</span><b>${esc(S.lang==="fr"&&r.name_fr?r.name_fr:r.name)}</b><small>${esc([r.origin,dest?.n].filter(Boolean).join(" → "))}</small></button>`;
+      const dest=pinById.get(r.dest),dm=r.dest?MEDIA.places.get(r.dest):null,src=dm?(dm.src||dm.asset_path):null;
+      return `<button class="at-vrow has-th" data-open="route|${esc(r.id)}|x">${thumbBox(src,"lg r",dest?.n||r.name)}<span class="at-vrbody"><span class="at-vc"><i class="lg r"></i> ${esc(r.type)} · ${r.stages.length?r.stages.length+" "+esc(T("stages","étapes")):esc(T("destination only","destination"))}</span><b>${esc(S.lang==="fr"&&r.name_fr?r.name_fr:r.name)}</b><small>${esc([r.origin,dest?.n].filter(Boolean).join(" → "))}</small></span></button>`;
     }).join("");
     return;
   }
@@ -530,14 +604,15 @@ function drawList(){
   });
   const rows=sorted.slice(0,120);
   list.innerHTML=rows.map(p=>{
-    const hasPh=placeHasPhoto(p.id),gd=guides[p.id],gal=MEDIA.galleries.get(p.id),shrs=shrinePlaces.get(p.id);
+    const pm=MEDIA.places.get(p.id),hasPh=placeHasPhoto(p.id),src=pm?(pm.src||pm.asset_path):null;
+    const gd=guides[p.id],gal=MEDIA.galleries.get(p.id),shrs=shrinePlaces.get(p.id);
     const meta=[p.city,p.cc].filter(Boolean).join(" · ")+(p._d!=null&&S.near?" · "+(p._d<10?p._d.toFixed(1):Math.round(p._d))+" km":"");
     const tags=[];
     if(gd)tags.push(gd.pub?T("Monograph","Monographie"):T("Historical guide","Notice historique"));
     if(gal?.length)tags.push((gal.length+(hasPh?1:0))+" "+T("photos","photos"));
     else if(hasPh)tags.push(T("Photo","Photo"));
     if(shrs?.length&&shrs[0].ded)tags.push(shrs[0].ded);
-    return `<button class="at-vrow" data-pitem="${esc(p.id)}"><span class="at-vc"><i class="lg${hasPh?" ph":""}"></i> ${esc(meta)}</span><b>${esc(p.n)}</b>${tags.length?`<em>${esc(tags.join(" · "))}</em>`:""}</button>`;
+    return `<button class="at-vrow has-th" data-pitem="${esc(p.id)}">${thumbBox(src,"lg"+(hasPh?" ph":""),p.n)}<span class="at-vrbody"><span class="at-vc"><i class="lg${hasPh?" ph":""}"></i> ${esc(meta)}</span><b>${esc(p.n)}</b>${tags.length?`<em>${esc(tags.join(" · "))}</em>`:""}</span></button>`;
   }).join("")+(all.length>120?`<p class="at-vnote">${esc(T(`Showing 120 of ${all.length}. Search or filter by region to narrow.`,`120 sur ${all.length} affichés. Recherchez ou filtrez par région.`))}</p>`:"");
 }
 
@@ -609,6 +684,10 @@ root.addEventListener("click",async e=>{
   if(t.dataset.z){const v=MAP.getView();MAP.setView({zoom:v.zoom+(+t.dataset.z)});return}
   if(t.dataset.cat!==undefined){S.cat=t.dataset.cat||null;S.sel=null;sheet.hidden=true;drawPanel();drawList();refreshMarkers();placeLegend();return}
   if(t.dataset.flt!==undefined){S.filtersOpen=!S.filtersOpen;drawPanel();drawList();placeLegend();return}
+  if(t.dataset.qflt){const k=t.dataset.qflt;if(k==="guide")S.withGuide=!S.withGuide;else if(k==="photo")S.withPhoto=!S.withPhoto;else if(k==="times")S.withTimes=!S.withTimes;S.sel=null;sheet.hidden=true;drawPanel();drawList();refreshMarkers();return}
+  if(t.dataset.clr!==undefined){const id=t.dataset.clr;if(id==="pq")S.pq="";else if(id==="q")S.q="";else if(id==="rq")S.rq="";drawPanel();drawList();refreshMarkers();$("#"+id)?.focus();return}
+  if(t.dataset.reset!==undefined){S.pq="";S.q="";S.rq="";S.cat=null;S.kind=null;S.inst.clear();S.withGuide=false;S.withPhoto=false;S.withTimes=false;S.near=null;S.country=null;S.region="WORLD";S.sel=null;sheet.hidden=true;drawPanel();drawList();refreshMarkers();fitRegion();placeLegend();return}
+  if(t.dataset.xvenue){await loadVenues();const v=VENUES.find(x=>x.id===t.dataset.xvenue);if(v){S.lens="mass";S.list=false;render();focusPin(v.lng,v.lat,11);openVenue(v.id)}return}
   if(t.dataset.xnov){window.AO?AO.go("novena",{open:"item:novena:"+t.dataset.xnov}):toast(t.dataset.xnov);return}
   if(t.dataset.xcomm){window.AO?AO.go("community",{chapel:t.dataset.xcomm,lang:S.lang}):toast(t.dataset.xcomm);return}
   if(t.dataset.xday){window.AO?AO.go("massdoor",{date:t.dataset.xday}):toast(t.dataset.xday);return}
