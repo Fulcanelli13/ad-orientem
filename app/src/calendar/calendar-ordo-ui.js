@@ -712,7 +712,7 @@ const ico2={info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg>',
  altar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3v5M9.5 5.5h5M5 21V11h14v10M3 21h18M8 11V9h8v2"/></svg>'};
 function setLC(){const c=colOf(S.screen==='cal'?S.sel:S.screen==='door'?S.doorDate:S.date)||'g';document.documentElement.dataset.lc=c;
- if(window.AO)AO.chrome({tabbar:S.screen!=='door'&&!S.sheetOpen,lc:c,tab:'today',screen:S.screen})}
+ if(window.AO)AO.chrome({tabbar:!S.sheetOpen,lc:c,tab:S.screen==='door'?'mass':'today',screen:S.screen,date:S.date})}
 function credit(k){const r=REGF(k);return r?`${esc(r.t)} · ${esc(r.a)}`:''}
 
 /* =================== HOME =================== */
@@ -810,7 +810,7 @@ function renderDoor(){
  // before / after modules
  const mod=(k,title,sub,art,pos)=>`<button class="mod" data-a="module" data-v="${k}">${artFrame(art,{pos,box:[175,172],mode:'cover'})}<span class="mt"><b>${title}</b><small>${sub}</small><span class="bf">${['brief','full'].map(v=>`<span class="${S.door[k==='before'?'before':'after']===v?'on':''}" data-a="bf" data-k="${k}" data-v="${v}">${tx(v)}</span>`).join('')}</span></span></button>`;
  h+=`<div class="dsec"><div class="eyb">${L==='fr'?'AVANT & APRÈS':'BEFORE & AFTER'}</div><div class="mods">${mod('before',tx('beforeMass'),tx('prepareT').toUpperCase(),'home-magdalen','50% 30%')}${mod('after',tx('thanksgiving'),tx('thanksT').toUpperCase(),'ingres-the-virgin-adoring-the-host','50% 30%')}</div>
- <div class="note"><span class="i">i</span><span>${t('icksp')} <a>${t('view')} ›</a></span></div></div><div style="height:170px"></div>`;
+ <div class="note"><span class="i">i</span><span>${t('icksp')} <a>${t('view')} ›</a></span></div></div><div style="height:240px"></div>`;
  $('#doorScroll').innerHTML=h;
  $('#dock').innerHTML=`<div class="two"><button class="enter" data-a="begin"><span class="t"><b>${t('begin')}</b><small>${esc(summary(id).toUpperCase())} · LIVE</small></span><span class="go">${ico.arr}</span></button><button class="msl" data-a="missal">${UIC('book')}<small>${tx('missal').toUpperCase()}</small></button></div>`;
  renderPop();
@@ -901,7 +901,7 @@ const A={
  openDoor(v){S.doorDate=v||S.date;S.door.which=0;S.screen='door';S.pop=false;render();$('#doorScroll').scrollTop=0},
  openCal(v){S.screen='cal';S.sel=S.date;S.cmonth=S.date.slice(0,7);if(v)S.ctab=v;render();$('#calScroll').scrollTop=0},
  openCalDay(){S.sheetOpen=false;S.ctab='day';A.openCal()},
- back(){S.screen=S.screen==='door'&&S.fromCal?'cal':'home';S.fromCal=false;S.pop=false;render()},
+ back(){if(window.AO&&AO.embedded&&AO.params.door&&!S.fromCal){AO.back();return}S.screen=S.screen==='door'&&S.fromCal?'cal':'home';S.fromCal=false;S.pop=false;render()},
  homeDay(v){if(!D.compact[v])return;S.date=v;keepScroll('#homeScroll',render)},
  slide(v){const tr=$('#track');tr.scrollTo({left:+v*tr.clientWidth,behavior:'smooth'})},
  viewer(){openViewer(S._slides[S.slide].k)},settings(){window.AO&&AO.settings()},viewArt(v){openViewer(v)},
@@ -962,6 +962,7 @@ if(window.AO)AO.on(m=>{
   render();for(const s of ['#homeScroll','#doorScroll','#calScroll']){const e=$(s);if(e)e.scrollTop=0}}
  if(m.type==='back'){if(S.sheetOpen)A.closeSheet();else if(S.screen!=='home')A.back()}
 });
+if(window.AO&&AO.params.review==='1')document.documentElement.dataset.aoReview='1';
 if(window.AO&&AO.params.date&&D.compact[AO.params.date]){S.date=S.doorDate=S.sel=AO.params.date}
 if(window.AO&&AO.params.lang)L=S.lang=AO.params.lang;
 render();

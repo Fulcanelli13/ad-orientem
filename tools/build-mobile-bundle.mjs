@@ -58,6 +58,7 @@ let { files, bytes } = copyRecursive(APP_DIR, OUT_DIR);
 if (mode === "full") {
   const manifests = [
     "data/geography/approved-place-media.v1.json",
+    "data/geography/approved-place-gallery.v1.json",
     "data/directory/approved-venue-media.v1.json"
   ];
   const seen = new Set();

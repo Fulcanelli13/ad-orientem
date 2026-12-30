@@ -58,10 +58,11 @@ html.ao-review .scr{border-radius:44px}
 .frames iframe.enter-l{transform:translateX(-24%);opacity:.5}.frames iframe.exit-r{transform:translateX(100%)}
 .frames iframe.fade{opacity:0}
 /* tab bar shared by every root screen; the active tab carries the day's liturgical colour */
-.tabbar{position:absolute;left:0;right:0;bottom:0;height:calc(68px + env(safe-area-inset-bottom,0px));padding:9px 18px env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(180deg,rgba(7,11,17,.84),rgba(7,11,17,.97));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--ao-line);z-index:150;transition:transform .45s var(--ao-ease),opacity .35s}
-html.ao-review .tabbar{height:84px;padding:9px 18px 0}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:calc(68px + env(safe-area-inset-bottom,0px));padding:8px 6px env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(5,1fr);background:linear-gradient(180deg,rgba(7,11,17,.86),rgba(7,11,17,.98));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--ao-line);z-index:150;transition:transform .45s var(--ao-ease),opacity .35s}
+html.ao-review .tabbar{height:84px;padding:8px 6px 0}
 .tabbar.off{transform:translateY(100%);opacity:0;pointer-events:none}
-.tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 12.5px var(--ao-serif);color:var(--ao-mu2)}
+.tabbar button{position:relative;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:500 12px/1.1 var(--ao-serif);color:var(--ao-mu2);white-space:nowrap}
+@media(max-width:360px){.tabbar button{font-size:11px}}
 .tabbar button.on{color:var(--ao-ink)}
 .tabbar button.on:before{content:"";position:absolute;top:-10px;width:22px;height:2px;border-radius:2px;background:var(--lc-ink)}
 .tabbar svg{width:23px;height:23px}
@@ -106,12 +107,12 @@ const TODAY=(()=>{const d=new Date();const s=`${d.getFullYear()}-${String(d.getM
 const DR=self.AODoorRouter,R=Object.fromEntries(Object.entries(DR.ROUTES).map(([k,v])=>[k,v.page]));
 const S={date:TODAY,hour:'auto',lang:'en',route:'today',params:{},stack:[],tabbar:true,tab:'today',lc:LCMAP[TODAY]||'r',sub:'home'};
 const $=s=>document.querySelector(s);
-const ICO={today:'<i class="ic" style="--i:url(assets/icons/home.png)"></i>',pray:'<i class="ic" style="--i:url(assets/icons/prayer.png)"></i>',formation:'<i class="ic" style="--i:url(assets/icons/book.png)"></i>',explore:'<i class="ic" style="--i:url(assets/icons/sacred-atlas.svg)"></i>'};
-const W={en:{today:'Today',pray:'Pray',formation:'Formation',explore:'Explore',outside:'Outside this prototype'},fr:{today:'Aujourd’hui',pray:'Prier',formation:'Formation',explore:'Explorer',outside:'Hors de ce prototype'}};
+const ICO={today:'<i class="ic" style="--i:url(assets/icons/home.png)"></i>',mass:'<i class="ic" style="--i:url(assets/icons/cross-candles.png)"></i>',pray:'<i class="ic" style="--i:url(assets/icons/prayer.png)"></i>',formation:'<i class="ic" style="--i:url(assets/icons/book.png)"></i>',explore:'<i class="ic" style="--i:url(assets/icons/sacred-atlas.svg)"></i>'};
+const W={en:{today:'Today',mass:'Mass',pray:'Pray',formation:'Formation',explore:'Atlas',outside:'Outside this prototype'},fr:{today:'Aujourd’hui',mass:'Messe',pray:'Prier',formation:'Formation',explore:'Atlas',outside:'Hors de ce prototype'}};
 const HOURS={auto:null,morning:'06:30',office:'09:30',noon:'12:00',rosary:'16:00',evening:'18:00',night:'22:00'};
 function nowHM(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function occ(){const h=+(HOURS[S.hour]||nowHM()).slice(0,2);return h<11?'m':h<17?'n':'e'}
-function params(extra){return Object.assign({embed:1,lang:S.lang,date:S.date,lc:S.lc,occ:occ(),art:S.art||'full',motion:S.motion||'system'},extra||{})}
+function params(extra){return Object.assign({embed:1,lang:S.lang,date:S.date,lc:S.lc,occ:occ(),art:S.art||'full',motion:S.motion||'system'},REVIEW?{review:1}:{},extra||{})}
 /* routes, query rules and the back stack live in src/app/door-router.js */
 const ROOT_CACHE=new Map();let activeFrame=null;
 function url(route,p){return DR.url(route,p)}
@@ -136,7 +137,7 @@ function render(route,p={},dir='r'){S.modInner=false;
  const tab=DR.tabOf(route);if(tab)S.tab=tab;
  S.tabbar=DR.isRoot(route);renderTab();side();
 }
-const NAV=DR.createStack({render,bottom:()=>post({type:'back'}),overlay:(r,p)=>openSettings(p),confirm:(g,ok)=>guardSheet(g,ok)});
+const NAV=DR.createStack({render,bottom:()=>{if(S.route==='massdoor'){NAV.reset('today',{},'l');return}post({type:'back'})},overlay:(r,p)=>openSettings(p),confirm:(g,ok)=>guardSheet(g,ok)});
 Object.defineProperty(S,'stack',{get:()=>NAV.stack,set:v=>{NAV.stack=v}});
 function load(route,p={},dir='r'){if((DR.ROUTES[route]||{}).kind==='overlay'){openSettings();return}NAV.replace(route,p,dir)}
 function go(route,p={},push=true){NAV.go(route,p,push)}
@@ -147,13 +148,13 @@ function settings(){const msg=Object.assign({ao:1},{type:'settings',lang:S.lang,
 window.addEventListener('message',e=>{const m=e.data;if(!m||!m.ao)return;
  if(m.type==='go')go(m.route,m.params||{});
  else if(m.type==='back')back();
- else if(m.type==='chrome'){if('inner' in m)S.modInner=!!m.inner;if('tabbar' in m)S.tabbar=!!m.tabbar;if(m.lc&&m.lc!==S.lc){S.lc=m.lc;document.documentElement.dataset.lc=S.lc;side()}if(m.screen){S.sub=m.screen;side()}renderTab()}
+ else if(m.type==='chrome'){if(activeFrame&&e.source!==activeFrame.contentWindow)return;if('inner' in m)S.modInner=!!m.inner;if('tabbar' in m)S.tabbar=!!m.tabbar;if(m.tab)S.tab=m.tab;if(m.date&&LCMAP[m.date])S.date=m.date;if(m.lc&&m.lc!==S.lc){S.lc=m.lc;document.documentElement.dataset.lc=S.lc;side()}if(m.screen){S.sub=m.screen;side()}renderTab()}
  else if(m.type==='toast')toast(m.text);
  else if(m.type==='pref'&&['lang','art','motion'].includes(m.k)){S[m.k]=m.v;savePref();applyPref();settings();if(m.k==='lang'){renderTab();side()}}
  else if(m.type==='guard')NAV.setGuard(m);
  else if(m.type==='ready'){settings()}
 });
-function renderTab(){const t=W[S.lang];$('#tabbar').innerHTML=['today','pray','formation','explore'].map(k=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${ICO[k]}<span>${t[k]}</span></button>`).join('');$('#tabbar').classList.toggle('off',!S.tabbar);
+function renderTab(){const t=W[S.lang];$('#tabbar').innerHTML=['today','mass','pray','formation','explore'].map(k=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${ICO[k]}<span>${t[k]}</span></button>`).join('');$('#tabbar').classList.toggle('off',!S.tabbar);
  const cl=$('#clock');if(cl)cl.textContent=HOURS[S.hour]||nowHM()}
 let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
 /* ---------- review panel ---------- */
@@ -199,9 +200,10 @@ function side(){
  </div></details>`;
 }
 document.addEventListener('click',e=>{
- const tb=e.target.closest('[data-tab]');if(tb){const k=tb.dataset.tab,T={today:'today',pray:'pray',formation:'formation',explore:'atlas'}[k];if(!T){toast(W[S.lang].outside);return}
-  if(k==='today'&&S.route==='today'){post({type:'cmd',cmd:'home'});return}
-  if(S.route!==T)NAV.reset(T,T==='pray'?{mode:'church'}:{},'fade');return}
+ const tb=e.target.closest('[data-tab]');if(tb){const k=tb.dataset.tab,T={today:'today',mass:'massdoor',pray:'pray',formation:'formation',explore:'atlas'}[k];if(!T){toast(W[S.lang].outside);return}
+  if(k==='today'&&(S.route==='today'||S.route==='massdoor')){if(S.route!=='today')NAV.reset('today',{},'fade');else post({type:'cmd',cmd:'home'});S.tab='today';renderTab();return}
+  if(k==='mass'&&(S.route==='today'||S.route==='massdoor')){if(S.route==='today'&&S.sub!=='door')post({type:'cmd',cmd:'door'});else if(S.route==='massdoor'&&S.sub!=='door')post({type:'cmd',cmd:'door'});S.tab='mass';renderTab();return}
+  if(S.route!==T)NAV.reset(T,T==='pray'?{mode:'church'}:T==='massdoor'?{date:S.date}:{},'fade');return}
  const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v;
  if(a==='scr'){
   if(['home','door','schola'].includes(v)||v.startsWith('cal')){const cmd=v.startsWith('cal')?'cal':v;const sv=v.split(':')[1];S.stack=[];

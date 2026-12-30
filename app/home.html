@@ -63,7 +63,7 @@ input{font:inherit;color:inherit}
 .topfade{position:absolute;top:0;left:0;right:0;height:56px;z-index:50;pointer-events:none;background:linear-gradient(180deg,rgba(7,11,17,.92),rgba(7,11,17,.6) 60%,rgba(7,11,17,0));opacity:0;transition:opacity .3s}.topfade.on{opacity:1}
 /* enter */
 .enter{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 0;padding:13px 14px 13px 20px;border-radius:18px;background:linear-gradient(180deg,#efdcae,#cdb07a);color:#1a1307;box-shadow:0 10px 30px rgba(201,173,120,.18),0 1px 0 rgba(255,255,255,.5) inset}
-.enter .t{flex:1}.enter b{display:block;font:600 23px/1.05 var(--corm);letter-spacing:.1px}
+.enter .t{flex:1;min-width:0;overflow:hidden}.enter b{display:block;font:600 23px/1.05 var(--corm);letter-spacing:.1px}
 .enter small{display:block;font:600 8.8px var(--cap);letter-spacing:1.6px;color:rgba(26,19,7,.62);margin-top:5px}
 .enter .go{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(26,19,7,.1)}
 .enter .go svg{width:18px;height:18px}
@@ -196,6 +196,8 @@ input{font:inherit;color:inherit}
 .hs button{flex:none;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--mu)}
 .hs button.on{border-color:rgba(201,173,120,.6);color:var(--ink);background:rgba(201,173,120,.12)}
 .dock{position:absolute;left:0;right:0;bottom:0;z-index:40;padding:28px 16px 30px;background:linear-gradient(180deg,rgba(7,11,17,0),rgba(7,11,17,.92) 28%,var(--bg))}
+html.ao-embed .dock{bottom:calc(68px + env(safe-area-inset-bottom,0px));padding:22px 16px 14px}
+html.ao-embed[data-ao-review="1"] .dock{bottom:84px}
 .dock .links{display:flex;justify-content:center;gap:22px;margin-top:10px;font-size:15px;color:var(--mu)}
 .popover{position:absolute;z-index:70;right:16px;width:250px;border:1px solid var(--line2);border-radius:16px;background:rgba(14,19,27,.97);box-shadow:0 20px 50px rgba(0,0,0,.6);padding:6px;display:none}
 .popover.on{display:block}
