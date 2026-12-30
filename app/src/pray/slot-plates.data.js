@@ -188,5 +188,152 @@
     "The Virgin of Consolation",
     1122,
     1600
+  ],
+  "foundations_our_father": [
+    "assets/img/lanfranco-miracle-of-loaves-and-fishes.webp",
+    "Giovanni Lanfranco",
+    "Miracle of Loaves and Fishes",
+    620,
+    330
+  ],
+  "foundations_grace_before_meals": [
+    "assets/img/lanfranco-miracle-of-loaves-and-fishes.webp",
+    "Giovanni Lanfranco",
+    "Miracle of Loaves and Fishes",
+    620,
+    330
+  ],
+  "foundations_grace_after_meals": [
+    "assets/img/lanfranco-miracle-of-loaves-and-fishes.webp",
+    "Giovanni Lanfranco",
+    "Miracle of Loaves and Fishes",
+    620,
+    330
+  ],
+  "traditional_veni_sancte_sequence": [
+    "assets/img/restout-pentecost.webp",
+    "Jean Restout",
+    "Pentecost",
+    620,
+    365
+  ],
+  "pray.occasional_intercessions": [
+    "assets/img/dietrich-christ-healing-the-sick.webp",
+    "Christian Wilhelm Ernst Dietrich",
+    "Christ Healing the Sick",
+    620,
+    505
+  ],
+  "sacrament_come_holy_spirit": [
+    "assets/art/slots/gap1-mateo-cerezo-pentecost-b92fa66c.webp",
+    "Mateo Cerezo",
+    "Pentecost",
+    567,
+    479
+  ],
+  "novena:holy_ghost": [
+    "assets/art/slots/gap1-mateo-cerezo-pentecost-b92fa66c.webp",
+    "Mateo Cerezo",
+    "Pentecost",
+    567,
+    479
+  ],
+  "daily.personal_rule": [
+    "assets/art/slots/gap1-giovanni-battista-salvi-da-sassoferrat-f169e701.webp",
+    "Giovanni Battista Salvi da Sassoferrato",
+    "French: Vierge en oraison | The Virgin in Prayer",
+    1200,
+    1600
+  ],
+  "mass_confiteor": [
+    "assets/art/slots/gap1-erasmus-quellinus-ii-jan-erasmus-quell-ab6cc761.webp",
+    "Erasmus Quellinus II / Jan Erasmus Quellinus",
+    "The return of the prodigal son",
+    1600,
+    1092
+  ],
+  "pray.five_wounds": [
+    "assets/art/slots/gap1-anthony-van-dyck-saint-francis-of-assi-6cb16ae1.webp",
+    "Anthony van Dyck",
+    "Saint Francis of Assisi at the foot of the Cross",
+    1213,
+    1600
+  ],
+  "pray.stations": [
+    "assets/art/slots/gap1-sodoma-italian-1477-1549-the-crucifixi-c48bf51c.webp",
+    "Sodoma (Italian, 1477–1549)",
+    "The Crucifixion",
+    702,
+    893
+  ],
+  "pray.seven_words": [
+    "assets/art/slots/gap1-sodoma-italian-1477-1549-the-crucifixi-c48bf51c.webp",
+    "Sodoma (Italian, 1477–1549)",
+    "The Crucifixion",
+    702,
+    893
+  ],
+  "novena:corpus_christi": [
+    "assets/art/slots/gap1-giovanni-lanfranco-the-last-supper-748d3f39.webp",
+    "Giovanni Lanfranco",
+    "The Last Supper",
+    1600,
+    855
+  ],
+  "novena:immaculate_conception": [
+    "assets/art/slots/gap1-diego-vel-zquez-immaculate-conception-6b2380a8.webp",
+    "Diego Velázquez",
+    "Immaculate Conception",
+    1096,
+    1600
+  ],
+  "novena:assumption": [
+    "assets/art/slots/gap1-charles-de-la-fosse-assumption-of-mary-4e7e0545.webp",
+    "Charles de La Fosse",
+    "Assumption of Mary \"",
+    1085,
+    1600
+  ],
+  "novena:st_joseph": [
+    "assets/art/slots/gap1-guercino-saint-joseph-with-the-floweri-915e1e99.webp",
+    "Guercino",
+    "Saint Joseph with the Flowering Rod",
+    1173,
+    1600
+  ],
+  "novena:christ_the_king": [
+    "assets/art/slots/gap1-joos-van-cleve-christ-as-salvator-mund-70fbfcc4.webp",
+    "Joos van Cleve",
+    "Christ as Salvator Mundi",
+    1178,
+    1600
+  ],
+  "devotion_consecration_christ_king": [
+    "assets/art/slots/gap1-joos-van-cleve-christ-as-salvator-mund-70fbfcc4.webp",
+    "Joos van Cleve",
+    "Christ as Salvator Mundi",
+    1178,
+    1600
+  ],
+  "novena:holy_face_1887": [
+    "assets/art/slots/gap1-eustache-le-sueur-eustache-le-sueur-ec-a168f82a.webp",
+    "Eustache Le Sueur",
+    "Eustache Le Sueur Ecce Homo",
+    1148,
+    1600
+  ],
+  "pray.adoration.night": [
+    "assets/art/slots/gap1-gaetano-gandolfi-italian-1734-1802-the-ff1b41c2.webp",
+    "Gaetano Gandolfi (Italian, 1734–1802)",
+    "The Holy Family",
+    704,
+    893
+  ],
+  "devotion_ad_te_beate_ioseph": [
+    "assets/art/slots/gap1-gerard-david-the-rest-on-the-flight-in-02ef8b47.webp",
+    "Gerard David",
+    "The Rest on the Flight into Egypt",
+    1231,
+    1600
   ]
 };
