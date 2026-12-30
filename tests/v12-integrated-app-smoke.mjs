@@ -85,6 +85,14 @@ assert.ok(Object.keys(guidesFr).length >= 257, "Expected >= 257 FR Sacred Place 
 const placeGallery = JSON.parse(readFileSync(join(root, "data/geography/approved-place-gallery.v1.json"), "utf8"));
 assert.ok((placeGallery.items || []).length >= 42, "Expected >= 42 approved place gallery photos");
 
+const atlasLinks = JSON.parse(readFileSync(join(appDir, "src/find/atlas-links.json"), "utf8"));
+assert.ok(Object.keys(atlasLinks.venueToPlace || {}).length >= 22, "Expected >= 22 confirmed venueToPlace links");
+assert.ok(Object.keys(atlasLinks.placeToVenues || {}).length >= 22, "Expected >= 22 confirmed placeToVenues links");
+assert.ok(Object.keys(atlasLinks.relatedPlaces || {}).length >= 2, "Expected relatedPlaces links");
+
+const placeMeta = JSON.parse(readFileSync(join(appDir, "src/find/atlas-place-meta.json"), "utf8"));
+assert.ok(Object.keys(placeMeta).length >= 270, "Expected >= 270 verified placeMeta summaries");
+
 let extraPlaceCovers = 0;
 if (existsSync(join(appDir, "src/find/extra-place-media.json"))) {
   const extra = JSON.parse(readFileSync(join(appDir, "src/find/extra-place-media.json"), "utf8"));
